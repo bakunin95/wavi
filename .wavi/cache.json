@@ -4,8 +4,8 @@
     "lastModified": 1773321586902.1616
   },
   "d:/Git/wavi/src/index.js": {
-    "hash": "9fea1f92c5e76c9d7434a4f672645457fbd161666a6e62f450661a10ca76d414",
-    "lastModified": 1773332406504.3367
+    "hash": "d9b967020e2966fc7251bb070798f3ce5c78fe6cceeb02317be9c0c1c8c48a6d",
+    "lastModified": 1773350947493.1426
   },
   "d:/Git/wavi/es5/lib/database.js": {
     "hash": "79c3919bba25746d18af7ae272e50e965d8c72da7854cc1a5c99b26c5b04a7b3",
@@ -36,24 +36,24 @@
     "lastModified": 1773288671921.1577
   },
   "d:/Git/wavi/src/parsers/css.js": {
-    "hash": "7b7d350a60e919e20087cc05e0c214ecbe43cd615a14eaf6d128196b074719af",
-    "lastModified": 1773321569885.919
+    "hash": "7805a9f4fdb19540da01f84069af0bab1166fd2cdcb3cdad657a1140410351dd",
+    "lastModified": 1773346360320.824
   },
   "d:/Git/wavi/src/parsers/html.js": {
-    "hash": "93c0dddb6e34eb4074bd0ef3ed1327746ce10bbb315a2d8e4f9b7f3dff85f9c9",
-    "lastModified": 1773332450362.3877
+    "hash": "381651d291edeb6098a248ade99643a50cd6adb524fafb241b6d96978cb6d587",
+    "lastModified": 1773346299966.7356
   },
   "d:/Git/wavi/src/parsers/javascript_babel.js": {
     "hash": "440ce47db85ae39ecd241180e3dd7e47db499c55a2cee1f3b2c476122ad35267",
     "lastModified": 1773332466358.7234
   },
   "d:/Git/wavi/src/parsers/javascript.js": {
-    "hash": "5c3ae4b7d9ddaea7bbc0bba07a7ffe4df70b3113def9e44f8948498feb49bdf9",
-    "lastModified": 1773321537424.4065
+    "hash": "bda896ff5466df9526b5901d0c15f6f22226b86ef8362bc6988b21f861a39cf0",
+    "lastModified": 1773346400838.4023
   },
   "d:/Git/wavi/src/parsers/registry.js": {
-    "hash": "48c01829e388652cdf9a75303a14e4f8af0958d15ecff771d585fb0fe8da8800",
-    "lastModified": 1773321357850.4587
+    "hash": "35b79f14b3ab4039339c8d56cb3724833fbcf1d9fb363f12e85f8b745aeef78b",
+    "lastModified": 1773334635208.9768
   },
   "d:/Git/wavi/src/lib/cache.js": {
     "hash": "06ea8131ba4b699ba0e03c0f57ffd7bf63fc1312ebc99eca9adf1ede48072da9",
@@ -92,8 +92,8 @@
     "lastModified": 1773288671926.1658
   },
   "d:/Git/wavi/src/utils/utils.js": {
-    "hash": "b2921a43aa51117fefd9df21fed69960f64cf8db5f16a70706d4d7d8ff788ffe",
-    "lastModified": 1773332388104.7263
+    "hash": "bfc95f53b240141d831729415da181663f994de60b34bf31561b31f7e0f79a9e",
+    "lastModified": 1773334533488.0664
   },
   "d:/Git/wavi/es5/parsers/javascript/assignmentExpression.js": {
     "hash": "fc30f9a26189437e5f02e636c7dccb2d529675c21a3d15c348d7ba0ce6181b6c",

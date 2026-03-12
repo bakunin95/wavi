@@ -1,0 +1,106 @@
+classDiagram
+    class File_d_git_wavi_src_parsers_css_js["d:/git/wavi/src/parsers/css.js"] {
+      «JavaScript»
+      +cssparse
+      +utils
+      +db
+      +instance
+      +ast
+      +rules
+      +rule
+      +mediaName
+      +mediaClassId
+      +mediaNode
+      +innerRule
+      +selectorText
+      +name
+      +value
+      +classId
+      +propName
+      +propValue
+    }
+
+    class File_d_git_wavi_src_parsers_html_js["d:/git/wavi/src/parsers/html.js"] {
+      «JavaScript»
+      +utils
+      +cheerio
+      +db
+      +instance
+      +roots
+      +elem
+      +tagNode
+      +tag
+      +currentKey
+      +currentNode
+      +src
+      +correctedPath
+      +candidate
+      +scriptName
+      +classId
+      +href
+      +styleName
+      +templateName
+      +hasChildren
+      +name
+      +idAttr
+      +classAttr
+      +type
+      +value
+      +displayName
+      +children
+      +child
+    }
+
+    class File_d_git_wavi_src_parsers_javascript_js["d:/git/wavi/src/parsers/javascript.js"] {
+      «JavaScript»
+      +utils
+      +db
+      +parsersHelper
+      +acorn
+      +acornWalk
+      +instance
+      +ast
+      +identifiedFiles
+      +normalizedPath
+      +fileInfo
+      +fileClassId
+      +correctedPath
+      +candidate
+      +addImportRelation
+      +classId
+      +params
+      +name
+    }
+
+    class File_d_git_wavi_src_parsers_registry_js["d:/git/wavi/src/parsers/registry.js"] {
+      «JavaScript»
+      +path
+      +htmlparser
+      +cssparser
+      +javascriptparser
+      +builtinParsers
+      +plugins
+      +plugin
+      publicloadPlugins(cfg)
+      publicgetParsers(cfg)
+    }
+
+    class Class_D_Git_wavi_src_parsers_css_js_4["Css"] {
+      «CLASS»
+    }
+
+    class Class_D_Git_wavi_src_parsers_html_js_5["Html"] {
+      «CLASS»
+    }
+
+    class Class_D_Git_wavi_src_parsers_javascript_js_6["JavascriptParser"] {
+      «CLASS»
+    }
+
+    File_d_git_wavi_src_parsers_css_js --> File_d_git_wavi_src_parsers_css_js : jsImport
+    File_d_git_wavi_src_parsers_css_js *-- Class_D_Git_wavi_src_parsers_css_js_4 : composition
+    File_d_git_wavi_src_parsers_html_js *-- Class_D_Git_wavi_src_parsers_html_js_5 : composition
+    File_d_git_wavi_src_parsers_registry_js --> File_d_git_wavi_src_parsers_html_js : jsImport
+    File_d_git_wavi_src_parsers_registry_js --> File_d_git_wavi_src_parsers_css_js : jsImport
+    File_d_git_wavi_src_parsers_registry_js --> File_d_git_wavi_src_parsers_javascript_js : jsImport
+    File_d_git_wavi_src_parsers_javascript_js *-- Class_D_Git_wavi_src_parsers_javascript_js_6 : composition

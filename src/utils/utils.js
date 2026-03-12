@@ -1,5 +1,4 @@
 var _ = require('underscore')._;
-var async = require("async");
 var scan = require("./scan");
 var fs = require("fs");
 var path = require('path');
@@ -123,10 +122,10 @@ var utils = module.exports = {
                         "@": ""
                 };
 
-                function abc(a) {
-                        return chr[a]
+                function escapeChar(a) {
+                        return chr[a];
                 }
-                return text.replace(/[\"&<>]/g, abc)
+                return text.replace(/[\"&<>]/g, escapeChar);
         }
 };
 

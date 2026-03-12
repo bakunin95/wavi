@@ -1,5 +1,4 @@
 "use strict";
-var co = require("co");
 var path = require("path");
 var fs = require("fs");
 var _ = require("underscore")._;
@@ -8,7 +7,6 @@ var utils = require("./utils/utils");
 var configLoader = require("./lib/config");
 var cache = require("./lib/cache");
 var parserRegistry = require("./parsers/registry");
-var store = require("./lib/store");
 var graph = require("./lib/graph");
 var db = require("./lib/database");
 
@@ -22,7 +20,7 @@ class Wavi {
         return instance;
     }
 
-    analyze(options, website_folder, website_target) {
+    async analyze(options, website_folder, website_target) {
         website_folder = path.resolve(website_folder).replace(/\\/g, "/");
         website_target = path.resolve(website_target).replace(/\\/g, "/");
 
@@ -35,7 +33,6 @@ class Wavi {
         var writeMermaid = options.writeMermaid === true; // deprecated; Mermaid is always written
         var writeJsonIndex = options.writeJsonIndex === true;
         var useCache = options.useCache !== false;
-        var useStore = options.useStore === true;
         var showProgress = options.progress === true;
 
         var cfg = configLoader.loadConfig(website_folder, options.configPath);
@@ -44,10 +41,10 @@ class Wavi {
         console.log("Processing website: " + website_folder);
 
         var self = this;
-        co(function* () {
+        try {
             utils.startTimer();
 
-            var scanResult = yield utils.scanFilesWithTree(website_folder, cfg);
+            var scanResult = await utils.scanFilesWithTree(website_folder, cfg);
             var all_files = scanResult.files;
             var directoryTree = scanResult.tree;
             db.setDirectoryTree(directoryTree);
@@ -64,12 +61,15 @@ class Wavi {
                 }
             }
 
-            var identifiedFiles = yield self.indentifyFiles(all_files, cfg);
+            var identifiedFiles = await self.identifyFiles(all_files, cfg);
             db.setIdentifiedFiles(identifiedFiles);
 
             var parsers = parserRegistry.getParsers(cfg);
             var toParseSet = {};
-            toParse.forEach(function (p) { toParseSet[p] = true; });
+            toParse.forEach(function (p) {
+                var normalized = utils.normalizePathForMatch(p);
+                toParseSet[normalized] = true;
+            });
 
             var allClasses = db.getClasses();
 
@@ -83,7 +83,8 @@ class Wavi {
                         // JS/TS-style parsers work on file paths.
                         all_files.forEach(function (filePath) {
                             var fileExt = filePath.indexOf(".") > -1 ? filePath.split(".").pop().toLowerCase() : "";
-                            if (fileExt === ext && toParseSet[filePath]) {
+                            var normalizedPath = utils.normalizePathForMatch(filePath);
+                            if (fileExt === ext && toParseSet[normalizedPath]) {
                                 items.push(filePath);
                             }
                         });
@@ -122,7 +123,7 @@ class Wavi {
                     allPromises.push(wrapProgress(entry.parser.parse)(item));
                 });
             });
-            yield Promise.all(allPromises);
+            await Promise.all(allPromises);
 
             if (showProgress && totalParse > 0) console.log("");
 
@@ -136,8 +137,8 @@ class Wavi {
 
             if (writeJson) {
                 var outDir = path.dirname(website_target);
-                yield utils.writefile(path.join(outDir, "data.json"))(JSON.stringify(classes, null, 2));
-                yield utils.writefile(path.join(outDir, "relations.json"))(JSON.stringify(relations, null, 2));
+                await utils.writefile(path.join(outDir, "data.json"))(JSON.stringify(classes, null, 2));
+                await utils.writefile(path.join(outDir, "relations.json"))(JSON.stringify(relations, null, 2));
                 console.log("JSON written to " + path.join(outDir, "data.json") + " and relations.json");
             }
             if (writeJsonIndex) {
@@ -150,7 +151,11 @@ class Wavi {
                             type: cls.type,
                             file: cls.file,
                             path: cls.file || cls.name,
-                            isGlobal: cls.is_global === true
+                            isGlobal: cls.is_global === true,
+                            fill: cls.fill,
+                            cluster: cls.cluster,
+                            properties: cls.properties || [],
+                            methods: cls.methods || []
                         };
                     }),
                     edges: relations.map(function (rel, i) {
@@ -159,11 +164,12 @@ class Wavi {
                             from: rel.from,
                             to: rel.to,
                             relationship: rel.relationship,
+                            label: rel.label != null ? rel.label : rel.relationship,
                             cluster: rel.cluster === true
                         };
                     })
                 };
-                yield utils.writefile(path.join(outDirIdx, "wavi-graph.json"))(JSON.stringify(indexPayload, null, 2));
+                await utils.writefile(path.join(outDirIdx, "wavi-graph.json"))(JSON.stringify(indexPayload, null, 2));
                 console.log("Graph index JSON written to " + path.join(outDirIdx, "wavi-graph.json"));
             }
 
@@ -181,21 +187,29 @@ class Wavi {
             }
             var mermaidName = baseName.replace(/\.svg$/i, ".mmd");
             var mermaidPath = path.join(outDirMmd, mermaidName);
-            yield utils.writefile(mermaidPath)(mermaidText);
+            await utils.writefile(mermaidPath)(mermaidText);
             console.log("Mermaid diagram written to " + mermaidPath);
 
             var classesCount = db.getClasses().length;
             var relationsCount = db.getRelations().length;
+            var propertiesCount = 0;
+            var methodsCount = 0;
+            classes.forEach(function (cls) {
+                propertiesCount += (cls.properties && cls.properties.length) || 0;
+                methodsCount += (cls.methods && cls.methods.length) || 0;
+            });
             utils.stopTimer();
-            console.log("Summary: " + classesCount + " classes, " + relationsCount + " relations.");
-        }).catch(instance.onerror);
+            console.log("Summary: " + classesCount + " classes, " + relationsCount + " relations, " + propertiesCount + " properties, " + methodsCount + " methods.");
+        } catch (err) {
+            this.onerror(err);
+        }
     }
 
     onerror(err) {
         console.error(err.stack);
     }
 
-    indentifyFiles(fileList, cfg) {
+    identifyFiles(fileList, cfg) {
         var extensions = (cfg && cfg.extensions) ? cfg.extensions : ["js", "html", "css"];
         return new Promise(function (resolve) {
             var newList = [];

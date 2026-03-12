@@ -5,7 +5,8 @@
   "main": "src/index.js",
   "url": "https://github.com/bakunin95/wavi",
   "scripts": {
-    "test": "mocha"
+    "test": "mocha",
+    "example": "node bin/wavi es5/example/website_example es5/example/result/example.mmd --no-cache --json --json-index"
   },
   "repository": {
     "type": "git",
@@ -21,19 +22,13 @@
     }
   ],
   "dependencies": {
-    "acorn": "^7.1.1",
-    "acorn-umd": "^0.4.0",
     "async": "^2.1.4",
+    "acorn": "^8.14.0",
+    "acorn-walk": "^8.3.3",
     "cheerio": "^0.22.0",
-    "co": "^4.6.0",
     "css": "^2.2.1",
-    "escope": "^3.6.0",
-    "esrecurse": "^4.1.0",
-    "estraverse": "^4.2.0",
     "mkdirp": "^0.5.1",
-    "underscore": "^1.8.3",
-    "@babel/parser": "^7.26.0",
-    "@babel/traverse": "^7.26.0"
+    "underscore": "^1.8.3"
   },
   "devDependencies": {
     "mocha": "^10.0.0"

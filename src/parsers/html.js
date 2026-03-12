@@ -1,165 +1,222 @@
 
 var utils = require("../utils/utils");
-var cheerio = require('cheerio');
-var _ = require('underscore')._;
+var cheerio = require("cheerio");
+var _ = require("underscore")._;
 var db = require("../lib/database");
 
 let instance = null;
 
 class Html {
-        constructor() {
-                if (!instance) {
-                        instance = this;
-                }
+  constructor() {
+    if (!instance) {
+      instance = this;
+    }
+    return instance;
+  }
 
-                return instance;
+  async operation_html(fileClass) {
+    try {
+      const [node, data] = await utils.read_node(fileClass);
+      const $ = this.safeParseDom(node, data);
+      await this.walkDom($, node);
+    } catch (err) {
+      db.addWarning(
+        "HTML parse error in " +
+          (fileClass && fileClass.name ? fileClass.name : "unknown file") +
+          ": " +
+          (err && err.message ? err.message : String(err))
+      );
+    }
+  }
+
+  safeParseDom(node, data) {
+    try {
+      return cheerio.load(data);
+    } catch (e) {
+      db.addWarning(
+        "HTML parse error in " +
+          (node && node.name ? node.name : "unknown file")
+      );
+      return cheerio.load("");
+    }
+  }
+
+  async walkDom($, parentFile) {
+    const roots = $.root().children().toArray();
+    for (const elem of roots) {
+      await this.visitElement($, elem, null, parentFile);
+    }
+  }
+
+  async visitElement($, elem, parentNode, parentFile) {
+    const tagNode = $(elem).get(0);
+    if (!tagNode || !tagNode.tagName) return;
+
+    const tag = tagNode.tagName;
+    let currentKey = parentFile.key;
+    let currentNode = parentNode;
+
+    // <script>
+    if (tag === "script") {
+      const src = $(elem).attr("src");
+      if (src) {
+        const correctedPath = utils.normalizePathForMatch(
+          utils.correctPathSync(src, parentFile.name, ".js"),
+          parentFile.name
+        );
+        const candidate = _.findWhere(db.getIdentifiedFiles(), {
+          name: correctedPath
+        });
+        if (candidate) {
+          db.addRelations({
+            from: parentFile.key,
+            to: candidate.id,
+            relationship: "htmlToJs",
+            cluster: true
+          });
         }
+      } else {
+        const scriptName = $(elem).attr("id") || "inline script";
+        const classId = db.addClass({
+          name: scriptName,
+          fill: "khaki",
+          type: "inline script",
+          file: parentFile.name,
+          cluster: parentFile.cluster
+        });
+        db.addRelations({
+          from: currentKey,
+          to: classId,
+          relationship: "composition"
+        });
+        currentKey = classId;
+        currentNode = db.getClass(classId);
+      }
+    }
 
-
-        find_html_elements(result) {
-                return new Promise(
-                        function (resolve, reject) {
-                                let parent = result[0];
-                                let $ = result[1];
-
-
-                                _.each($.root(), function (elem) {
-                                        instance.recursive_element($, elem, null, parent);
-                                });
-
-                                resolve();
-
-                        });
+    // <link>
+    if (tag === "link") {
+      const href = $(elem).attr("href");
+      if (href) {
+        const correctedPath = utils.normalizePathForMatch(
+          utils.correctPathSync(href, parentFile.name),
+          parentFile.name
+        );
+        const candidate = _.findWhere(db.getIdentifiedFiles(), {
+          name: correctedPath
+        });
+        if (candidate) {
+          db.addRelations({
+            from: parentFile.key,
+            to: candidate.id,
+            relationship: "htmlToCss",
+            cluster: true
+          });
         }
-        recursive_element($, elem, parent, parent_file) {
+      }
+    }
 
-                let tag = $(elem).get(0).tagName;
-                let value;
-                let name = "";
-                let type = tag;
-                let current = parent_file.key;
-                if (parent !== null) {
-                        current = parent.key;
-                }
+    // <style> (inline)
+    if (tag === "style" && $(elem).children().length === 0) {
+      const styleName = $(elem).attr("id") || "inline style";
+      const classId = db.addClass({
+        name: styleName,
+        fill: "palegreen",
+        type: "inline style",
+        file: parentFile.name,
+        cluster: parentFile.cluster
+      });
+      db.addRelations({
+        from: currentKey,
+        to: classId,
+        relationship: "composition"
+      });
+      currentKey = classId;
+      currentNode = db.getClass(classId);
+    }
 
-                if (tag === "script") {
-                        if ($(elem).attr("src") !== undefined) {
-                                let correctedPath = utils.normalizePathForMatch(utils.correctPathSync($(elem).attr("src"), parent_file.name, ".js"), parent_file.name);
-                                let candidate = _.findWhere(db.getIdentifiedFiles(), { name: correctedPath });
-                                if (candidate !== undefined) {
-                                        db.addRelations({ from: parent_file.key, to: candidate.id, relationship: "htmlToJs", cluster: true });
-                                }
-                        } else {
-                                // Inline script: represent as separate node in the HTML file.
-                                let scriptName = $(elem).attr("id") || "inline script";
-                                let classId = db.addClass({ name: scriptName, fill: "khaki", type: "inline script", file: parent_file.name, cluster: parent_file.cluster });
-                                db.addRelations({ from: current, to: classId, relationship: "composition" });
-                                current = classId;
-                                parent = db.getClass(classId);
-                        }
-                }
+    // <template>
+    if (tag === "template") {
+      const templateName = $(elem).attr("id") || "template";
+      const classId = db.addClass({
+        name: templateName,
+        fill: "pink",
+        type: "template",
+        file: parentFile.name,
+        cluster: parentFile.cluster
+      });
+      db.addRelations({
+        from: currentKey,
+        to: classId,
+        relationship: "composition"
+      });
+      currentKey = classId;
+      currentNode = db.getClass(classId);
+    }
 
-
-                if (tag === "link") {
-                        if ($(elem).attr("href") !== undefined) {
-                                let correctedPath = utils.normalizePathForMatch(utils.correctPathSync($(elem).attr("href"), parent_file.name), parent_file.name);
-                                let candidate = _.findWhere(db.getIdentifiedFiles(), { name: correctedPath });
-                                if (candidate !== undefined) {
-                                        db.addRelations({ from: parent_file.key, to: candidate.id, relationship: "htmlToCss", cluster: true });
-                                }
-                        }
-                }
-
-                if (tag === "style" && $(elem).children().length === 0) {
-                        // Inline style block
-                        let styleName = $(elem).attr("id") || "inline style";
-                        let classId = db.addClass({ name: styleName, fill: "palegreen", type: "inline style", file: parent_file.name, cluster: parent_file.cluster });
-                        db.addRelations({ from: current, to: classId, relationship: "composition" });
-                        current = classId;
-                        parent = db.getClass(classId);
-                }
-
-                if (tag === "template") {
-                        // Treat template as a container node
-                        let templateName = $(elem).attr("id") || "template";
-                        let classId = db.addClass({ name: templateName, fill: "pink", type: "template", file: parent_file.name, cluster: parent_file.cluster });
-                        db.addRelations({ from: current, to: classId, relationship: "composition" });
-                        current = classId;
-                        parent = db.getClass(classId);
-                }
-
-                if ($(elem).children().length === 0 && tag !== "style" && tag !== "template") {
-                        name = tag;
-
-                        if ($(elem).attr("id") !== undefined) {
-                                name = $(elem).attr("id");
-                        }
-
-                        if (tag && tag.indexOf("-") !== -1) {
-                                // Custom element
-                                type = "custom-element";
-                        }
-
-                        if (_.contains(['link', 'a', 'ddd'], tag)) {
-                                value = $(elem).attr("href")
-                        }
-
-                        if (tag === "script") {
-                                value = $(elem).attr("src")
-                        }
-
-                        if (tag === "a") {
-                                name = "link"
-                        }
-
-                        db.addProperty(current, { name: name, value: value, type: type, visibility: "+" });
-                }
-                else if ($(elem).children().length > 0 && tag !== "script" && tag !== "style" && tag !== "template") {
-                        let displayName = name || tag || "root";
-                        let classId = db.addClass({ name: displayName, fill: "pink", type: type, file: parent_file.name, cluster: parent_file.cluster });
-                        db.addRelations({ from: current, to: classId, relationship: "composition" });
-                        current = classId;
-                        parent = db.getClass(classId);
-                }
-
-                if ($(elem).children().length > 0) {
-                        _.each($(elem).children(), function (child) {
-                                instance.recursive_element($, child, parent, parent_file);
-                        });
-
-                }
-
+    const hasChildren = $(elem).children().length > 0;
+    if (!hasChildren && tag !== "style" && tag !== "template") {
+      let name = tag;
+      const idAttr = $(elem).attr("id");
+      const classAttr = $(elem).attr("class");
+      if (idAttr) {
+        name = tag + "#" + idAttr;
+        if (classAttr) {
+          name += "." + classAttr.split(/\s+/).join(".");
         }
-        operation_html(file) {
-                return new Promise(
-                        function (resolve, reject) {
-                                Promise.resolve(file)
-                                        .then(utils.read_node)
-                                        .then(instance.parse_dom)
-                                        .then(instance.find_html_elements)
-                                        .catch(error => { console.log("err", error); })
-                                        .then(function () {
-                                                resolve();
-                                        });
+      } else if (classAttr) {
+        name = tag + "." + classAttr.split(/\s+/).join(".");
+      }
 
-                        });
-        }
-        parse_dom(result) {
-                return new Promise(
-                        function (resolve, reject) {
-                                try {
-                                        let node = result[0];
-                                        let data = result[1];
-                                        let $ = cheerio.load(data);
-                                        resolve([node, $]);
-                                } catch (e) {
-                                        db.addWarning("HTML parse error in " + (result[0] && result[0].name ? result[0].name : "unknown file"));
-                                        resolve([result[0], cheerio.load("")]);
-                                }
+      let type = tag;
+      if (tag && tag.indexOf("-") !== -1) {
+        type = "custom-element";
+      }
 
-                        });
-        }
+      let value;
+      if (_.contains(["link", "a"], tag)) {
+        value = $(elem).attr("href");
+      }
+      if (tag === "script") {
+        value = $(elem).attr("src");
+      }
+      if (tag === "a") {
+        name = "link";
+      }
 
+      db.addProperty(currentKey, {
+        name: name,
+        value: value,
+        type: type,
+        visibility: "+"
+      });
+    } else if (hasChildren && tag !== "script" && tag !== "style" && tag !== "template") {
+      const displayName =
+        $(elem).attr("id") ||
+        $(elem).attr("class") ||
+        tag ||
+        "root";
+      const classId = db.addClass({
+        name: displayName,
+        fill: "pink",
+        type: tag,
+        file: parentFile.name,
+        cluster: parentFile.cluster
+      });
+      db.addRelations({
+        from: currentKey,
+        to: classId,
+        relationship: "composition"
+      });
+      currentKey = classId;
+      currentNode = db.getClass(classId);
+    }
+
+    const children = $(elem).children().toArray();
+    for (const child of children) {
+      await this.visitElement($, child, currentNode, parentFile);
+    }
+  }
 }
 
 module.exports = new Html();
