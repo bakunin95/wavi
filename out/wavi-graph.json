@@ -1,0 +1,378 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "d:/git/wavi/src/index.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/index.js",
+      "isGlobal": true
+    },
+    {
+      "id": 1,
+      "name": "d:/git/wavi/test/config.test.js",
+      "type": "js",
+      "path": "d:/git/wavi/test/config.test.js",
+      "isGlobal": true
+    },
+    {
+      "id": 2,
+      "name": "d:/git/wavi/es5/lib/database.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/lib/database.js",
+      "isGlobal": true
+    },
+    {
+      "id": 3,
+      "name": "d:/git/wavi/es5/lib/viz.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/lib/viz.js",
+      "isGlobal": true
+    },
+    {
+      "id": 4,
+      "name": "d:/git/wavi/es5/utils/parsershelper.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/utils/parsershelper.js",
+      "isGlobal": true
+    },
+    {
+      "id": 5,
+      "name": "d:/git/wavi/es5/utils/scan.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/utils/scan.js",
+      "isGlobal": true
+    },
+    {
+      "id": 6,
+      "name": "d:/git/wavi/es5/parsers/css.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/parsers/css.js",
+      "isGlobal": true
+    },
+    {
+      "id": 7,
+      "name": "d:/git/wavi/es5/parsers/html.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/parsers/html.js",
+      "isGlobal": true
+    },
+    {
+      "id": 8,
+      "name": "d:/git/wavi/es5/parsers/javascript.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/parsers/javascript.js",
+      "isGlobal": true
+    },
+    {
+      "id": 9,
+      "name": "d:/git/wavi/src/lib/cache.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/cache.js",
+      "isGlobal": true
+    },
+    {
+      "id": 10,
+      "name": "d:/git/wavi/src/lib/config.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/config.js",
+      "isGlobal": true
+    },
+    {
+      "id": 11,
+      "name": "d:/git/wavi/src/lib/database.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/database.js",
+      "isGlobal": true
+    },
+    {
+      "id": 12,
+      "name": "d:/git/wavi/src/lib/graph.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/graph.js",
+      "isGlobal": true
+    },
+    {
+      "id": 13,
+      "name": "d:/git/wavi/src/lib/cycles.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/cycles.js",
+      "isGlobal": true
+    },
+    {
+      "id": 14,
+      "name": "d:/git/wavi/src/lib/store.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/store.js",
+      "isGlobal": true
+    },
+    {
+      "id": 15,
+      "name": "d:/git/wavi/src/lib/viz.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/viz.js",
+      "isGlobal": true
+    },
+    {
+      "id": 16,
+      "name": "d:/git/wavi/src/parsers/css.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/css.js",
+      "isGlobal": true
+    },
+    {
+      "id": 17,
+      "name": "d:/git/wavi/src/utils/parsershelper.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/utils/parsershelper.js",
+      "isGlobal": true
+    },
+    {
+      "id": 18,
+      "name": "d:/git/wavi/src/parsers/html.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/html.js",
+      "isGlobal": true
+    },
+    {
+      "id": 19,
+      "name": "d:/git/wavi/src/utils/scan.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/utils/scan.js",
+      "isGlobal": true
+    },
+    {
+      "id": 20,
+      "name": "d:/git/wavi/src/parsers/javascript.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/javascript.js",
+      "isGlobal": true
+    },
+    {
+      "id": 21,
+      "name": "d:/git/wavi/src/utils/utils.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/utils/utils.js",
+      "isGlobal": true
+    },
+    {
+      "id": 22,
+      "name": "d:/git/wavi/src/parsers/registry.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/registry.js",
+      "isGlobal": true
+    },
+    {
+      "id": 23,
+      "name": "d:/git/wavi/src/parsers/javascript_babel.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/javascript_babel.js",
+      "isGlobal": true
+    },
+    {
+      "id": 24,
+      "name": "d:/git/wavi/es5/example/website_example/a.html",
+      "type": "html",
+      "path": "d:/git/wavi/es5/example/website_example/a.html",
+      "isGlobal": true
+    },
+    {
+      "id": 25,
+      "name": "d:/git/wavi/es5/example/website_example/b.html",
+      "type": "html",
+      "path": "d:/git/wavi/es5/example/website_example/b.html",
+      "isGlobal": true
+    },
+    {
+      "id": 26,
+      "name": "d:/git/wavi/es5/example/website_example/c.html",
+      "type": "html",
+      "path": "d:/git/wavi/es5/example/website_example/c.html",
+      "isGlobal": true
+    },
+    {
+      "id": 27,
+      "name": "d:/git/wavi/es5/parsers/javascript/assignmentexpression.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/parsers/javascript/assignmentexpression.js",
+      "isGlobal": true
+    },
+    {
+      "id": 28,
+      "name": "d:/git/wavi/es5/parsers/javascript/initstatement.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/parsers/javascript/initstatement.js",
+      "isGlobal": true
+    },
+    {
+      "id": 29,
+      "name": "d:/git/wavi/src/parsers/javascript/assignmentexpression.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/javascript/assignmentexpression.js",
+      "isGlobal": true
+    },
+    {
+      "id": 30,
+      "name": "d:/git/wavi/src/parsers/javascript/initstatement.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/javascript/initstatement.js",
+      "isGlobal": true
+    },
+    {
+      "id": 31,
+      "name": "d:/git/wavi/es5/example/website_example/css/main.css",
+      "type": "css",
+      "path": "d:/git/wavi/es5/example/website_example/css/main.css",
+      "isGlobal": true
+    },
+    {
+      "id": 32,
+      "name": "d:/git/wavi/es5/example/website_example/css/a.css",
+      "type": "css",
+      "path": "d:/git/wavi/es5/example/website_example/css/a.css",
+      "isGlobal": true
+    },
+    {
+      "id": 33,
+      "name": "d:/git/wavi/es5/example/website_example/js/s.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/example/website_example/js/s.js",
+      "isGlobal": true
+    },
+    {
+      "id": 34,
+      "name": "d:/git/wavi/es5/example/website_example/js/s1.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/example/website_example/js/s1.js",
+      "isGlobal": true
+    },
+    {
+      "id": 35,
+      "name": "d:/git/wavi/es5/example/website_example/js/sclass.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/example/website_example/js/sclass.js",
+      "isGlobal": true
+    },
+    {
+      "id": 36,
+      "name": "Wavi",
+      "type": "class",
+      "file": "d:/Git/wavi/src/index.js",
+      "path": "d:/Git/wavi/src/index.js",
+      "isGlobal": false
+    },
+    {
+      "id": 37,
+      "name": "wrapProgress(parserOp)",
+      "type": "function",
+      "file": "d:/Git/wavi/src/index.js",
+      "path": "d:/Git/wavi/src/index.js",
+      "isGlobal": false
+    },
+    {
+      "id": 38,
+      "name": "Html",
+      "type": "class",
+      "file": "d:/Git/wavi/src/parsers/html.js",
+      "path": "d:/Git/wavi/src/parsers/html.js",
+      "isGlobal": false
+    },
+    {
+      "id": 39,
+      "name": "arrow(error)",
+      "type": "function",
+      "file": "d:/Git/wavi/src/parsers/html.js",
+      "path": "d:/Git/wavi/src/parsers/html.js",
+      "isGlobal": false
+    },
+    {
+      "id": 40,
+      "name": "abc(a)",
+      "type": "function",
+      "file": "d:/Git/wavi/src/utils/utils.js",
+      "path": "d:/Git/wavi/src/utils/utils.js",
+      "isGlobal": false
+    },
+    {
+      "id": 41,
+      "name": "JavascriptBabel",
+      "type": "class",
+      "file": "d:/Git/wavi/src/parsers/javascript_babel.js",
+      "path": "d:/Git/wavi/src/parsers/javascript_babel.js",
+      "isGlobal": false
+    },
+    {
+      "id": 42,
+      "name": "currentClassId()",
+      "type": "function",
+      "file": "d:/Git/wavi/src/parsers/javascript_babel.js",
+      "path": "d:/Git/wavi/src/parsers/javascript_babel.js",
+      "isGlobal": false
+    },
+    {
+      "id": 43,
+      "name": "addImportRelation(sourceLiteral)",
+      "type": "function",
+      "file": "d:/Git/wavi/src/parsers/javascript_babel.js",
+      "path": "d:/Git/wavi/src/parsers/javascript_babel.js",
+      "isGlobal": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": 0,
+      "to": 36,
+      "relationship": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e1",
+      "from": 36,
+      "to": 37,
+      "relationship": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e2",
+      "from": 18,
+      "to": 38,
+      "relationship": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e3",
+      "from": 38,
+      "to": 39,
+      "relationship": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e4",
+      "from": 21,
+      "to": 40,
+      "relationship": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e5",
+      "from": 23,
+      "to": 41,
+      "relationship": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e6",
+      "from": 41,
+      "to": 42,
+      "relationship": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e7",
+      "from": 41,
+      "to": 43,
+      "relationship": "composition",
+      "cluster": false
+    }
+  ]
+}

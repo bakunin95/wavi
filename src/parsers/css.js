@@ -41,9 +41,8 @@ class Css {
                                         let ast = cssparse(data);
                                         resolve([path, ast]);
                                 } catch (e) {
-
-                                       
-                                        reject("File contain syntax error: " + result[0].name);
+                                        db.addWarning("CSS parse error in " + (result[0] && result[0].name ? result[0].name : "unknown file"));
+                                        resolve([result[0], { stylesheet: { rules: [] } }]);
                                 }
                         });
         }
@@ -53,33 +52,51 @@ class Css {
                                 let parent = result[0];
                                 let ast = result[1];
 
-                                async.each(ast.stylesheet.rules, function (rule, cbVar) {
+                                function handleRule(rule, parentNode, done) {
+                                        if (!rule) {
+                                                return done();
+                                        }
+                                        // @media block: create a parent node and recurse into its rules.
+                                        if (rule.type === "media" && rule.rules && rule.rules.length > 0) {
+                                                let mediaName = "@media " + (rule.media || "");
+                                                let mediaClassId = db.addClass({ name: mediaName, fill: "palegreen", type: "media", file: parent.name, cluster: parent.cluster });
+                                                db.addRelations({ from: parentNode.key, to: mediaClassId, relationship: "composition" });
+                                                let mediaNode = { key: mediaClassId, name: parent.name, cluster: parent.cluster };
+                                                async.each(rule.rules, function (innerRule, cbInner) {
+                                                        handleRule(innerRule, mediaNode, cbInner);
+                                                }, function () {
+                                                        done();
+                                                });
+                                                return;
+                                        }
+
                                         if (rule.selectors !== null && _.isUndefined(rule.selectors) == false) {
                                                 let name = utils.escapeHTML(rule.selectors.join(" "));
-                                                let value = rule.declarations.length + " props";
+                                                let value = (rule.declarations ? rule.declarations.length : 0) + " props";
 
 
-                                                let classId = db.addClass({ name: name, fill: "palegreen", file: parent.name, cluster: parent.cluster });
-                                                db.addRelations({ from: parent.key, to: classId, relationship: "composition" });
+                                                let classId = db.addClass({ name: name, fill: "palegreen", type: "css", file: parent.name, cluster: parent.cluster });
+                                                db.addRelations({ from: parentNode.key, to: classId, relationship: "composition" });
 
-
-                                                _.each(rule.declarations, function (declaration) {
-                                                        let prop = db.addProperty(classId, { name: declaration.property, value: declaration.value, type: "", visibility: "+" });
-                                                })
-
-
-                                                cbVar();
-
-                                                /*async.each(rule.declarations, function (declaration, cbRule) {
-                                                    let prop = db.addProperty(classId, { name: declaration.property, value: declaration.value, type: "", visibility: "+" });
-                                                    cbRule();
-                                                }, function (err) {
-                                                    cbVar();
-                                                })*/
-
-                                        } else {
-                                                cbVar()
+                                                if (rule.declarations) {
+                                                        _.each(rule.declarations, function (declaration) {
+                                                                if (!declaration) return;
+                                                                let propName = declaration.property;
+                                                                let propValue = declaration.value;
+                                                                if (propName && propName.indexOf("--") === 0) {
+                                                                        // CSS variable
+                                                                        db.addProperty(classId, { name: propName, value: propValue, type: "var", visibility: "+" });
+                                                                } else {
+                                                                        db.addProperty(classId, { name: propName, value: propValue, type: "", visibility: "+" });
+                                                                }
+                                                        });
+                                                }
                                         }
+                                        done();
+                                }
+
+                                async.each(ast.stylesheet.rules, function (rule, cbVar) {
+                                        handleRule(rule, parent, cbVar);
                                 }, function (err) {
                                         resolve();
                                 })

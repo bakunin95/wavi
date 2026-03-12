@@ -1,4 +1,3 @@
-require("babel-polyfill");
 var _ = require('underscore')._;
 var async = require("async");
 var scan = require("./scan");
@@ -31,8 +30,11 @@ var utils = module.exports = {
                 return new Promise(
                         function (resolve, reject) {
                                 fs.readFile(path, "utf-8", function (error, data) {
+                                        if (error) {
+                                                return reject(error);
+                                        }
                                         resolve([path, data]);
-                                })
+                                });
                         });
         },
         writefile: function (file) {
@@ -50,19 +52,34 @@ var utils = module.exports = {
                 return new Promise(
                         function (resolve, reject) {
                                 fs.readFile(node.name, "utf-8", function (error, data) {
+                                        if (error) {
+                                                return reject(error);
+                                        }
                                         resolve([node, data]);
-                                })
+                                });
                         });
         },
         correctPathSync: function (filePath, parent, extension) {
-                let folder = parent.match(/(.*)[\/\\]/)[1] || '';
-                var mixedPath = path.normalize(folder + "/" + filePath);
+                if (!parent || typeof parent !== "string") {
+                        return filePath;
+                }
+                const match = parent.match(/(.*)[\/\\]/);
+                const folder = match && match[1] ? match[1] : "";
+                var mixedPath = path.normalize((folder ? folder + "/" : "") + filePath);
                 mixedPath = mixedPath.replace(/\\/g, "\/").replace("//", "/");
                 if (extension && mixedPath.substr(mixedPath.length - extension.length) !== extension) {
                         mixedPath = mixedPath + extension;
                 }
                 return mixedPath;
-
+        },
+        normalizePathForMatch: function (pathStr, basePath) {
+                if (pathStr == null || pathStr === "") return pathStr;
+                var resolved = basePath ? path.resolve(path.dirname(basePath), pathStr) : path.resolve(pathStr);
+                var normalized = resolved.replace(/\\/g, "/").replace(/\/+/g, "/");
+                if (process.platform === "win32") {
+                        normalized = normalized.toLowerCase();
+                }
+                return normalized;
         },
         normalize: function (filePath, folder) {
                 if (folder === undefined) {
@@ -82,14 +99,20 @@ var utils = module.exports = {
         scanFiles: function (website_folder, filter) {
                 return new Promise(function (resolve, reject) {
                         scan(website_folder, filter, false, function (err, fileList) {
-                                if (err) {
-                                        reject(err);
-                                }
-                                else {
-                                        resolve(fileList);
-                                }
+                                if (err) reject(err);
+                                else resolve(fileList);
                         });
                 });
+        },
+        scanFilesWithTree: function (website_folder, options) {
+                var scanModule = require("./scan");
+                return scanModule.scanFilesWithTree(website_folder, options || { extensions: ["js", "html", "css"], excludeDirs: ["node_modules"], includeNodeModules: false });
+        },
+        progress: function (current, total, message) {
+                if (typeof process !== "undefined" && process.stdout && process.stdout.write) {
+                        var msg = message || "Processing";
+                        process.stdout.write("\r" + msg + " " + current + "/" + total + " ");
+                }
         },
         escapeHTML: function (text) {
                 var chr = {

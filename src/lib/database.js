@@ -5,6 +5,13 @@ var db = module.exports = {
         classes: [],
         relations: [],
         count: 0,
+        warnings: [],
+        reset: function () {
+                db.classes = [];
+                db.relations = [];
+                db.count = 0;
+                db.identifiedFiles = undefined;
+        },
         addProperty: function (classId, property) {
                 property.name = parsersHelper.removeSpecialChar(property.name);
                 property.name = parsersHelper.reduceLength(property.name, 30)
@@ -53,11 +60,23 @@ var db = module.exports = {
         getRelations() {
                 return db.relations;
         },
+        addWarning: function (warning) {
+                db.warnings.push(warning);
+        },
+        getWarnings: function () {
+                return db.warnings;
+        },
 
         setIdentifiedFiles: function (identifiedFiles) {
                 db.identifiedFiles = identifiedFiles;
         },
         getIdentifiedFiles: function () {
                 return db.identifiedFiles;
+        },
+        setDirectoryTree: function (tree) {
+                db.directoryTree = tree;
+        },
+        getDirectoryTree: function () {
+                return db.directoryTree;
         }
 }

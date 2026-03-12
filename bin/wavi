@@ -1,31 +1,69 @@
 #!/usr/bin/env node
 
 var path = require("path");
-var _ = require('underscore')._;
+var parseArgs = require("node:util").parseArgs;
 
+var parsed = parseArgs({
+  args: process.argv.slice(2),
+  options: {
+    config: { type: "string" },
+    output: { type: "string", short: "o" },
+    json: { type: "boolean" },
+    dot: { type: "boolean" },
+    progress: { type: "boolean" },
+    "no-cache": { type: "boolean" },
+    help: { type: "boolean", short: "h" },
+    mermaid: { type: "boolean" },
+    "json-index": { type: "boolean" }
+  },
+  allowPositionals: true
+});
 
-var options = {};
+var argv = Object.assign({ _: parsed.positionals }, parsed.values);
 
-
-if (_.isUndefined(process.argv[2]) || process.argv[2] === ".") {
-    console.log("You need to provide the path to the folder you want to analyze.");
-    console.log("ex: wavi path/to/website path/to/resultfile/graph.svg");
+if (argv.help || argv.h) {
+  console.log("Usage: wavi <path/to/website> [path/to/output/folder-or-file.mmd] [options]");
+  console.log("");
+  console.log("Options:");
+  console.log("  --config <path>    Path to wavi.config.json");
+  console.log("  --output, -o <path>  Output Mermaid path or folder (overrides positional)");
+  console.log("  --json             Write data.json and relations.json next to output");
+  console.log("  --dot              (Deprecated, no-op) legacy flag, ignored");
+  console.log("  --mermaid          (Deprecated, no-op) Mermaid is always written");
+  console.log("  --json-index       Write compact wavi-graph.json (nodes/edges) next to output");
+  console.log("  --no-cache         Disable file hash cache (re-parse all files)");
+  console.log("  --progress         Show parsing progress");
+  console.log("  --help, -h         Show this help");
+  process.exit(0);
 }
-else {
 
-    options.EXPERIMENTAL = false;
-
-    var website_folder = "";
-    if (!_.isUndefined(process.argv[2])) {
-        var website_folder = path.normalize(process.argv[2]);
-    }
-
-    var website_target = "graph.svg";
-    if (!_.isUndefined(process.argv[3])) {
-        website_target = path.normalize(process.argv[3]);
-    }
-    var wavi = require('../es5/index');
-
-    wavi.analyze(options, website_folder, website_target);
-
+var website_folder = argv._[0];
+if (!website_folder) {
+  console.log("You need to provide the path to the folder you want to analyze.");
+  console.log("ex: wavi path/to/website path/to/result/diagram.mmd");
+  console.log("    wavi path/to/website --output out --json --progress");
+  process.exit(1);
 }
+
+var website_target = argv.output || argv.o || argv._[1] || "graph.mmd";
+website_target = path.normalize(website_target);
+var targetExt = path.extname(website_target);
+if (!targetExt) {
+  // Treat as folder, append default file name.
+  website_target = path.join(website_target, "wavi.mmd");
+}
+website_folder = path.normalize(website_folder);
+
+var options = {
+  EXPERIMENTAL: false,
+  configPath: argv.config || undefined,
+  writeJson: argv.json === true,
+  writeDot: false,
+  writeMermaid: true,
+  writeJsonIndex: argv["json-index"] === true,
+  useCache: argv["no-cache"] !== true,
+  progress: argv.progress === true
+};
+
+var wavi = require("../src/index");
+wavi.analyze(options, website_folder, website_target);

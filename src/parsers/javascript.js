@@ -87,11 +87,12 @@ class Javascript {
                                 let ast = result[1];
                                 let scopeManager = escope.analyze(ast, { sourceType: "module", ecmaVersion: 6 });
                                 let allScopes = scopeManager.scopes;
-                                //let classId = db.addClass({name:path});
 
                                 let fileInfo = _.findWhere(db.getIdentifiedFiles(), { name: path });
-
-
+                                if (!fileInfo) {
+                                        console.warn("JS parser: no identified file info for path, skipping:", path);
+                                        return resolve(ast);
+                                }
 
                                 let classId = fileInfo.id;
                                 instance.checkImports(ast, fileInfo);

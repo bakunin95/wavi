@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">
+  <!-- Graph rendering is not available in this stub.
+       DOT source follows for use with an external Graphviz tool. -->
+  <!--
+digraph G {
+ compound=true;
+ splines=true;
+ labeljust=left; rankdir=TB;
+  overlap=false; 
+ ranksep=0.1;  nodesep=0.1  
+ subgraph cluster_0 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/index.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+0[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_1 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/test/config.test.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+1[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_10 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/lib/graph.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+10[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_11 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/lib/viz.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+11[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_12 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/parsers/css.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+12[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_13 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/lib/store.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+13[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_14 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/parsers/html.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+14[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_15 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/lib/viz.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+15[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_16 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/parsers/javascript.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+16[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_17 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/parsers/javascript_babel.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+17[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_18 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/utils/parsersHelper.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+18[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_19 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/parsers/registry.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+19[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_2 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/parsers/css.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+2[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_20 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/utils/scan.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+20[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_21 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/utils/utils.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+21[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_22 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/utils/parsersHelper.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+22[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_23 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/utils/scan.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+23[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_24 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/parsers/javascript/assignmentExpression.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+24[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_25 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/parsers/javascript/initStatement.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+25[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_26 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/parsers/javascript/assignmentExpression.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+26[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_27 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/parsers/javascript/initStatement.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+27[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_28 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/c.html"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+28[label = "{ «GLOBAL»\n }", fillcolor=lightsalmon]
+ 
+ } 
+subgraph cluster_29 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/a.html"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+29[label = "{ «GLOBAL»\n }", fillcolor=lightsalmon]
+ 
+ } 
+subgraph cluster_3 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/parsers/html.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+3[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_30 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/b.html"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+30[label = "{ «GLOBAL»\n }", fillcolor=lightsalmon]
+ 
+ } 
+subgraph cluster_31 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/css/a.css"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+31[label = "{ «GLOBAL»\n }", fillcolor=lightgreen]
+ 
+ } 
+subgraph cluster_32 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/js/s.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+32[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_33 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/css/main.css"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+33[label = "{ «GLOBAL»\n }", fillcolor=lightgreen]
+ 
+ } 
+subgraph cluster_34 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/js/s1.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+34[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_35 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/example/website_example/js/sClass.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+35[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_4 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/parsers/javascript.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+4[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_5 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/lib/cache.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+5[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_6 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/lib/config.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+6[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_7 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/lib/cycles.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+7[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_8 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/src/lib/database.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+8[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+ } 
+subgraph cluster_9 {
+  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "d:/Git/wavi/es5/lib/database.js"; 
+ color=lightgrey; 
+ node[shape=record,style=filled,fillcolor=gray95] 
+9[label = "{ «GLOBAL»\n }", fillcolor=lightyellow]
+ 
+subgraph cluster_legend {
+  label="Legend"; fontsize=20; color=lightgrey; node[shape=record,style=filled,fillcolor=gray95];
+legend_html[label="{«HTML» HTML file}", fillcolor=lightsalmon];
+legend_css[label="{«CSS» CSS file/rule}", fillcolor=lightgreen];
+legend_js[label="{«JAVASCRIPT» JS/TS file}", fillcolor=lightyellow];
+legend_inline[label="{«INLINE» inline script/style}", fillcolor=khaki];
+legend_comp[label="{composition}", fillcolor=gray95];
+}
+
+}
+}
+  -->
+  <text x="10" y="30" font-family="monospace" font-size="14">
+    WAVI graph (DOT embedded in comment)
+  </text>
+</svg>

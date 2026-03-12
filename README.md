@@ -1,6 +1,6 @@
 # WAVI Web Application Viewer 2 (Node.js)
 
-Generate a svg class diagram for your node.js web application.
+Generate a svg class diagram (and optional Mermaid text diagram) for your node.js web application.
 
 WAVI is intended for developers who wish to document their web application or as a reverse engineering tool to recover 
 the structure of a web application.
@@ -10,27 +10,59 @@ Web applications pose unique challenges when it comes to understanding and maint
 
 ## Installation
 
-Install WAVI package using npm.
+Install WAVI globally using npm (requires Node 18+):
 
-    $ npm install wavi -g
+```bash
+npm install -g wavi
+```
 
+In Ubuntu, add sudo if needed:
 
-In Ubuntu, add sudo:
+```bash
+sudo npm install -g wavi
+```
 
-    $ sudo npm install wavi -g
+## Usage in your terminal (CLI)
 
-## Usage in your terminal (CLI): 
+The first argument is the path to the website to be analyzed and the second argument is the path where the SVG graph will be generated.
 
-The first argument is the path to the website to be analyzed and the second argument is the path where the svg graph will be generated.
-
+```bash
 wavi path/to/website path/to/resultfile/graph.svg
+```
 
 Example:
 
-```
+```bash
 wavi website/example result/example.svg
-
 ```
+
+### Options
+
+- `--config <path>` — Path to `wavi.config.json`
+- `--output`, `-o <path>` — Output SVG path (overrides positional argument)
+- `--json` — Write `data.json` and `relations.json` next to the output SVG
+- `--dot` — Write a `.dot` file (Graphviz) next to the output SVG
+- `--mermaid` — Write a Mermaid `.mmd` diagram next to the output SVG
+- `--json-index` — Write a compact `wavi-graph.json` (nodes/edges) next to the output SVG
+- `--no-cache` — Disable file hash cache (re-parse all files)
+- `--progress` — Show parsing progress
+- `--help`, `-h` — Show help
+
+### Configuration file
+
+You can add a `wavi.config.json` in your project root or pass `--config path/to/wavi.config.json`:
+
+```json
+{
+  "extensions": ["js", "html", "css"],
+  "excludeDirs": ["node_modules", "dist", "vendor"],
+  "includeNodeModules": false
+}
+```
+
+- **extensions** — File extensions to scan (default: `["js", "html", "css"]`)
+- **excludeDirs** — Directory names to exclude (default: `["node_modules"]`)
+- **includeNodeModules** — If `true`, do not exclude `node_modules` (default: `false`)
 
 ## In Ubuntu: 
 
@@ -46,12 +78,26 @@ You can run wavi this way using nodejs keyword and you can also use the absolute
     $ nodejs /usr/local/bin/wavi /path/to/website graph.svg
 
 
-## Example:
+## Example
 
 ![Example](/es5/example/graph.jpg?raw=true "Example")
 
 
 [More at the wavi blog](https://blogwavi.wordpress.com/)
+
+## Plugins and extensibility
+
+Parsers are modular and can be extended via plugins. A plugin exports an object with:
+
+- `name` — parser name
+- `extensions` — array of file extensions it handles
+- `parse(fileOrClass)` — async function that adds classes/relations to the in-memory database
+
+List plugin modules in `plugins` in `wavi.config.json`.
+
+## Clickable diagrams
+
+Nodes in the generated SVG include a `URL` pointing to the underlying file path. When opened in an SVG-aware viewer that supports links, you can click on nodes to jump to files.
 
 
 ## Contributions

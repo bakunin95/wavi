@@ -1,0 +1,63 @@
+"use strict";
+var path = require("path");
+var fs = require("fs");
+
+var DEFAULT_CONFIG = {
+  extensions: ["js", "html", "css"],
+  excludeDirs: ["node_modules"],
+  includeNodeModules: false
+};
+
+/**
+ * Resolve config path: website_folder/wavi.config.json or cwd/wavi.config.json
+ * @param {string} websiteFolder - Root folder to analyze
+ * @param {string} [configPath] - Optional explicit config path from CLI
+ * @returns {string|null} - Resolved config file path or null
+ */
+function resolveConfigPath(websiteFolder, configPath) {
+  if (configPath) {
+    var resolved = path.resolve(configPath);
+    try {
+      if (fs.statSync(resolved).isFile()) return resolved;
+    } catch (e) {}
+    return null;
+  }
+  var inProject = path.join(websiteFolder, "wavi.config.json");
+  try {
+    if (fs.statSync(inProject).isFile()) return inProject;
+  } catch (e) {}
+  var cwd = path.join(process.cwd(), "wavi.config.json");
+  try {
+    if (fs.statSync(cwd).isFile()) return cwd;
+  } catch (e) {}
+  return null;
+}
+
+/**
+ * Load and merge config. Does not throw; returns defaults on missing/invalid.
+ * @param {string} websiteFolder - Root folder to analyze
+ * @param {string} [configPath] - Optional explicit config path
+ * @returns {{ extensions: string[], excludeDirs: string[], includeNodeModules: boolean }}
+ */
+function loadConfig(websiteFolder, configPath) {
+  var configPathToUse = resolveConfigPath(websiteFolder, configPath);
+  if (!configPathToUse) return Object.assign({}, DEFAULT_CONFIG);
+
+  try {
+    var content = fs.readFileSync(configPathToUse, "utf8");
+    var data = JSON.parse(content);
+    return {
+      extensions: Array.isArray(data.extensions) ? data.extensions : DEFAULT_CONFIG.extensions,
+      excludeDirs: Array.isArray(data.excludeDirs) ? data.excludeDirs : DEFAULT_CONFIG.excludeDirs,
+      includeNodeModules: typeof data.includeNodeModules === "boolean" ? data.includeNodeModules : DEFAULT_CONFIG.includeNodeModules
+    };
+  } catch (e) {
+    return Object.assign({}, DEFAULT_CONFIG);
+  }
+}
+
+module.exports = {
+  loadConfig: loadConfig,
+  resolveConfigPath: resolveConfigPath,
+  DEFAULT_CONFIG: DEFAULT_CONFIG
+};

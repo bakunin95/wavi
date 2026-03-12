@@ -1,0 +1,20 @@
+classDiagram
+    class "src/pages/index.html" as File_src_pages_index_html {
+      «HTML»
+      path: src/pages/index.html
+    }
+
+    class "src/css/main.css" as File_src_css_main_css {
+      «CSS»
+      path: src/css/main.css
+    }
+
+    class "src/js/main.js" as File_src_js_main_js {
+      «JavaScript»
+      path: src/js/main.js
+      +init()
+    }
+
+    File_src_pages_index_html --> File_src_js_main_js : generalization
+    File_src_pages_index_html --> File_src_css_main_css : generalization
+

@@ -1,167 +1,95 @@
-require("babel-polyfill");
-var Viz = require('./viz.js');
-var utils = require('../utils/utils');
 var _ = require('underscore')._;
 
 
-var fs = require("fs");
+function normalizeId(prefix, value) {
+        var base = String(value || "")
+                .replace(/[^a-zA-Z0-9]+/g, "_")
+                .replace(/^_+|_+$/g, "");
+        if (!base) {
+            base = "anonymous";
+        }
+        return prefix + base;
+}
 
+function getStereotype(type) {
+        if (!type) return "";
+        var t = String(type).toLowerCase();
+        if (t === "html") return "HTML";
+        if (t === "css") return "CSS";
+        if (t === "js" || t === "jsx") return "JavaScript";
+        if (t === "ts" || t === "tsx") return "TypeScript";
+        if (t === "json") return "JSON";
+        if (t === "function") return "JS_SCOPE";
+        return t.toUpperCase();
+}
 
+function sanitizeMermaidLine(s) {
+        if (typeof s !== "string") return String(s);
+        return s.replace(/[\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+}
 
 module.exports = {
+        createMermaid: function (options, classes, relations) {
+                var lines = [];
+                lines.push("classDiagram");
 
-        createDot: function (options, classes, relations) {
-
-                let graph_settings = "";
-                if (options.EXPERIMENTAL === true) {
-                        graph_settings = "layout=fdp";
-                }
-                else {
-                        //
-                        graph_settings = "compound=true;\n splines=true;\n labeljust=left; rankdir=TB;\n  overlap=false; \n ranksep=0.1;  nodesep=0.1";
-                }
-
-                var USE_RANKING = false;
-                let dotResult = [];
-
-                //
-                let txt = "digraph G {\n "+graph_settings+"  \n ";
-                let cluster = 0;
-                let current_cluster = "";
-
-                var sortedClasses = _.sortBy(classes, 'cluster');
-
-                _.each(sortedClasses, function (classe) {
-
-                        if (current_cluster !== classe.cluster) {
-                                if (current_cluster !== "") {
-                                        txt += "\n } \n";
-                                }
-                                current_cluster = classe.cluster;
-                                txt += 'subgraph ' + classe.cluster + ' {\n  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "' + classe.name + '"; \n color=lightgrey; \n node[shape=record,style=filled,fillcolor=gray95] \n';
-
-                                //shape="folder";
-
-                                cluster++;
-                        }
-
-                        let methods = [];
-
-
-                        _.each(classe.methods, function (method) {
-                                methods.push(method + "\\l");
-                        });
-
-                        methods = _.unique(methods).sort();
-
-                        let properties = [];
-                        _.each(classe.properties, function (property) {
-                                properties.push(property + "\\l");
-                        });
-
-                        properties = _.unique(properties).sort();
-
-
-                        if (classe.type === "css") {
-
-                        }
-
-
-                        else if (classe.is_global === true) {
-                                classe.type = "Global";
-                                classe.name = "";
-                        }
-
-
-
-                        let title = "";
-                        if (!_.isUndefined(classe.type)) {
-                                title = " \«" + classe.type.toUpperCase() + "»\\n "
-                        }
-                        title += classe.name;
-
-
-                        let propsep = "";
-                        if (properties.length > 0) {
-                                propsep = '|';
-                        }
-
-                        let methodsep = "";
-                        if (methods.length > 0) {
-                                methodsep = '|';
-                        }
-
-
-                        txt += classe.key + '[label = "{' + title + propsep + properties.join("") + methodsep + methods.join("") + '}", fillcolor=' + classe.fill + ']\n ';
+                var byId = {};
+                classes.forEach(function (cls) {
+                        byId[cls.key] = cls;
                 });
 
-                //*************************************** */
+                var sorted = _.sortBy(classes, function (c) { return c.key; });
 
-                if (USE_RANKING) {
-                        let rank = []
+                sorted.forEach(function (cls) {
+                        var isFileLevel = cls.is_global === true;
+                        var prefix = isFileLevel ? "File_" : "Class_";
+                        var displayName = (isFileLevel && cls.name) ? cls.name : (cls.name || ("class_" + cls.key));
+                        var aliasSource = (cls.file || cls.name || ("class_" + cls.key));
+                        var alias = normalizeId(prefix, aliasSource);
+                        if (!isFileLevel) alias = alias + "_" + cls.key;
+                        cls._mermaidId = alias;
 
+                        var stereotype = getStereotype(cls.type);
 
-                        let total_clusters = cluster;
-                        //
-                        let count = 0;
-                        let rk = "";
-                        for (index = 0; index < total_clusters; ++index) {
-                                count++;
-                                rk += index + " ";
-                                if (count === 3) {
-                                        count = 0;
-                                        rank.push("{rank=same " + rk + "}");
-                                        rk = "";
-                                }
-
-
-                        }
-                        if (rk != "") {
-                                rank.push("{rank=same " + rk + "}");
+                        var body = [];
+                        if (stereotype) {
+                                body.push("«" + stereotype + "»");
                         }
 
-                        let ranking = rank.join(" -> ") + "[style=invis]";
+                        var uniqueProps = _.unique(cls.properties || []);
+                        uniqueProps.forEach(function (p) {
+                                body.push(sanitizeMermaidLine(p));
+                        });
 
+                        var uniqueMethods = _.unique(cls.methods || []);
+                        uniqueMethods.forEach(function (m) {
+                                body.push(sanitizeMermaidLine(m));
+                        });
 
-                        txt += ranking;
-                }
-
-                //************************************************************* */
-                txt += "\n}\n"
-                _.each(relations, function (relation) {
-
-
-                        let arrowstyle = "";
-
-                        if (relation.relationship === "composition") {
-                                arrowstyle = "arrowtail=diamond dir=back";
-                        }
-
-                        if (relation.cluster === true) {
-                                txt += relation.from + "->" + relation.to + " [ " + arrowstyle + "ltail=cluster_" + relation.from + "," + "lhead=cluster_" + relation.to + "] \n";
-                        }
-                        else {
-                                txt += relation.from + "->" + relation.to + " [" + arrowstyle + "]   \n";
-                        }
-
+                        var safeLabel = displayName.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\]/g, "\\]");
+                        var header = "    class " + alias + '["' + safeLabel + '"] {';
+                        lines.push(header);
+                        body.forEach(function (b) {
+                                lines.push("      " + b);
+                        });
+                        lines.push("    }");
+                        lines.push("");
                 });
-                txt += "}";
 
-                //utils.append('test.dot', txt);
+                relations.forEach(function (rel, idx) {
+                        var fromCls = byId[rel.from];
+                        var toCls = byId[rel.to];
+                        if (!fromCls || !toCls) return;
+                        var fromId = fromCls._mermaidId || normalizeId("Class_", rel.from);
+                        var toId = toCls._mermaidId || normalizeId("Class_", rel.to);
 
-                return txt;
+                        var arrow = rel.relationship === "composition" ? "*--" : "-->";
+                        var label = rel.relationship ? rel.relationship : "relation";
 
-        },
-        generateGraph: function (dotResult) {
+                        lines.push("    " + fromId + " " + arrow + " " + toId + ' : ' + label);
+                });
 
-                try {
-                        return Viz(dotResult, "svg");
-
-                } catch (e) {
-                        console.log(e)
-                        return;
-                }
-
+                return lines.join("\n");
         }
 
 }
