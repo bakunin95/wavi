@@ -1,32 +1,77 @@
 [
   {
-    "name": "d:/git/wavi/src/parsers/css.js",
+    "name": "d:/git/wavi/src/index.js",
     "fill": "lightyellow",
     "type": "js",
     "cluster": "cluster_0",
     "is_global": true,
     "key": 0,
     "properties": [
-      "+cssparse",
+      "+path",
+      "+fs",
       "+utils",
+      "+configLoader",
+      "+cache",
+      "+parserRegistry",
+      "+graph",
       "+db",
+      "+extensionTypeMap",
       "+instance",
-      "+ast",
-      "+rules",
-      "+rule",
-      "+mediaName",
-      "+mediaClassId",
-      "+mediaNode",
-      "+innerRule",
-      "+selectorText",
-      "+name",
-      "+value",
-      "+classId",
-      "+propName",
-      "+propValue"
+      "+writeJson",
+      "+writeDot",
+      "+writeMermaid",
+      "+writeJsonIndex",
+      "+useCache",
+      "+showProgress",
+      "+cfg",
+      "+self",
+      "+scanResult",
+      "+allfiles",
+      "+directoryTree",
+      "+toParse",
+      "+cacheData",
+      "+result",
+      "+identifiedFiles",
+      "+parsers",
+      "+toParseSet",
+      "+normalized",
+      "+allClasses",
+      "+workByParser",
+      "+items",
+      "+fileExt",
+      "+normalizedPath",
+      "+byType",
+      "+totalParse",
+      "+doneCount",
+      "+allPromises",
+      "+classes",
+      "+relations",
+      "+mermaidText",
+      "+outDir",
+      "+outDirIdx",
+      "+indexPayload",
+      "+outDirMmd",
+      "+baseName",
+      "+mermaidName",
+      "+mermaidPath",
+      "+classesCount",
+      "+relationsCount",
+      "+propertiesCount",
+      "+methodsCount",
+      "+extensions",
+      "+newList",
+      "+ids",
+      "+ext",
+      "+info",
+      "+type",
+      "+color",
+      "+normalizedName",
+      "+id"
     ],
-    "methods": [],
-    "_mermaidId": "File_d_git_wavi_src_parsers_css_js"
+    "methods": [
+      "publicwrapProgress(parserOp)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_index_js"
   },
   {
     "name": "d:/git/wavi/src/parsers/html.js",
@@ -52,12 +97,8 @@
       "+scriptName",
       "+classId",
       "+href",
-      "+correctedPath",
-      "+candidate",
       "+styleName",
-      "+classId",
       "+templateName",
-      "+classId",
       "+hasChildren",
       "+name",
       "+idAttr",
@@ -65,7 +106,6 @@
       "+type",
       "+value",
       "+displayName",
-      "+classId",
       "+children",
       "+child"
     ],
@@ -73,12 +113,97 @@
     "_mermaidId": "File_d_git_wavi_src_parsers_html_js"
   },
   {
-    "name": "d:/git/wavi/src/parsers/javascript.js",
+    "name": "d:/git/wavi/src/parsers/css.js",
     "fill": "lightyellow",
     "type": "js",
     "cluster": "cluster_2",
     "is_global": true,
     "key": 2,
+    "properties": [
+      "+cssparse",
+      "+utils",
+      "+db",
+      "+instance",
+      "+ast",
+      "+rules",
+      "+rule",
+      "+mediaName",
+      "+mediaClassId",
+      "+mediaNode",
+      "+innerRule",
+      "+selectorText",
+      "+name",
+      "+value",
+      "+classId",
+      "+propName",
+      "+propValue"
+    ],
+    "methods": [],
+    "_mermaidId": "File_d_git_wavi_src_parsers_css_js"
+  },
+  {
+    "name": "d:/git/wavi/src/lib/cache.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_3",
+    "is_global": true,
+    "key": 3,
+    "properties": [
+      "+fs",
+      "+path",
+      "+crypto",
+      "+cacheDir",
+      "+cacheFile",
+      "+cachePath",
+      "+data",
+      "+dir",
+      "+toParse",
+      "+nextCache",
+      "+content",
+      "+stat",
+      "+hash",
+      "+cached"
+    ],
+    "methods": [
+      "publicgetCachePath(websiteFolder)",
+      "publichashContent(content)",
+      "publicloadCache(websiteFolder)",
+      "publicsaveCache(websiteFolder, cache)",
+      "publicfilesToParse(files, cache, contentByPath)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_lib_cache_js"
+  },
+  {
+    "name": "d:/git/wavi/src/lib/config.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_4",
+    "is_global": true,
+    "key": 4,
+    "properties": [
+      "+path",
+      "+fs",
+      "+defaultConfig",
+      "+resolved",
+      "+inProject",
+      "+cwd",
+      "+configPathToUse",
+      "+content",
+      "+data"
+    ],
+    "methods": [
+      "publicresolveConfigPath(websiteFolder, configPath)",
+      "publicloadConfig(websiteFolder, configPath)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_lib_config_js"
+  },
+  {
+    "name": "d:/git/wavi/src/parsers/javascript.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_5",
+    "is_global": true,
+    "key": 5,
     "properties": [
       "+utils",
       "+db",
@@ -95,8 +220,9 @@
       "+candidate",
       "+addImportRelation",
       "+classId",
-      "+params",
-      "+name"
+      "+body",
+      "+name",
+      "+params"
     ],
     "methods": [],
     "_mermaidId": "File_d_git_wavi_src_parsers_javascript_js"
@@ -105,18 +231,17 @@
     "name": "d:/git/wavi/src/parsers/registry.js",
     "fill": "lightyellow",
     "type": "js",
-    "cluster": "cluster_3",
+    "cluster": "cluster_6",
     "is_global": true,
-    "key": 3,
+    "key": 6,
     "properties": [
       "+path",
-      "+htmlparser",
-      "+cssparser",
-      "+javascriptparser",
+      "+htmlParser",
+      "+cssParser",
+      "+javascriptParser",
       "+builtinParsers",
       "+plugins",
-      "+plugin",
-      "+plugins"
+      "+plugin"
     ],
     "methods": [
       "publicloadPlugins(cfg)",
@@ -125,36 +250,255 @@
     "_mermaidId": "File_d_git_wavi_src_parsers_registry_js"
   },
   {
-    "name": "Css",
+    "name": "d:/git/wavi/src/lib/database.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_7",
+    "is_global": true,
+    "key": 7,
+    "properties": [
+      "+parsersHelper",
+      "+prop",
+      "+db"
+    ],
+    "methods": [],
+    "_mermaidId": "File_d_git_wavi_src_lib_database_js"
+  },
+  {
+    "name": "d:/git/wavi/src/lib/graph.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_8",
+    "is_global": true,
+    "key": 8,
+    "properties": [
+      "+base",
+      "+t",
+      "+lines",
+      "+byId",
+      "+sorted",
+      "+isFileLevel",
+      "+prefix",
+      "+displayName",
+      "+aliasSource",
+      "+alias",
+      "+stereotype",
+      "+body",
+      "+uniqueProps",
+      "+uniqueMethods",
+      "+safeLabel",
+      "+header",
+      "+fromCls",
+      "+toCls",
+      "+fromId",
+      "+toId",
+      "+arrow",
+      "+label"
+    ],
+    "methods": [
+      "publicnormalizeId(prefix, value)",
+      "publicgetStereotype(type)",
+      "publicsanitizeMermaidLine(s)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_lib_graph_js"
+  },
+  {
+    "name": "d:/git/wavi/src/utils/parsershelper.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_9",
+    "is_global": true,
+    "key": 9,
+    "properties": [
+      "+path",
+      "+async",
+      "+Defined",
+      "+candidate",
+      "+currentFilter",
+      "+n",
+      "+name",
+      "+mixedPath",
+      "+result",
+      "+LeftNameArr",
+      "+flag",
+      "+key",
+      "+rawValue",
+      "+url",
+      "+temp",
+      "+parsersHelper"
+    ],
+    "methods": [
+      "publicgetLeftNameB(name, node)",
+      "publicgetLeftNameB(result, node)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_utils_parsershelper_js"
+  },
+  {
+    "name": "d:/git/wavi/src/utils/scan.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_10",
+    "is_global": true,
+    "key": 10,
+    "properties": [
+      "+fs",
+      "+path",
+      "+extensions",
+      "+excludeDirs",
+      "+includeNodeModules",
+      "+normalizedDir",
+      "+returnFiles",
+      "+treeRoot",
+      "+relative",
+      "+parts",
+      "+current",
+      "+i",
+      "+segment",
+      "+isLast",
+      "+fullPath",
+      "+existing",
+      "+node",
+      "+pending",
+      "+filePath",
+      "+ext"
+    ],
+    "methods": [
+      "publicaddToTree(filePath, isDir)",
+      "publicwalk(currentDir, done)",
+      "publicscanWithOptions(dir, options, callback)",
+      "publicscanFilesWithTree(websiteFolder, options)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_utils_scan_js"
+  },
+  {
+    "name": "d:/git/wavi/src/lib/viz.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_11",
+    "is_global": true,
+    "key": 11,
+    "properties": [
+      "+escaped"
+    ],
+    "methods": [],
+    "_mermaidId": "File_d_git_wavi_src_lib_viz_js"
+  },
+  {
+    "name": "d:/git/wavi/src/lib/store.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_12",
+    "is_global": true,
+    "key": 12,
+    "properties": [
+      "+fs",
+      "+path",
+      "+storeDir",
+      "+storeFile",
+      "+storePath",
+      "+data",
+      "+dir"
+    ],
+    "methods": [
+      "publicgetStorePath(websiteFolder)",
+      "publicloadStore(websiteFolder)",
+      "publicsaveStore(websiteFolder, payload)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_lib_store_js"
+  },
+  {
+    "name": "d:/git/wavi/src/utils/utils.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_13",
+    "is_global": true,
+    "key": 13,
+    "properties": [
+      "+scan",
+      "+fs",
+      "+path",
+      "+parsersHelper",
+      "+end",
+      "+time",
+      "+match",
+      "+folder",
+      "+mixedPath",
+      "+resolved",
+      "+normalized",
+      "+scanModule",
+      "+msg",
+      "+chr",
+      "+utils"
+    ],
+    "methods": [
+      "publicescapeChar(a)"
+    ],
+    "_mermaidId": "File_d_git_wavi_src_utils_utils_js"
+  },
+  {
+    "name": "Wavi",
     "fill": "lavender",
     "type": "class",
-    "file": "D:/Git/wavi/src/parsers/css.js",
+    "file": "d:/Git/wavi/src/index.js",
     "cluster": "cluster_0",
-    "key": 4,
+    "key": 14,
     "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_D_Git_wavi_src_parsers_css_js_4"
+    "methods": [
+      "publicconstructor()",
+      "publicanalyze(options, websiteFolder, websit...)",
+      "publiconerror(err)",
+      "publicidentifyFiles(fileList, cfg)"
+    ],
+    "_mermaidId": "Class_d_Git_wavi_src_index_js_14"
   },
   {
     "name": "Html",
     "fill": "lavender",
     "type": "class",
-    "file": "D:/Git/wavi/src/parsers/html.js",
+    "file": "d:/Git/wavi/src/parsers/html.js",
     "cluster": "cluster_1",
-    "key": 5,
+    "key": 15,
     "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_D_Git_wavi_src_parsers_html_js_5"
+    "methods": [
+      "publicconstructor()",
+      "publicparse(fileClass)",
+      "publicsafeParseDom(node, data)",
+      "publicwalkDom(, parentFile)",
+      "publicvisitElement(, elem, parentNode, parentFil...)"
+    ],
+    "_mermaidId": "Class_d_Git_wavi_src_parsers_html_js_15"
+  },
+  {
+    "name": "Css",
+    "fill": "lavender",
+    "type": "class",
+    "file": "d:/Git/wavi/src/parsers/css.js",
+    "cluster": "cluster_2",
+    "key": 16,
+    "properties": [],
+    "methods": [
+      "publicconstructor()",
+      "publicparse(fileClass)",
+      "publicsafeParseCss(node, data)",
+      "publicwalkCssAst(parentFile, ast)",
+      "publichandleRule(rule, parentFile, parentNode)"
+    ],
+    "_mermaidId": "Class_d_Git_wavi_src_parsers_css_js_16"
   },
   {
     "name": "JavascriptParser",
     "fill": "lavender",
     "type": "class",
-    "file": "D:/Git/wavi/src/parsers/javascript.js",
-    "cluster": "cluster_2",
-    "key": 6,
+    "file": "d:/Git/wavi/src/parsers/javascript.js",
+    "cluster": "cluster_5",
+    "key": 17,
     "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_D_Git_wavi_src_parsers_javascript_js_6"
+    "methods": [
+      "publicconstructor()",
+      "publicparse(filePath)",
+      "publicsafeParse(pathStr, code)",
+      "publicanalyze(pathStr, ast)"
+    ],
+    "_mermaidId": "Class_d_Git_wavi_src_parsers_javascript_js_17"
   }
 ]

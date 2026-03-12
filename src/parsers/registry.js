@@ -1,9 +1,9 @@
 "use strict";
 var path = require("path");
 
-var html_parser = require("./html");
-var css_parser = require("./css");
-var javascript_parser = require("./javascript");
+var htmlParser = require("./html");
+var cssParser = require("./css");
+var javascriptParser = require("./javascript");
 
 /**
  * Built-in parsers. Each parser:
@@ -16,21 +16,21 @@ var builtinParsers = [
     name: "html",
     extensions: ["html"],
     parse: function (fileClass) {
-      return html_parser.operation_html(fileClass);
+      return htmlParser.parse(fileClass);
     }
   },
   {
     name: "css",
     extensions: ["css"],
     parse: function (fileClass) {
-      return css_parser.operation_css(fileClass);
+      return cssParser.parse(fileClass);
     }
   },
   {
     name: "javascript",
     extensions: ["js", "ts", "tsx", "jsx"],
     parse: function (filePath) {
-      return javascript_parser.operation(filePath);
+      return javascriptParser.parse(filePath);
     }
   }
 ];

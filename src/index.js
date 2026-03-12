@@ -10,7 +10,8 @@ var parserRegistry = require("./parsers/registry");
 var graph = require("./lib/graph");
 var db = require("./lib/database");
 
-var EXTENSION_TYPE_MAP = { html: { type: "html", fill: "lightsalmon" }, css: { type: "css", fill: "lightgreen" }, js: { type: "js", fill: "lightyellow" }, ts: { type: "ts", fill: "lightblue" }, tsx: { type: "tsx", fill: "lightblue" }, jsx: { type: "jsx", fill: "lightyellow" }, json: { type: "json", fill: "white" } };
+/** Extension -> { type, fill } for file identification (data.json / graph). */
+var extensionTypeMap = { html: { type: "html", fill: "lightsalmon" }, css: { type: "css", fill: "lightgreen" }, js: { type: "js", fill: "lightyellow" }, ts: { type: "ts", fill: "lightblue" }, tsx: { type: "tsx", fill: "lightblue" }, jsx: { type: "jsx", fill: "lightyellow" }, json: { type: "json", fill: "white" } };
 
 var instance = null;
 
@@ -20,9 +21,9 @@ class Wavi {
         return instance;
     }
 
-    async analyze(options, website_folder, website_target) {
-        website_folder = path.resolve(website_folder).replace(/\\/g, "/");
-        website_target = path.resolve(website_target).replace(/\\/g, "/");
+    async analyze(options, websiteFolder, websiteTarget) {
+        websiteFolder = path.resolve(websiteFolder).replace(/\\/g, "/");
+        websiteTarget = path.resolve(websiteTarget).replace(/\\/g, "/");
 
         if (typeof db.reset === "function") {
             db.reset();
@@ -35,16 +36,16 @@ class Wavi {
         var useCache = options.useCache !== false;
         var showProgress = options.progress === true;
 
-        var cfg = configLoader.loadConfig(website_folder, options.configPath);
+        var cfg = configLoader.loadConfig(websiteFolder, options.configPath);
         if (cfg.extensions && cfg.extensions.length === 0) cfg.extensions = ["js", "html", "css"];
 
-        console.log("Processing website: " + website_folder);
+        console.log("Processing website: " + websiteFolder);
 
         var self = this;
         try {
             utils.startTimer();
 
-            var scanResult = await utils.scanFilesWithTree(website_folder, cfg);
+            var scanResult = await utils.scanFilesWithTree(websiteFolder, cfg);
             var all_files = scanResult.files;
             var directoryTree = scanResult.tree;
             db.setDirectoryTree(directoryTree);
@@ -52,7 +53,7 @@ class Wavi {
             var toParse = all_files;
             var cacheData = {};
             if (useCache) {
-                cacheData.old = cache.loadCache(website_folder);
+                cacheData.old = cache.loadCache(websiteFolder);
                 var result = cache.filesToParse(all_files, cacheData.old);
                 toParse = result.toParse;
                 cacheData.next = result.cache;
@@ -127,7 +128,7 @@ class Wavi {
 
             if (showProgress && totalParse > 0) console.log("");
 
-            if (useCache && cacheData.next) cache.saveCache(website_folder, cacheData.next);
+            if (useCache && cacheData.next) cache.saveCache(websiteFolder, cacheData.next);
 
             var classes = db.getClasses();
             var relations = db.getRelations();
@@ -136,13 +137,13 @@ class Wavi {
             var mermaidText = graph.createMermaid(options, classes, relations);
 
             if (writeJson) {
-                var outDir = path.dirname(website_target);
+                var outDir = path.dirname(websiteTarget);
                 await utils.writefile(path.join(outDir, "data.json"))(JSON.stringify(classes, null, 2));
                 await utils.writefile(path.join(outDir, "relations.json"))(JSON.stringify(relations, null, 2));
                 console.log("JSON written to " + path.join(outDir, "data.json") + " and relations.json");
             }
             if (writeJsonIndex) {
-                var outDirIdx = path.dirname(website_target);
+                var outDirIdx = path.dirname(websiteTarget);
                 var indexPayload = {
                     nodes: classes.map(function (cls) {
                         return {
@@ -154,7 +155,7 @@ class Wavi {
                             isGlobal: cls.is_global === true,
                             fill: cls.fill,
                             cluster: cls.cluster,
-                            properties: cls.properties || [],
+                            properties: _.unique(cls.properties || []),
                             methods: cls.methods || []
                         };
                     }),
@@ -174,14 +175,14 @@ class Wavi {
             }
 
             // Always write Mermaid (.mmd) next to the target.
-            var outDirMmd = path.dirname(website_target);
+            var outDirMmd = path.dirname(websiteTarget);
             try {
                 if (outDirMmd) {
                     fs.mkdirSync(outDirMmd, { recursive: true });
                 }
             } catch (e) { }
 
-            var baseName = path.basename(website_target);
+            var baseName = path.basename(websiteTarget);
             if (!baseName || baseName === "." || baseName === "..") {
                 baseName = "graph.svg";
             }
@@ -216,7 +217,7 @@ class Wavi {
             var ids = 0;
             _.each(fileList, function (item) {
                 var ext = item.indexOf(".") > -1 ? item.split(".").pop().toLowerCase() : "";
-                var info = EXTENSION_TYPE_MAP[ext] || { type: ext || "js", fill: "lightyellow" };
+                var info = extensionTypeMap[ext] || { type: ext || "js", fill: "lightyellow" };
                 var type = info.type;
                 var color = info.fill;
                 var normalizedName = utils.normalizePathForMatch(item);

@@ -14,7 +14,7 @@ class Html {
     return instance;
   }
 
-  async operation_html(fileClass) {
+  async parse(fileClass) {
     try {
       const [node, data] = await utils.read_node(fileClass);
       const $ = this.safeParseDom(node, data);

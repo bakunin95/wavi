@@ -2,11 +2,11 @@
 var fs = require("fs");
 var path = require("path");
 
-var STORE_DIR = ".wavi";
-var STORE_FILE = "store.json";
+var storeDir = ".wavi";
+var storeFile = "store.json";
 
 function getStorePath(websiteFolder) {
-  return path.join(websiteFolder, STORE_DIR, STORE_FILE);
+  return path.join(websiteFolder, storeDir, storeFile);
 }
 
 function loadStore(websiteFolder) {
@@ -20,7 +20,7 @@ function loadStore(websiteFolder) {
 }
 
 function saveStore(websiteFolder, payload) {
-  var dir = path.join(websiteFolder, STORE_DIR);
+  var dir = path.join(websiteFolder, storeDir);
   try {
     fs.mkdirSync(dir, { recursive: true });
   } catch (e) {}

@@ -2,32 +2,77 @@
   "nodes": [
     {
       "id": 0,
-      "name": "d:/git/wavi/src/parsers/css.js",
+      "name": "d:/git/wavi/src/index.js",
       "type": "js",
-      "path": "d:/git/wavi/src/parsers/css.js",
+      "path": "d:/git/wavi/src/index.js",
       "isGlobal": true,
       "fill": "lightyellow",
       "cluster": "cluster_0",
       "properties": [
-        "+cssparse",
+        "+path",
+        "+fs",
         "+utils",
+        "+configLoader",
+        "+cache",
+        "+parserRegistry",
+        "+graph",
         "+db",
+        "+extensionTypeMap",
         "+instance",
-        "+ast",
-        "+rules",
-        "+rule",
-        "+mediaName",
-        "+mediaClassId",
-        "+mediaNode",
-        "+innerRule",
-        "+selectorText",
-        "+name",
-        "+value",
-        "+classId",
-        "+propName",
-        "+propValue"
+        "+writeJson",
+        "+writeDot",
+        "+writeMermaid",
+        "+writeJsonIndex",
+        "+useCache",
+        "+showProgress",
+        "+cfg",
+        "+self",
+        "+scanResult",
+        "+allfiles",
+        "+directoryTree",
+        "+toParse",
+        "+cacheData",
+        "+result",
+        "+identifiedFiles",
+        "+parsers",
+        "+toParseSet",
+        "+normalized",
+        "+allClasses",
+        "+workByParser",
+        "+items",
+        "+fileExt",
+        "+normalizedPath",
+        "+byType",
+        "+totalParse",
+        "+doneCount",
+        "+allPromises",
+        "+classes",
+        "+relations",
+        "+mermaidText",
+        "+outDir",
+        "+outDirIdx",
+        "+indexPayload",
+        "+outDirMmd",
+        "+baseName",
+        "+mermaidName",
+        "+mermaidPath",
+        "+classesCount",
+        "+relationsCount",
+        "+propertiesCount",
+        "+methodsCount",
+        "+extensions",
+        "+newList",
+        "+ids",
+        "+ext",
+        "+info",
+        "+type",
+        "+color",
+        "+normalizedName",
+        "+id"
       ],
-      "methods": []
+      "methods": [
+        "publicwrapProgress(parserOp)"
+      ]
     },
     {
       "id": 1,
@@ -54,12 +99,8 @@
         "+scriptName",
         "+classId",
         "+href",
-        "+correctedPath",
-        "+candidate",
         "+styleName",
-        "+classId",
         "+templateName",
-        "+classId",
         "+hasChildren",
         "+name",
         "+idAttr",
@@ -67,7 +108,6 @@
         "+type",
         "+value",
         "+displayName",
-        "+classId",
         "+children",
         "+child"
       ],
@@ -75,12 +115,97 @@
     },
     {
       "id": 2,
+      "name": "d:/git/wavi/src/parsers/css.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/parsers/css.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_2",
+      "properties": [
+        "+cssparse",
+        "+utils",
+        "+db",
+        "+instance",
+        "+ast",
+        "+rules",
+        "+rule",
+        "+mediaName",
+        "+mediaClassId",
+        "+mediaNode",
+        "+innerRule",
+        "+selectorText",
+        "+name",
+        "+value",
+        "+classId",
+        "+propName",
+        "+propValue"
+      ],
+      "methods": []
+    },
+    {
+      "id": 3,
+      "name": "d:/git/wavi/src/lib/cache.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/cache.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_3",
+      "properties": [
+        "+fs",
+        "+path",
+        "+crypto",
+        "+cacheDir",
+        "+cacheFile",
+        "+cachePath",
+        "+data",
+        "+dir",
+        "+toParse",
+        "+nextCache",
+        "+content",
+        "+stat",
+        "+hash",
+        "+cached"
+      ],
+      "methods": [
+        "publicgetCachePath(websiteFolder)",
+        "publichashContent(content)",
+        "publicloadCache(websiteFolder)",
+        "publicsaveCache(websiteFolder, cache)",
+        "publicfilesToParse(files, cache, contentByPath)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "d:/git/wavi/src/lib/config.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/config.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_4",
+      "properties": [
+        "+path",
+        "+fs",
+        "+defaultConfig",
+        "+resolved",
+        "+inProject",
+        "+cwd",
+        "+configPathToUse",
+        "+content",
+        "+data"
+      ],
+      "methods": [
+        "publicresolveConfigPath(websiteFolder, configPath)",
+        "publicloadConfig(websiteFolder, configPath)"
+      ]
+    },
+    {
+      "id": 5,
       "name": "d:/git/wavi/src/parsers/javascript.js",
       "type": "js",
       "path": "d:/git/wavi/src/parsers/javascript.js",
       "isGlobal": true,
       "fill": "lightyellow",
-      "cluster": "cluster_2",
+      "cluster": "cluster_5",
       "properties": [
         "+utils",
         "+db",
@@ -97,28 +222,28 @@
         "+candidate",
         "+addImportRelation",
         "+classId",
-        "+params",
-        "+name"
+        "+body",
+        "+name",
+        "+params"
       ],
       "methods": []
     },
     {
-      "id": 3,
+      "id": 6,
       "name": "d:/git/wavi/src/parsers/registry.js",
       "type": "js",
       "path": "d:/git/wavi/src/parsers/registry.js",
       "isGlobal": true,
       "fill": "lightyellow",
-      "cluster": "cluster_3",
+      "cluster": "cluster_6",
       "properties": [
         "+path",
-        "+htmlparser",
-        "+cssparser",
-        "+javascriptparser",
+        "+htmlParser",
+        "+cssParser",
+        "+javascriptParser",
         "+builtinParsers",
         "+plugins",
-        "+plugin",
-        "+plugins"
+        "+plugin"
       ],
       "methods": [
         "publicloadPlugins(cfg)",
@@ -126,47 +251,267 @@
       ]
     },
     {
-      "id": 4,
-      "name": "Css",
+      "id": 7,
+      "name": "d:/git/wavi/src/lib/database.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/database.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_7",
+      "properties": [
+        "+parsersHelper",
+        "+prop",
+        "+db"
+      ],
+      "methods": []
+    },
+    {
+      "id": 8,
+      "name": "d:/git/wavi/src/lib/graph.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/graph.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_8",
+      "properties": [
+        "+base",
+        "+t",
+        "+lines",
+        "+byId",
+        "+sorted",
+        "+isFileLevel",
+        "+prefix",
+        "+displayName",
+        "+aliasSource",
+        "+alias",
+        "+stereotype",
+        "+body",
+        "+uniqueProps",
+        "+uniqueMethods",
+        "+safeLabel",
+        "+header",
+        "+fromCls",
+        "+toCls",
+        "+fromId",
+        "+toId",
+        "+arrow",
+        "+label"
+      ],
+      "methods": [
+        "publicnormalizeId(prefix, value)",
+        "publicgetStereotype(type)",
+        "publicsanitizeMermaidLine(s)"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "d:/git/wavi/src/utils/parsershelper.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/utils/parsershelper.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_9",
+      "properties": [
+        "+path",
+        "+async",
+        "+Defined",
+        "+candidate",
+        "+currentFilter",
+        "+n",
+        "+name",
+        "+mixedPath",
+        "+result",
+        "+LeftNameArr",
+        "+flag",
+        "+key",
+        "+rawValue",
+        "+url",
+        "+temp",
+        "+parsersHelper"
+      ],
+      "methods": [
+        "publicgetLeftNameB(name, node)",
+        "publicgetLeftNameB(result, node)"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "d:/git/wavi/src/utils/scan.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/utils/scan.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_10",
+      "properties": [
+        "+fs",
+        "+path",
+        "+extensions",
+        "+excludeDirs",
+        "+includeNodeModules",
+        "+normalizedDir",
+        "+returnFiles",
+        "+treeRoot",
+        "+relative",
+        "+parts",
+        "+current",
+        "+i",
+        "+segment",
+        "+isLast",
+        "+fullPath",
+        "+existing",
+        "+node",
+        "+pending",
+        "+filePath",
+        "+ext"
+      ],
+      "methods": [
+        "publicaddToTree(filePath, isDir)",
+        "publicwalk(currentDir, done)",
+        "publicscanWithOptions(dir, options, callback)",
+        "publicscanFilesWithTree(websiteFolder, options)"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "d:/git/wavi/src/lib/viz.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/viz.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_11",
+      "properties": [
+        "+escaped"
+      ],
+      "methods": []
+    },
+    {
+      "id": 12,
+      "name": "d:/git/wavi/src/lib/store.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/lib/store.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_12",
+      "properties": [
+        "+fs",
+        "+path",
+        "+storeDir",
+        "+storeFile",
+        "+storePath",
+        "+data",
+        "+dir"
+      ],
+      "methods": [
+        "publicgetStorePath(websiteFolder)",
+        "publicloadStore(websiteFolder)",
+        "publicsaveStore(websiteFolder, payload)"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "d:/git/wavi/src/utils/utils.js",
+      "type": "js",
+      "path": "d:/git/wavi/src/utils/utils.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_13",
+      "properties": [
+        "+scan",
+        "+fs",
+        "+path",
+        "+parsersHelper",
+        "+end",
+        "+time",
+        "+match",
+        "+folder",
+        "+mixedPath",
+        "+resolved",
+        "+normalized",
+        "+scanModule",
+        "+msg",
+        "+chr",
+        "+utils"
+      ],
+      "methods": [
+        "publicescapeChar(a)"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Wavi",
       "type": "class",
-      "file": "D:/Git/wavi/src/parsers/css.js",
-      "path": "D:/Git/wavi/src/parsers/css.js",
+      "file": "d:/Git/wavi/src/index.js",
+      "path": "d:/Git/wavi/src/index.js",
       "isGlobal": false,
       "fill": "lavender",
       "cluster": "cluster_0",
       "properties": [],
-      "methods": []
+      "methods": [
+        "publicconstructor()",
+        "publicanalyze(options, websiteFolder, websit...)",
+        "publiconerror(err)",
+        "publicidentifyFiles(fileList, cfg)"
+      ]
     },
     {
-      "id": 5,
+      "id": 15,
       "name": "Html",
       "type": "class",
-      "file": "D:/Git/wavi/src/parsers/html.js",
-      "path": "D:/Git/wavi/src/parsers/html.js",
+      "file": "d:/Git/wavi/src/parsers/html.js",
+      "path": "d:/Git/wavi/src/parsers/html.js",
       "isGlobal": false,
       "fill": "lavender",
       "cluster": "cluster_1",
       "properties": [],
-      "methods": []
+      "methods": [
+        "publicconstructor()",
+        "publicparse(fileClass)",
+        "publicsafeParseDom(node, data)",
+        "publicwalkDom(, parentFile)",
+        "publicvisitElement(, elem, parentNode, parentFil...)"
+      ]
     },
     {
-      "id": 6,
-      "name": "JavascriptParser",
+      "id": 16,
+      "name": "Css",
       "type": "class",
-      "file": "D:/Git/wavi/src/parsers/javascript.js",
-      "path": "D:/Git/wavi/src/parsers/javascript.js",
+      "file": "d:/Git/wavi/src/parsers/css.js",
+      "path": "d:/Git/wavi/src/parsers/css.js",
       "isGlobal": false,
       "fill": "lavender",
       "cluster": "cluster_2",
       "properties": [],
-      "methods": []
+      "methods": [
+        "publicconstructor()",
+        "publicparse(fileClass)",
+        "publicsafeParseCss(node, data)",
+        "publicwalkCssAst(parentFile, ast)",
+        "publichandleRule(rule, parentFile, parentNode)"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "JavascriptParser",
+      "type": "class",
+      "file": "d:/Git/wavi/src/parsers/javascript.js",
+      "path": "d:/Git/wavi/src/parsers/javascript.js",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_5",
+      "properties": [],
+      "methods": [
+        "publicconstructor()",
+        "publicparse(filePath)",
+        "publicsafeParse(pathStr, code)",
+        "publicanalyze(pathStr, ast)"
+      ]
     }
   ],
   "edges": [
     {
       "id": "e0",
       "from": 0,
-      "to": 0,
+      "to": 13,
       "relationship": "jsImport",
       "label": "jsImport",
       "cluster": true
@@ -175,49 +520,185 @@
       "id": "e1",
       "from": 0,
       "to": 4,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
     },
     {
       "id": "e2",
-      "from": 1,
-      "to": 5,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
+      "from": 0,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
     },
     {
       "id": "e3",
-      "from": 3,
-      "to": 1,
+      "from": 0,
+      "to": 6,
       "relationship": "jsImport",
       "label": "jsImport",
       "cluster": true
     },
     {
       "id": "e4",
-      "from": 3,
-      "to": 0,
+      "from": 0,
+      "to": 8,
       "relationship": "jsImport",
       "label": "jsImport",
       "cluster": true
     },
     {
       "id": "e5",
-      "from": 3,
-      "to": 2,
+      "from": 0,
+      "to": 7,
       "relationship": "jsImport",
       "label": "jsImport",
       "cluster": true
     },
     {
       "id": "e6",
-      "from": 2,
-      "to": 6,
+      "from": 0,
+      "to": 14,
       "relationship": "composition",
       "label": "composition",
       "cluster": false
+    },
+    {
+      "id": "e7",
+      "from": 1,
+      "to": 13,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e8",
+      "from": 1,
+      "to": 7,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e9",
+      "from": 1,
+      "to": 15,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e10",
+      "from": 6,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e11",
+      "from": 6,
+      "to": 2,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e12",
+      "from": 6,
+      "to": 5,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e13",
+      "from": 2,
+      "to": 13,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e14",
+      "from": 2,
+      "to": 7,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e15",
+      "from": 2,
+      "to": 16,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e16",
+      "from": 5,
+      "to": 13,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e17",
+      "from": 5,
+      "to": 7,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e18",
+      "from": 5,
+      "to": 9,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e19",
+      "from": 5,
+      "to": 17,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e20",
+      "from": 7,
+      "to": 9,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e21",
+      "from": 13,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e22",
+      "from": 13,
+      "to": 9,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e23",
+      "from": 13,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
     }
   ]
 }

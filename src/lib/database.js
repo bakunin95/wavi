@@ -24,7 +24,9 @@ var db = module.exports = {
                         if (property.value !== null && property.value !== "" && property.value !== undefined && property.value !== "null") {
                                 prop += " = " + property.value;
                         }
-                        db.classes[classId].properties.push(prop);
+                        if (db.classes[classId].properties.indexOf(prop) === -1) {
+                                db.classes[classId].properties.push(prop);
+                        }
                 }
         },
         addMethod: function (classId, method) {

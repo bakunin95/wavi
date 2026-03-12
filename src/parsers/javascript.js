@@ -16,7 +16,7 @@ class JavascriptParser {
     return instance;
   }
 
-  async operation(filePath) {
+  async parse(filePath) {
     try {
       const [pathStr, code] = await utils.read(filePath);
       const ast = this.safeParse(pathStr, code);
@@ -66,7 +66,7 @@ class JavascriptParser {
         pathStr
       );
       const candidate = _.findWhere(identifiedFiles, { name: correctedPath });
-      if (candidate) {
+      if (candidate && candidate.id !== fileClassId) {
         db.addRelations({
           from: fileClassId,
           to: candidate.id,
@@ -114,6 +114,23 @@ class JavascriptParser {
           to: classId,
           relationship: "composition"
         });
+        const body = node.body && node.body.body;
+        if (Array.isArray(body)) {
+          body.forEach(function (member) {
+            if (member.type === "MethodDefinition" && member.key && member.value) {
+              const name = member.key.type === "Identifier" ? member.key.name : (member.key.value != null ? String(member.key.value) : "");
+              if (name) {
+                const params = parsersHelper.getParams(member.value.params || []);
+                db.addMethod(classId, {
+                  name: name,
+                  value: params,
+                  type: "",
+                  visibility: "public"
+                });
+              }
+            }
+          });
+        }
       },
       FunctionDeclaration(node) {
         if (!node.id || !node.id.name) return;

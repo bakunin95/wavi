@@ -37,22 +37,22 @@ if (argv.help || argv.h) {
   process.exit(0);
 }
 
-var website_folder = argv._[0];
-if (!website_folder) {
+var websiteFolder = argv._[0];
+if (!websiteFolder) {
   console.log("You need to provide the path to the folder you want to analyze.");
   console.log("ex: wavi path/to/website path/to/result/diagram.mmd");
   console.log("    wavi path/to/website --output out --json --progress");
   process.exit(1);
 }
 
-var website_target = argv.output || argv.o || argv._[1] || "graph.mmd";
-website_target = path.normalize(website_target);
-var targetExt = path.extname(website_target);
+var websiteTarget = argv.output || argv.o || argv._[1] || "graph.mmd";
+websiteTarget = path.normalize(websiteTarget);
+var targetExt = path.extname(websiteTarget);
 if (!targetExt) {
   // Treat as folder, append default file name.
-  website_target = path.join(website_target, "wavi.mmd");
+  websiteTarget = path.join(websiteTarget, "wavi.mmd");
 }
-website_folder = path.normalize(website_folder);
+websiteFolder = path.normalize(websiteFolder);
 
 var options = {
   EXPERIMENTAL: false,
@@ -66,4 +66,4 @@ var options = {
 };
 
 var wavi = require("../src/index");
-wavi.analyze(options, website_folder, website_target);
+wavi.analyze(options, websiteFolder, websiteTarget);

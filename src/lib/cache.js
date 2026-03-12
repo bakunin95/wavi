@@ -3,8 +3,8 @@ var fs = require("fs");
 var path = require("path");
 var crypto = require("crypto");
 
-var CACHE_DIR = ".wavi";
-var CACHE_FILE = "cache.json";
+var cacheDir = ".wavi";
+var cacheFile = "cache.json";
 
 /**
  * Get cache file path for a given project root.
@@ -12,7 +12,7 @@ var CACHE_FILE = "cache.json";
  * @returns {string}
  */
 function getCachePath(websiteFolder) {
-  return path.join(websiteFolder, CACHE_DIR, CACHE_FILE);
+  return path.join(websiteFolder, cacheDir, cacheFile);
 }
 
 /**
@@ -45,7 +45,7 @@ function loadCache(websiteFolder) {
  * @param {Object} cache - map of filePath -> { hash, lastModified }
  */
 function saveCache(websiteFolder, cache) {
-  var dir = path.join(websiteFolder, CACHE_DIR);
+  var dir = path.join(websiteFolder, cacheDir);
   try {
     fs.mkdirSync(dir, { recursive: true });
   } catch (e) {}

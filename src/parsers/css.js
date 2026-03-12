@@ -13,7 +13,7 @@ class Css {
     return instance;
   }
 
-  async operation_css(fileClass) {
+  async parse(fileClass) {
     try {
       const [node, data] = await utils.read_node(fileClass);
       const ast = this.safeParseCss(node, data);

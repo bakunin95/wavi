@@ -2,14 +2,14 @@
 var path = require("path");
 var fs = require("fs");
 
-var DEFAULT_CONFIG = {
+var defaultConfig = {
   extensions: ["js", "html", "css"],
   excludeDirs: ["node_modules"],
   includeNodeModules: false
 };
 
 /**
- * Resolve config path: website_folder/wavi.config.json or cwd/wavi.config.json
+ * Resolve config path: websiteFolder/wavi.config.json or cwd/wavi.config.json
  * @param {string} websiteFolder - Root folder to analyze
  * @param {string} [configPath] - Optional explicit config path from CLI
  * @returns {string|null} - Resolved config file path or null
@@ -41,23 +41,23 @@ function resolveConfigPath(websiteFolder, configPath) {
  */
 function loadConfig(websiteFolder, configPath) {
   var configPathToUse = resolveConfigPath(websiteFolder, configPath);
-  if (!configPathToUse) return Object.assign({}, DEFAULT_CONFIG);
+  if (!configPathToUse) return Object.assign({}, defaultConfig);
 
   try {
     var content = fs.readFileSync(configPathToUse, "utf8");
     var data = JSON.parse(content);
     return {
-      extensions: Array.isArray(data.extensions) ? data.extensions : DEFAULT_CONFIG.extensions,
-      excludeDirs: Array.isArray(data.excludeDirs) ? data.excludeDirs : DEFAULT_CONFIG.excludeDirs,
-      includeNodeModules: typeof data.includeNodeModules === "boolean" ? data.includeNodeModules : DEFAULT_CONFIG.includeNodeModules
+      extensions: Array.isArray(data.extensions) ? data.extensions : defaultConfig.extensions,
+      excludeDirs: Array.isArray(data.excludeDirs) ? data.excludeDirs : defaultConfig.excludeDirs,
+      includeNodeModules: typeof data.includeNodeModules === "boolean" ? data.includeNodeModules : defaultConfig.includeNodeModules
     };
   } catch (e) {
-    return Object.assign({}, DEFAULT_CONFIG);
+    return Object.assign({}, defaultConfig);
   }
 }
 
 module.exports = {
   loadConfig: loadConfig,
   resolveConfigPath: resolveConfigPath,
-  DEFAULT_CONFIG: DEFAULT_CONFIG
+  defaultConfig: defaultConfig
 };
