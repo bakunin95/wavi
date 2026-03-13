@@ -14,7 +14,8 @@ var parsed = parseArgs({
     "no-cache": { type: "boolean" },
     help: { type: "boolean", short: "h" },
     mermaid: { type: "boolean" },
-    "json-index": { type: "boolean" }
+    "json-index": { type: "boolean" },
+    recommendations: { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -31,6 +32,7 @@ if (argv.help || argv.h) {
   console.log("  --dot              (Deprecated, no-op) legacy flag, ignored");
   console.log("  --mermaid          (Deprecated, no-op) Mermaid is always written");
   console.log("  --json-index       Write compact wavi-graph.json (nodes/edges) next to output");
+  console.log("  --recommendations  Write recommendation.md with static analysis suggestions (requires --json-index)");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
   console.log("  --progress         Show parsing progress");
   console.log("  --help, -h         Show this help");
@@ -61,6 +63,7 @@ var options = {
   writeDot: false,
   writeMermaid: true,
   writeJsonIndex: argv["json-index"] === true,
+  writeRecommendations: argv.recommendations === true,
   useCache: argv["no-cache"] !== true,
   progress: argv.progress === true
 };

@@ -1,8 +1,8 @@
-
 var utils = require("../utils/utils");
 var _ = require("underscore")._;
 var db = require("../lib/database");
 var parsersHelper = require("../utils/parsersHelper");
+var importExtractor = require("./javascript/importExtractor");
 var acorn = require("acorn");
 var acornWalk = require("acorn-walk");
 
@@ -54,27 +54,9 @@ class JavascriptParser {
     const identifiedFiles = db.getIdentifiedFiles() || [];
     const normalizedPath = utils.normalizePathForMatch(pathStr);
     const fileInfo = _.findWhere(identifiedFiles, { name: normalizedPath });
-    if (!fileInfo) {
-      return;
-    }
+    if (!fileInfo) return;
     const fileClassId = fileInfo.id;
-
-    const addImportRelation = (rawSource) => {
-      if (!rawSource || typeof rawSource !== "string") return;
-      const correctedPath = utils.normalizePathForMatch(
-        utils.correctPathSync(rawSource, pathStr, ".js"),
-        pathStr
-      );
-      const candidate = _.findWhere(identifiedFiles, { name: correctedPath });
-      if (candidate && candidate.id !== fileClassId) {
-        db.addRelations({
-          from: fileClassId,
-          to: candidate.id,
-          relationship: "jsImport",
-          cluster: true
-        });
-      }
-    };
+    const addImportRelation = importExtractor.createImportRelationAdder(identifiedFiles, pathStr, fileClassId, db, utils);
 
     acornWalk.simple(ast, {
       ImportDeclaration(node) {

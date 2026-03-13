@@ -1,8 +1,8 @@
-
 var utils = require("../utils/utils");
 var cheerio = require("cheerio");
 var _ = require("underscore")._;
 var db = require("../lib/database");
+var scriptLinkResolver = require("./html/scriptLinkResolver");
 
 let instance = null;
 
@@ -60,21 +60,7 @@ class Html {
     if (tag === "script") {
       const src = $(elem).attr("src");
       if (src) {
-        const correctedPath = utils.normalizePathForMatch(
-          utils.correctPathSync(src, parentFile.name, ".js"),
-          parentFile.name
-        );
-        const candidate = _.findWhere(db.getIdentifiedFiles(), {
-          name: correctedPath
-        });
-        if (candidate) {
-          db.addRelations({
-            from: parentFile.key,
-            to: candidate.id,
-            relationship: "htmlToJs",
-            cluster: true
-          });
-        }
+        scriptLinkResolver.addResourceRelation(src, parentFile, ".js", "htmlToJs", db, utils);
       } else {
         const scriptName = $(elem).attr("id") || "inline script";
         const classId = db.addClass({
@@ -98,21 +84,7 @@ class Html {
     if (tag === "link") {
       const href = $(elem).attr("href");
       if (href) {
-        const correctedPath = utils.normalizePathForMatch(
-          utils.correctPathSync(href, parentFile.name),
-          parentFile.name
-        );
-        const candidate = _.findWhere(db.getIdentifiedFiles(), {
-          name: correctedPath
-        });
-        if (candidate) {
-          db.addRelations({
-            from: parentFile.key,
-            to: candidate.id,
-            relationship: "htmlToCss",
-            cluster: true
-          });
-        }
+        scriptLinkResolver.addResourceRelation(href, parentFile, undefined, "htmlToCss", db, utils);
       }
     }
 

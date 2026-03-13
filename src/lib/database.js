@@ -1,6 +1,7 @@
 var _ = require('underscore')._;
 var parsersHelper = require("../utils/parsersHelper");
 
+/** In-memory analysis model: classes, relations, identifiedFiles, directoryTree. Injected into pipeline steps. */
 var db = module.exports = {
         classes: [],
         relations: [],
@@ -51,7 +52,10 @@ var db = module.exports = {
                 db.classes[key] = _.extend(db.classes[key], newClass);
         },
         addRelations: function (rel) {
-                db.relations.push(rel);
+                var exists = db.relations.some(function (r) {
+                        return r.from === rel.from && r.to === rel.to && r.relationship === rel.relationship;
+                });
+                if (!exists) db.relations.push(rel);
         },
         getClass: function (classId) {
                 return db.classes[classId];

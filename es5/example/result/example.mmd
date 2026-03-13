@@ -1,11 +1,4 @@
 classDiagram
-    class File_d_git_wavi_es5_example_website_example_b_html["d:/git/wavi/es5/example/website_example/b.html"] {
-      «HTML»
-      +link : link = cssmain.css
-      +link : a = c.html
-      +script : script = jss.js
-    }
-
     class File_d_git_wavi_es5_example_website_example_a_html["d:/git/wavi/es5/example/website_example/a.html"] {
       «HTML»
       +link : link = cssa.css
@@ -19,6 +12,13 @@ classDiagram
       +link : link = cssa.css
       +script : script = jss.js
       +script : script = jssClass.js
+    }
+
+    class File_d_git_wavi_es5_example_website_example_b_html["d:/git/wavi/es5/example/website_example/b.html"] {
+      «HTML»
+      +link : link = cssmain.css
+      +link : a = c.html
+      +script : script = jss.js
     }
 
     class File_d_git_wavi_es5_example_website_example_css_a_css["d:/git/wavi/es5/example/website_example/css/a.css"] {
@@ -49,15 +49,15 @@ classDiagram
       +foo
     }
 
-    class Class_d_git_wavi_es5_example_website_example_b_html_8["html"] {
+    class Class_d_git_wavi_es5_example_website_example_a_html_8["html"] {
       «HTML»
     }
 
-    class Class_d_git_wavi_es5_example_website_example_b_html_9["head"] {
+    class Class_d_git_wavi_es5_example_website_example_a_html_9["head"] {
       «HEAD»
     }
 
-    class Class_d_git_wavi_es5_example_website_example_b_html_10["body"] {
+    class Class_d_git_wavi_es5_example_website_example_a_html_10["body"] {
       «BODY»
     }
 
@@ -73,21 +73,21 @@ classDiagram
       «BODY»
     }
 
-    class Class_d_git_wavi_es5_example_website_example_css_a_css_14["p"] {
-      «CSS»
-      +font-size = 12px
-    }
-
-    class Class_d_git_wavi_es5_example_website_example_a_html_15["html"] {
+    class Class_d_git_wavi_es5_example_website_example_b_html_14["html"] {
       «HTML»
     }
 
-    class Class_d_git_wavi_es5_example_website_example_a_html_16["head"] {
+    class Class_d_git_wavi_es5_example_website_example_b_html_15["head"] {
       «HEAD»
     }
 
-    class Class_d_git_wavi_es5_example_website_example_a_html_17["body"] {
+    class Class_d_git_wavi_es5_example_website_example_b_html_16["body"] {
       «BODY»
+    }
+
+    class Class_d_git_wavi_es5_example_website_example_css_a_css_17["p"] {
+      «CSS»
+      +font-size = 12px
     }
 
     class Class_d_git_wavi_es5_example_website_example_css_main_css_18["body"] {
@@ -103,23 +103,23 @@ classDiagram
       «CSS»
     }
 
-    File_d_git_wavi_es5_example_website_example_b_html *-- Class_d_git_wavi_es5_example_website_example_b_html_8 : composition
-    File_d_git_wavi_es5_example_website_example_b_html *-- Class_d_git_wavi_es5_example_website_example_b_html_9 : composition
-    File_d_git_wavi_es5_example_website_example_b_html --> File_d_git_wavi_es5_example_website_example_css_main_css : htmlToCss
-    File_d_git_wavi_es5_example_website_example_b_html *-- Class_d_git_wavi_es5_example_website_example_b_html_10 : composition
-    File_d_git_wavi_es5_example_website_example_b_html --> File_d_git_wavi_es5_example_website_example_js_s_js : htmlToJs
+    File_d_git_wavi_es5_example_website_example_a_html *-- Class_d_git_wavi_es5_example_website_example_a_html_8 : composition
+    File_d_git_wavi_es5_example_website_example_a_html *-- Class_d_git_wavi_es5_example_website_example_a_html_9 : composition
+    File_d_git_wavi_es5_example_website_example_a_html --> File_d_git_wavi_es5_example_website_example_css_a_css : htmlToCss
+    File_d_git_wavi_es5_example_website_example_a_html *-- Class_d_git_wavi_es5_example_website_example_a_html_10 : composition
+    File_d_git_wavi_es5_example_website_example_a_html --> File_d_git_wavi_es5_example_website_example_js_s1_js : htmlToJs
     File_d_git_wavi_es5_example_website_example_c_html *-- Class_d_git_wavi_es5_example_website_example_c_html_11 : composition
     File_d_git_wavi_es5_example_website_example_c_html *-- Class_d_git_wavi_es5_example_website_example_c_html_12 : composition
     File_d_git_wavi_es5_example_website_example_c_html --> File_d_git_wavi_es5_example_website_example_css_a_css : htmlToCss
     File_d_git_wavi_es5_example_website_example_c_html *-- Class_d_git_wavi_es5_example_website_example_c_html_13 : composition
     File_d_git_wavi_es5_example_website_example_c_html --> File_d_git_wavi_es5_example_website_example_js_s_js : htmlToJs
     File_d_git_wavi_es5_example_website_example_c_html --> File_d_git_wavi_es5_example_website_example_js_sclass_js : htmlToJs
-    File_d_git_wavi_es5_example_website_example_css_a_css *-- Class_d_git_wavi_es5_example_website_example_css_a_css_14 : composition
-    File_d_git_wavi_es5_example_website_example_a_html *-- Class_d_git_wavi_es5_example_website_example_a_html_15 : composition
-    File_d_git_wavi_es5_example_website_example_a_html *-- Class_d_git_wavi_es5_example_website_example_a_html_16 : composition
-    File_d_git_wavi_es5_example_website_example_a_html --> File_d_git_wavi_es5_example_website_example_css_a_css : htmlToCss
-    File_d_git_wavi_es5_example_website_example_a_html *-- Class_d_git_wavi_es5_example_website_example_a_html_17 : composition
-    File_d_git_wavi_es5_example_website_example_a_html --> File_d_git_wavi_es5_example_website_example_js_s1_js : htmlToJs
+    File_d_git_wavi_es5_example_website_example_b_html *-- Class_d_git_wavi_es5_example_website_example_b_html_14 : composition
+    File_d_git_wavi_es5_example_website_example_b_html *-- Class_d_git_wavi_es5_example_website_example_b_html_15 : composition
+    File_d_git_wavi_es5_example_website_example_b_html --> File_d_git_wavi_es5_example_website_example_css_main_css : htmlToCss
+    File_d_git_wavi_es5_example_website_example_b_html *-- Class_d_git_wavi_es5_example_website_example_b_html_16 : composition
+    File_d_git_wavi_es5_example_website_example_b_html --> File_d_git_wavi_es5_example_website_example_js_s_js : htmlToJs
+    File_d_git_wavi_es5_example_website_example_css_a_css *-- Class_d_git_wavi_es5_example_website_example_css_a_css_17 : composition
     File_d_git_wavi_es5_example_website_example_css_main_css *-- Class_d_git_wavi_es5_example_website_example_css_main_css_18 : composition
     File_d_git_wavi_es5_example_website_example_css_main_css *-- Class_d_git_wavi_es5_example_website_example_css_main_css_19 : composition
     File_d_git_wavi_es5_example_website_example_css_main_css *-- Class_d_git_wavi_es5_example_website_example_css_main_css_20 : composition

@@ -1,13 +1,25 @@
 [
   {
     "from": 0,
-    "to": 13,
+    "to": 20,
     "relationship": "jsImport",
     "cluster": true
   },
   {
     "from": 0,
-    "to": 4,
+    "to": 1,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 0,
+    "to": 2,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 0,
+    "to": 16,
     "relationship": "jsImport",
     "cluster": true
   },
@@ -19,13 +31,7 @@
   },
   {
     "from": 0,
-    "to": 6,
-    "relationship": "jsImport",
-    "cluster": true
-  },
-  {
-    "from": 0,
-    "to": 8,
+    "to": 4,
     "relationship": "jsImport",
     "cluster": true
   },
@@ -37,105 +43,171 @@
   },
   {
     "from": 0,
-    "to": 14,
-    "relationship": "composition"
-  },
-  {
-    "from": 1,
-    "to": 13,
-    "relationship": "jsImport",
-    "cluster": true
-  },
-  {
-    "from": 1,
-    "to": 7,
-    "relationship": "jsImport",
-    "cluster": true
-  },
-  {
-    "from": 1,
-    "to": 15,
-    "relationship": "composition"
-  },
-  {
-    "from": 6,
-    "to": 1,
-    "relationship": "jsImport",
-    "cluster": true
-  },
-  {
-    "from": 6,
-    "to": 2,
-    "relationship": "jsImport",
-    "cluster": true
-  },
-  {
-    "from": 6,
     "to": 5,
     "relationship": "jsImport",
     "cluster": true
   },
   {
-    "from": 2,
-    "to": 13,
-    "relationship": "jsImport",
-    "cluster": true
-  },
-  {
-    "from": 2,
-    "to": 7,
-    "relationship": "jsImport",
-    "cluster": true
-  },
-  {
-    "from": 2,
-    "to": 16,
+    "from": 0,
+    "to": 24,
     "relationship": "composition"
   },
   {
-    "from": 5,
-    "to": 13,
+    "from": 3,
+    "to": 15,
     "relationship": "jsImport",
     "cluster": true
   },
   {
     "from": 5,
-    "to": 7,
+    "to": 20,
     "relationship": "jsImport",
     "cluster": true
   },
   {
     "from": 5,
-    "to": 9,
+    "to": 6,
     "relationship": "jsImport",
     "cluster": true
   },
   {
     "from": 5,
-    "to": 17,
-    "relationship": "composition"
+    "to": 12,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 4,
+    "to": 20,
+    "relationship": "jsImport",
+    "cluster": true
   },
   {
     "from": 7,
+    "to": 20,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 11,
+    "to": 20,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 11,
+    "to": 3,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 11,
+    "to": 21,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 11,
+    "to": 25,
+    "relationship": "composition"
+  },
+  {
+    "from": 13,
+    "to": 20,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 13,
+    "to": 3,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 13,
+    "to": 22,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 13,
+    "to": 26,
+    "relationship": "composition"
+  },
+  {
+    "from": 14,
+    "to": 20,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 14,
+    "to": 3,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 14,
+    "to": 15,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 14,
+    "to": 23,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 14,
+    "to": 27,
+    "relationship": "composition"
+  },
+  {
+    "from": 16,
+    "to": 13,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 16,
+    "to": 11,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 16,
+    "to": 14,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 12,
     "to": 9,
     "relationship": "jsImport",
     "cluster": true
   },
   {
-    "from": 13,
-    "to": 10,
+    "from": 20,
+    "to": 17,
     "relationship": "jsImport",
     "cluster": true
   },
   {
-    "from": 13,
-    "to": 9,
+    "from": 20,
+    "to": 19,
     "relationship": "jsImport",
     "cluster": true
   },
   {
-    "from": 13,
-    "to": 10,
+    "from": 20,
+    "to": 18,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 20,
+    "to": 15,
     "relationship": "jsImport",
     "cluster": true
   }
