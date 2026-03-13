@@ -7,3 +7,4 @@ app/bower_components
 heroku
 /views
 dist
+out
