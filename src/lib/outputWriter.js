@@ -82,17 +82,12 @@ function escapeHtml(text) {
  */
 function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
   var htmlPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, ".html"));
-  // With a rendered SVG the diagram is embedded as markup, so it shows in any viewer, even one that runs no scripts.
-  // Without one, Mermaid draws the text in the browser (needs internet access for the Mermaid script).
-  var diagram;
-  if (fs.existsSync(svgPath)) {
-    diagram = fs.readFileSync(svgPath, "utf8").replace(/^<\?xml[^>]*>\s*/, "");
-  } else {
-    diagram = '<pre class="mermaid">' + escapeHtml(mermaidText) + "</pre>" +
-      '<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
-      // maxTextSize: Mermaid's default (50,000 characters) rejects large architectures; mermaid-config.json uses the same limit.
-      'mermaid.initialize({ startOnLoad: true, maxTextSize: 500000 });</script>';
-  }
+  // Mermaid draws the diagram in the browser from the text, so the page needs a browser with JavaScript and
+  // internet access (for the Mermaid script on the CDN).
+  var diagram = '<pre class="mermaid">' + escapeHtml(mermaidText) + "</pre>" +
+    '<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
+    // maxTextSize: Mermaid's default (50,000 characters) rejects large architectures; mermaid-config.json uses the same limit.
+    'mermaid.initialize({ startOnLoad: true, maxTextSize: 500000 });</script>';
   var page = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>" + escapeHtml(mermaidName) + "</title>" +
     "<style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}" +
     "pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body>" +
@@ -175,8 +170,6 @@ function write(options, websiteTarget, classes, relations) {
   }
 
   return Promise.all(promises).then(function () {
-    // Remove an SVG from an earlier run first, so the HTML page never embeds a stale diagram.
-    if (fs.existsSync(svgPath)) fs.unlinkSync(svgPath);
     if (options.writeSvg !== false) renderMmdToSvg(mermaidPath, svgPath);
     if (options.writeHtml === true) {
       writeHtmlPage(outDir, mermaidName, mermaidText, svgPath);
