@@ -3,303 +3,9 @@ var path = require("path");
 var fs = require("fs");
 var _ = require("underscore")._;
 var sourceCodeRules = require("./sourceCodeRules");
-
-var FILE_TYPES = ["js", "ts", "jsx", "tsx"];
-var DEFAULT_ENTRY_BASENAMES = ["index.js", "main.js"];
-var DEFAULT_FILE_PROPERTY_COUNT_LIMIT = 20;
-var DEFAULT_FILE_FAN_OUT_LIMIT = 10;
-var DEFAULT_FILE_METHOD_COUNT_LIMIT = 20;
-var DEFAULT_HUB_FAN_IN_LIMIT = 5;
-var DEFAULT_HUB_FAN_OUT_LIMIT = 5;
-var DEFAULT_CLASS_METHOD_LIMIT = 10;
-var DEFAULT_CLASS_PROPERTY_LIMIT = 10;
-var DEFAULT_LONG_METHOD_NAME_LENGTH = 50;
-var DEFAULT_MAX_DEPENDENCY_CHAIN_DEPTH = 5;
-var DEFAULT_UTILITY_CLASS_COUNT_LIMIT = 5;
-var DEFAULT_MIN_REPEATED_PROPERTY_SET_SIZE = 3;
-var DEFAULT_LAYER_NAMES = ["controller", "service", "repository", "facade", "manager", "helper", "model"];
-
-/**
- * Tarjan's algorithm for strongly connected components (for cycle detection).
- * @param {number} n - number of vertices (node ids 0..n-1 or map to 0..n-1)
- * @param {Array<{from:number,to:number}>} edges - directed edges
- * @returns {Array<number[]>} - list of SCCs (each SCC is array of vertex indices)
- */
-function tarjanSCC(n, edges) {
-  var adj = [];
-  for (var i = 0; i < n; i++) adj[i] = [];
-  edges.forEach(function (e) {
-    adj[e.from].push(e.to);
-  });
-  var index = 0;
-  var stack = [];
-  var indices = [];
-  var lowlinks = [];
-  var onStack = [];
-  var sccs = [];
-  for (var i = 0; i < n; i++) {
-    indices[i] = -1;
-    onStack[i] = false;
-  }
-  function strongconnect(v) {
-    indices[v] = index;
-    lowlinks[v] = index;
-    index++;
-    stack.push(v);
-    onStack[v] = true;
-    for (var j = 0; j < adj[v].length; j++) {
-      var w = adj[v][j];
-      if (indices[w] === -1) {
-        strongconnect(w);
-        lowlinks[v] = Math.min(lowlinks[v], lowlinks[w]);
-      } else if (onStack[w]) {
-        lowlinks[v] = Math.min(lowlinks[v], indices[w]);
-      }
-    }
-    if (lowlinks[v] === indices[v]) {
-      var scc = [];
-      var w;
-      do {
-        w = stack.pop();
-        onStack[w] = false;
-        scc.push(w);
-      } while (w !== v);
-      sccs.push(scc);
-    }
-  }
-  for (var v = 0; v < n; v++) {
-    if (indices[v] === -1) strongconnect(v);
-  }
-  return sccs;
-}
-
-/**
- * Detect naming style of a string: camelCase, PascalCase, kebab-case, snake_case, or unknown.
- */
-function getNamingStyle(name) {
-  if (!name || typeof name !== "string") return "unknown";
-  var s = name.replace(/\.(js|ts|jsx|tsx|html|css)$/i, "");
-  if (/^[a-z][a-zA-Z0-9]*$/.test(s) && s === s.replace(/([A-Z])/g, "_$1").toLowerCase()) return "camelCase";
-  if (/^[A-Z][a-zA-Z0-9]*$/.test(s)) return "PascalCase";
-  if (/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(s)) return "kebab-case";
-  if (/^[a-z][a-z0-9]*(_[a-z0-9]+)*$/.test(s)) return "snake_case";
-  return "unknown";
-}
-
-/**
- * Get layer from path or name (e.g. controller, service, repository) for AC-11.
- * Returns lowercase layer name or null.
- */
-function getLayerFromPathOrName(pathOrName, layerNames) {
-  if (!pathOrName || !layerNames || !layerNames.length) return null;
-  var s = (pathOrName || "").toLowerCase();
-  var basename = path.basename(s).replace(/\.(js|ts|jsx|tsx)$/i, "");
-  for (var i = 0; i < layerNames.length; i++) {
-    var layer = layerNames[i].toLowerCase();
-    if (s.indexOf(layer) !== -1 || basename.indexOf(layer) !== -1) return layer;
-  }
-  return null;
-}
-
-/** Domain keywords in method names for AQ-1 (wrong responsibility allocation). */
-var DOMAIN_KEYWORD_GROUPS = [
-  ["login", "logout", "auth", "authenticate", "session", "token"],
-  ["invoice", "payment", "pay", "billing", "charge", "refund"],
-  ["pdf", "export", "generatepdf", "report", "print"],
-  ["email", "sendemail", "mail", "notify"],
-  ["cart", "checkout", "order", "shipment", "shipping"]
-];
-
-/**
- * Extract "domain" of a method name for AQ-1: which keyword group it matches (0, 1, 2, ...).
- * @param {string} methodName - e.g. "publiclogin()"
- * @returns {number|null} - group index or null
- */
-function getMethodDomainGroup(methodName) {
-  if (!methodName || typeof methodName !== "string") return null;
-  var lower = methodName.toLowerCase();
-  for (var g = 0; g < DOMAIN_KEYWORD_GROUPS.length; g++) {
-    for (var k = 0; k < DOMAIN_KEYWORD_GROUPS[g].length; k++) {
-      if (lower.indexOf(DOMAIN_KEYWORD_GROUPS[g][k]) !== -1) return g;
-    }
-  }
-  return null;
-}
-
-/**
- * Check if a node name suggests "domain" (Service, Manager, Handler) for AQ-5.
- */
-function looksLikeDomainNode(name) {
-  if (!name) return false;
-  var n = name.toLowerCase();
-  return /service|manager|handler|controller|processor$/i.test(n) || n.indexOf("service") !== -1 || n.indexOf("manager") !== -1;
-}
-
-/**
- * Check if a node name suggests "infrastructure" for AQ-5 (domain leakage).
- */
-function looksLikeInfrastructure(name) {
-  if (!name) return false;
-  var n = name.toLowerCase();
-  return /sql|connection|driver|redis|kafka|httpclient|pool|repository|adapter|impl$/i.test(n) ||
-    n.indexOf("sql") !== -1 || n.indexOf("connection") !== -1 || n.indexOf("driver") !== -1;
-}
-
-/**
- * Extract name prefix (e.g. "User" from "UserService") for AQ-6, AQ-15.
- */
-function getNamePrefix(nodeName) {
-  if (!nodeName || typeof nodeName !== "string") return null;
-  var match = nodeName.match(/^([A-Z][a-z0-9]+)/);
-  return match ? match[1].toLowerCase() : null;
-}
-
-/**
- * Extract role suffix (Service, Manager, Handler, etc.) for AQ-6.
- */
-function getRoleSuffix(nodeName) {
-  if (!nodeName || typeof nodeName !== "string") return null;
-  var match = nodeName.match(/(Service|Manager|Handler|Processor|Controller|Helper|Repository|DTO|Entity|Response|Model)$/i);
-  return match ? match[1].toLowerCase() : null;
-}
-
-/**
- * Extract path "domain" (folder name) for AQ-8: immediate parent dir, normalized (e.g. "user" from ".../users/file.js").
- * Returns null if parent is technical (lib, src, parsers, etc.).
- */
-function getPathDomain(pathStr) {
-  if (!pathStr) return null;
-  var p = pathStr.replace(/\\/g, "/");
-  var parts = p.split("/");
-  var segment = (parts[parts.length - 2] || "").toLowerCase().replace(/s$/, "");
-  if (!segment || segment.length < 2) return null;
-  if (/^(lib|src|dist|node_modules|parsers|parser|utils|components|helpers)$/.test(segment)) return null;
-  return segment;
-}
-
-/** Path segments considered "low-level" (RB-1 Layer Bridging): should not import high-level. */
-var LOW_LEVEL_PATH_SEGMENTS = ["utils", "lib", "helper", "helpers"];
-/** Path segments considered "high-level" (parsers, domain, services). */
-var HIGH_LEVEL_PATH_SEGMENTS = ["parsers", "domain", "services", "core", "business", "models"];
-/** Keyword groups for conceptual clustering (RB-2, RB-8): each group is a list of substrings. */
-var CONCEPT_KEYWORD_GROUPS = [
-  ["cache", "cached", "loadcache", "savecache"],
-  ["parser", "parse", "walk", "ast"],
-  ["output", "write", "render", "format", "mermaid"],
-  ["config", "cfg", "option", "setting"],
-  ["log", "warn", "error", "debug"],
-  ["db", "database", "repository", "query"],
-  ["file", "path", "read", "write", "fs"],
-  ["http", "request", "response", "fetch"]
-];
-/** Generic/semantically poor method name patterns (RB-11 Poor Domain Naming). */
-var GENERIC_METHOD_PATTERNS = /^(public|private|protected)?(processData|handleThing|doWork|doSomething|handleData|processThing|execute|run|handle|process)(\(|$)/i;
-/** Domain-layer folder names (RB-10 Missing Domain Layer). */
-var DOMAIN_LAYER_SEGMENTS = ["domain", "models", "core", "business", "services"];
-
-/**
- * Get path-based layer for RB-1 / RB-9: "low" (utils, lib), "high" (parsers, domain, etc.), or null.
- */
-function getPathLayer(pathStr) {
-  if (!pathStr) return null;
-  var p = (pathStr || "").toLowerCase().replace(/\\/g, "/");
-  for (var i = 0; i < LOW_LEVEL_PATH_SEGMENTS.length; i++) {
-    if (p.indexOf("/" + LOW_LEVEL_PATH_SEGMENTS[i] + "/") !== -1 || p.indexOf("\\" + LOW_LEVEL_PATH_SEGMENTS[i] + "\\") !== -1) return "low";
-  }
-  for (var j = 0; j < HIGH_LEVEL_PATH_SEGMENTS.length; j++) {
-    if (p.indexOf("/" + HIGH_LEVEL_PATH_SEGMENTS[j] + "/") !== -1 || p.indexOf("\\" + HIGH_LEVEL_PATH_SEGMENTS[j] + "\\") !== -1) return "high";
-  }
-  return null;
-}
-
-/**
- * Count how many CONCEPT_KEYWORD_GROUPS are present in a list of strings (e.g. property/method names).
- */
-function countConceptGroups(strings) {
-  if (!strings || !strings.length) return 0;
-  var combined = strings.join(" ").toLowerCase();
-  var count = 0;
-  for (var g = 0; g < CONCEPT_KEYWORD_GROUPS.length; g++) {
-    for (var k = 0; k < CONCEPT_KEYWORD_GROUPS[g].length; k++) {
-      if (combined.indexOf(CONCEPT_KEYWORD_GROUPS[g][k]) !== -1) { count++; break; }
-    }
-  }
-  return count;
-}
-
-/**
- * Normalize method name for comparison (strip visibility prefix, lowercase).
- */
-function normalizeMethodName(m) {
-  var s = (typeof m === "string" ? m : String(m)).toLowerCase();
-  return s.replace(/^(public|private|protected)/, "").replace(/\(.*$/, "").trim();
-}
-
-/**
- * Get approximate parameter count from method string (e.g. "publicfoo(a, b, c)" -> 3).
- */
-function getMethodParamCount(methodStr) {
-  if (!methodStr || typeof methodStr !== "string") return 0;
-  var match = methodStr.match(/\(([^)]*)\)/);
-  if (!match || !match[1]) return 0;
-  return match[1].split(",").map(function (s) { return s.trim(); }).filter(Boolean).length;
-}
-
-/**
- * True if node has at least one method matching pattern (RegExp or substring).
- */
-function hasMethodMatching(node, pattern) {
-  if (!node || !node.methods || !node.methods.length) return false;
-  var isRegex = pattern instanceof RegExp;
-  for (var i = 0; i < node.methods.length; i++) {
-    var m = (node.methods[i] && node.methods[i].toLowerCase()) || "";
-    if (isRegex) { if (pattern.test(m)) return true; } else if (m.indexOf(pattern.toLowerCase()) !== -1) return true;
-  }
-  return false;
-}
-
-/**
- * True if node has at least one property matching pattern (RegExp or substring).
- */
-function hasPropertyMatching(node, pattern) {
-  if (!node || !node.properties || !node.properties.length) return false;
-  var isRegex = pattern instanceof RegExp;
-  for (var i = 0; i < node.properties.length; i++) {
-    var p = (node.properties[i] && node.properties[i].toLowerCase()) || "";
-    if (isRegex) { if (pattern.test(p)) return true; } else if (p.indexOf(pattern.toLowerCase()) !== -1) return true;
-  }
-  return false;
-}
-
-/**
- * Get normalized method names (without params) that appear in node.
- */
-function getNormalizedMethodNames(node) {
-  if (!node || !node.methods || !node.methods.length) return [];
-  return node.methods.map(normalizeMethodName).filter(Boolean);
-}
-
-/** Design pattern recommendation texts: rationale + refactoring one-liner. */
-var DP_MESSAGES = {
-  strategy: "Encapsulate interchangeable algorithms behind a common interface. Refactoring: Define an interface (e.g. ParserStrategy with parse(file)), make each class implement it, inject the desired strategy into the client.",
-  factoryMethod: "Centralize object creation to decouple from concrete classes. Refactoring: Define a factory method that encapsulates instantiation; let subclasses override if needed.",
-  abstractFactory: "Provide an interface for creating families of related objects. Refactoring: Create an abstract factory interface and concrete factories per family; client uses the appropriate factory instance.",
-  builder: "Separate construction of a complex object from its representation. Refactoring: Create a builder class with setter methods and a build() method; replace long constructors with builder usage.",
-  singleton: "Ensure a single instance or use a module if stateless. Refactoring: If state is needed, add private constructor and static getInstance(); if stateless, replace with a plain module exporting functions.",
-  facade: "Provide a unified interface to a subsystem. Refactoring: Create a facade class that exposes high-level methods and encapsulates orchestration; clients depend only on the facade.",
-  observer: "Define one-to-many dependency for automatic notification. Refactoring: Define a subject with attach/detach; observers implement update(); subject notifies on state changes.",
-  command: "Encapsulate a request as an object for parameterization, queuing, undo. Refactoring: Define a Command interface with execute(); concrete commands hold receiver references; invoker triggers commands.",
-  state: "Allow an object to alter behavior when internal state changes. Refactoring: Define a State interface; create concrete state classes; context delegates to the current state object.",
-  visitor: "Represent an operation on object structure without changing elements. Refactoring: Define Visitor with visit methods per element type; elements implement accept(visitor); add operations by new visitors.",
-  composite: "Compose objects into tree structures for part-whole hierarchies. Refactoring: Define a component interface; implement leaf and composite; composite stores children and delegates operations.",
-  decorator: "Attach additional responsibilities dynamically. Refactoring: Define a decorator that implements the interface and holds a component reference; override methods to add behavior then delegate.",
-  mediator: "Encapsulate how a set of objects interact; promote loose coupling. Refactoring: Create a mediator that references colleagues; colleagues communicate only with the mediator.",
-  chainOfResponsibility: "Give multiple objects a chance to handle a request. Refactoring: Define a handler interface with setNext and handle; concrete handlers chain together.",
-  prototype: "Create new objects by copying a prototypical instance. Refactoring: Implement clone() in the class; clients create objects by cloning.",
-  interpreter: "Define a representation for grammar and an interpreter. Refactoring: Define abstract expression with interpret(); implement terminal and non-terminal expressions; build and interpret AST.",
-  memento: "Capture and restore object state without breaking encapsulation. Refactoring: Create a memento class; originator creates/restores from mementos; caretaker manages history.",
-  adapter: "Convert an interface to what clients expect. Refactoring: Create an adapter that implements the target interface and holds the adaptee; adapter methods delegate to adaptee."
-};
+var constants = require("./recommendationEngine/constants");
+var helpers = require("./recommendationEngine/helpers");
+var graphRules = require("./recommendationEngine/graphRules");
 
 /**
  * Load graph from outDir (wavi-graph.json; fallback: relations.json + nodes from graph).
@@ -353,46 +59,24 @@ function buildIndexes(nodes, edges) {
 }
 
 /**
- * Check if node is an entry point (basename in entryBasenames).
- */
-function isEntry(node, entryBasenames) {
-  var p = node.path || node.name || "";
-  var base = path.basename(p);
-  return entryBasenames && entryBasenames.indexOf(base) !== -1;
-}
-
-/**
- * Check if node is a file node (type in FILE_TYPES).
- */
-function isFileNode(node) {
-  return node && FILE_TYPES.indexOf(node.type) !== -1;
-}
-
-/**
- * Check if node is a class node.
- */
-function isClassNode(node) {
-  return node && node.type === "class";
-}
-
-/**
  * Run all graph-based rules and architecture rules. Returns { recommendations: [...] }.
  */
 function runRules(indexes, options) {
   var opts = options || {};
-  var entryBasenames = opts.entryBasenames || DEFAULT_ENTRY_BASENAMES;
-  var filePropertyCountLimit = opts.filePropertyCountLimit !== undefined ? opts.filePropertyCountLimit : DEFAULT_FILE_PROPERTY_COUNT_LIMIT;
-  var fileFanOutLimit = opts.fileFanOutLimit !== undefined ? opts.fileFanOutLimit : DEFAULT_FILE_FAN_OUT_LIMIT;
-  var fileMethodCountLimit = opts.fileMethodCountLimit !== undefined ? opts.fileMethodCountLimit : DEFAULT_FILE_METHOD_COUNT_LIMIT;
-  var hubFanInLimit = opts.hubFanInLimit !== undefined ? opts.hubFanInLimit : DEFAULT_HUB_FAN_IN_LIMIT;
-  var hubFanOutLimit = opts.hubFanOutLimit !== undefined ? opts.hubFanOutLimit : DEFAULT_HUB_FAN_OUT_LIMIT;
-  var classMethodLimit = opts.classMethodLimit !== undefined ? opts.classMethodLimit : DEFAULT_CLASS_METHOD_LIMIT;
-  var classPropertyLimit = opts.classPropertyLimit !== undefined ? opts.classPropertyLimit : DEFAULT_CLASS_PROPERTY_LIMIT;
-  var longMethodNameLength = opts.longMethodNameLength !== undefined ? opts.longMethodNameLength : DEFAULT_LONG_METHOD_NAME_LENGTH;
-  var maxDependencyChainDepth = opts.maxDependencyChainDepth !== undefined ? opts.maxDependencyChainDepth : DEFAULT_MAX_DEPENDENCY_CHAIN_DEPTH;
-  var utilityClassCountLimit = opts.utilityClassCountLimit !== undefined ? opts.utilityClassCountLimit : DEFAULT_UTILITY_CLASS_COUNT_LIMIT;
-  var minRepeatedPropertySetSize = opts.minRepeatedPropertySetSize !== undefined ? opts.minRepeatedPropertySetSize : DEFAULT_MIN_REPEATED_PROPERTY_SET_SIZE;
-  var layerNames = opts.layerNames || DEFAULT_LAYER_NAMES;
+  var c = constants;
+  var entryBasenames = opts.entryBasenames || c.DEFAULT_ENTRY_BASENAMES;
+  var filePropertyCountLimit = opts.filePropertyCountLimit !== undefined ? opts.filePropertyCountLimit : c.DEFAULT_FILE_PROPERTY_COUNT_LIMIT;
+  var fileFanOutLimit = opts.fileFanOutLimit !== undefined ? opts.fileFanOutLimit : c.DEFAULT_FILE_FAN_OUT_LIMIT;
+  var fileMethodCountLimit = opts.fileMethodCountLimit !== undefined ? opts.fileMethodCountLimit : c.DEFAULT_FILE_METHOD_COUNT_LIMIT;
+  var hubFanInLimit = opts.hubFanInLimit !== undefined ? opts.hubFanInLimit : c.DEFAULT_HUB_FAN_IN_LIMIT;
+  var hubFanOutLimit = opts.hubFanOutLimit !== undefined ? opts.hubFanOutLimit : c.DEFAULT_HUB_FAN_OUT_LIMIT;
+  var classMethodLimit = opts.classMethodLimit !== undefined ? opts.classMethodLimit : c.DEFAULT_CLASS_METHOD_LIMIT;
+  var classPropertyLimit = opts.classPropertyLimit !== undefined ? opts.classPropertyLimit : c.DEFAULT_CLASS_PROPERTY_LIMIT;
+  var longMethodNameLength = opts.longMethodNameLength !== undefined ? opts.longMethodNameLength : c.DEFAULT_LONG_METHOD_NAME_LENGTH;
+  var maxDependencyChainDepth = opts.maxDependencyChainDepth !== undefined ? opts.maxDependencyChainDepth : c.DEFAULT_MAX_DEPENDENCY_CHAIN_DEPTH;
+  var utilityClassCountLimit = opts.utilityClassCountLimit !== undefined ? opts.utilityClassCountLimit : c.DEFAULT_UTILITY_CLASS_COUNT_LIMIT;
+  var minRepeatedPropertySetSize = opts.minRepeatedPropertySetSize !== undefined ? opts.minRepeatedPropertySetSize : c.DEFAULT_MIN_REPEATED_PROPERTY_SET_SIZE;
+  var layerNames = opts.layerNames || c.DEFAULT_LAYER_NAMES;
 
   var nodeById = indexes.nodeById;
   var incomingJsImport = indexes.incomingJsImport;
@@ -422,202 +106,69 @@ function runRules(indexes, options) {
     };
   }
 
-  // --- Rule 1: Dead Code ---
-  nodes.forEach(function (node) {
-    if (!isFileNode(node)) return;
-    if (incomingJsImport[node.id] !== 0) return;
-    if (isEntry(node, entryBasenames)) return;
-    addFinding("dead-code", "Dead Code", "high", nodeItem(node, "No incoming imports and not an entry point. Remove if truly dead or document its purpose."));
-  });
+  var optsForRules = {
+    entryBasenames: entryBasenames,
+    filePropertyCountLimit: filePropertyCountLimit,
+    fileFanOutLimit: fileFanOutLimit,
+    fileMethodCountLimit: fileMethodCountLimit,
+    hubFanInLimit: hubFanInLimit,
+    hubFanOutLimit: hubFanOutLimit,
+    classMethodLimit: classMethodLimit,
+    classPropertyLimit: classPropertyLimit,
+    longMethodNameLength: longMethodNameLength
+  };
+  graphRules.runGraphRules({ indexes: indexes, opts: optsForRules, addFinding: addFinding, nodeItem: nodeItem, helpers: helpers });
 
-  // --- Rule 2: God File ---
-  nodes.forEach(function (node) {
-    if (!isFileNode(node)) return;
-    var props = (node.properties && node.properties.length) || 0;
-    var out = outgoingJsImport[node.id] || 0;
-    if (props > filePropertyCountLimit || out > fileFanOutLimit) {
-      var msg = [];
-      if (props > filePropertyCountLimit) msg.push(props + " properties (limit " + filePropertyCountLimit + ")");
-      if (out > fileFanOutLimit) msg.push(out + " outgoing imports (limit " + fileFanOutLimit + ")");
-      addFinding("god-file", "God File (High Cohesion Violation)", "medium", nodeItem(node, "Split into smaller modules: " + msg.join("; ") + "."));
-    }
-  });
-
-  // --- Rule 3: God Class ---
-  nodes.forEach(function (node) {
-    if (!isClassNode(node)) return;
-    var methods = (node.methods && node.methods.length) || 0;
-    var props = (node.properties && node.properties.length) || 0;
-    if (methods > classMethodLimit || props > classPropertyLimit) {
-      var msg = [];
-      if (methods > classMethodLimit) msg.push(methods + " methods (limit " + classMethodLimit + ")");
-      if (props > classPropertyLimit) msg.push(props + " properties (limit " + classPropertyLimit + ")");
-      addFinding("god-class", "God Class", "medium", nodeItem(node, "Refactor into smaller classes: " + msg.join("; ") + "."));
-    }
-  });
-
-  // --- Rule 4: Hub ---
-  nodes.forEach(function (node) {
-    var in_ = incomingJsImport[node.id] || 0;
-    var out = outgoingJsImport[node.id] || 0;
-    if (in_ > hubFanInLimit && out > hubFanOutLimit) {
-      addFinding("hub", "Hub (High Fan-In + Fan-Out)", "medium", nodeItem(node, "High fan-in (" + in_ + ") and fan-out (" + out + "). Introduce abstractions or split."));
-    }
-  });
-
-  // --- Rule 5: Cyclic Dependency ---
-  var maxId = -1;
-  nodes.forEach(function (n) { if (n.id > maxId) maxId = n.id; });
-  var nNodes = maxId + 1;
-  var sccs = tarjanSCC(nNodes, jsImportEdges);
-  sccs.forEach(function (scc) {
-    if (scc.length <= 1) return;
-    var names = scc.map(function (id) {
-      var n = nodeById[id];
-      return n ? (n.name || n.path || "id " + id) : "id " + id;
-    });
-    addFinding("cyclic-dependency", "Cyclic Dependency", "high", {
-      nodeId: null,
-      name: null,
-      path: null,
-      message: "Cycle: " + names.join(" → ") + ". Break cycle (extract shared module, dependency inversion, or merge)."
-    });
-  });
-
-  // --- Rule 6: Orphan Class ---
-  nodes.forEach(function (node) {
-    if (!isClassNode(node)) return;
-    if (compositionTo[node.id]) return;
-    addFinding("orphan-class", "Orphan Class", "medium", nodeItem(node, "No file defines this class (no incoming composition). Verify or remove."));
-  });
-
-  // --- Rule 7: Data Class ---
-  nodes.forEach(function (node) {
-    if (!isClassNode(node)) return;
-    var props = (node.properties && node.properties.length) || 0;
-    var methods = (node.methods && node.methods.length) || 0;
-    if (props > 0 && methods === 0) {
-      addFinding("data-class", "Data Class", "info", nodeItem(node, "Properties but no methods. Move behavior into class or use plain data structure."));
-    }
-  });
-
-  // --- Rule 8: Utility Class ---
-  nodes.forEach(function (node) {
-    if (!isClassNode(node)) return;
-    var methods = (node.methods && node.methods.length) || 0;
-    var props = (node.properties && node.properties.length) || 0;
-    if (methods > 0 && props === 0) {
-      addFinding("utility-class", "Utility Class (Stateless)", "info", nodeItem(node, "Methods but no properties. Consider converting to module with exported functions."));
-    }
-  });
-
-  // --- Rule 9: Bloated File ---
-  nodes.forEach(function (node) {
-    if (!isFileNode(node)) return;
-    var totalMethods = (node.methods && node.methods.length) || 0;
-    var classIds = fileToClassIds[node.id];
-    if (classIds) {
-      classIds.forEach(function (cid) {
-        var c = nodeById[cid];
-        if (c && c.methods) totalMethods += c.methods.length;
-      });
-    }
-    if (totalMethods > fileMethodCountLimit) {
-      addFinding("bloated-file", "Bloated File (Too Many Methods)", "medium", nodeItem(node, totalMethods + " methods (limit " + fileMethodCountLimit + "). Split by cohesive functionality."));
-    }
-  });
-
-  // --- Rule 10: Long Method Names ---
-  nodes.forEach(function (node) {
-    if (!node.methods || !node.methods.length) return;
-    node.methods.forEach(function (m) {
-      var methodStr = typeof m === "string" ? m : String(m);
-      var len = methodStr.length;
-      if (len > longMethodNameLength) {
-        addFinding("long-method-names", "Long Method Names", "info", {
-          nodeId: node.id,
-          name: node.name,
-          path: node.path || node.file || node.name,
-          message: "Method name length " + len + " > " + longMethodNameLength + ": " + methodStr.slice(0, 60) + (methodStr.length > 60 ? "..." : "")
-        });
-      }
-    });
-  });
-
-  // --- Rule 11: Inconsistent Naming ---
-  var styleCounts = {};
-  nodes.forEach(function (node) {
-    var name = node.path || node.name || "";
-    var base = path.basename(name).replace(/\.(js|ts|jsx|tsx|html|css)$/i, "");
-    if (!base) return;
-    var style = getNamingStyle(base);
-    if (style !== "unknown") styleCounts[style] = (styleCounts[style] || 0) + 1;
-    if (isClassNode(node) && node.name) {
-      var cStyle = getNamingStyle(node.name);
-      if (cStyle !== "unknown") styleCounts[cStyle] = (styleCounts[cStyle] || 0) + 1;
-    }
-  });
-  var stylesPresent = Object.keys(styleCounts).filter(function (s) { return styleCounts[s] > 0; });
-  if (stylesPresent.length > 1) {
-    var examples = nodes.slice(0, 5).map(function (n) {
-      var p = n.path || n.name || "";
-      return path.basename(p);
-    }).filter(Boolean);
-    addFinding("inconsistent-naming", "Inconsistent Naming Convention", "info", {
-      nodeId: null,
-      name: null,
-      path: null,
-      message: "Mixed styles detected: " + stylesPresent.join(", ") + ". Standardize per style guide. Examples: " + examples.slice(0, 3).join(", ")
-    });
-  }
-
-  // --- Rule 12: Isolated Module ---
-  nodes.forEach(function (node) {
-    if (!isFileNode(node)) return;
-    if ((outgoingJsImport[node.id] || 0) !== 0) return;
-    if (isEntry(node, entryBasenames)) return;
-    addFinding("isolated-module", "Isolated Module (No Dependencies)", "info", nodeItem(node, "Zero outgoing imports and not entry. Evaluate if needed or extract as library."));
-  });
-
-  // --- Rule 13: Dense Import Cluster ---
   var jsImportGraph = {};
   jsImportEdges.forEach(function (e) {
     if (!jsImportGraph[e.from]) jsImportGraph[e.from] = [];
     jsImportGraph[e.from].push(e.to);
   });
   var nodeIds = Object.keys(nodeById).map(Number);
-  var fileNodeIds = nodes.filter(isFileNode).map(function (n) { return n.id; });
+  var fileNodeIds = nodes.filter(helpers.isFileNode).map(function (n) { return n.id; });
+  var dense = [];
   if (fileNodeIds.length >= 2) {
     var internalEdgeCount = {};
     fileNodeIds.forEach(function (id) { internalEdgeCount[id] = 0; });
     var externalEdgeCount = {};
     fileNodeIds.forEach(function (id) { externalEdgeCount[id] = 0; });
     jsImportEdges.forEach(function (e) {
-      var fromFile = isFileNode(nodeById[e.from]);
-      var toFile = isFileNode(nodeById[e.to]);
+      var fromFile = helpers.isFileNode(nodeById[e.from]);
+      var toFile = helpers.isFileNode(nodeById[e.to]);
       if (fromFile && toFile) {
         internalEdgeCount[e.from] = (internalEdgeCount[e.from] || 0) + 1;
       }
       if (fromFile) externalEdgeCount[e.from] = (externalEdgeCount[e.from] || 0) + 1;
     });
-    var dense = fileNodeIds.filter(function (id) {
+    dense = fileNodeIds.filter(function (id) {
       var internal = internalEdgeCount[id] || 0;
       var external = externalEdgeCount[id] || 0;
       return internal >= 2 && external <= 5;
     });
-    if (dense.length >= 2) {
-      var clusterNames = dense.slice(0, 5).map(function (id) {
-        var n = nodeById[id];
-        return n ? (n.name || n.path) : id;
-      });
-      addFinding("dense-import-cluster", "Dense Import Cluster", "info", {
-        nodeId: null,
-        name: null,
-        path: null,
-        message: "Dense subgraph with few external links. Consider a facade. Nodes: " + clusterNames.join(", ")
-      });
-    }
   }
+
+  var isFileNode = helpers.isFileNode;
+  var isClassNode = helpers.isClassNode;
+  var isEntry = helpers.isEntry;
+  var getLayer = helpers.getLayer;
+  var getMethodDomainGroup = helpers.getMethodDomainGroup;
+  var looksLikeDomainNode = helpers.looksLikeDomainNode;
+  var looksLikeInfrastructure = helpers.looksLikeInfrastructure;
+  var getNamePrefix = helpers.getNamePrefix;
+  var getRoleSuffix = helpers.getRoleSuffix;
+  var getPathDomain = helpers.getPathDomain;
+  var getPathLayer = helpers.getPathLayer;
+  var countConceptGroups = helpers.countConceptGroups;
+  var normalizeMethodName = helpers.normalizeMethodName;
+  var getMethodParamCount = helpers.getMethodParamCount;
+  var hasMethodMatching = helpers.hasMethodMatching;
+  var hasPropertyMatching = helpers.hasPropertyMatching;
+  var getNormalizedMethodNames = helpers.getNormalizedMethodNames;
+  var tarjanSCC = helpers.tarjanSCC;
+  var getNamingStyle = helpers.getNamingStyle;
+  var DOMAIN_LAYER_SEGMENTS = constants.DOMAIN_LAYER_SEGMENTS;
+  var GENERIC_METHOD_PATTERNS = constants.GENERIC_METHOD_PATTERNS;
+  var DP_MESSAGES = constants.DP_MESSAGES;
 
   // --- AC-2: Too Many Layers (max dependency chain depth) ---
   var entryIds = nodes.filter(function (n) { return isFileNode(n) && isEntry(n, entryBasenames); }).map(function (n) { return n.id; });
@@ -752,8 +303,8 @@ function runRules(indexes, options) {
     var fromNode = nodeById[e.from];
     var toNode = nodeById[e.to];
     if (!fromNode || !toNode) return;
-    var fromLayer = getLayerFromPathOrName(fromNode.path || fromNode.name, layerNames);
-    var toLayer = getLayerFromPathOrName(toNode.path || toNode.name, layerNames);
+    var fromLayer = getLayer(fromNode.path || fromNode.name, layerNames);
+    var toLayer = getLayer(toNode.path || toNode.name, layerNames);
     if (fromLayer && toLayer) {
       var fromOrder = layerOrder[fromLayer];
       var toOrder = layerOrder[toLayer];
@@ -866,8 +417,8 @@ function runRules(indexes, options) {
     var fromNode = nodeById[e.from];
     var toNode = nodeById[e.to];
     if (!fromNode || !toNode) return;
-    var fromLayer = getLayerFromPathOrName(fromNode.path || fromNode.name, layerNames);
-    var toLayer = getLayerFromPathOrName(toNode.path || toNode.name, layerNames);
+    var fromLayer = getLayer(fromNode.path || fromNode.name, layerNames);
+    var toLayer = getLayer(toNode.path || toNode.name, layerNames);
     if (fromLayer === "controller" && toLayer === "repository") {
       addFinding("aq-layer-violation", "Architectural Layer Violation", "medium", nodeItem(fromNode, "Controller depends directly on Repository. Prefer Controller → Service → Repository."));
     }
@@ -1350,17 +901,19 @@ function formatMarkdown(result) {
  * @param {Object} options - outDir (required), plus optional thresholds (entryBasenames, filePropertyCountLimit, etc.)
  * @returns {Promise<void>}
  */
-function run(options) {
+function runRecommendations(options) {
   var outDir = options.outDir;
-  if (!outDir) return Promise.reject(new Error("recommendationEngine.run: options.outDir is required"));
+  if (!outDir) return Promise.reject(new Error("recommendationEngine.runRecommendations: options.outDir is required"));
   var graphData = loadGraph(outDir);
   var indexes = buildIndexes(graphData.nodes, graphData.edges);
   var result = runRules(indexes, options);
 
-  if (options.runSourceCodeRules === true && graphData.nodes && graphData.nodes.length) {
+  var runSourceCode = options.runSourceCodeRules !== false;
+  if (runSourceCode && graphData.nodes && graphData.nodes.length) {
+    var scriptTypes = { js: true, ts: true, tsx: true, jsx: true };
     var jsPaths = [];
     graphData.nodes.forEach(function (node) {
-      if (node.type === "js" && (node.path || node.name)) {
+      if (scriptTypes[node.type] && (node.path || node.name)) {
         var p = node.path || node.name;
         if (typeof p === "string" && p.length > 0) jsPaths.push(p);
       }
@@ -1387,7 +940,7 @@ function run(options) {
 }
 
 module.exports = {
-  run: run,
+  runRecommendations: runRecommendations,
   loadGraph: loadGraph,
   buildIndexes: buildIndexes,
   runRules: runRules,

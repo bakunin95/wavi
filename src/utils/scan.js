@@ -1,4 +1,5 @@
 "use strict";
+// Leaf module: no outgoing imports; provides directory scan and file tree for the analyzer.
 var fs = require("fs");
 var path = require("path");
 var _ = require("underscore")._;
@@ -8,7 +9,7 @@ var _ = require("underscore")._;
  * Returns Promise<{ files: string[], tree: { path, name, type, children } }>
  */
 function scanWithOptions(dir, options, callback) {
-  var extensions = options.extensions || ["js", "html", "css"];
+  var extensions = options.extensions || ["js", "ts", "tsx", "html", "css"];
   var excludeDirs = options.excludeDirs || ["node_modules"];
   var includeNodeModules = options.includeNodeModules === true;
 
@@ -101,7 +102,7 @@ function scanFilesWithTree(websiteFolder, options) {
 
 // Legacy callback API for backward compatibility
 module.exports = function scan(dir, suffix, include_node_modules, callback) {
-  var extensions = typeof suffix === "string" ? [suffix] : (suffix || ["js", "html", "css"]);
+  var extensions = typeof suffix === "string" ? [suffix] : (suffix || ["js", "ts", "tsx", "html", "css"]);
   var excludeDirs = include_node_modules === false ? ["node_modules"] : [];
   scanWithOptions(dir, { extensions: extensions, excludeDirs: excludeDirs, includeNodeModules: !!include_node_modules }, function (err, result) {
     if (err) return callback(err);

@@ -1,9 +1,10 @@
 "use strict";
+// Leaf module: no outgoing imports; provides config load and defaults for the analyzer.
 var path = require("path");
 var fs = require("fs");
 
 var defaultConfig = {
-  extensions: ["js", "html", "css"],
+  extensions: ["js", "ts", "tsx", "html", "css"],
   excludeDirs: ["node_modules"],
   includeNodeModules: false
 };

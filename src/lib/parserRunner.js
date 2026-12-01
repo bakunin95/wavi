@@ -11,7 +11,7 @@ var utils = require("../utils/utils");
  * @param {Object} model - In-memory model (getClasses)
  * @returns {Promise<void>}
  */
-function run(parsers, allFiles, toParseSet, showProgress, model) {
+function runParsers(parsers, allFiles, toParseSet, showProgress, model) {
   var allClasses = model.getClasses();
   var workByParser = [];
   parsers.forEach(function (parser) {
@@ -64,4 +64,4 @@ function run(parsers, allFiles, toParseSet, showProgress, model) {
   });
 }
 
-module.exports = { run: run };
+module.exports = { runParsers: runParsers };

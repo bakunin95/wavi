@@ -1,4 +1,5 @@
 "use strict";
+// Leaf module: no outgoing imports; resolves script/link URLs and adds resource relations for the HTML parser.
 var _ = require("underscore")._;
 
 /**
@@ -10,7 +11,7 @@ var _ = require("underscore")._;
  * @param {Object} db - Model (getIdentifiedFiles, addRelations)
  * @param {Object} utils - normalizePathForMatch, correctPathSync
  */
-function addResourceRelation(rawPath, parentFile, extension, relationship, db, utils) {
+function addResource(rawPath, parentFile, extension, relationship, db, utils) {
   if (!rawPath) return;
   var correctedPath = utils.normalizePathForMatch(
     utils.correctPathSync(rawPath, parentFile.name, extension),
@@ -27,4 +28,4 @@ function addResourceRelation(rawPath, parentFile, extension, relationship, db, u
   }
 }
 
-module.exports = { addResourceRelation: addResourceRelation };
+module.exports = { addResource: addResource };

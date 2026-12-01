@@ -1,4 +1,5 @@
 "use strict";
+// Leaf module: no outgoing imports; provides source-code rules (empty catch, etc.) for the recommendation engine.
 var fs = require("fs");
 var path = require("path");
 var acorn = require("acorn");

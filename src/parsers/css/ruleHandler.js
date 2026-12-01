@@ -1,4 +1,5 @@
 "use strict";
+// Leaf module: no outgoing imports; handles CSS rules (media/selector) for the CSS parser.
 var _ = require("underscore")._;
 
 /**
@@ -8,16 +9,16 @@ function handleRule(rule, parentFile, parentNode, db, utils) {
   if (!rule) return;
 
   if (rule.type === "media" && rule.rules && rule.rules.length > 0) {
-    handleMediaRule(rule, parentFile, parentNode, db);
+    handleMedia(rule, parentFile, parentNode, db);
     return;
   }
 
   if (rule.selectors && !_.isUndefined(rule.selectors)) {
-    handleSelectorRule(rule, parentFile, parentNode, db, utils);
+    handleSelector(rule, parentFile, parentNode, db, utils);
   }
 }
 
-function handleMediaRule(rule, parentFile, parentNode, db) {
+function handleMedia(rule, parentFile, parentNode, db) {
   var mediaName = "@media " + (rule.media || "");
   var mediaClassId = db.addClass({
     name: mediaName,
@@ -41,7 +42,7 @@ function handleMediaRule(rule, parentFile, parentNode, db) {
   }
 }
 
-function handleSelectorRule(rule, parentFile, parentNode, db, utils) {
+function handleSelector(rule, parentFile, parentNode, db, utils) {
   var selectorText = rule.selectors
     .map(function (s) {
       return s && typeof s === "string" ? s.trim() : "";

@@ -105,6 +105,8 @@ Nodes in the generated SVG include a `URL` pointing to the underlying file path.
 This is a pproject to help developers generate quality class diagram. WAVI is in development and all contributions are welcomed.
 For more info on the project contact me at jugle66@hotmail.com
 
+**Code style:** File names use camelCase; exported functions use camelCase; legacy class names use PascalCase until refactored.
+
 
 ## License
 

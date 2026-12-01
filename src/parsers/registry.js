@@ -1,38 +1,34 @@
 "use strict";
 var path = require("path");
+var parserStrategy = require("./parserStrategy");
 
 var htmlParser = require("./html");
 var cssParser = require("./css");
 var javascriptParser = require("./javascript");
 
-/**
- * Built-in parsers. Each parser:
- *  - name: string
- *  - extensions: string[]
- *  - parse: (target) => Promise<void>
- */
+/** Built-in parsers: each implements the ParserStrategy interface (name, extensions, parse). */
 var builtinParsers = [
-  {
+  parserStrategy.createParserStrategy({
     name: "html",
     extensions: ["html"],
     parse: function (fileClass) {
       return htmlParser.parse(fileClass);
     }
-  },
-  {
+  }),
+  parserStrategy.createParserStrategy({
     name: "css",
     extensions: ["css"],
     parse: function (fileClass) {
       return cssParser.parse(fileClass);
     }
-  },
-  {
+  }),
+  parserStrategy.createParserStrategy({
     name: "javascript",
     extensions: ["js", "ts", "tsx", "jsx"],
     parse: function (filePath) {
       return javascriptParser.parse(filePath);
     }
-  }
+  })
 ];
 
 function loadPlugins(cfg) {
@@ -42,7 +38,7 @@ function loadPlugins(cfg) {
     try {
       var plugin = require(mod);
       if (plugin && plugin.extensions && plugin.parse) {
-        plugins.push(plugin);
+        plugins.push(parserStrategy.createParserStrategy(plugin));
       }
     } catch (e) {
     }

@@ -16,27 +16,12 @@
     "_mermaidId": "File_d_git_wavi_es5_example_website_example_a_html"
   },
   {
-    "name": "d:/git/wavi/es5/example/website_example/c.html",
+    "name": "d:/git/wavi/es5/example/website_example/b.html",
     "fill": "lightsalmon",
     "type": "html",
     "cluster": "cluster_1",
     "is_global": true,
     "key": 1,
-    "properties": [
-      "+link : link = cssa.css",
-      "+script : script = jss.js",
-      "+script : script = jssClass.js"
-    ],
-    "methods": [],
-    "_mermaidId": "File_d_git_wavi_es5_example_website_example_c_html"
-  },
-  {
-    "name": "d:/git/wavi/es5/example/website_example/b.html",
-    "fill": "lightsalmon",
-    "type": "html",
-    "cluster": "cluster_2",
-    "is_global": true,
-    "key": 2,
     "properties": [
       "+link : link = cssmain.css",
       "+link : a = c.html",
@@ -44,6 +29,21 @@
     ],
     "methods": [],
     "_mermaidId": "File_d_git_wavi_es5_example_website_example_b_html"
+  },
+  {
+    "name": "d:/git/wavi/es5/example/website_example/c.html",
+    "fill": "lightsalmon",
+    "type": "html",
+    "cluster": "cluster_2",
+    "is_global": true,
+    "key": 2,
+    "properties": [
+      "+link : link = cssa.css",
+      "+script : script = jss.js",
+      "+script : script = jssClass.js"
+    ],
+    "methods": [],
+    "_mermaidId": "File_d_git_wavi_es5_example_website_example_c_html"
   },
   {
     "name": "d:/git/wavi/es5/example/website_example/css/a.css",
@@ -85,12 +85,25 @@
     "_mermaidId": "File_d_git_wavi_es5_example_website_example_js_s_js"
   },
   {
-    "name": "d:/git/wavi/es5/example/website_example/js/sclass.js",
+    "name": "d:/git/wavi/es5/example/website_example/js/s1.js",
     "fill": "lightyellow",
     "type": "js",
     "cluster": "cluster_6",
     "is_global": true,
     "key": 6,
+    "properties": [
+      "+foo"
+    ],
+    "methods": [],
+    "_mermaidId": "File_d_git_wavi_es5_example_website_example_js_s1_js"
+  },
+  {
+    "name": "d:/git/wavi/es5/example/website_example/js/sclass.js",
+    "fill": "lightyellow",
+    "type": "js",
+    "cluster": "cluster_7",
+    "is_global": true,
+    "key": 7,
     "properties": [
       "+c",
       "+d",
@@ -100,116 +113,37 @@
     "_mermaidId": "File_d_git_wavi_es5_example_website_example_js_sclass_js"
   },
   {
-    "name": "d:/git/wavi/es5/example/website_example/js/s1.js",
-    "fill": "lightyellow",
-    "type": "js",
-    "cluster": "cluster_7",
-    "is_global": true,
-    "key": 7,
-    "properties": [
-      "+foo"
-    ],
-    "methods": [],
-    "_mermaidId": "File_d_git_wavi_es5_example_website_example_js_s1_js"
-  },
-  {
     "name": "html",
     "fill": "pink",
     "type": "html",
-    "file": "d:/git/wavi/es5/example/website_example/a.html",
-    "cluster": "cluster_0",
+    "file": "d:/git/wavi/es5/example/website_example/b.html",
+    "cluster": "cluster_1",
     "key": 8,
     "properties": [],
     "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_a_html_8"
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_b_html_8"
   },
   {
     "name": "head",
     "fill": "pink",
     "type": "head",
-    "file": "d:/git/wavi/es5/example/website_example/a.html",
-    "cluster": "cluster_0",
+    "file": "d:/git/wavi/es5/example/website_example/b.html",
+    "cluster": "cluster_1",
     "key": 9,
     "properties": [],
     "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_a_html_9"
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_b_html_9"
   },
   {
     "name": "body",
     "fill": "pink",
     "type": "body",
-    "file": "d:/git/wavi/es5/example/website_example/a.html",
-    "cluster": "cluster_0",
+    "file": "d:/git/wavi/es5/example/website_example/b.html",
+    "cluster": "cluster_1",
     "key": 10,
     "properties": [],
     "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_a_html_10"
-  },
-  {
-    "name": "html",
-    "fill": "pink",
-    "type": "html",
-    "file": "d:/git/wavi/es5/example/website_example/c.html",
-    "cluster": "cluster_1",
-    "key": 11,
-    "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_c_html_11"
-  },
-  {
-    "name": "head",
-    "fill": "pink",
-    "type": "head",
-    "file": "d:/git/wavi/es5/example/website_example/c.html",
-    "cluster": "cluster_1",
-    "key": 12,
-    "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_c_html_12"
-  },
-  {
-    "name": "body",
-    "fill": "pink",
-    "type": "body",
-    "file": "d:/git/wavi/es5/example/website_example/c.html",
-    "cluster": "cluster_1",
-    "key": 13,
-    "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_c_html_13"
-  },
-  {
-    "name": "html",
-    "fill": "pink",
-    "type": "html",
-    "file": "d:/git/wavi/es5/example/website_example/b.html",
-    "cluster": "cluster_2",
-    "key": 14,
-    "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_b_html_14"
-  },
-  {
-    "name": "head",
-    "fill": "pink",
-    "type": "head",
-    "file": "d:/git/wavi/es5/example/website_example/b.html",
-    "cluster": "cluster_2",
-    "key": 15,
-    "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_b_html_15"
-  },
-  {
-    "name": "body",
-    "fill": "pink",
-    "type": "body",
-    "file": "d:/git/wavi/es5/example/website_example/b.html",
-    "cluster": "cluster_2",
-    "key": 16,
-    "properties": [],
-    "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_b_html_16"
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_b_html_10"
   },
   {
     "name": "p",
@@ -217,12 +151,78 @@
     "type": "css",
     "file": "d:/git/wavi/es5/example/website_example/css/a.css",
     "cluster": "cluster_3",
-    "key": 17,
+    "key": 11,
     "properties": [
       "+font-size = 12px"
     ],
     "methods": [],
-    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_css_a_css_17"
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_css_a_css_11"
+  },
+  {
+    "name": "html",
+    "fill": "pink",
+    "type": "html",
+    "file": "d:/git/wavi/es5/example/website_example/a.html",
+    "cluster": "cluster_0",
+    "key": 12,
+    "properties": [],
+    "methods": [],
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_a_html_12"
+  },
+  {
+    "name": "head",
+    "fill": "pink",
+    "type": "head",
+    "file": "d:/git/wavi/es5/example/website_example/a.html",
+    "cluster": "cluster_0",
+    "key": 13,
+    "properties": [],
+    "methods": [],
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_a_html_13"
+  },
+  {
+    "name": "body",
+    "fill": "pink",
+    "type": "body",
+    "file": "d:/git/wavi/es5/example/website_example/a.html",
+    "cluster": "cluster_0",
+    "key": 14,
+    "properties": [],
+    "methods": [],
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_a_html_14"
+  },
+  {
+    "name": "html",
+    "fill": "pink",
+    "type": "html",
+    "file": "d:/git/wavi/es5/example/website_example/c.html",
+    "cluster": "cluster_2",
+    "key": 15,
+    "properties": [],
+    "methods": [],
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_c_html_15"
+  },
+  {
+    "name": "head",
+    "fill": "pink",
+    "type": "head",
+    "file": "d:/git/wavi/es5/example/website_example/c.html",
+    "cluster": "cluster_2",
+    "key": 16,
+    "properties": [],
+    "methods": [],
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_c_html_16"
+  },
+  {
+    "name": "body",
+    "fill": "pink",
+    "type": "body",
+    "file": "d:/git/wavi/es5/example/website_example/c.html",
+    "cluster": "cluster_2",
+    "key": 17,
+    "properties": [],
+    "methods": [],
+    "_mermaidId": "Class_d_git_wavi_es5_example_website_example_c_html_17"
   },
   {
     "name": "body",

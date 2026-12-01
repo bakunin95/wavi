@@ -23,7 +23,12 @@ function renderMmdToSvg(mermaidPath, svgPath) {
   } catch (e) {
     return;
   }
-  var result = spawnSync(mmdcBin, ["-i", mermaidPath, "-o", svgPath], {
+  var configPath = path.resolve(__dirname, "..", "..", "mermaid-config.json");
+  var args = ["-i", mermaidPath, "-o", svgPath];
+  if (fs.existsSync(configPath)) {
+    args.push("-c", configPath);
+  }
+  var result = spawnSync(mmdcBin, args, {
     stdio: "pipe",
     encoding: "utf8",
     shell: process.platform === "win32"
@@ -110,9 +115,9 @@ function write(options, websiteTarget, classes, relations) {
   return Promise.all(promises).then(function () {
     renderMmdToSvg(mermaidPath, svgPath);
     if (options.writeRecommendations === true && writeJsonIndex) {
-      return recommendationEngine.run({
+      return recommendationEngine.runRecommendations({
         outDir: outDir,
-        runSourceCodeRules: options.runSourceCodeRules !== false
+        runSourceCodeRules: true
       }).then(function () {});
     }
   });

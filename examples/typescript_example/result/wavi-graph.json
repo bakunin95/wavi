@@ -1,0 +1,261 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "d:/git/wavi/examples/typescript_example/index.html",
+      "type": "html",
+      "path": "d:/git/wavi/examples/typescript_example/index.html",
+      "isGlobal": true,
+      "fill": "lightsalmon",
+      "cluster": "cluster_0",
+      "properties": [
+        "+meta : meta",
+        "+title : title",
+        "+link : link = cssstyle.css",
+        "+h1.app-title : h1",
+        "+p : p"
+      ],
+      "methods": []
+    },
+    {
+      "id": 1,
+      "name": "d:/git/wavi/examples/typescript_example/css/style.css",
+      "type": "css",
+      "path": "d:/git/wavi/examples/typescript_example/css/style.css",
+      "isGlobal": true,
+      "fill": "lightgreen",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 2,
+      "name": "d:/git/wavi/examples/typescript_example/ts/app.ts",
+      "type": "ts",
+      "path": "d:/git/wavi/examples/typescript_example/ts/app.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_2",
+      "properties": [],
+      "methods": [
+        "publicnullishCoalesce(lhs, rhsFn)",
+        "publiccreateApp(config)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "d:/git/wavi/examples/typescript_example/ts/utils.ts",
+      "type": "ts",
+      "path": "d:/git/wavi/examples/typescript_example/ts/utils.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_3",
+      "properties": [
+        "+app",
+        "+DEFAULTTIMEOUTMS"
+      ],
+      "methods": [
+        "publicformatVersion(config)",
+        "publicinit()"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "d:/git/wavi/examples/typescript_example/ts/service.ts",
+      "type": "ts",
+      "path": "d:/git/wavi/examples/typescript_example/ts/service.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_4",
+      "properties": [],
+      "methods": [
+        "publiccreateService(app)"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "html",
+      "type": "html",
+      "file": "d:/git/wavi/examples/typescript_example/index.html",
+      "path": "d:/git/wavi/examples/typescript_example/index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_0",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 6,
+      "name": "head",
+      "type": "head",
+      "file": "d:/git/wavi/examples/typescript_example/index.html",
+      "path": "d:/git/wavi/examples/typescript_example/index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_0",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 7,
+      "name": "body",
+      "type": "body",
+      "file": "d:/git/wavi/examples/typescript_example/index.html",
+      "path": "d:/git/wavi/examples/typescript_example/index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_0",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 8,
+      "name": "app-container",
+      "type": "div",
+      "file": "d:/git/wavi/examples/typescript_example/index.html",
+      "path": "d:/git/wavi/examples/typescript_example/index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_0",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 9,
+      "name": ".app-container",
+      "type": "css",
+      "file": "d:/git/wavi/examples/typescript_example/css/style.css",
+      "path": "d:/git/wavi/examples/typescript_example/css/style.css",
+      "isGlobal": false,
+      "fill": "palegreen",
+      "cluster": "cluster_1",
+      "properties": [
+        "+padding = 1rem",
+        "+font-family = system-ui, sans-serif"
+      ],
+      "methods": []
+    },
+    {
+      "id": 10,
+      "name": ".app-title",
+      "type": "css",
+      "file": "d:/git/wavi/examples/typescript_example/css/style.css",
+      "path": "d:/git/wavi/examples/typescript_example/css/style.css",
+      "isGlobal": false,
+      "fill": "palegreen",
+      "cluster": "cluster_1",
+      "properties": [
+        "+font-size = 1.25rem",
+        "+color = 333"
+      ],
+      "methods": []
+    },
+    {
+      "id": 11,
+      "name": "App",
+      "type": "class",
+      "file": "D:/Git/wavi/examples/typescript_example/ts/app.ts",
+      "path": "D:/Git/wavi/examples/typescript_example/ts/app.ts",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_2",
+      "properties": [],
+      "methods": [
+        "publicinit()",
+        "publicconstructor(config)",
+        "publicstart()",
+        "publicstop()",
+        "publicgetConfig()"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Service",
+      "type": "class",
+      "file": "D:/Git/wavi/examples/typescript_example/ts/service.ts",
+      "path": "D:/Git/wavi/examples/typescript_example/ts/service.ts",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_4",
+      "properties": [],
+      "methods": [
+        "publicconstructor(app)",
+        "publicrun()"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": 0,
+      "to": 5,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e1",
+      "from": 0,
+      "to": 6,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e2",
+      "from": 0,
+      "to": 1,
+      "relationship": "htmlToCss",
+      "label": "htmlToCss",
+      "cluster": true
+    },
+    {
+      "id": "e3",
+      "from": 0,
+      "to": 7,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e4",
+      "from": 0,
+      "to": 8,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e5",
+      "from": 1,
+      "to": 9,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e6",
+      "from": 1,
+      "to": 10,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e7",
+      "from": 2,
+      "to": 11,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e8",
+      "from": 4,
+      "to": 12,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    }
+  ]
+}

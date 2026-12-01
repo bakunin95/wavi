@@ -1,0 +1,85 @@
+classDiagram
+    class File_d_git_wavi_examples_typescript_example_index_html["d:/git/wavi/examples/typescript_example/index.html"] {
+      «HTML»
+      +meta : meta
+      +title : title
+      +link : link = cssstyle.css
+      +h1.app-title : h1
+      +p : p
+    }
+
+    class File_d_git_wavi_examples_typescript_example_css_style_css["d:/git/wavi/examples/typescript_example/css/style.css"] {
+      «CSS»
+    }
+
+    class File_d_git_wavi_examples_typescript_example_ts_app_ts["d:/git/wavi/examples/typescript_example/ts/app.ts"] {
+      «TypeScript»
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccreateApp(config)
+    }
+
+    class File_d_git_wavi_examples_typescript_example_ts_utils_ts["d:/git/wavi/examples/typescript_example/ts/utils.ts"] {
+      «TypeScript»
+      +app
+      +DEFAULTTIMEOUTMS
+      publicformatVersion(config)
+      publicinit()
+    }
+
+    class File_d_git_wavi_examples_typescript_example_ts_service_ts["d:/git/wavi/examples/typescript_example/ts/service.ts"] {
+      «TypeScript»
+      publiccreateService(app)
+    }
+
+    class Class_d_git_wavi_examples_typescript_example_index_html_5["html"] {
+      «HTML»
+    }
+
+    class Class_d_git_wavi_examples_typescript_example_index_html_6["head"] {
+      «HEAD»
+    }
+
+    class Class_d_git_wavi_examples_typescript_example_index_html_7["body"] {
+      «BODY»
+    }
+
+    class Class_d_git_wavi_examples_typescript_example_index_html_8["app-container"] {
+      «DIV»
+    }
+
+    class Class_d_git_wavi_examples_typescript_example_css_style_css_9[".app-container"] {
+      «CSS»
+      +padding = 1rem
+      +font-family = system-ui, sans-serif
+    }
+
+    class Class_d_git_wavi_examples_typescript_example_css_style_css_10[".app-title"] {
+      «CSS»
+      +font-size = 1.25rem
+      +color = 333
+    }
+
+    class Class_D_Git_wavi_examples_typescript_example_ts_app_ts_11["App"] {
+      «CLASS»
+      publicinit()
+      publicconstructor(config)
+      publicstart()
+      publicstop()
+      publicgetConfig()
+    }
+
+    class Class_D_Git_wavi_examples_typescript_example_ts_service_ts_12["Service"] {
+      «CLASS»
+      publicconstructor(app)
+      publicrun()
+    }
+
+    File_d_git_wavi_examples_typescript_example_index_html *-- Class_d_git_wavi_examples_typescript_example_index_html_5 : composition
+    File_d_git_wavi_examples_typescript_example_index_html *-- Class_d_git_wavi_examples_typescript_example_index_html_6 : composition
+    File_d_git_wavi_examples_typescript_example_index_html --> File_d_git_wavi_examples_typescript_example_css_style_css : htmlToCss
+    File_d_git_wavi_examples_typescript_example_index_html *-- Class_d_git_wavi_examples_typescript_example_index_html_7 : composition
+    File_d_git_wavi_examples_typescript_example_index_html *-- Class_d_git_wavi_examples_typescript_example_index_html_8 : composition
+    File_d_git_wavi_examples_typescript_example_css_style_css *-- Class_d_git_wavi_examples_typescript_example_css_style_css_9 : composition
+    File_d_git_wavi_examples_typescript_example_css_style_css *-- Class_d_git_wavi_examples_typescript_example_css_style_css_10 : composition
+    File_d_git_wavi_examples_typescript_example_ts_app_ts *-- Class_D_Git_wavi_examples_typescript_example_ts_app_ts_11 : composition
+    File_d_git_wavi_examples_typescript_example_ts_service_ts *-- Class_D_Git_wavi_examples_typescript_example_ts_service_ts_12 : composition

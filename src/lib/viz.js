@@ -1,4 +1,4 @@
-// Minimal stub Graphviz renderer to avoid external dependency.
+// Leaf module: no outgoing imports; optional Graphviz stub (not required when using mermaid-cli for SVG).
 // Returns a simple SVG that embeds the DOT source as a comment.
 module.exports = function Viz(dotSource /*, format */) {
   if (typeof dotSource !== "string") {

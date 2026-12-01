@@ -1,3 +1,4 @@
+// Leaf module: no outgoing imports; provides Mermaid/DOT formatting for the output writer.
 var _ = require("underscore")._;
 
 function normalizeId(prefix, value) {

@@ -1,50 +1,23 @@
 [
   {
-    "from": 0,
+    "from": 1,
     "to": 8,
     "relationship": "composition"
   },
   {
-    "from": 0,
+    "from": 1,
     "to": 9,
     "relationship": "composition"
   },
   {
-    "from": 0,
-    "to": 3,
+    "from": 1,
+    "to": 4,
     "relationship": "htmlToCss",
     "cluster": true
   },
   {
-    "from": 0,
+    "from": 1,
     "to": 10,
-    "relationship": "composition"
-  },
-  {
-    "from": 0,
-    "to": 7,
-    "relationship": "htmlToJs",
-    "cluster": true
-  },
-  {
-    "from": 1,
-    "to": 11,
-    "relationship": "composition"
-  },
-  {
-    "from": 1,
-    "to": 12,
-    "relationship": "composition"
-  },
-  {
-    "from": 1,
-    "to": 3,
-    "relationship": "htmlToCss",
-    "cluster": true
-  },
-  {
-    "from": 1,
-    "to": 13,
     "relationship": "composition"
   },
   {
@@ -54,15 +27,36 @@
     "cluster": true
   },
   {
-    "from": 1,
-    "to": 6,
-    "relationship": "htmlToJs",
+    "from": 3,
+    "to": 11,
+    "relationship": "composition"
+  },
+  {
+    "from": 0,
+    "to": 12,
+    "relationship": "composition"
+  },
+  {
+    "from": 0,
+    "to": 13,
+    "relationship": "composition"
+  },
+  {
+    "from": 0,
+    "to": 3,
+    "relationship": "htmlToCss",
     "cluster": true
   },
   {
-    "from": 2,
+    "from": 0,
     "to": 14,
     "relationship": "composition"
+  },
+  {
+    "from": 0,
+    "to": 6,
+    "relationship": "htmlToJs",
+    "cluster": true
   },
   {
     "from": 2,
@@ -71,13 +65,18 @@
   },
   {
     "from": 2,
-    "to": 4,
+    "to": 16,
+    "relationship": "composition"
+  },
+  {
+    "from": 2,
+    "to": 3,
     "relationship": "htmlToCss",
     "cluster": true
   },
   {
     "from": 2,
-    "to": 16,
+    "to": 17,
     "relationship": "composition"
   },
   {
@@ -87,9 +86,10 @@
     "cluster": true
   },
   {
-    "from": 3,
-    "to": 17,
-    "relationship": "composition"
+    "from": 2,
+    "to": 7,
+    "relationship": "htmlToJs",
+    "cluster": true
   },
   {
     "from": 4,

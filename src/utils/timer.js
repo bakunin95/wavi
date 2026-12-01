@@ -1,5 +1,5 @@
 "use strict";
-
+// Leaf module: no outgoing imports; provides timer and progress for the pipeline.
 var start = 0;
 
 function startTimer() {

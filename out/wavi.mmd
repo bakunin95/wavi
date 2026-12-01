@@ -1,716 +1,5407 @@
 classDiagram
-    class File_d_git_wavi_src_index_js["d:/git/wavi/src/index.js"] {
-      «JavaScript»
-      +path
-      +utils
-      +configLoader
-      +cache
-      +parserRegistry
-      +db
-      +fileIdentifier
-      +parserRunner
-      +outputWriter
-      +extensionTypeMap
-      +instance
-      +useCache
-      +showProgress
-      +cfg
-      +scanResult
-      +allFiles
-      +toParse
-      +cacheData
-      +result
-      +identifiedFiles
-      +parsers
-      +toParseSet
-      +classes
-      +relations
-      +propertiesCount
-      +methodsCount
+    class File_d_unityprojects_moregames_bullsbears_web_src_app_tsx["d:/unityprojects/moregames/bullsbears/web/src/app.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      publicApp()
     }
 
-    class File_d_git_wavi_src_lib_config_js["d:/git/wavi/src/lib/config.js"] {
-      «JavaScript»
-      +path
-      +fs
-      +defaultConfig
-      +resolved
-      +inProject
-      +cwd
-      +configPathToUse
-      +content
-      +data
-      publicresolveConfigPath(websiteFolder, configPath)
-      publicloadConfig(websiteFolder, configPath)
+    class File_d_unityprojects_moregames_bullsbears_web_src_index_css["d:/unityprojects/moregames/bullsbears/web/src/index.css"] {
+      «CSS»
     }
 
-    class File_d_git_wavi_src_lib_cache_js["d:/git/wavi/src/lib/cache.js"] {
-      «JavaScript»
-      +fs
-      +path
-      +crypto
-      +cacheDir
-      +cacheFile
-      +cachePath
-      +data
-      +dir
-      +toParse
-      +nextCache
-      +content
-      +stat
-      +hash
-      +cached
-      publicgetCachePath(websiteFolder)
-      publichashContent(content)
-      publicloadCache(websiteFolder)
-      publicsaveCache(websiteFolder, cache)
-      publicfilesToParse(files, cache, contentByPath)
+    class File_d_unityprojects_moregames_bullsbears_web_src_main_tsx["d:/unityprojects/moregames/bullsbears/web/src/main.tsx"] {
+      «TypeScript»
+      +jsxFileName
     }
 
-    class File_d_git_wavi_src_lib_database_js["d:/git/wavi/src/lib/database.js"] {
-      «JavaScript»
-      +parsersHelper
-      +prop
-      +exists
-      +db
-    }
-
-    class File_d_git_wavi_src_lib_fileidentifier_js["d:/git/wavi/src/lib/fileidentifier.js"] {
-      «JavaScript»
-      +utils
-      +extensions
-      +newList
-      +ids
-      +ext
-      +info
-      +type
+    class File_d_unityprojects_moregames_bullsbears_web_src_charts_leaderboardchart_tsx["d:/unityprojects/moregames/bullsbears/web/src/charts/leaderboardchart.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +PLAYERCOLOR
+      +RIVALCOLORS
+      +containerRef
+      +chartRef
+      +seriesRefs
+      +getSeriesForId
+      +snapshots
+      +fundIdsKey
+      +chart
+      +seriesMap
       +color
-      +normalizedName
-      +id
-      publicrun(fileList, cfg, extensionTypeMa...)
-    }
-
-    class File_d_git_wavi_src_lib_outputwriter_js["d:/git/wavi/src/lib/outputwriter.js"] {
-      «JavaScript»
-      +path
-      +fs
-      +spawnSync
-      +utils
-      +graph
-      +recommendationEngine
-      +mmdcBin
-      +result
-      +err
-      +writeJson
-      +writeJsonIndex
-      +outDir
-      +mermaidText
-      +promises
-      +indexPayload
-      +baseName
-      +mermaidName
-      +mermaidPath
-      +svgPath
-      publicrenderMmdToSvg(mermaidPath, svgPath)
-      publicwrite(options, websiteTarget, classe...)
-    }
-
-    class File_d_git_wavi_src_lib_graph_js["d:/git/wavi/src/lib/graph.js"] {
-      «JavaScript»
-      +base
-      +t
-      +lines
-      +byId
-      +sorted
-      +isFileLevel
-      +prefix
-      +displayName
-      +aliasSource
-      +alias
-      +stereotype
-      +body
-      +uniqueProps
-      +uniqueMethods
-      +safeLabel
-      +header
-      +fromCls
-      +toCls
-      +fromId
-      +toId
-      +arrow
-      +label
-      +classResult
-      +relationLines
-      +allLines
-      publicnormalizeId(prefix, value)
-      publicgetStereotype(type)
-      publicsanitizeMermaidLine(s)
-      publicformatClassBlocks(classes)
-      publicformatRelationLines(relations, byId)
-    }
-
-    class File_d_git_wavi_src_lib_parserrunner_js["d:/git/wavi/src/lib/parserrunner.js"] {
-      «JavaScript»
-      +utils
-      +allClasses
-      +workByParser
-      +items
-      +fileExt
-      +normalizedPath
-      +byType
-      +totalParse
-      +doneCount
-      +allPromises
-      publicwrapProgress(parserOp)
-      publicrun(parsers, allFiles, toParseSet,...)
-    }
-
-    class File_d_git_wavi_src_lib_store_js["d:/git/wavi/src/lib/store.js"] {
-      «JavaScript»
-      +fs
-      +path
-      +storeDir
-      +storeFile
-      +storePath
+      +lineSeries
+      +handleResize
+      +series
+      +points
       +data
-      +dir
-      publicgetStorePath(websiteFolder)
-      publicloadStore(websiteFolder)
-      publicsaveStore(websiteFolder, payload)
+      publicdayToTime(day)
+      publicLeaderboardChart()
     }
 
-    class File_d_git_wavi_src_lib_sourcecoderules_js["d:/git/wavi/src/lib/sourcecoderules.js"] {
-      «JavaScript»
-      +fs
-      +path
-      +acorn
-      +acornWalk
-      +DEFAULTSWITCHCASELIMIT
-      +DEFAULTNESTINGDEPTHLIMIT
-      +rethrows
-      +ast
-      +findings
-      +switchCaseLimit
-      +nestingLimit
-      +body
-      +param
-      +paramName
-      +generic
-      +cases
-      +maxNesting
-      +controlTypes
-      +depth
-      +i
-      +byRule
-      +allFindings
-      +code
-      +recommendations
-      publicparseCode(code, filePath)
-      publicbodyRethrows(body, paramName)
-      publicadd(ruleId, title, severity, messa...)
-      publiccountDepth(node, ancestors)
-      publicanalyzeFile(filePath, code, options)
-      publicgroupByRule(findings)
-      publicrunSourceCodeRules(filePaths, options)
-    }
-
-    class File_d_git_wavi_src_lib_viz_js["d:/git/wavi/src/lib/viz.js"] {
-      «JavaScript»
-      +escaped
-    }
-
-    class File_d_git_wavi_src_parsers_css_js["d:/git/wavi/src/parsers/css.js"] {
-      «JavaScript»
-      +cssparse
-      +utils
-      +db
-      +ruleHandler
-      +instance
-      +ast
-      +rules
-      +parentNode
-      +rule
-    }
-
-    class File_d_git_wavi_src_lib_recommendationengine_js["d:/git/wavi/src/lib/recommendationengine.js"] {
-      «JavaScript»
-      +path
-      +fs
-      +sourceCodeRules
-      +FILETYPES
-      +DEFAULTENTRYBASENAMES
-      +DEFAULTFILEPROPERTYCOUNTLIMIT
-      +DEFAULTFILEFANOUTLIMIT
-      +DEFAULTFILEMETHODCOUNTLIMIT
-      +DEFAULTHUBFANINLIMIT
-      +DEFAULTHUBFANOUTLIMIT
-      +DEFAULTCLASSMETHODLIMIT
-      +DEFAULTCLASSPROPERTYLIMIT
-      +DEFAULTLONGMETHODNAMELENGTH
-      +DEFAULTMAXDEPENDENCYCHAINDEPTH
-      +DEFAULTUTILITYCLASSCOUNTLIMIT
-      +DEFAULTMINREPEATEDPROPERTYSETS...
-      +DEFAULTLAYERNAMES
-      +adj
-      +i
-      +index
-      +stack
-      +indices
-      +lowlinks
-      +onStack
-      +sccs
-      +j
-      +w
-      +scc
-      +v
-      +s
-      +basename
-      +layer
-      +DOMAINKEYWORDGROUPS
-      +lower
-      +g
-      +k
-      +n
-      +match
-      +p
-      +parts
-      +segment
-      +LOWLEVELPATHSEGMENTS
-      +HIGHLEVELPATHSEGMENTS
-      +CONCEPTKEYWORDGROUPS
-      +GENERICMETHODPATTERNS
-      +DOMAINLAYERSEGMENTS
-      +combined
-      +count
-      +isRegex
-      +m
-      +DPMESSAGES
-      +graphPath
+    class File_d_unityprojects_moregames_bullsbears_web_src_charts_symbolchart_tsx["d:/unityprojects/moregames/bullsbears/web/src/charts/symbolchart.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +company
+      +asset
+      +containerRef
+      +chartRef
+      +seriesRef
+      +bars
+      +companies
+      +cryptoAssets
+      +cryptoAsset
+      +priceSource
+      +displayBars
+      +chart
+      +candlestickSeries
       +data
-      +nodeById
-      +incomingJsImport
-      +outgoingJsImport
-      +jsImportEdges
-      +compositionTo
-      +fileToClassIds
-      +base
-      +opts
-      +entryBasenames
-      +filePropertyCountLimit
-      +fileFanOutLimit
-      +fileMethodCountLimit
-      +hubFanInLimit
-      +hubFanOutLimit
-      +classMethodLimit
-      +classPropertyLimit
-      +longMethodNameLength
-      +maxDependencyChainDepth
-      +utilityClassCountLimit
-      +minRepeatedPropertySetSize
-      +layerNames
-      +nodes
-      +recommendations
-      +r
-      +props
+      +handleResize
+      +series
+      +price
+      +source
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetInitialPrice(symbol)
+      publicSymbolChart()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_config_appnav_ts["d:/unityprojects/moregames/bullsbears/web/src/config/appnav.ts"] {
+      «TypeScript»
+      +MAINNAV
+      +HUBTABS
+      +CONTENTMAXWIDTH
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_candidategeneration_ts["d:/unityprojects/moregames/bullsbears/web/src/data/candidategeneration.ts"] {
+      «TypeScript»
+      +FIRSTNAMES
+      +LASTNAMES
+      +CATEGORIESBYFILTER
+      +TIERORDER
+      +STYLECONFIG
+      +ROLESBYCATEGORY
+      +candidateIdCounter
+      +mult
+      +noisify
+      +VALIDFILTERS
+      +config
+      +safeFilter
+      +categories
       +out
-      +msg
-      +methods
-      +in
-      +maxId
-      +nNodes
-      +names
-      +totalMethods
-      +classIds
-      +c
-      +methodStr
-      +len
-      +styleCounts
+      +i
+      +tierIndex
+      +tier
+      +category
+      +roles
+      +role
+      +firstName
+      +lastName
       +name
-      +style
-      +cStyle
-      +stylesPresent
-      +examples
-      +jsImportGraph
-      +nodeIds
-      +fileNodeIds
-      +internalEdgeCount
-      +externalEdgeCount
-      +fromFile
-      +toFile
-      +internal
-      +external
-      +dense
-      +clusterNames
-      +entryIds
-      +depth
-      +queue
-      +maxDepth
-      +u
-      +neighbors
-      +d
-      +classNodes
-      +propSetToNodes
-      +key
+      +baseSalary
+      +hireCost
+      +skillBase
+      +visibility
+      +candidate
+      publicrandomInt(min, max)
+      publicpick(arr)
+      publicgenerateStatHints(base, tier)
+      publicgenerateCandidates(style, filter)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_citymapseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/citymapseed.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +LOTTEMPLATES
+      +DISTRICTS
+      +DISTRICTSMONTREAL
+      +DISTRICTSTORONTO
+      +DISTRICTSNEWYORK
+      +ALLBUILDINGS
+      +TORONTOBUILDINGS
+      +NEWYORKBUILDINGS
+      +DISTRICTZONES
+      +ROADS
+      +DISTRICTZONESTORONTO
+      +ROADSTORONTO
+      +DISTRICTZONESNEWYORK
+      +ROADSNEWYORK
+      +DEFAULTCITYID
+      +fwd
+      +bwd
+      +gyNorth
+      +gySouth
+      +gxMin
+      +gxMax
+      +hudson
+      +eastRiver
+      +harbor
+      +CITIES
+      +ALLCITYBUILDINGS
+      +idToFind
+      +TYPECOLORS
+      +WINDOWTHEMES
+      +palette
+      +PLAYERCOLORS
+      +PLAYERBUILDINGFACES
+      +base
+      +faces
+      +t
+      +price
+      +set
+      +city
+      +dev
+      +built
+      +owned
+      +ownedByRival
+      +ownedSet
+      +found
+      +lotId
+      +lot
+      +sum
+      +id
+      +b
+      +buildingIdToFind
+      +def
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicb(id, district, gx, gy, fw, fd, ...)
+      publiclot(id, district, gx, gy, price)
+      publicbuildRiver(iso)
+      publicbuildWaterfront(iso)
+      publicbuildStLawrence(iso)
+      publicbuildWaterNewYork(iso)
+      publicgetCityIdForBuilding(buildingId)
+      publicgetCityDisplayName(cityId)
+      publicgetWindowColorForBuildingType(type, seed)
+      publicgetPlayerBuildingColors(fundId)
+      publicbuildBuildingFromLot(lot, templateId, buildingId)
+      publicgetBuildingsWithOwnership(ownedBuildingIds)
+      publicgetPurchasableBuildings(ownedBuildingIds, rivalOwnedBu...)
+      publicgetCityBuildingById(id)
+      publicgetCityRealEstateValue(ownedBuildingIds)
+      publicgetDistrictLabelForBuilding(b)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_countryseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/countryseed.ts"] {
+      «TypeScript»
+      +COUNTRIES
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_crisischoices_ts["d:/unityprojects/moregames/bullsbears/web/src/data/crisischoices.ts"] {
+      «TypeScript»
+      +CRISISDURATIONDAYS
+      +CRISISFRONTTHRESHOLD
+      +CRISISSTEPS
+      +CRISISCHOICES
+      publicgetChoicesForPhase(phase)
+      publicgetStep(stepId)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_cryptoseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/cryptoseed.ts"] {
+      «TypeScript»
       +list
-      +mutual
+      +out
+      +a
+      publicseedCryptoAssets()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_currencyseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/currencyseed.ts"] {
+      «TypeScript»
+      +INITIALCURRENCYSTATE
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_emailseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/emailseed.ts"] {
+      «TypeScript»
+      +now
+      +yesterday
+      +tomorrow
+      publicseedEmails()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_etfseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/etfseed.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +arr
+      +sum
+      +wSum
+      +defs
+      +out
+      +d
+      +avg
+      +scale
+      +price
+      +prev
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetEtfDefinitions()
+      publicweightedAvgPrice(companies, ids, weights)
+      publicseedEtfs(companies)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_eventchainseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/eventchainseed.ts"] {
+      «TypeScript»
+      +FISHINGCRISISCHAIN
+      +SECTORRUMORCHAIN
+      +ANALYSTFIRMS
+      +ANALYSTACTIONS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_indicatorsectoreffects_ts["d:/unityprojects/moregames/bullsbears/web/src/data/indicatorsectoreffects.ts"] {
+      «TypeScript»
+      +CPIHIGH
+      +CPILOW
+      +PMICONTRACTION
+      +PMIEXPANSION
+      +RATEHIGH
+      +RATELOW
+      +UNEMPHIGH
+      +UNEMPLOW
+      +SECTORS
+      +bias
+      +b
+      +mult
+      +v
+      publicnullishCoalesce(lhs, rhsFn)
+      publichasSector(sector)
+      publicgetSectorBias(cpi, pmi, rateExpectation, une...)
+      publicgetSectorVolMultiplier(cpi, pmi, rateExpectation, u...)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_industrialregionseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/industrialregionseed.ts"] {
+      «TypeScript»
+      +MARKETREGIONS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_industrialseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/industrialseed.ts"] {
+      «TypeScript»
+      +INDUSTRYSOFTDRINKS
+      +INDUSTRYFOODBEVERAGE
+      +INDUSTRYPACKAGING
+      +INDUSTRYCHEMICALS
+      +INDUSTRYELECTRONICS
+      +INDUSTRYTEXTILES
+      +INDUSTRYPAPER
+      +INDUSTRYFURNITURE
+      +INDUSTRYAUTOMOTIVEPARTS
+      +INDUSTRYPHARMACEUTICALS
+      +INDUSTRYCOSMETICS
+      +INDUSTRYAPPLIANCES
+      +INDUSTRYMETA
+      +COMMODITIES
+      +SUPPLIERS
+      +SOFTDRINKPRODUCTS
+      +FOODBEVERAGEPRODUCTS
+      +DEFAULTQUALITY
+      +PACKAGINGPRODUCTS
+      +CHEMICALSPRODUCTS
+      +ELECTRONICSPRODUCTS
+      +TEXTILESPRODUCTS
+      +PAPERPRODUCTS
+      +FURNITUREPRODUCTS
+      +AUTOMOTIVEPRODUCTS
+      +PHARMAPRODUCTS
+      +COSMETICSPRODUCTS
+      +APPLIANCESPRODUCTS
+      +ALLPRODUCTS
+      +AUTOMATIONSTAGES
+      +SOFTDRINKFACILITIES
+      +FOODBEVERAGEFACILITIES
+      +PACKAGINGFACILITIES
+      +CHEMICALSFACILITIES
+      +ELECTRONICSFACILITIES
+      +TEXTILESFACILITIES
+      +PAPERFACILITIES
+      +FURNITUREFACILITIES
+      +AUTOMOTIVEFACILITIES
+      +PHARMAFACILITIES
+      +COSMETICSFACILITIES
+      +APPLIANCESFACILITIES
+      +ALLFACILITYTEMPLATES
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_influenceseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/influenceseed.ts"] {
+      «TypeScript»
+      +list
+      +out
+      +c
+      +f
+      publicseedPoliticalContacts()
+      publicseedPoliticalFigures()
+      publicseedPartyPower()
+      publicseedPoliticalFavors()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_macroregimeseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/macroregimeseed.ts"] {
+      «TypeScript»
+      +REGIMESECTORBIAS
+      +REGIMESECTORVOL
+      +MACROREGIMEMINDAYS
+      +MACROREGIMEMAXDAYS
+      +weights
+      +regimes
+      +total
+      +r
+      +reg
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetRegimeSectorBias(regime, sector)
+      publicgetRegimeSectorVolMultiplier(regime, sector)
+      publicgetNextRegime(cpi, pmi, unemploymentClaims, ...)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_marketnewsseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/marketnewsseed.ts"] {
+      «TypeScript»
+      +SEEDHEADLINES
+      +now
+      publicseedMarketNews()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_mediaoutletseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/mediaoutletseed.ts"] {
+      «TypeScript»
+      +list
+      +out
+      +o
+      +STAKECOSTPER25PCT
+      +STAKEPCTPERPURCHASE
+      +CAMPAIGNINFLUENCECOST
+      +CAMPAIGNCASHCOST
+      +CREDIBILITYLOSSPERCAMPAIGN
+      +MINOWNERSHIPTOCAMPAIGN
+      publicseedMediaOutlets()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_philanthropycauses_ts["d:/unityprojects/moregames/bullsbears/web/src/data/philanthropycauses.ts"] {
+      «TypeScript»
+      +PHILANTHROPYCAUSES
+      +ESGGAINPER100K
+      +ESGDIMINISHTHRESHOLD
+      +CYNICALSCRUTINYTHRESHOLD
+      +CYNICALSCRUTINYPER500K
+      +MINESGFORMANDATE
+      +LOWESGSCRUTINYTHRESHOLD
+      +LOWOVERALLSCRUTINYTHRESHOLD
+      +LOWESGSCRUTINYCHANCE
+      +LOWESGSCRUTINYAMOUNT
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_partysectorfavors_ts["d:/unityprojects/moregames/bullsbears/web/src/data/partysectorfavors.ts"] {
+      «TypeScript»
+      +PARTYFAVOREDSECTORS
+      +ELECTIONSECTOREFFECTDAYS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_policyseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/policyseed.ts"] {
+      «TypeScript»
+      +TAXPROFILES
+      +POLICYBUNDLESBYPROFILE
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_playercompanyseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/playercompanyseed.ts"] {
+      «TypeScript»
+      +now
+      +list
+      +out
+      +c
+      publicseedPlayerCompanies()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_playerfundoptions_ts["d:/unityprojects/moregames/bullsbears/web/src/data/playerfundoptions.ts"] {
+      «TypeScript»
+      +PLAYERFUNDOPTIONS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_propertyseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/propertyseed.ts"] {
+      «TypeScript»
+      publicseedPropertyAssets()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_propertyupgrades_ts["d:/unityprojects/moregames/bullsbears/web/src/data/propertyupgrades.ts"] {
+      «TypeScript»
+      +PROPERTYUPGRADES
+      publicgetPropertyUpgrade(id)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_rivalseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/rivalseed.ts"] {
+      «TypeScript»
+      +list
+      +out
+      +r
+      publicseedRivals()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_roadshowcities_ts["d:/unityprojects/moregames/bullsbears/web/src/data/roadshowcities.ts"] {
+      «TypeScript»
+      +ROADSHOWCITIES
+      +ROADSHOWDAYSBUDGET
+      +ROADSHOWDAYSPERSTOP
+      +BONUSPERCITYWON
+      +MAXROADSHOWBONUS
+      +ROADSHOWQABYCULTURE
+      +roll
+      +match
+      +successChance
+      +reasons
+      publicresolveRoadshowQA(cityCulture, chosenOptionCultu...)
+      publicgetRoadshowQAFeedback(cityCulture, chosenOptionCult...)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_seed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/seed.ts"] {
+      «TypeScript»
+      +prev
+      +change
+      +fiftyTwoWeekHigh
+      +fiftyTwoWeekLow
+      +volume
+      +list
+      +out
+      +c
+      +companies
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccompany(id, name, ticker, sector, pric...)
+      publicfund(revenueGrowth, profitMargin, d...)
+      publicseedCompanies()
+      publicseedCompaniesAndEtfs()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_staffemailtemplates_ts["d:/unityprojects/moregames/bullsbears/web/src/data/staffemailtemplates.ts"] {
+      «TypeScript»
+      +STAFFREPORTSUBJECTS
+      +STAFFREPORTBODIES
+      +STAFFREPORTREPLIES
+      +list
+      +raw
+      +idx
+      +rawBody
+      +body
+      +suggestedReplies
+      publicnullishCoalesce(lhs, rhsFn)
+      publicpickStaffReportSubject(companyName, role)
+      publicpickStaffReportBody(companyName, role)
+      publicpickStaffReportBodyAndReplies(companyName, role)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_serviceindustryseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/serviceindustryseed.ts"] {
+      «TypeScript»
+      +ALLREGIONS
+      +SERVICEINDUSTRIES
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_staffpersonalquests_ts["d:/unityprojects/moregames/bullsbears/web/src/data/staffpersonalquests.ts"] {
+      «TypeScript»
+      +PERSONALQUESTS
+      +q
+      publicgetPersonalQuestDef(id)
+      publicpickRandomPersonalQuestId()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_staffhirecandidatesseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/staffhirecandidatesseed.ts"] {
+      «TypeScript»
+      publicseedHireCandidates()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_startupseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/startupseed.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +now
+      +list
+      +out
+      +s
+      publicseedStartups()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_staffseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/staffseed.ts"] {
+      «TypeScript»
+      +list
+      +out
+      +s
+      publicseedStaff()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_synergydata_ts["d:/unityprojects/moregames/bullsbears/web/src/data/synergydata.ts"] {
+      «TypeScript»
+      +SYNERGIES
+      +counts
+      +s
+      +active
+      +total
+      +v
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccategoryCounts(staffList)
+      publicgetActiveSynergies(staffList)
+      publicgetSynergyBonus(staffList, key)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_tradeblocseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/tradeblocseed.ts"] {
+      «TypeScript»
+      +TRADEBLOCS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_trainingdata_ts["d:/unityprojects/moregames/bullsbears/web/src/data/trainingdata.ts"] {
+      «TypeScript»
+      +TRAININGTYPES
+      +XPPERLEVEL
+      +XPINCREMENTPERLEVEL
+      +DISCOVERABLETRAITS
+      publicxpToNextLevel(level)
+      publiccostWithLevelScaling(baseCost, level)
+      publicrollTraitDiscovery(chance)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_venturefitprofile_ts["d:/unityprojects/moregames/bullsbears/web/src/data/venturefitprofile.ts"] {
+      «TypeScript»
+      +SECTORPREFERRED
+      +FOUNDEREXTRA
+      +fromSector
+      +extra
+      +set
+      +spec
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetPreferredSpecializations(venture)
+      publicgetAntiSpecializations(venture)
+      publicgetFitScore(specialization, preferred)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_venturestaffseed_ts["d:/unityprojects/moregames/bullsbears/web/src/data/venturestaffseed.ts"] {
+      «TypeScript»
+      +VENTURESTAFFPOOL
+      +pool
+      +shuffled
+      +id
+      publicpickVentureStaffTemplates(role, count)
+      publicinstantiateVentureStaff(companyId, templates)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_citytickservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/citytickservice.ts"] {
+      «TypeScript»
+      +DAYSPERMONTH
+      +lastCityMonth
+      +month
+      +cityMapStore
+      +cashStore
+      +totalCityIncome
+      +id
+      +b
+      +monthlyIncome
+      +DAYSPERMONTHFORPRORATE
+      +dailyTotal
+      publicadvanceCityMonth(currentDay)
+      publicaddDailyProratedCityIncomeToRe...()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_data_venturefloortasktemplates_ts["d:/unityprojects/moregames/bullsbears/web/src/data/venturefloortasktemplates.ts"] {
+      «TypeScript»
+      +BASETEMPLATES
+      +list
+      publicgetTemplatesForRole(role)
+      publicpickTemplateForRole(role)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_events_bus_ts["d:/unityprojects/moregames/bullsbears/web/src/events/bus.ts"] {
+      «TypeScript»
+      +eventBus
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_dealexecutionservice_test_ts["d:/unityprojects/moregames/bullsbears/web/src/services/dealexecutionservice.test.ts"] {
+      «TypeScript»
+      +result
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_cryptotradingservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/cryptotradingservice.ts"] {
+      «TypeScript»
+      +PLAYERFUNDID
+      +positions
+      +p
+      +totalCost
+      +cryptoStore
+      +available
+      +existing
+      +newQty
+      +newAvg
+      +newValue
+      publicgetPositionForAsset(assetId)
+      publicexecuteCryptoTrade(request)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_dealexecutionservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/dealexecutionservice.ts"] {
+      «TypeScript»
+      +amount
+      +available
+      +payout
+      publicnullishCoalesce(lhs, rhsFn)
+      publicexecuteDealOpportunityAccept(data)
+      publicexecuteDealConclusionPaid(data)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_debtcovenantservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/debtcovenantservice.ts"] {
+      «TypeScript»
+      +COVENANTBREACHSCRUTINY
+      +COVENANTBREACHPENALTYPCT
+      +COVENANTBREACHCOOLDOWNDAYS
+      +REFINANCEREFUSECHANCEINBREACH
+      +REFINANCERATEVARIANCE
+      +DEFAULTDAILYRATE
+      +cashStore
+      +debt
+      +cash
+      +maxLeverage
+      +minCash
+      +portfolioValue
+      +positions
+      +propertyValue
+      +cityValue
+      +companies
+      +startupsForCalc
+      +cryptoPositions
+      +netWorth
+      +risk
+      +leverageBreach
+      +cashBreach
+      +repay
+      +cashRemaining
+      +debtRemaining
+      +maxRepay
+      +chunk
+      +comps
+      +startupsForCalc2
+      +nw
+      +r
+      +stillBreach
+      +penaltyAmount
+      +interval
+      +nextRefinance
+      +startupsForCalcRefinance
+      +inBreach
+      +refused
+      +repayAmount
+      +currentRate
+      +variance
+      +newRate
+      +annualPct
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccheckCovenantsAndBreach(currentDay)
+      publicrunRefinanceIfDue(currentDay)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_emailgenerationservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/emailgenerationservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +emailIdCounter
+      +email
+      +actionData
+      +company
+      +companyName
+      +assignments
+      +staffId
+      +staffList
+      +member
+      +senderName
+      +body
+      +templates
+      +suggestedReplies
+      +STAFFREPORTDAYTHROTTLE
+      +lastStaffReportDay
+      +companies
+      +companyList
+      +withStaff
+      +getStaffForCompany
+      +pick
+      +roleLabel
+      +subject
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicnextEmailId()
+      publicgenerateEmail(emailType, opts)
+      publicgenerateDealOpportunityEmail(companyName, amount)
+      publicgenerateESGMandateDealEmail(companyName, amount)
+      publicgenerateMarketIntelligenceEmai...(sector, summary)
+      publicgenerateRivalCommunicationEmai...(rivalId, rivalName, subject, b...)
+      publicgenerateClientCommunicationEma...(clientId, clientName, subject,...)
+      publicgenerateStaffEmail(senderName, subject, body, opt...)
+      publicsendStaffTaskCompleteEmail(task)
+      publicmaybeSendStaffReportEmail(currentDay)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_gamesaveservice_test_ts["d:/unityprojects/moregames/bullsbears/web/src/services/gamesaveservice.test.ts"] {
+      «TypeScript»
+      +SAVEKEY
+      +localStorageMock
+      +payload
+      +ok
+      +parsed
+      +cryptoPositions
+      +cryptoAssets
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_gamesaveservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/gamesaveservice.ts"] {
+      «TypeScript»
+      +SAVEKEY
+      +SAVEINTERVALMS
+      +CURRENTVERSION
+      +gameState
+      +cash
+      +portfolio
+      +market
+      +companyStore
+      +staff
+      +email
+      +ma
+      +rivals
+      +reputation
+      +crisis
+      +mediaOutlets
+      +property
+      +cityMap
+      +industry
+      +objectives
+      +services
+      +talent
+      +macro
+      +weeklyReport
+      +crypto
+      +apex
+      +economic
+      +raw
+      +payload
+      +companies
+      +s
+      +c
+      +pc
+      +saveIntervalId
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetPayload()
+      publichasSave()
+      publicsaveGame()
+      publicloadGame()
+      publicclearSave()
+      publicstartAutoSave()
+      publicstopAutoSave()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_industrialtickservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/industrialtickservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +lastIndustryDay
+      +industrial
+      +cash
+      +stateAfterPurchase
+      +facilities
+      +dayTotalCost
+      +inst
+      +tmpl
+      +product
+      +autoStage
+      +engineerBonus
+      +managerBonus
+      +capacity
+      +uptime
+      +effectiveCapacity
+      +technicianQuality
+      +baseScrap
+      +scrapRate
+      +goodUnits
+      +stocks
+      +maxByRecipe
+      +r
+      +stock
+      +possible
+      +unitsToProduce
+      +newStocks
+      +inputCost
+      +needed
+      +entry
+      +baseSupplier
+      +cost
+      +used
+      +remaining
+      +avg
+      +extra
+      +extraCost
+      +fixedCost
+      +totalCost
+      +inv
+      +currentQuantity
+      +currentAvgCost
+      +totalQuantity
+      +totalValue
+      +avgCost
+      +defaultRegion
+      +currentRegional
+      +regionalTotalQty
+      +regionalTotalVal
+      +regionalAvgCost
+      +nextRegionalInventory
+      +lastIndustrySalesDay
+      +regions
+      +dayTotalRevenue
+      +distributionByRegion
+      +regionId
+      +salesSnapshot
+      +productId
+      +def
+      +totalSold
+      +regionInv
+      +regionDef
+      +baseDemandWeight
+      +macro
+      +country
+      +phaseMultiplier
+      +unemploymentMultiplier
+      +u
+      +globalBrand
+      +regionalBrand
+      +brandScore
+      +brandDemandBoost
+      +policyDemandMod
+      +crisisDemandMod
+      +baseDemand
+      +qualityScore
+      +pricePremiumFactor
+      +demandBoostFactor
+      +regs
+      +taxProfile
+      +tariffBeverages
+      +regulationPriceFactor
+      +distributionCount
+      +logisticsReduction
+      +crisisLogisticsMult
+      +logisticsFactor
+      +effectivePrice
+      +maxDemand
+      +soldUnits
+      +revenueLocal
+      +rateVsBase
+      +revenueInBase
+      +remainingQty
+      +globalInv
+      +newGlobalQty
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetTemplate(inst)
+      publicadvanceIndustryDay(currentDay)
+      publicsettleIndustrySales(currentDay)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_macrotickservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/macrotickservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +CRISISTRIGGERAFTERDAY
+      +CRISISCHANCEPERDAY
+      +CRISISTYPES
+      +macro
+      +cashStore
+      +usa
+      +profileId
+      +taxProfile
+      +rate
+      +cash
+      +profitProxy
+      +tax
+      +pick
+      +headline
+      +summary
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicapplyMonthlyCorporateTax(currentDay)
+      publictryTriggerCrisis(currentDay)
+      publicadvanceMacroDay(currentDay)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_milestonetoastservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/milestonetoastservice.ts"] {
+      «TypeScript»
+      +MILESTONES
+      +lastMilestoneIndex
+      +cash
+      +debt
+      +portfolioValue
+      +propertyValue
+      +companies
+      +startupsForCalc
+      +cryptoPositions
+      +cityMap
+      +cityValue
+      +industrial
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +nw
+      +i
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetCurrentNetWorth()
+      publicinitMilestoneToasts()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_marketpriceservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/marketpriceservice.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_ratingservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/ratingservice.ts"] {
+      «TypeScript»
+      +clamped
+      +rawStars
+      +full
+      +half
+      +remainder
+      publicscoreToStars(score)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_propertytickservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/propertytickservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERFUNDID
+      +DAYSPERMONTH
+      +REPAIRCHANCE
+      +REPAIRCOSTMULTIPLIER
+      +VACANCYCHANCE
+      +VACANCYMINMONTHS
+      +VACANCYMAXMONTHS
+      +lastPropertyMonth
+      +month
+      +propertyStore
+      +cashStore
+      +emailStore
+      +positions
+      +assets
+      +netPropertyIncome
+      +pos
+      +asset
+      +effectiveIncome
+      +maintenance
+      +repairCost
+      +baseIncome
+      +name
+      +vacancyMonths
+      +updated
+      +DAYSPERMONTHFORPRORATE
+      +dailyTotal
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicadvancePropertyMonth(currentDay)
+      publicaddDailyProratedPropertyIncome...()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_researchstatusservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/researchstatusservice.ts"] {
+      «TypeScript»
+      +conf
+      publicgetResearchStatus(overallConfidence, actionCount)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_rivalsimulatorservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/rivalsimulatorservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +RIVALIDS
+      +PROBBUYSTOCK
+      +PROBPLANTRUMOR
+      +PROBSELLSTOCK
+      +PROBINVESTVENTURE
+      +PROBBUYCRYPTO
+      +PROBBUYCITYMAP
+      +LOTSHARES
+      +companies
+      +c
+      +assetIds
+      +assetId
+      +rival
+      +cash
+      +company
+      +cost
+      +portfolio
+      +positions
+      +existing
+      +price
+      +newShares
+      +newAvg
+      +position
+      +margin
+      +absShares
+      +inSector
+      +bySector
+      +id
+      +leaders
+      +arr
+      +lastIpo
+      +rivalStore
+      +companyName
+      +reactCount
+      +shuffled
+      +rivalId
+      +name
+      +controlled
+      +targetId
+      +pos
+      +proceeds
+      +seeking
+      +startup
+      +amount
+      +preMoney
+      +postMoney
+      +termSheet
+      +updated
+      +withPhase
+      +cryptoStore
+      +assets
+      +asset
+      +quantity
+      +newQty
+      +cityMap
+      +purchasable
+      +pick
+      +headlines
+      +headline
+      +rivals
+      +tilt
+      +relationship
+      +aggressionMult
+      +buyProb
+      +sellProb
+      +ventureProb
+      +cryptoProb
+      +cityMapProb
+      +rumorProb
+      +startupsForAUM
+      +cryptoPositions
+      +propertyPositions
+      +rivalOwnedBuildingIds
+      +r
+      +aum
+      +rivalPositionIds
+      +companyStore
+      +ownerId
+      +rivalCryptoIds
+      +propertyStore
+      +rivalPropertyIds
+      +fresh
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publictryBuyStock(rivalId)
+      publictryBuyStockTarget(rivalId, assetId)
+      publictryShortStock(rivalId, assetId)
+      publictryBuyCompetitor(rivalId, sector, excludeAssetI...)
+      publicgetPlayerControlledCompanyIds()
+      publicgetSectorLeaders(controlledIds)
+      publicreactToIpo()
+      publicreactToPlayerControl()
+      publictrySellStock(rivalId)
+      publictryInvestVenture(rivalId)
+      publictryBuyCrypto(rivalId)
+      publictryBuyCityMapBuilding(rivalId)
+      publictryPlantRumor(rivalId)
+      publicrunRivalSimulation()
+      publicresetRivalsForNewGame()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_staffgameintegration_ts["d:/unityprojects/moregames/bullsbears/web/src/services/staffgameintegration.ts"] {
+      «TypeScript»
+      +stats
+      +sum
+      +avgResearch
+      +avgAccuracy
+      +fromStats
+      +fromSynergy
+      +avgExecution
+      publicnullishCoalesce(lhs, rhsFn)
+      publicavgStat(staffList, key)
+      publicgetResearchSpeedMultiplier(staffList)
+      publicgetOracleAccuracyBonus(staffList)
+      publicgetTradingFeeReduction(staffList)
+      publicgetTradeProfitSynergyBonus(staffList)
+      publicgetScrutinyBuildupSynergyBonus(staffList)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_staffstatservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/staffstatservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +TIERMULTIPLIERS
+      +CATEGORYBONUSES
+      +TRAITBONUSES
+      +out
+      +t
+      +b
+      +skillBase
+      +level
+      +tier
+      +mult
+      +levelFactor
+      +base
+      +categoryBonus
+      +allTraits
+      +traitBonus
+      +trainingBonus
+      +c
+      +tr
+      +merge
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicapplyTraitBonuses(traits)
+      publiccalculateStaffStats(staff)
+      publicgetTierMultiplier(tier)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_tradefeedbackservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/tradefeedbackservice.ts"] {
+      «TypeScript»
+      +qty
+      +name
+      +verb
+      +msg
+      publicformatTradeMessage(request, success)
+      publicinitTradeFeedback()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_tradingexecutionservice_test_ts["d:/unityprojects/moregames/bullsbears/web/src/services/tradingexecutionservice.test.ts"] {
+      «TypeScript»
+      +result
+      +positions
+      +pos
+      +cashBeforeCover
+      +shortPos
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_tradingexecutionservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/tradingexecutionservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +positions
+      +pos
+      +totalCost
+      +availableCash
+      +companies
+      +cash
+      +debt
+      +equity
+      +currentMargin
+      +newInitialMargin
+      +required
+      +shortPos
+      +long
+      +err
+      +cashStore
+      +portfolioStore
+      +isBuy
+      +isSell
+      +isShort
+      +isCover
+      +absShares
+      +realizedPnL
+      +newShares
+      +targetType
+      +existing
+      +positionId
+      +newPosition
+      +newAvg
+      +shares
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetExistingPosition(assetId, positionType)
+      publicvalidate(request)
+      publicexecuteTrade(request)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_venturefloortaskeffects_ts["d:/unityprojects/moregames/bullsbears/web/src/services/venturefloortaskeffects.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +ZERODELTAS
+      +DEFAULTEFFECT
+      +FITMULTIPLIER
+      +assignments
+      +staffId
+      +staffList
+      +member
+      +qualityMult
+      +preferred
+      +anti
+      +fit
+      +fitMult
+      +companies
+      +upsert
+      +company
+      +cfg
+      +mult
+      +d
+      +gp
+      +nextMvpPercent
+      +next
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publiceffectForTask(task)
+      publicstaffEffectMultiplier(company, task)
+      publicclamp(min, max, x)
+      publicapplyVentureFloorTaskEffect(task)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_ventureiposervice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/ventureiposervice.ts"] {
+      «TypeScript»
+      +words
+      +sharesOutstanding
+      +val
+      +valuation
+      +ipoPrice
+      +name
+      +ticker
+      +assetId
+      +shares
+      +now
+      +position
+      +company
+      +stakes
+      +playerPct
+      +rivalStore
+      +rival
+      +exitCash
+      +updated
+      +currentDay
+      +score
+      +strong
+      +BASEVALUATIONPC
+      +OUTCOMEMULTIPLIER
+      publicnullishCoalesce(lhs, rhsFn)
+      publictoTicker(name)
+      publiccreateCompanyFromVenture(venture)
+      publicgrantIpoPositionToPlayer(assetId, sharesOutstanding, ip...)
+      publicexecuteIpo(venture)
+      publiccreateCompanyAssetFromPlayerCo...(company, outcome)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_ventureratingservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/ventureratingservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +VENTURESTAFFROLES
+      +productFocus
+      +techFocus
+      +marketingFocus
+      +salesFocus
+      +hype
+      +runwayFeet
+      +runwayMonths
+      +burnRate
+      +ventureCash
+      +bugCount
+      +dividendPct
+      +debtPct
+      +phase
+      +mvpPercent
+      +assignments
+      +assignedCount
+      +userGrowthRate
+      +hypeTrend
+      +productInnovation
+      +marketDemand
+      +teamQuality
+      +runwayMonthsScore
+      +burnToCash
+      +financialHealth
+      +growthFromScaling
+      +growthFromHypeTrend
+      +growthRate
+      +phaseBonus
+      +brandReputation
+      +ratings
+      +sum
+      +TASKTYPETORATINGKEYS
+      +out
+      +r
+      +seen
+      +k
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicclampScore(x)
+      publicgetVentureRatings(venture)
+      publicgetOverallStarRating(venture)
+      publicgetRecommendedActions(venture)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_test_setuptests_ts["d:/unityprojects/moregames/bullsbears/web/src/test/setuptests.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_breadcrumbs_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/breadcrumbs.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      publicBreadcrumbs()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_venturetaskservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/venturetaskservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +TASKTEMPLATES
+      +ROLETOTYPE
+      +type
+      +list
+      +primary
+      +byType
+      +hireFire
+      +BASEDAYS
+      +base
+      +stats
+      +speed
+      +mult
+      +quality
+      +s
+      +parts
+      +e
+      +companies
+      +upsertCompany
+      +subtract
+      +company
+      +v
+      +gp
+      +cost
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetTaskTemplates()
+      publicpickTemplateForVentureRole(role)
+      publicgetTemplatesForVentureRole(role)
+      publiccomputeEtaDays(staff, type)
+      publiccomputeEffect(staff, type)
+      publicapplyEffectToStartup(startup, effect)
+      publicformatTaskSummary(task)
+      publicapplyVentureHireFire(ventureId, type)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_venturetickservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/venturetickservice.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +FAILUREWRITEOFFRATE
+      +h
+      +burnRate
+      +productFocus
+      +techFocus
+      +marketingFocus
+      +salesFocus
+      +partnersBonus
+      +dividendPct
+      +debtPct
+      +bugCount
+      +ventureDebt
+      +founderStress
+      +assignments
+      +staffList
+      +preferred
+      +anti
+      +badFitCount
+      +goodFitCount
+      +staffId
+      +member
+      +fit
+      +bugBurnMultiplier
+      +effectiveBurnPerDay
+      +dailyInterest
+      +ventureCash
+      +hype
+      +salesConversion
+      +dailyProfit
+      +dividendToFund
+      +effects
+      +crashRoll
+      +cashLoss
+      +runwayMonths
+      +runwayFeet
+      +burnLevel
+      +hypeNext
+      +seed
+      +avg
+      +valuationMultiplier
+      +hypeTrend
+      +unplannedPivot
+      +stressSeed
+      +phase
+      +nextPhase
+      +garageProgress
+      +scalingProgress
+      +roadshowProgress
+      +currentObjective
+      +staffBonus
+      +synergyMult
+      +mvpGain
+      +growthDelta
+      +evSeed
+      +kind
+      +nextValuation
+      +hypeFactor
+      +phaseFactor
+      +runwayFactor
+      +dailyGrowthPct
+      +SCALINGDAYSWITHOUTSPIDER
+      +SCALINGDAYSWITHSPIDER
+      +s
+      +phaseChangedAtDay
+      +totalDividend
+      +totalScrutiny
+      +d
+      +prevPhase
+      +currentDay
+      +foundingPrinciple
+      +companies
+      +upsertCompany
+      +addCash
+      +addScrutiny
+      +synergyBonus
+      +companyCreationQualityMultipli...
+      +scalingDaysRequired
+      +c
+      +lastDay
+      +totalInvested
+      +writeOff
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publichash(s)
+      publicburnLevelFromRate(burnRate)
+      publicrunwayMonthsFromCash(cash, monthlyBurn)
+      publicmonthsToFeet(months)
+      publictickVentureOneDay(s, day, options)
+      publictickVentureDays(startup, fromDay, toDay, scali...)
+      publictickVenturesForNewDay()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_venturecycleservice_ts["d:/unityprojects/moregames/bullsbears/web/src/services/venturecycleservice.ts"] {
+      «TypeScript»
+      +MAXSTRESSEVENTS
+      +ratings
+      +phase
+      +runwayMonths
+      +hype
+      +stress
+      +bugCount
+      +avgScore
+      +prevStage
+      +stressEvents
+      +nextStage
+      +activityMessage
+      +event
+      +trimmedEvents
+      +updated
+      +CYCLESTAGELABELS
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetAverageRatingScore(startup)
+      publicadvanceVentureCycle(startup, currentDay)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_companyresearchreportmodal_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/companyresearchreportmodal.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +DIMENSIONLABELS
+      +company
+      +Reports
+      +PendingResearch
+      +getEffectiveConfidence
+      +getThesis
+      +report
+      +pending
+      +effectiveConfidence
+      +thesis
+      +researchDaysRequired
+      +currentDay
+      +daysLeft
+      +dims
+      +entries
+      +hasDimensions
+      +overallScore
+      +conf
+      +status
+      +roundedValue
+      +roundedConf
+      publicnullishCoalesce(lhs, rhsFn)
+      publicCompanyResearchReportModal()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_companyfloor_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/companyfloor.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +menuRef
+      +assignMenuRef
+      +getStaffForCompany
+      +seedIfEmpty
+      +ventureStaffList
+      +getQueueForRole
+      +createTask
+      +advanceTasksForCompany
+      +id
+      +map
+      +m
+      +staffById
+      +handleAddTaskFromMenu
+      +close
+      +onDocClick
+      +role
+      +staffId
+      +staff
+      +queue
+      +queueCount
+      +activeTask
+      +nextTask
+      +templates
+      +menuWidth
+      +menuMaxHeight
+      +padding
+      +x
+      +y
+      +byType
+      +types
+      +preferred
+      +anti
+      +goodMatchForRole
+      +assigneeId
+      +currentStaff
+      +includeAssigned
+      +list
+      +assignedHere
+      +assignedElsewhere
+      +fit
+      +color
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicCompanyFloor()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_crisispanel_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/crisispanel.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +active
+      +fronts
+      +startedDay
+      +durationDays
+      +choicesMade
+      +pathTaken
+      +outcome
+      +currentStepId
+      +applyChoice
+      +advanceFromEvent
+      +getCurrentStep
+      +currentDay
+      +availableCash
+      +totalValue
+      +step
+      +daysLeft
+      +c
+      +choiceCost
+      +canAfford
+      +val
+      +ok
+      +made
+      +costParts
+      +affordable
+      +phases
+      +allChoices
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicCrisisPanel()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_eventchainchoicepanel_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/eventchainchoicepanel.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +chains
+      +applyEventChainChoice
+      +out
+      +stage
+      +pendingChoices
+      +effectParts
+      +title
+      publicoptionalChain(ops)
+      publicEventChainChoicePanel()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_errorboundary_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/errorboundary.tsx"] {
+      «TypeScript»
+      +jsxFileName
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_gamesavegate_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/gamesavegate.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +WELCOMESEENKEY
+      +DEFAULTSTARTINGFUNDM
+      +MINSTARTINGFUND
+      +MAXSTARTINGFUND
+      +initialFundName
+      +setPlayerFund
+      +setFoundingPrinciple
+      +setStartingFund
+      +setBalance
+      +setAllRivalsStartingFund
+      +next
+      +goPrev
+      +goNext
+      +ok
+      +handleContinue
+      +handleNewGame
+      +opt
+      +parsed
+      +amount
+      +name
+      +handleConfirmFund
+      +handleDismissWelcome
+      +playerName
+      +cash
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicGameSaveGate()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_gameicons_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/gameicons.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +NAVICONNAMES
+      +name
+      publicNavIcon()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_hostiletakeovercinematic_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/hostiletakeovercinematic.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +DURATIONMS
+      +t
+      publicHostileTakeoverCinematic()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_gameoveroverlay_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/gameoveroverlay.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +handleNewGame
+      publicGameOverOverlay()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_lobbybillmodal_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/lobbybillmodal.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +contacts
+      +politicalCapital
+      +lobbyBill
+      +currentDay
+      +figureList
+      +totalPc
+      +daysToVote
+      +list
+      +result
+      +handleSubmit
+      +next
+      +setPc
+      publicnullishCoalesce(lhs, rhsFn)
+      publicLobbyBillModal()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_icon_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/icon.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +VB
+      +stroke
+      +strokeWidth
+      +fill
+      +ICONS
+      +content
+      +sizeStyle
+      publicnullishCoalesce(lhs, rhsFn)
+      publicpath()
+      publicIcon()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_marketticker_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/marketticker.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +companies
+      +items
+      +up
+      +row
+      publicMarketTicker()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_newsheadlineticker_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/newsheadlineticker.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +MAXHEADLINES
+      +feed
+      +items
+      +row
+      publicNewsHeadlineTicker()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_politicalfiguredossier_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/politicalfiguredossier.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +currentDay
+      +availableCash
+      +politicalCapital
+      +donateToFigure
+      +lobbyForFavor
+      +pressureFigure
+      +exposeScandal
+      +blackmailFigure
+      +protectFigure
+      +contacts
+      +bills
+      +currentFigure
+      +isVulnerable
+      +reelectionIn
+      +amount
+      +result
+      +handleDonate
+      +pc
+      +handleLobby
+      +handlePressure
+      +r
+      publicnullishCoalesce(lhs, rhsFn)
+      publicloyaltyBand(loyalty)
+      publicPoliticalFigureDossier()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_ratingstars_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/ratingstars.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +maxStars
+      +roundedScore
+      +effectiveLabel
+      +roundedConfidence
+      +isLowConfidence
+      +starSizeClass
+      +stars
+      +i
+      +type
+      +baseClass
+      +RatingStars
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_shell_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/shell.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +location
+      +action
+      +msg
+      +handler
+      +cash
+      +totalValue
+      +day
+      +scrutiny
+      +foundingPrinciple
+      +scrutinyTier
+      +scrutinyTitle
+      +lastTrade
+      +gameTime
+      +speed
+      +isPaused
+      +speedMult
+      +secondsIntoDay
+      +realSecondsUntilNextDay
+      +setSpeed
+      +setPaused
+      +portfolioValue
+      +unreadEmails
+      +speedLabel
+      +speedTitle
+      +cycleSpeedOrPause
+      +path
+      +tab
+      +wantTab
+      +isActive
+      +isBankrupt
+      publicnullishCoalesce(lhs, rhsFn)
+      publicShell()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_shortsqueezemodal_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/shortsqueezemodal.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +DURATIONMS
+      +TICKMS
+      +PRICERISEPERTICK
+      +PROFITPERSHAREPCT
+      +handleTap
+      +next
+      +t
+      +profit
+      +secondsLeft
+      publicShortSqueezeModal()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_spriteinjector_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/spriteinjector.tsx"] {
+      «TypeScript»
+      +SPRITEURL
+      +SPRITEID
+      +parser
+      +doc
+      +defs
+      +svg
+      publicSpriteInjector()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_spriteicon_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/spriteicon.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      publicnullishCoalesce(lhs, rhsFn)
+      publicSpriteIcon()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_staffavatar_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/staffavatar.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +STAFFAVATARIDS
+      +h
+      +i
+      +idx
+      +VB
+      +fill
+      +id
+      publicgetAvatarIdForSeed(seed)
+      publicpickRandomAvatarId()
+      publicStaffAvatar()
+      publicFace1()
+      publicFace2()
+      publicFace3()
+      publicFace4()
+      publicFace5()
+      publicFace6()
+      publicFace7()
+      publicFace8()
+      publicFace9()
+      publicFace10()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_staffcard_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/staffcard.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +STATDISPLAYNAMES
+      +TIERCOLORS
+      +pct
+      +stats
+      +tier
+      +level
+      +rank
+      +questDef
+      +showGoal
+      +avatarId
+      publicnullishCoalesce(lhs, rhsFn)
+      publicStatBar()
+      publicgetPromotionRank(level)
+      publicStaffCard()
+      publicgetTierBadgeClass(tier)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_staffutils_ts["d:/unityprojects/moregames/bullsbears/web/src/components/staffutils.ts"] {
+      «TypeScript»
+      publicqualityToColor(q)
+      publicroleToEmoji(role)
+      publicstaffSkill(member)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_tenderblitzmodal_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/tenderblitzmodal.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +BLITZDURATIONSEC
+      +PRESSUREPERTAP
+      +SHARESPERPRESSURE
+      +timerRef
+      +positions
+      +longForCompany
+      +currentLong
+      +sharesNeeded
+      +sharesSecured
+      +tick
+      +completedRef
+      +handleTap
+      +m
+      +s
+      +formatTime
+      publicTenderBlitzModal()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_toastcontainer_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/toastcontainer.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +toasts
+      publicToastContainer()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_types_index_ts["d:/unityprojects/moregames/bullsbears/web/src/types/index.ts"] {
+      «TypeScript»
+      publicpriorityToBadge(priority)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_types_industrial_ts["d:/unityprojects/moregames/bullsbears/web/src/types/industrial.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_types_macro_ts["d:/unityprojects/moregames/bullsbears/web/src/types/macro.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_types_services_ts["d:/unityprojects/moregames/bullsbears/web/src/types/services.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_types_talent_ts["d:/unityprojects/moregames/bullsbears/web/src/types/talent.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_hooks_usefirstvisithint_ts["d:/unityprojects/moregames/bullsbears/web/src/hooks/usefirstvisithint.ts"] {
+      «TypeScript»
+      +STORAGEPREFIX
+      +key
+      +dismiss
+      publicuseFirstVisitHint(routeKey, message)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_apexmarketenginestore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/apexmarketenginestore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +QUARTERDAYS
+      +CYCLEMINDAYS
+      +CYCLEMAXDAYS
+      +SECTOREFFECTDAYS
+      +f
+      +efficiency
+      +debtPenalty
+      +raw
+      +r
+      +SECTORS
+      +out
+      +s
+      +defaultState
+      +next
+      +cycle
+      +days
+      +indicators
+      +newRegime
+      +duration
+      +needQuarter
+      +trajectories
+      +alpha
+      +existing
+      +sector
+      +magnitude
+      +v
+      +ind
+      +VM
+      +VS
+      +volMult
+      +VC
+      +traj
+      +boost
+      +normalized
+      +change
+      +pull
+      +useApexMarketEngineStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publiccomputeBaseAlpha(company)
+      publicnextCycle()
+      publiccycleToVMarket(cycle)
+      publicrandomSectorVectors()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_cashstore_test_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/cashstore.test.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_cashstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/cashstore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +INITIALCASH
+      +DEBTDAILYINTERESTRATE
+      +DEFAULTCOVENANTMAXLEVERAGE
+      +DEFAULTCOVENANTMINCASH
+      +DEFAULTREFINANCEINTERVALDAYS
+      +lastDebtAccruedDay
+      +cash
+      +debt
+      +hadNoDebt
+      +currentDay
+      +interval
+      +nextRefinanceDay
+      +repayAmount
+      +state
+      +rate
+      +useCashStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_citymapstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/citymapstore.ts"] {
+      «TypeScript»
+      +buildingId
+      +useCityMapStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_companyresearchstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/companyresearchstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +RESEARCHDAYSBASE
+      +DECAYPCTPERDAY
+      +DECAYPCTPERPRICEPCT
+      +EFFECTIVECONFIDENCEFLOOR
+      +DIMENSIONORDER
+      +f
+      +noise
+      +margin
+      +debtPenalty
+      +vol
+      +score
+      +d
+      +floor
+      +daysSince
+      +dayFactor
+      +priceFactor
+      +priceMovePct
+      +effective
+      +dims
+      +keys
+      +longScore
+      +shortScore
+      +k
+      +v
+      +n
+      +confidenceWeight
+      +direction
+      +spread
+      +conviction
+      +initialState
+      +currentDay
+      +researchDays
+      +toComplete
+      +companies
+      +newReports
+      +p
+      +company
+      +existing
+      +nextDim
+      +priceAtLastResearch
+      +updated
+      +dimConfidence
+      +actionCount
+      +overallConfidence
+      +report
+      +currentPrice
+      +staff
+      +list
+      +mult
+      +useCompanyResearchStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicdimensionFromFundamentals(company, dimension)
+      publicgetNextDimensionToUnlock(report)
+      publicgetEffectiveConfidenceFromRepo...(report, currentDay, currentPri...)
+      publicderiveThesis(report, effectiveConfidence)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_companystore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/companystore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +STORAGEKEY
+      +LEGACYSTARTUPSKEY
+      +raw
+      +parsed
+      +legacyRaw
+      +companies
+      +backfilled
+      +playerCompanies
+      +pc
+      +c
+      +startups
+      +s
+      +next
+      +safe
+      +useCompanyStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetInitialCompanies()
+      publicsaveCompanies(companies)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_controlledcompanyassignmentsstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/controlledcompanyassignmentsstore.ts"] {
+      «TypeScript»
+      +current
+      +next
+      +useControlledCompanyAssignment...
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_crisisstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/crisisstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +INITIALFRONTS
+      +initialState
+      +state
+      +choice
+      +cashStore
+      +portfolioStore
+      +totalValue
+      +redemptionAmount
+      +cashCost
+      +available
+      +step
+      +fronts
+      +nextStepId
+      +pathTaken
+      +choicesMade
+      +stepId
+      +f
+      +allAbove
+      +outcome
+      +cash
+      +penalty
+      +useCrisisStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_cryptostore_test_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/cryptostore.test.ts"] {
+      «TypeScript»
+      +pos
+      +positions
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_cryptostore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/cryptostore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +initialAssets
+      +useCryptoStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_economicindicatorstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/economicindicatorstore.ts"] {
+      «TypeScript»
+      +INITIAL
+      +drift
+      +useEconomicIndicatorStore
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_emailstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/emailstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +out
+      +e
+      +seed
+      +initialInbox
+      +draft
+      +drafts
+      +found
+      +bucket
+      +updated
+      +next
+      +email
+      +archived
+      +trash
+      +inTrash
+      +useEmailStore
+      +cachedUnreadCount
+      +unreadCountInitialized
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicfindEmail(s, emailId)
+      publictoRecord(emails)
+      publicgetUnreadCount(state)
+      publicgetUnreadCountSnapshot()
+      publicsubscribeToUnreadCount(callback)
+      publicuseUnreadEmailCount()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_eventchainstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/eventchainstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +initialChains
+      +triggered
+      +next
+      +nextStageIndex
+      +stage
+      +triggerDay
+      +isChoiceStage
+      +state
+      +chain
+      +choice
+      +currentDay
+      +c
+      +out
+      +useEventChainStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_gamestatestore_test_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/gamestatestore.test.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_gamestatestore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/gamestatestore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +speed
+      +mult
+      +GameTime
+      +secondsPerDay
+      +CurrentDay
+      +useGameStateStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_industrialstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/industrialstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERFUNDID
+      +industryIds
+      +productIds
+      +buildProductInventory
+      +key
+      +buildRegionalInventory
+      +initialState
+      +nextFacilityId
+      +template
+      +cost
+      +available
+      +id
+      +inst
+      +building
+      +site
+      +existing
+      +cashStore
+      +stocks
+      +monthIndex
+      +contract
+      +contractMonth
+      +volume
+      +current
+      +newQty
+      +newVal
+      +newAvg
+      +baseInv
+      +invWithDefaults
+      +baseRegional
+      +base
+      +regionalWithDefaults
+      +industriesWithDefaults
+      +brandsWithDefaults
+      +useIndustrialStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_lasttradestore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/lasttradestore.ts"] {
+      «TypeScript»
+      +useLastTradeStore
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_leaderboardhistorystore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/leaderboardhistorystore.ts"] {
+      «TypeScript»
+      +MAXSNAPSHOTS
+      +initialState
+      +next
+      +useLeaderboardHistoryStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_macrostore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/macrostore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +GOVERNMENTPROFILES
+      +key
+      +initialCountries
+      +ELECTIONCYCLEDAYS
+      +GOVERNMENTPROFILEIDS
+      +nextCrisisId
+      +initialState
+      +active
+      +next
+      +cycleEnd
+      +idx
+      +nextIdx
+      +newProfile
+      +bundle
+      +newPolicies
+      +state
+      +mod
+      +p
+      +mult
+      +c
+      +nextRates
+      +r
+      +shock
+      +updated
+      +nextCountries
+      +drift
+      +newGdp
+      +newInflation
+      +newUnemp
+      +macroPhase
+      +avgGrowth
+      +nextIndicators
+      +ActiveCrises
+      +useMacroStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicnextMacroPhase(current)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_marketnewsstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/marketnewsstore.ts"] {
+      «TypeScript»
+      +MAXFEED
+      +MAXARCHIVE
+      +VERIFYINFLUENCECOST
+      +initial
+      +feed
+      +breaking
+      +item
+      +archive
+      +state
+      +balance
+      +result
+      +now
+      +useMarketNewsStore
+      publicgetVerificationOutcome(item)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_marketstore_test_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/marketstore.test.ts"] {
+      «TypeScript»
+      +companies
+      +company
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_marketstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/marketstore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +initial
+      +useMarketStore
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_mastore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/mastore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERFUNDID
+      +CONTROLTHRESHOLD
+      +positions
+      +companies
+      +company
+      +longPositions
+      +totalLong
+      +currentLong
+      +needed
+      +sharesNeeded
+      +price
+      +cost
+      +now
+      +position
+      +currentDay
+      +DOSSIERRESEARCHDAYS
+      +BIDBUMPPCT
+      +COUNTERBIDPROB
+      +leading
+      +rivals
+      +sentimentByRival
+      +targetId
+      +minBid
+      +rivalBids
+      +bestBid
+      +rivalId
+      +rival
+      +cash
+      +sentiment
+      +prob
+      +offerPrice
+      +initialState
+      +state
+      +toComplete
+      +newDossiers
+      +ownership
+      +active
+      +dossier
+      +successChance
+      +campaign
+      +updates
+      +c
+      +next
+      +changed
+      +roll
+      +win
+      +u
+      +targetName
+      +updated
+      +def
+      +costs
+      +influence
+      +influenceBalance
+      +effectiveness
+      +lastDay
+      +culture
+      +dailyProgress
+      +days
+      +newProgress
+      +newCulture
+      +nextIntegrations
+      +integration
+      +STRIPCASH
+      +STRIPSCRUTINY
+      +useMaStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicnextId(prefix)
+      publicgetOwnershipPercent(companyId)
+      publicsharesNeededForControl(companyId, fundId)
+      publicapplyCampaignWin(campaign)
+      publicrunRivalCounterbids(campaign)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_mediaoutletstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/mediaoutletstore.ts"] {
+      «TypeScript»
+      +PLAYERFUNDID
+      +initial
+      +outlet
+      +cash
+      +influence
+      +newsItem
+      +newCredibility
+      +useMediaOutletStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_objectivestore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/objectivestore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +CONTROLTHRESHOLD
+      +PLAYERFUNDID
+      +COREOBJECTIVEIDS
+      +OBJECTIVEDEFS
+      +companies
+      +companyList
+      +currentDay
+      +cash
+      +debt
+      +portfolioValue
+      +propertyValue
+      +startupsForCalc
+      +cryptoPositions
+      +cityValue
+      +industrialState
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +netWorth
+      +progress
+      +detail
+      +owned
+      +sectorLeaderCount
+      +exited
+      +facilities
+      +count
+      +positions
+      +prodDef
+      +risk
+      +riskOk
+      +dayProgress
+      +completedDay
+      +objectives
+      +nextCompleted
+      +anyNew
+      +o
+      +newlyCompleted
+      +useObjectiveStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publiccomputeProgressAndDetail(def)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_playercompanystore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/playercompanystore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +usePlayerCompanyStore
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_politicalfavorstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/politicalfavorstore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +initial
+      +usePoliticalFavorStore
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_politicalstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/politicalstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +currentDay
+      +figures
+      +out
+      +id
+      +f
+      +ELECTIONINTERVAL
+      +PCPER100KPUBLIC
+      +PCPER100KDARK
+      +LOYALTYPER100K
+      +LOYALTYCAPPERDONATION
+      +DARKSCRUTINY
+      +initialContacts
+      +initialParties
+      +initialBills
+      +IDEOLOGYFRICTIONCOST
+      +IDEOLOGYFRICTIONLOYALTYCHANCE
+      +IDEOLOGYFRICTIONLOYALTYDROP
+      +LOBBYSCRUTINY
+      +LOBBYISTDISCOUNTPERSTAFF
+      +LOBBYISTMAXDISCOUNT
+      +INTRODUCEPCCOST
+      +n
+      +c
+      +figure
+      +available
+      +per100k
+      +pcGain
+      +loyaltyGain
+      +rep
+      +effective
+      +loyaltyBoost
+      +roll
+      +success
+      +loyaltyDrop
+      +bill
+      +totalPc
+      +totalEffect
+      +friction
+      +cost
+      +effect
+      +newChance
+      +toResolve
+      +remaining
+      +newPassed
+      +passed
+      +apex
+      +alignment
+      +sectorDirection
+      +companies
+      +upsertCompany
+      +newRunway
+      +REGULATIONVOLDAYS
+      +REGULATIONVOLMULT
+      +RUNWAYFAILPENALTY
+      +partyIds
+      +rng
+      +shifts
+      +totalFunding
+      +fundingBonus
+      +idx
+      +shift
+      +newPowers
+      +sum
+      +normalized
+      +adjust
+      +sorted
+      +j
+      +p
+      +delta
+      +former
+      +nextContacts
+      +lossChance
+      +winningParty
+      +favoredSectors
+      +sector
+      +rewardPc
+      +fp
+      +staffCount
+      +staffId
+      +member
+      +gs
       +a
       +b
-      +hasReverse
-      +pair
-      +na
-      +nb
-      +nameA
-      +nameB
-      +utilityCount
-      +topDirs
-      +top
-      +technicalCount
-      +totalFiles
-      +layerOrder
-      +fromNode
-      +toNode
-      +fromLayer
-      +toLayer
-      +fromOrder
-      +toOrder
-      +groups
-      +groupCount
-      +fromName
-      +toName
-      +prefixToSuffixes
-      +prefix
-      +suffix
-      +suffixes
-      +pathStr
-      +pathDomain
-      +classPrefix
-      +dataModelSuffixes
-      +prefixToDataNodes
-      +propKeys
-      +hasSimilar
-      +prefixToRoleCount
-      +roles
-      +roleCount
-      +total
-      +fromPath
-      +toPath
-      +all
-      +methodSetToNodes
-      +isUtil
-      +fanIn
-      +dirToNodes
-      +parentDir
-      +styles
-      +sccsForRb9
-      +layers
-      +hasDomainLayer
-      +fileCount
-      +classToFileId
-      +strategyMethodNames
-      +classesWithMethod
-      +fileIdsWithStrategy
-      +fid
-      +strategyFileIds
-      +imports
-      +createCount
-      +prefixToClasses
-      +pre
-      +families
-      +fileIds
-      +singletonFanInThreshold
-      +fileId
-      +clusterFileIds
-      +anyImportsAll
-      +observerMethods
-      +found
-      +classesWithExecute
-      +withAccept
-      +withVisit
-      +hasChildProp
-      +hasChildMethods
-      +lines
-      +outDir
-      +graphData
-      +indexes
-      +result
-      +jsPaths
-      +sourceResult
-      +markdown
-      +outputPath
-      publicstrongconnect(v)
-      publictarjanSCC(n, edges)
-      publicgetNamingStyle(name)
-      publicgetLayerFromPathOrName(pathOrName, layerNames)
-      publicgetMethodDomainGroup(methodName)
-      publiclooksLikeDomainNode(name)
-      publiclooksLikeInfrastructure(name)
-      publicgetNamePrefix(nodeName)
-      publicgetRoleSuffix(nodeName)
-      publicgetPathDomain(pathStr)
-      publicgetPathLayer(pathStr)
-      publiccountConceptGroups(strings)
-      publicnormalizeMethodName(m)
-      publicgetMethodParamCount(methodStr)
-      publichasMethodMatching(node, pattern)
-      publichasPropertyMatching(node, pattern)
-      publicgetNormalizedMethodNames(node)
-      publicloadGraph(outDir)
-      publicbuildIndexes(nodes, edges)
-      publicisEntry(node, entryBasenames)
-      publicisFileNode(node)
-      publicisClassNode(node)
-      publicaddFinding(ruleId, title, severity, item)
-      publicnodeItem(node, message)
-      publicrunRules(indexes, options)
-      publicformatMarkdown(result)
-      publicrun(options)
+      +relA
+      +relB
+      +daysToElection
+      +tomorrow
+      +usePoliticalStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicbuildInitialContacts()
+      publicbuildInitialBills()
+      publicgetLobbyistCount()
+      publicgetEffectivePCCost(amount)
     }
 
-    class File_d_git_wavi_src_parsers_html_js["d:/git/wavi/src/parsers/html.js"] {
-      «JavaScript»
-      +utils
-      +cheerio
-      +db
-      +scriptLinkResolver
-      +instance
-      +roots
-      +elem
-      +tagNode
-      +tag
-      +currentKey
-      +currentNode
-      +src
-      +scriptName
-      +classId
-      +href
-      +styleName
-      +templateName
-      +hasChildren
-      +name
-      +idAttr
-      +classAttr
-      +type
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_portfoliostore_test_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/portfoliostore.test.ts"] {
+      «TypeScript»
+      +pos
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_portfoliostore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/portfoliostore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
       +value
-      +displayName
-      +children
-      +child
-    }
-
-    class File_d_git_wavi_src_parsers_javascript_js["d:/git/wavi/src/parsers/javascript.js"] {
-      «JavaScript»
-      +utils
-      +db
-      +parsersHelper
-      +importExtractor
-      +acorn
-      +acornWalk
-      +instance
-      +ast
-      +identifiedFiles
-      +normalizedPath
-      +fileInfo
-      +fileClassId
-      +addImportRelation
-      +classId
-      +body
-      +name
-      +params
-    }
-
-    class File_d_git_wavi_src_utils_parsershelper_js["d:/git/wavi/src/utils/parsershelper.js"] {
-      «JavaScript»
-      +path
-      +async
-      +Defined
-      +candidate
-      +currentFilter
-      +n
-      +name
-      +mixedPath
-      +result
-      +LeftNameArr
-      +flag
-      +key
-      +rawValue
-      +url
-      +temp
-      +parsersHelper
-      publicgetLeftNameB(name, node)
-      publicgetLeftNameB(result, node)
-    }
-
-    class File_d_git_wavi_src_parsers_registry_js["d:/git/wavi/src/parsers/registry.js"] {
-      «JavaScript»
-      +path
-      +htmlParser
-      +cssParser
-      +javascriptParser
-      +builtinParsers
-      +plugins
-      +plugin
-      publicloadPlugins(cfg)
-      publicgetParsers(cfg)
-    }
-
-    class File_d_git_wavi_src_utils_pathandfile_js["d:/git/wavi/src/utils/pathandfile.js"] {
-      «JavaScript»
-      +fs
-      +path
-      +match
-      +folder
-      +mixedPath
-      +resolved
-      +normalized
-      +pathAndFile
-    }
-
-    class File_d_git_wavi_src_utils_scan_js["d:/git/wavi/src/utils/scan.js"] {
-      «JavaScript»
-      +fs
-      +path
-      +extensions
-      +excludeDirs
-      +includeNodeModules
-      +normalizedDir
-      +returnFiles
-      +treeRoot
-      +relative
-      +parts
-      +current
       +i
-      +segment
-      +isLast
-      +fullPath
+      +op
+      +fn
+      +PLAYERFUNDID
+      +totalValue
+      +totalUnrealizedPnL
+      +pos
+      +positions
+      +totalRealizedPnL
+      +usePortfolioStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publiccomputeTotals(positions)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_pricehistorystore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/pricehistorystore.ts"] {
+      «TypeScript»
+      +list
+      +usePriceHistoryStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_propertystore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/propertystore.ts"] {
+      «TypeScript»
+      +PLAYERFUNDID
+      +base
+      +ids
+      +id
+      +u
+      +vacancy
+      +totalValue
+      +totalIncome
+      +p
+      +initialAssets
+      +positions
+      +upgrade
+      +state
+      +position
+      +already
+      +cash
+      +next
+      +usePropertyStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetEffectiveMonthlyIncome(position, asset)
+      publiccomputeTotals(positions, assets)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_reputationstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/reputationstore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +cash
+      +rep
+      +spend
+      +existingESG
+      +units
+      +diminish
+      +gain
+      +newESG
+      +scrutinyDelta
+      +over
+      +useReputationStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_rivalstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/rivalstore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +INITIALTRUST
+      +BETRAYCASH
+      +BETRAYSCRUTINY
+      +initial
+      +r
+      +tilt
+      +next
+      +useRivalStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_servicestore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/servicestore.ts"] {
+      «TypeScript»
+      +initialState
+      +nextBusinessId
+      +state
+      +def
+      +cost
+      +available
+      +id
+      +basePrice
+      +inst
       +existing
-      +node
-      +pending
-      +filePath
-      +ext
-      publicaddToTree(filePath, isDir)
-      publicwalk(currentDir, done)
-      publicscanWithOptions(dir, options, callback)
-      publicscanFilesWithTree(websiteFolder, options)
+      +industrial
+      +talent
+      +cash
+      +byBusinessEmployees
+      +emp
+      +key
+      +effective
+      +updated
+      +region
+      +totalFactories
+      +populationTerm
+      +wealthTerm
+      +industrialTerm
+      +targetDemand
+      +talentCapacity
+      +maxCustomersFromTalent
+      +priceSensitivity
+      +pricePenalty
+      +churned
+      +baseNew
+      +additionalFromDemand
+      +acquired
+      +nextCustomers
+      +revenue
+      +next
+      +useServiceStore
+      publicnullishCoalesce(lhs, rhsFn)
     }
 
-    class File_d_git_wavi_src_utils_timer_js["d:/git/wavi/src/utils/timer.js"] {
-      «JavaScript»
-      +start
-      +end
-      +time
-      +msg
-      publicstartTimer()
-      publicstopTimer()
-      publicprogress(current, total, message)
-    }
-
-    class File_d_git_wavi_src_utils_utils_js["d:/git/wavi/src/utils/utils.js"] {
-      «JavaScript»
-      +pathAndFile
-      +timer
-      +scan
-      +parsersHelper
-      +chr
-      +utils
-      publicescapeChar(a)
-    }
-
-    class File_d_git_wavi_src_parsers_css_rulehandler_js["d:/git/wavi/src/parsers/css/rulehandler.js"] {
-      «JavaScript»
-      +mediaName
-      +mediaClassId
-      +mediaNode
-      +i
-      +selectorText
-      +name
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_staffstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/staffstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
       +value
-      +classId
-      +propName
-      +propValue
-      publichandleRule(rule, parentFile, parentNode, ...)
-      publichandleMediaRule(rule, parentFile, parentNode, ...)
-      publichandleSelectorRule(rule, parentFile, parentNode, ...)
-    }
-
-    class File_d_git_wavi_src_parsers_html_scriptlinkresolver_js["d:/git/wavi/src/parsers/html/scriptlinkresolver.js"] {
-      «JavaScript»
-      +correctedPath
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +MAXSTAFF
+      +STYLECOSTS
+      +initial
+      +initialCandidates
+      +next
+      +state
       +candidate
-      publicaddResourceRelation(rawPath, parentFile, extension...)
+      +count
+      +totalCost
+      +availableCash
+      +member
+      +cost
+      +cash
+      +candidates
+      +staff
+      +currentDay
+      +lastTrained
+      +typeDef
+      +level
+      +updates
+      +newActive
+      +baseXp
+      +newXp
+      +nextLevel
+      +existingBonuses
+      +merged
+      +newTrait
+      +newTraits
+      +changed
+      +def
+      +promoCost
+      +progress
+      +loyalty
+      +rawFilter
+      +validFilters
+      +LastSearchFilter
+      +useStaffStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
     }
 
-    class File_d_git_wavi_src_parsers_javascript_importextractor_js["d:/git/wavi/src/parsers/javascript/importextractor.js"] {
-      «JavaScript»
-      +correctedPath
-      +candidate
-      publiccreateImportRelationAdder(identifiedFiles, pathStr, file...)
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_startupstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/startupstore.ts"] {
+      «TypeScript»
+      +PLAYERID
+      +companies
+      +useStartupStore
     }
 
-    class Class_d_Git_wavi_src_index_js_24["Wavi"] {
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_talentstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/talentstore.ts"] {
+      «TypeScript»
+      +initialState
+      +nextEmployeeId
+      +cost
+      +available
+      +id
+      +skill
+      +productivityBase
+      +salary
+      +emp
+      +existing
+      +next
+      +state
+      +macro
+      +total
+      +regionId
+      +region
+      +country
+      +wageMultiplier
+      +u
+      +infl
+      +useTalentStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicbaseSalaryForRole(role)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_toaststore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/toaststore.ts"] {
+      «TypeScript»
+      +nextId
+      +id
+      +useToastStore
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_ventureactivitylogstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/ventureactivitylogstore.ts"] {
+      «TypeScript»
+      +MAXENTRIES
+      +initialState
+      +task
+      +day
+      +useVentureActivityLogStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_venturefloortaskstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/venturefloortaskstore.ts"] {
+      «TypeScript»
+      +initialState
+      +id
+      +startedDay
+      +existing
+      +queueIndex
+      +task
+      +currentDay
+      +next
+      +byRole
+      +key
+      +active
+      +daysElapsed
+      +baseProgress
+      +clamped
+      +updated
+      +queue
+      +useVentureFloorTaskStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicmakeId(companyId)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_venturestaffstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/venturestaffstore.ts"] {
+      «TypeScript»
+      +s
+      +list
+      +next
+      +current
+      +roles
+      +templates
+      +seeded
+      +useVentureStaffStore
+      publicnullishCoalesce(lhs, rhsFn)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_venturetaskstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/venturetaskstore.ts"] {
+      «TypeScript»
+      +COMPLETEDLOGMAX
+      +initialState
+      +staff
+      +etaDays
+      +effect
+      +id
+      +task
+      +companies
+      +upsertCompany
+      +toComplete
+      +updated
+      +company
+      +progressPerDay
+      +newProgress
+      +venture
+      +summary
+      +nextStartup
+      +completedLog
+      +newEntries
+      +nextLog
+      +nextTasks
+      +t
+      +useVentureTaskStore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgenerateTaskId(ventureId)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_stores_weeklyreportstore_ts["d:/unityprojects/moregames/bullsbears/web/src/stores/weeklyreportstore.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERFUNDID
+      +DAYSPERWEEK
+      +initialState
+      +cash
+      +debt
+      +portfolioValue
+      +propertyValue
+      +companies
+      +startupsForCalc
+      +cryptoPositions
+      +cityValue
+      +industrial
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +netWorth
+      +ventureValuations
+      +pct
+      +weekStart
+      +state
+      +report
+      +useWeeklyReportStore
+      +netWorthEnd
+      +valueNow
+      +ventureValuationChange
+      +tradingProfit
+      +netWeeklyProfit
+      +topPerformers
+      +underperformers
+      +assetGrades
+      +facilities
+      +positions
+      +assets
+      +ownedBuildingIds
+      +s
+      +valueStart
+      +change
+      +changePct
+      +facilityList
+      +tmpl
+      +facilityLabel
+      +profitShare
+      +asset
+      +income
+      +maintenance
+      +net
+      +vacancy
+      +tradingPnl
+      +runway
+      +hype
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicbuildReportPayload(currentDay, state)
+      publiccomputePerformanceAndGrades(state, currentDay, netWorthEn...)
+      publicgradeProperty(netRentPerWeek, vacancyMonths)
+      publicgradeFacility(profitThisWeek)
+      publicgradeVenture(venture, valuationChange, cur...)
+      publicgradeTrading(pnlThisWeek)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_attachmentnavigation_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/attachmentnavigation.ts"] {
+      «TypeScript»
+      publicopenAttachment(navigate, entityType, entityId)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_balancesheet_test_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/balancesheet.test.ts"] {
+      «TypeScript»
+      +nw
+      +startups
+      +crypto
+      +positions
+      +aum
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_billsectorfavorability_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/billsectorfavorability.ts"] {
+      «TypeScript»
+      +alignment
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetBillSectorFavorability(bill)
+      publicgetBillSectorLabel(bill)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_venturefloor_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/venturefloor.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +menuRef
+      +ventureId
+      +getStaffForCompany
+      +seedIfEmpty
+      +ventureStaffList
+      +currentDay
+      +getTasksForVenture
+      +addTask
+      +close
+      +onDocClick
+      +map
+      +m
+      +staffById
+      +selectedDesk
+      +selectedRole
+      +selectedStaffId
+      +selectedStaff
+      +inProgressTasks
+      +tmpl
+      +handleCreateTask
+      +handleAddTaskFromMenu
+      +role
+      +staffId
+      +staff
+      +templates
+      +menuWidth
+      +menuMaxHeight
+      +padding
+      +x
+      +y
+      +byType
+      +types
+      +preferred
+      +anti
+      +goodMatchForRole
+      +includeAssigned
+      +list
+      +assignedHere
+      +assignedElsewhere
+      +fit
+      +color
+      +emoji
+      +pct
+      +daysLeft
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicVentureFloor()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_balancesheet_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/balancesheet.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +startupValue
+      +cryptoValue
+      +portfolioValue
+      +propertyValue
+      +b
+      +mapPropertyValue
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicplayerNetWorth(cash, portfolioValue, property...)
+      publicrivalAUM(rivalId, rivalCash, portfolioP...)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_citymapiso_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/citymapiso.ts"] {
+      «TypeScript»
+      +TW
+      +TH
+      +FH
+      +CITYBOUNDS
+      +h
+      +tl
+      +tr
+      +br
+      +bl
+      +lift
+      +ttl
+      +ttr
+      +tbr
+      +tbl
+      publiciso(gx, gy)
+      publicpts(arr)
+      publicbuildingGeo(b)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_weeklyreportmodal_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/weeklyreportmodal.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +pendingReport
+      +dismissPendingReport
+      +r
+      +gradeColor
+      +path
+      publicWeeklyReportModal()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_citypropertysync_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/citypropertysync.ts"] {
+      «TypeScript»
+      +PLAYERFUNDID
+      +assetId
+      +districtLabel
+      +annualIncome
+      +monthlyIncome
+      +monthlyMaintenance
+      +now
+      +cityId
+      +asset
+      +position
+      +state
+      +existingIds
+      +id
+      +building
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccityBuildingToPropertyType(b)
+      publiccityBuildingToPropertyAssetAnd...(b)
+      publicsyncCityBuildingsToProperty(ownedBuildingIds)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_companyadapters_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/companyadapters.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +p
+      +created
+      +playerPct
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetPlayerStakeFromStartup(startup)
+      publicstartupToCompany(startup)
+      publicplayerCompanyToCompany(pc)
+      publiccompanyToStartup(company)
+      publiccompanyToPlayerCompany(company)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_formatnumber_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/formatnumber.ts"] {
+      «TypeScript»
+      +abs
+      +sign
+      +v
+      publicformatCompact(value)
+      publicformatMoney(value)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_iposcore_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/iposcore.ts"] {
+      «TypeScript»
+      +base
+      +roadshowBonus
+      +withBonus
+      +withRandom
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccalculateIPOScoreBase(company)
+      publiccalculateIPOScore(company)
+      publicgetIPOOutcome(score)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_reportassetlink_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/reportassetlink.ts"] {
+      «TypeScript»
+      publicreportAssetToPath(type, assetId)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_riskprofile_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/riskprofile.ts"] {
+      «TypeScript»
+      +PLAYERFUNDID
+      +equity
+      +totalExposure
+      +leverageRatio
+      +debtRatio
+      +ventureRatio
+      +raw
+      +leverageScore
+      +zone
+      +upsideHint
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetRiskProfile(input)
+      publicgetPortfolioGrossExposure(positions)
+      publicgetVentureCommitments(startups)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_balancesheetpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/balancesheetpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +cash
+      +debt
+      +maxLeverage
+      +minCash
+      +nextRefinanceDay
+      +debtInterestRate
+      +currentDay
+      +portfolioValue
+      +positions
+      +propertyValue
+      +cityValue
+      +industrialState
+      +companies
+      +startupsForCalc
+      +cryptoPositions
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +totalAssets
+      +liabilities
+      +netWorth
+      +riskProfile
+      +startupValue
+      +cryptoValue
+      +riskBarColor
+      publicnullishCoalesce(lhs, rhsFn)
+      publicBalanceSheetPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_citymappage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/citymappage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +LOCALPLAYERID
+      +seen
+      +out
+      +b
+      +site
+      +label
+      +prettify
+      +seed
+      +dm
+      +templates
+      +totalCost
+      +canAfford
+      +industries
+      +annual
+      +payback
+      +industryName
+      +productName
+      +isLot
+      +all
+      +own
+      +active
+      +ownedBuildingIds
+      +developedLots
+      +rivalOwnedBuildingIds
+      +purchaseBuilding
+      +developLot
+      +cash
+      +subtract
+      +playerFundName
+      +playerFundIcon
+      +cityConfig
+      +buildings
+      +industryFilterOptions
+      +productFilterOptions
+      +panReady
+      +dragging
+      +lastMouse
+      +containerRef
+      +el
+      +factor
+      +newZoom
+      +w
+      +h
+      +mx
+      +my
+      +next
+      +handler
+      +onMD
+      +dx
+      +dy
+      +onMM
+      +onMU
+      +addPosition
+      +upsertAsset
+      +bld
+      +handleBuy
+      +lot
+      +t
+      +buildingId
+      +built
+      +handleBuildOnLot
+      +sorted
+      +rawWater
+      +waterPolygons
+      +minX
+      +maxX
+      +minY
+      +maxY
+      +z
+      +c
+      +centerMap
+      +rafId
+      +runInitialCenter
+      +ro
+      +p
+      +pr
+      +pb
+      +dim
+      +sc
+      +a
+      +b2
+      +isHov
+      +matchesIndustry
+      +matchesProduct
+      +hasFilter
+      +matchesFilter
+      +isAct
+      +dimDistrict
+      +dimFilter
+      +g
+      +padOpacity
+      +rows
+      +cols
+      +pct
+      +cpct
+      +lx
+      +ly
+      +rx
+      +ry
+      +wx
+      +wy
+      +isOwnedOrRival
+      +pulseDuration
+      +pulseDelay
+      +topX
+      +topY
+      +botX
+      +botY
+      +ownerId
+      +playerColor
+      +cx
+      +cy
+      +cnt
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetIndustryFilterOptions(buildings)
+      publicgetProductFilterOptions(buildings)
+      publicbldColors(b, active, hov, dc)
+      publicgetWindowColor(bld, row, col, dmColor)
+      publicBuildLotModal()
+      publicPurchaseModal()
+      publicTip()
+      publicHUD()
+      publicclampPan(p, z, w, h)
+      publicCityMapPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_companiespage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/companiespage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +positions
+      +Reports
+      +PendingResearch
+      +getEffectiveConfidence
+      +getThesis
+      +report
+      +pending
+      +effectiveConfidence
+      +thesis
+      +startResearch
+      +researchDaysRequired
+      +positionsForCompany
+      +rivalPositionsForCompany
+      +rivals
+      +sentimentByRivalByCompany
+      +longPos
+      +shortPos
+      +longShares
+      +shortShares
+      +availableCash
+      +overallScore
+      +dimValues
+      +conf
+      +status
+      +coverageLabel
+      +canStartResearch
+      +tradeQty
+      +lotSize
+      +lotCost
+      +canAffordLot
+      +marketCap
+      +handleBuy
+      +qty
+      +handleSell
+      +handleShort
+      +handleCover
+      +coverCost100
+      +canAffordCover100
+      +outlook
+      +rival
+      +name
+      +typeLabel
+      +sentiment
+      +companies
+      +list
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicformatMarketCap(value)
+      publicCompanyRow()
+      publicCompaniesPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_companydetailpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/companydetailpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +companies
+      +company
+      +positions
+      +positionsForCompany
+      +longPos
+      +shortPos
+      +longShares
+      +shortShares
+      +availableCash
+      +rivals
+      +rivalPositionsForCompany
+      +Reports
+      +PendingResearch
+      +startResearch
+      +researchDaysRequired
+      +getEffectiveConfidence
+      +getThesis
+      +report
+      +pending
+      +effectiveConfidence
+      +thesis
+      +currentDay
+      +researchDaysLeft
+      +getAssignments
+      +setAssignment
+      +tradeQty
+      +lotSize
+      +lotCost
+      +canAffordLot
+      +handleBuy
+      +qty
+      +handleSell
+      +handleShort
+      +handleCover
+      +handleCoverPosition
+      +coverCost100
+      +canAffordCover100
+      +coverCostFull
+      +canAffordCoverFull
+      +sharesOutstanding
+      +currentOwnershipPct
+      +hasControl
+      +targetShares
+      +buyStakeShares
+      +buyStakeCost
+      +canAffordBuyStake
+      +handleBuyStake
+      +canStartResearch
+      +f
+      +outlook
+      +rival
+      +name
+      +typeLabel
+      +isLong
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicCompanyDetailPage()
+      publicPositionRow()
+      publicQuarterMetric()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_companymanagementpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/companymanagementpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +COMPANYUPGRADES
+      +FLOORROLES
+      +getQueueForRole
+      +queue
+      +active
+      +queued
+      +completed
+      +companies
+      +upsertCompany
+      +staffMembers
+      +hireCandidates
+      +hireCandidate
+      +availableCash
+      +companyList
+      +company
+      +showRoadshowTab
+      +tabs
+      +isSelected
+      +currentAssignments
+      +next
+      +input
+      +name
+      +id
+      +purchased
+      +canBuy
+      +nextUpgrades
+      +city
+      +canPresent
+      +pool
+      +qa
+      +won
+      +handleQA
+      +isLast
+      +feedback
+      +bonus
+      +ok
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicformatDate(iso)
+      publicgetIPOStatusLabel(company)
+      publicadvancePhase(phase)
+      publicTasksTab()
+      publicCompanyManagementPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_cryptodetailpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/cryptodetailpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +assets
+      +asset
+      publicCryptoDetailPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_cryptopage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/cryptopage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +assets
+      +positions
+      +list
+      +gainers
+      +avgChange
+      +getPosition
+      +handleBuy
+      +pos
+      +handleSell
+      publicCryptoPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_emailpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/emailpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +d
+      +now
+      +PRIORITYSPRITEMAP
+      +DEALSTATUSSPRITEMAP
+      +rep
+      +exp
+      +diff
+      +ago
+      +h
+      +oneLine
+      +rivals
+      +positionsRecord
+      +positions
+      +rivalItems
+      +companyItems
+      +all
+      +replyChoices
+      +newMessageChoices
+      +to
+      +subject
+      +handleReplyChoice
+      +handleNewMessageChoice
+      +action
+      +initialAmount
+      +minAmount
+      +maxAmount
+      +sentEmail
+      +handleSubmitCounter
+      +err
+      +result
+      +amount
+      +handleAccept
+      +handleReject
+      +rivalId
+      +choices
+      +handleSend
+      +handleComplete
+      +dealStatus
+      +handleDealAccept
+      +handleDealReject
+      +payout
+      +handlePayInvoice
+      +handleClaimReward
+      +handleViewCrisis
+      +handleAcceptAlliance
+      +handleRejectAlliance
+      +companyId
+      +role
+      +EMAILTYPES
+      +navigate
+      +inbox
+      +archived
+      +sent
+      +drafts
+      +trash
+      +markRead
+      +markUnread
+      +toggleStar
+      +archive
+      +deleteEmail
+      +updateEmail
+      +addToSent
+      +getEmail
+      +emptyTrash
+      +updateRivalTilt
+      +longPressTimerRef
+      +touchStartXRef
+      +swipeOffsetRef
+      +openId
+      +allInbox
+      +allArchived
+      +allSent
+      +allDrafts
+      +allTrash
+      +rawList
+      +out
+      +q
+      +filteredList
+      +sorted
+      +byThread
+      +e
+      +tid
+      +sortedThread
+      +threadGroups
+      +selected
+      +next
+      +handleSelect
+      +handleLongPressStart
+      +handleLongPressEnd
+      +batchMarkRead
+      +batchMarkUnread
+      +batchStar
+      +batchArchive
+      +batchDelete
+      +handleSwipeStart
+      +dx
+      +handleSwipeMove
+      +offset
+      +handleSwipeEnd
+      +unreadCount
+      +handleCompose
+      +handleReply
+      +templates
+      +tmpl
+      +threadId
+      +newEmail
+      +handleSendCompose
+      +isTouched
+      +isSwiped
+      +translateX
+      +rowContent
+      +threadEmails
+      +isLink
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicformatShortDate(iso)
+      publicattachmentIconId(type)
+      publicgetDealGateError(data)
+      publicgetExpirationDate(email)
+      publicisExpired(email)
+      publicformatExpiration(iso)
+      publicSnippet(body)
+      publicAttachmentPickerModal()
+      publicComposePanel()
+      publicNegotiationModal()
+      publicPoliticalNegotiateModal()
+      publicRivalRespondModal()
+      publicClientMeetingModal()
+      publicEmailActionButtons()
+      publicEmailPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_facilitydetailpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/facilitydetailpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +AUTOMATIONLEVELS
+      +autoStage
+      +engineerBonus
+      +managerBonus
+      +capacity
+      +uptime
+      +technicianQuality
+      +valueClass
+      +barClass
+      +textClass
+      +r
+      +circ
+      +colorClass
+      +strokeClass
+      +FLOORCELL
+      +FLOORGRIDCOLS
+      +FLOORGRIDROWS
+      +FACILITYDESKS
+      +hex
+      +g
+      +b
+      +skills
+      +selectedDesk
+      +skill
+      +isSelected
+      +color
+      +rgb
+      +facilities
+      +industries
+      +productInventory
+      +setFacilityActive
+      +setAutomationLevel
+      +upgradeFacilityLevel
+      +cash
+      +facility
+      +template
+      +product
+      +cityBuilding
+      +inventoryEntry
+      +industryName
+      +notify
+      +effectiveCapacity
+      +effectiveFixedCost
+      +effectiveScrapPct
+      +invQuantity
+      +invAvgCost
+      +invValue
+      +purchasedUpgradeIds
+      +automationDisplay
+      +roleDisplay
+      +toggleActive
+      +handleSetAutomation
+      +handleUpgrade
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publiccommodityLabel(id)
+      publicgetEffectiveCapacity(inst, tmpl)
+      publicgetEffectiveFixedCost(inst, tmpl)
+      publicgetEffectiveScrapRate(inst, tmpl)
+      publicGlowDot()
+      publicSectionLabel()
+      publicDataRow()
+      publicSkillBar()
+      publicHealthRing()
+      publicfacilitySkillToColor(skill)
+      publichexRgb(h)
+      publicroleEffect(role)
+      publicFacilityFloorPlan()
+      publicFacilityDetailPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_hqhubpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/hqhubpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +location
+      +hub
+      +tabs
+      +defaultTab
+      +tabParam
+      +isValidTab
+      +setTabAndUrl
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicHQHubPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_hqoverviewpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/hqoverviewpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +playerFundName
+      +playerFundIcon
+      +availableCash
+      +staffMembers
+      +pendingResearch
+      +reports
+      +staffList
+      +staffCount
+      +reportCount
+      publicnullishCoalesce(lhs, rhsFn)
+      publicHQOverviewPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_industrypage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/industrypage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +cash
+      +facilities
+      +inventory
+      +commodityStocks
+      +brands
+      +regions
+      +regionalBrand
+      +regionalInventory
+      +salesSnapshot
+      +serviceBusinesses
+      +serviceIndustries
+      +employees
+      +assignments
+      +macroCountries
+      +getPolicyDemandMod
+      +getCrisisDemandMod
+      +developedLots
+      +setFacilityActive
+      +setAutomationLevel
+      +upgradeFacilityLevel
+      +openServiceBusiness
+      +setServicePricing
+      +hireEmployee
+      +assignEmployeeToService
+      +clearAssignment
+      +getHireCost
+      +industries
+      +facilityList
+      +sum
+      +def
+      +totalInventoryValue
+      +first
+      +base
+      +totalFacilitiesReplacementCost
+      +softDrinksBrand
+      +revenueFromSales
+      +regionId
+      +snap
+      +productId
+      +s
+      +facilityMaintenance
+      +tmpl
+      +stage
+      +industryProfitSummary
+      +prod
+      +industryName
+      +cityBld
+      +automationLevels
+      +product
+      +capacity
+      +inv
+      +neededToday
+      +need
+      +stock
+      +daysRemaining
+      +status
+      +rows
+      +region
+      +regInv
+      +revenue
+      +demand
+      +sold
+      +satisfactionPct
+      +firstProd
+      +recipeFirst
+      +commodityName
+      +insights
+      +shortfall
+      +v
+      +assign
+      +currentServiceId
+      +bid
+      +label
+      +brand
+      +colaQty
+      +dietQty
+      +snapRegion
+      +snapCola
+      +snapDiet
+      +potential
+      +share
+      +rivalShare
+      +country
+      +phaseMult
+      +unempMult
+      +u
+      +policyMod
+      +crisisMod
+      +demandMult
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicIndustryPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_influencepage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/influencepage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +outlets
+      +buyStake
+      +runCampaign
+      +availableCash
+      +influence
+      +companyAssets
+      +companyList
+      +outletList
+      +r
+      +contacts
+      +politicalCapital
+      +introduceFigures
+      +contactList
+      +handleIntroduce
+      +parties
+      +bills
+      +passedBills
+      +nextElectionDay
+      +campaignFunding
+      +formerPoliticians
+      +fundCampaign
+      +hireFormerPolitician
+      +favors
+      +reputation
+      +donateToCause
+      +currentDay
+      +favorList
+      +keyFigures
+      +daysToElection
+      +tabs
+      +mediaBoostCandidate
+      +mediaSinkCandidate
+      +mediaCreateDistraction
+      +scrutiny
+      +amount
+      +result
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicMediaEmpireBlock()
+      publicIntroduceFiguresBlock()
+      publicInfluencePage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_intelhubpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/intelhubpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +location
+      +hub
+      +tabs
+      +defaultTab
+      +tabParam
+      +isValidTab
+      +unreadEmails
+      +setTabAndUrl
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicIntelHubPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_ipopage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/ipopage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +TIERLEGEND
+      +companies
+      +upsertCompany
+      +eligible
+      +company
+      +scoreDisplay
+      +predictedOutcome
+      +finalScore
+      +outcome
+      +asset
+      +handleLaunch
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicIPOPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_leaderboardpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/leaderboardpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +cash
+      +debt
+      +portfolioValue
+      +propertyValue
+      +cityValue
+      +companies
+      +startupsForCalc
+      +cryptoPositions
+      +industrialState
+      +rivals
+      +playerFundName
+      +playerFundIcon
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +playerAUM
+      +combined
+      +chartFunds
+      +store
+      +currentDay
+      +byId
+      +rank
+      +isPlayer
+      publicnullishCoalesce(lhs, rhsFn)
+      publicLeaderboardPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_macommandcenterpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/macommandcenterpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +TABS
+      +campaigns
+      +companies
+      +getDossierForTarget
+      +getPendingForTarget
+      +startDossierResearch
+      +startCampaign
+      +boostCampaign
+      +playerBidResponse
+      +activeDefenses
+      +resolveDefense
+      +completeTenderBlitz
+      +triggerTestDefense
+      +addScrutiny
+      +integrations
+      +applyIntegrationDecision
+      +setIntegrationStrategy
+      +availableCash
+      +debt
+      +borrow
+      +repay
+      +rivals
+      +sentimentByRivalByCompany
+      +activeCampaigns
+      +historyCampaigns
+      +companyList
+      +ventureCompanies
+      +upsertCompany
+      +subtract
+      +ventureTargets
+      +rivalSentimentByCompany
+      +co
+      +bearish
+      +bullish
+      +rid
+      +s
+      +name
+      +amt
+      +r
+      +val
+      +targetName
+      +sectorToCompanyIds
+      +c
+      +list
+      +sectors
+      +assetIds
+      +campaignCount
+      +activeCount
+      +sectorRows
+      +pct
+      +valuation
+      +canAfford
+      +isActive
+      +inAuction
+      +canBoost
+      +leading
+      +sharesNeeded
+      +raiseNum
+      +costAtRaise
+      +canRaise
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicMaCommandCenterPage()
+      publicTargetRow()
+      publicVentureTargetRow()
+      publicCampaignCard()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_macrodashboardpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/macrodashboardpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +countries
+      +currencies
+      +tradeBlocs
+      +activePolicies
+      +activeCrises
+      +globalIndicators
+      +governmentProfiles
+      +currentDay
+      +countryList
+      +profile
+      +endDay
+      +daysLeft
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicMacroDashboardPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_marketpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/marketpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +SECTORS
+      +pct
+      +sign
+      +companies
+      +list
+      +bySector
+      +s
+      +c
+      +arr
+      +sectorAvg
+      +values
+      +maxMag
+      +avg
+      +intensity
+      +isPositive
+      +hasData
+      +border
+      +text
+      +trending
+      +mostActive
+      +topGainers
+      +topLosers
+      +fiftyTwoWeekGainers
+      +fiftyTwoWeekLosers
+      +up
+      +low
+      +high
+      publicnullishCoalesce(lhs, rhsFn)
+      publicformatPct(value)
+      publicSectorHeatmap()
+      publicLeaderTable()
+      publicMarketPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_marketshubpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/marketshubpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +location
+      +hub
+      +tabs
+      +defaultTab
+      +tabParam
+      +isValidTab
+      +setTabAndUrl
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicMarketsHubPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_mycompaniesview_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/mycompaniesview.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +navigate
+      +companies
+      +myCompanies
+      +total
+      +phase
+      +stakePct
+      +publicAsset
+      +ticker
+      +isVenture
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetPlayerStake(c)
+      publicMyCompaniesView()
+      publicMyCompanyRow()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_notfoundpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/notfoundpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      publicNotFoundPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_sectoroutlook_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/sectoroutlook.ts"] {
+      «TypeScript»
+      +OUTLOOKTHRESHOLD
+      +currentDay
+      +v
+      publicnullishCoalesce(lhs, rhsFn)
+      publicgetSectorOutlook(sector)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_operationspage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/operationspage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +HIRINGSTYLES
+      +JOBFILTERS
+      +staff
+      +candidates
+      +hireCandidate
+      +searchCandidates
+      +lastSearchStyle
+      +lastSearchFilter
+      +availableCash
+      +updateCandidate
+      +addScrutiny
+      +activeTrainings
+      +startTraining
+      +advancePersonalQuest
+      +currentDay
+      +pendingResearch
+      +reports
+      +getResearchDaysRequired
+      +companies
+      +list
+      +count
+      +cost
+      +ok
+      +handleSearch
+      +events
+      +openHireModal
+      +closeHireModal
+      +c
+      +candidateAfterUpdate
+      +totalCost
+      +confirmHire
+      +company
+      +daysRequired
+      +daysLeft
+      +synergies
+      +active
+      +onCooldown
+      +result
+      +handleAdvanceQuest
+      +canAfford
+      +canHire
+      +tier
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicOperationsPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_shortmargin_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/shortmargin.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERFUNDID
+      +INITIALMARGINRATE
+      +MAINTENANCEMARGINRATE
+      +longValue
+      +shortValue
+      +pos
+      +sum
+      +company
+      +price
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetEquity(positions, companies, cash, d...)
+      publicgetShortMarginRequired(positions, companies)
+      publicgetNewShortInitialMargin(qty, price)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_utils_venturedilution_ts["d:/unityprojects/moregames/bullsbears/web/src/utils/venturedilution.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERFUNDID
+      +p
+      +post
+      +scale
+      +next
+      +diluted
+      +id
+      +m
+      +inv
+      +order
+      +roundIndex
+      +stageIndex
+      +postMoney
+      +percentOffered
+      +currentStakes
+      +newStakes
+      +now
+      +roundEntry
+      +existing
+      +isParticipantThisRound
+      +investors
+      +playerPct
+      +primaryOwner
+      +updated
+      +totalInvested
+      +investorName
+      +investorType
+      +firstDate
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicpostMoneyFromPreAndAmount(preMoney, amount)
+      publicamountFromDesiredEquityPercent(preMoney, equityPercent)
+      publicpercentOfferedFromAmountAndPos...(amount, postMoney)
+      publicpercentOfferedFromTermSheet(ts)
+      publiccomputeOwnershipAfterDilution(currentStakes, percentOffered,...)
+      publicgetOwnershipStakes(venture)
+      publicgetCurrentStakes(startup)
+      publicstageAfterRound(currentStage, roundKind)
+      publiccloseRound(startup, termSheet, investorId...)
+      publicbackfillInvestorsFromLegacy(startup)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_portfoliopage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/portfoliopage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +positions
+      +companies
+      +availableCash
+      +totalValue
+      +cash
+      +debt
+      +propertyValue
+      +ownedCityBuildingIds
+      +cityValue
+      +industrialState
+      +companiesFromStore
+      +startupsForCalc
+      +cryptoPositions
+      +portfolioValue
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +totalAssets
+      +netWorth
+      +startupValue
+      +cryptoValue
+      +riskProfile
+      +riskBarColor
+      +list
+      +getCompanyName
+      +company
+      +handleSell100
+      +qty
+      +handleSellPosition
+      +absShares
+      +handleCover100
+      +handleCoverPosition
+      +coverCost100
+      +coverCostFull
+      +canAfford100
+      +canAffordFull
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicPortfolioPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_propertypage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/propertypage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +available
+      +now
+      +monthlyMaintenance
+      +position
+      +buildingId
+      +cityState
+      +totalValue
+      +totalIncome
+      +positions
+      +assets
+      +addPosition
+      +upsertAsset
+      +applyUpgrade
+      +availableCash
+      +subtract
+      +ownedList
+      +totalMaintenance
+      +marketplaceList
+      +err
+      +handleBuy
+      +asset
+      +effectiveIncome
+      +vacancyMonths
+      +purchasedIds
+      +availableUpgrades
+      +u
+      +upgradeId
+      +cash
+      +price
+      +canBuy
+      +buyDisabledReason
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicpropertyCityLabel(asset, propertyId)
+      publicpurchaseProperty(asset, cashSubtract, addPositi...)
+      publicPropertyPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_reportspage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/reportspage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +reports
+      +selectedReport
+      +gradeColor
+      +idx
+      +path
+      publicReportsPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_overviewpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/overviewpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +ONBOARDINGKEY
+      +VICTORYSEENKEY
+      +FEEDPREVIEWSIZE
+      +JOURNALFONT
+      +OBJECTIVEHINTS
+      +NETWORTHCHARTDAYS
+      +series
+      +slice
+      +days
+      +values
+      +minDay
+      +maxDay
+      +minVal
+      +maxVal
+      +rangeDay
+      +rangeVal
+      +w
+      +h
+      +pad
+      +x
+      +y
+      +points
+      +dismissOnboarding
+      +totalValue
+      +totalUnrealized
+      +totalRealized
+      +cash
+      +positions
+      +debt
+      +propertyValue
+      +ownedCityBuildingIds
+      +cityValue
+      +industrialState
+      +companies
+      +startupsForCalc
+      +cryptoPositions
+      +portfolioValue
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +totalAssets
+      +netWorth
+      +objectives
+      +allCoreComplete
+      +dismissVictory
+      +playerPositions
+      +dailyChange
+      +dayStartValue
+      +dailyChangePct
+      +feed
+      +feedPreview
+      +breakingItems
+      +hero
+      +leftCol
+      +centerSecondary
+      +rightCol
+      +hintInfo
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicNetWorthChart()
+      publicformatNewsTime(iso)
+      publicOverviewPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_tradingpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/tradingpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +SHARESMIN
+      +SHARESMAX
+      +location
+      +companies
+      +cryptoAssets
+      +availableCash
+      +positions
+      +state
+      +companyList
+      +cryptoList
+      +selectedCompany
+      +selectedCrypto
+      +byCash
+      +maxBuyShares
+      +playerLong
+      +playerShort
+      +maxSellShares
+      +maxCoverShares
+      +sliderMax
+      +price
+      +totalCost
+      +costLabel
+      +company
+      +err
+      +asset
+      +qty
+      +ok
+      +handleSubmit
+      +isCompanyTrading
+      +showSlider
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicTradingPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_venturedashboardpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/venturedashboardpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +companies
+      +venture
+      +upsertCompany
+      +availableCash
+      +subtract
+      +foundingPrinciple
+      +staffMembers
+      +currentDay
+      +addTask
+      +templates
+      +closeModal
+      +list
+      +template
+      +handleAssignAction
+      +applyUpdate
+      +company
+      +v
+      +cost
+      +gp
+      +next
+      +doHire
+      +doFire
+      +updated
+      +doCloseRound
+      +MINADDCASH
+      +amt
+      +addCashAmount
+      +doIpo
+      +indices
+      +issues
+      +openAuditModal
+      +AUDITITEMS
+      +toggleAuditSelection
+      +correct
+      +rp
+      +submitAudit
+      +setMarketingBudget
+      +doHostileRecap
+      +assignStaff
+      +cap
+      +product
+      +tech
+      +marketing
+      +sales
+      +clamped
+      +prevSales
+      +stressBump
+      +setCockpitSlider
+      +ventureAsStartup
+      +stakes
+      +playerOwnershipPct
+      +hasControl
+      +paperValue
+      +phase
+      +runwayFeet
+      +runwayMax
+      +runwayPct
+      +runwayMonths
+      +burnRate
+      +burnLevel
+      +hype
+      +multiplier
+      +setFoundingPrinciple
+      +ventureRatings
+      +simulationSpeed
+      +isPaused
+      +setPaused
+      +setSimulationSpeed
+      +a
+      +loan
+      +slot
+      +isHeavy
+      +slots
+      +totalProceeds
+      +rivalStore
+      +playerPayout
+      +payout
+      +rival
+      +totalSalvage
+      +playerSalvage
+      +salvage
+      +termSheet
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicVentureDashboardPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_rivalspage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/rivalspage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +rivals
+      +acceptAlliance
+      +rejectAlliance
+      +betrayAlliance
+      +endAlliance
+      +companyAssets
+      +positions
+      +companies
+      +cryptoPositions
+      +cryptoAssets
+      +propertyPositions
+      +propertyAssets
+      +rivalOwnedBuildingIds
+      +activeDefenses
+      +activeAttackCount
+      +rivalList
+      +getCompanyName
+      +getRivalPositions
+      +getRivalVentures
+      +getRivalCrypto
+      +getRivalProperty
+      +getRivalMapBuildings
+      +propertyCityLabel
+      +rivalPositions
+      +rivalVentures
+      +rivalCrypto
+      +rivalProperty
+      +rivalMapBuildingIds
+      +hasHoldings
+      +asset
+      +cityLabel
+      +building
+      +cityId
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicRivalsPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_ventureshubpage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/ventureshubpage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +location
+      +hub
+      +tabs
+      +defaultTab
+      +tabParam
+      +isValidTab
+      +stateCompanyId
+      +companies
+      +controlledVentures
+      +state
+      +setTabAndUrl
+      +pct
+      +overallScore
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicgetPlayerStake(c)
+      publicVenturesHubPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_marketpriceservice_crypto_ts["d:/unityprojects/moregames/bullsbears/web/src/services/marketpriceservice/crypto.ts"] {
+      «TypeScript»
+      +CRYPTOREGIMEDRIFTSCALE
+      +CRYPTOTECHCORRELATION
+      +CRYPTOTECHSCALE
+      +volMult
+      +bias
+      +baseVol
+      +randomComponent
+      +drift
+      +techTerm
+      +cryptoStore
+      +assets
+      +now
+      +priceHistory
+      +engine
+      +regime
+      +techSectorVector
+      +volDefault
+      +next
+      +prevPrice
+      +vol
+      +newPrice
+      +changePct
+      +pos
+      +asset
+      +currentValue
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccryptoPriceWithRegime(prevPrice, volatility, regime,...)
+      publicupdateCryptoPrices()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_marketpriceservice_equity_ts["d:/unityprojects/moregames/bullsbears/web/src/services/marketpriceservice/equity.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +market
+      +companies
+      +engine
+      +newLastProcessedDay
+      +now
+      +priceHistory
+      +engineNow
+      +next
+      +prevPrice
+      +tickNoise
+      +changePct
+      +newPrice
+      +actualPct
+      +currentHigh
+      +currentLow
+      +volumeDelta
+      +ids
+      +weights
+      +arr
+      +avg
+      +scale
+      +sectorTotals
+      +c
+      +sector
+      +total
+      +share
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicupdateMarketPrices(currentDay, lastProcessedDay)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_marketpriceservice_index_ts["d:/unityprojects/moregames/bullsbears/web/src/services/marketpriceservice/index.ts"] {
+      «TypeScript»
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +UPDATEINTERVALMS
+      +EMAILGENINTERVALTICKS
+      +NEWSFEEDUPDATEINTERVALDAYS
+      +ESGMANDATEDEALCOOLDOWNDAYS
+      +ESGMANDATEDEALCHANCE
+      +SECTORS
+      +tickHandle
+      +tickCount
+      +lastProcessedDay
+      +lastRivalSimDay
+      +lastProratedIncomeDay
+      +lastWeeklyReportDay
+      +lastYearInReview
+      +allianceProposalTriggered
+      +lastESGMandateDealDay
+      +lastNewsFeedUpdateDay
+      +gameState
+      +delta
+      +currentDay
+      +staffState
+      +staff
+      +crisisStore
+      +chainStore
+      +triggeredStages
+      +duration
+      +rivalState
+      +rivalList
+      +rival
+      +year
+      +scrutiny
+      +lines
+      +debtBefore
+      +debtAfter
+      +industrial
+      +cash
+      +debt
+      +portfolioValue
+      +positions
+      +propertyValue
+      +companies
+      +startupsForCalc
+      +cryptoPositions
+      +cityValue
+      +def
+      +industrialInventoryValue
+      +industrialFacilityValue
+      +industrialValue
+      +playerAUM
+      +rivals
+      +byId
+      +r
+      +portfolioGrossExposure
+      +ventureCommitments
+      +riskProfile
+      +rep
+      +esg
+      +overall
+      +report
+      +sector
+      +stockIds
+      +assetId
+      +company
+      +name
+      +amount
+      +feed
+      +plantedUnexposed
+      +victim
+      +mayUpdateNewsFeed
+      +negativeNewsChance
+      +headlines
+      +pick
+      +isTrap
+      +firm
+      +action
+      +wirePick
+      +wirePick2
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publictick()
+      publicstartMarketPriceService()
+      publicstopMarketPriceService()
+      publicrestartGame()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_marketpriceservice_macronews_ts["d:/unityprojects/moregames/bullsbears/web/src/services/marketpriceservice/macronews.ts"] {
+      «TypeScript»
+      +lastMacroNewsDay
+      +MACRONEWSCOOLDOWNDAYS
+      +MACRONEWSCHANCE
+      +daysSince
+      +ind
+      +cpi
+      +pmi
+      +rate
+      +claims
+      +pick
+      +headline
+      +summary
+      +severity
+      +k
+      publicmaybeEmitMacroNews(currentDay)
+      publicresetMacroNewsState()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_marketpriceservice_portfolio_ts["d:/unityprojects/moregames/bullsbears/web/src/services/marketpriceservice/portfolio.ts"] {
+      «TypeScript»
+      +MARGINCALLSCRUTINY
+      +portfolio
+      +positions
+      +companies
+      +cash
+      +debt
+      +equity
+      +required
+      +playerShorts
+      +COVERLOT
+      +safety
+      +currentPositions
+      +shorts
+      +pos
+      +company
+      +absShares
+      +qty
+      +err
+      +nextPositions
+      +nextCash
+      +market
+      +currentPrice
+      +currentValue
+      +unrealizedPnL
+      +updated
+      publicnullishCoalesce(lhs, rhsFn)
+      publiccheckShortMarginCall()
+      publicupdatePortfolioFromMarket()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_services_marketpriceservice_wireheadlines_ts["d:/unityprojects/moregames/bullsbears/web/src/services/marketpriceservice/wireheadlines.ts"] {
+      «TypeScript»
+      +WIREHEADLINES
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_companyfloor_constants_ts["d:/unityprojects/moregames/bullsbears/web/src/components/companyfloor/constants.ts"] {
+      «TypeScript»
+      +CELL
+      +GRIDCOLS
+      +GRIDROWS
+      +ROLEDESKS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_crisispanel_utils_ts["d:/unityprojects/moregames/bullsbears/web/src/components/crisispanel/utils.ts"] {
+      «TypeScript»
+      +parts
+      publicformatCost(c)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_floorplan_constants_ts["d:/unityprojects/moregames/bullsbears/web/src/components/floorplan/constants.ts"] {
+      «TypeScript»
+      +CELL
+      +GRIDCOLS
+      +GRIDROWS
+      +VENTUREROLEDESKS
+      +FLOORROWLABELS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_floorplan_floorplanview_tsx["d:/unityprojects/moregames/bullsbears/web/src/components/floorplan/floorplanview.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +labelRows
+      +labelWidth
+      +isSelected
+      +isActive
+      publicFloorPlanView()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_floorplan_index_ts["d:/unityprojects/moregames/bullsbears/web/src/components/floorplan/index.ts"] {
+      «TypeScript»
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_shell_constants_ts["d:/unityprojects/moregames/bullsbears/web/src/components/shell/constants.ts"] {
+      «TypeScript»
+      +SECONDSPERDAY
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_warroompage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/warroompage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +CATEGORYSPRITE
+      +SEVERITYBORDER
+      +DENYRUMORCOST
+      +PLANTSTORYCOST
+      +REGIMELABEL
+      +regime
+      +regimeEndDay
+      +currentDay
+      +daysLeft
+      +bias
+      +favored
+      +hurt
+      +PLANTHEADLINES
+      +symbol
+      +feed
+      +dismiss
+      +acknowledge
+      +denyRumor
+      +verifyRumorOrWhisper
+      +rivals
+      +inbox
+      +archived
+      +influenceBalance
+      +addInfluence
+      +addNews
+      +companies
+      +companyList
+      +getCompanySymbol
+      +unemploymentClaims
+      +cpi
+      +pmi
+      +rateExpectation
+      +sentimentByAsset
+      +archive
+      +highPriorityEmails
+      +crisisEmails
+      +breakingUnack
+      +regularFeed
+      +display
+      +archiveFiltered
+      +getSourceLabel
+      +handleDenyRumor
+      +err
+      +handleVerify
+      +company
+      +t
+      +companyName
+      +headline
+      +summary
+      +decayAt
+      +handlePlantStory
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicformatTimestamp(iso)
+      publicMacroRegimeBlock()
+      publicFeedCard()
+      publicWarRoomPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_venturespage_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/venturespage.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +lastAccessLHS
+      +value
+      +i
+      +op
+      +fn
+      +PLAYERID
+      +SECTORS
+      +DEFAULTVENTURECASH
+      +BURNRATEDEFAULT
+      +startup
+      +playerStake
+      +canLeadFollowOn
+      +preMoney
+      +minAmount
+      +available
+      +termSheet
+      +pre
+      +post
+      +postMoney
+      +pct
+      +updated
+      +withPhase
+      +navigate
+      +companies
+      +upsertCompany
+      +availableCash
+      +subtract
+      +rivals
+      +list
+      +getOwnerName
+      +myStartups
+      +seeking
+      +subTabList
+      +totalInvested
+      +totalValuation
+      +openInvestModal
+      +err
+      +isFollow
+      +isBuyMore
+      +handleInvest
+      +name
+      +investment
+      +ventureCash
+      +companyId
+      +runwayMonths
+      +runwayFeet
+      +now
+      +newCompany
+      +handleCreateVenture
+      +openCreateModal
+      +canInvest
+      +ownerFundId
+      +canBuyMore
+      +pending
+      +totalAmount
+      +pctIssued
+      +investModalStartup
+      +currentStakes
+      +newStakes
+      +stakeAfter
+      publicnullishCoalesce(lhs, rhsFn)
+      publicoptionalChain(ops)
+      publicinvestInCompanyWithRound(company, totalAmount, subtract...)
+      publicgetPlayerStake(c)
+      publicVenturesPage()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_venturefloor_constants_ts["d:/unityprojects/moregames/bullsbears/web/src/components/venturefloor/constants.ts"] {
+      «TypeScript»
+      +CELL
+      +GRIDCOLS
+      +GRIDROWS
+      +ROLEDESKS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_components_shell_utils_ts["d:/unityprojects/moregames/bullsbears/web/src/components/shell/utils.ts"] {
+      «TypeScript»
+      publicgetSpeedLabel(speed, isPaused)
+      publicgetSpeedTitle(speed, isPaused)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_venturedashboardpage_constants_ts["d:/unityprojects/moregames/bullsbears/web/src/pages/venturedashboardpage/constants.ts"] {
+      «TypeScript»
+      +TOOLTIPSTORAGEPREFIX
+      +PHASELABELS
+      +PHASESPRITE
+      +BURNSPRITE
+      +MFDEFAULT
+      +SLIDERDEFAULT
+      +ASSIGNACTIONTYPES
+      +ASSIGNROLES
+      +VENTURETABS
+      +AUDITITEMS
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_venturedashboardpage_onboardingtooltip_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/venturedashboardpage/onboardingtooltip.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +key
+      +dismiss
+      publicOnboardingTooltip()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_venturedashboardpage_taskboardsection_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/venturedashboardpage/taskboardsection.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +venture
+      +currentDay
+      +staffMembers
+      +templates
+      +addTask
+      +assignStaffToTask
+      +tasks
+      +completedLog
+      +inProgress
+      +completed
+      +recommended
+      +handleStartTask
+      +staff
+      +daysLeft
+      publicnullishCoalesce(lhs, rhsFn)
+      publicTaskBoardSection()
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_venturedashboardpage_utils_ts["d:/unityprojects/moregames/bullsbears/web/src/pages/venturedashboardpage/utils.ts"] {
+      «TypeScript»
+      +months
+      +years
+      +sum
+      +excess
+      +arr
+      +left
+      +delta
+      +d
+      +base
+      +phase
+      +phaseBonus
+      +ratings
+      +avgScore
+      +strengthBonus
+      +cap
+      publicnullishCoalesce(lhs, rhsFn)
+      publicfoundedLabel(foundedDate)
+      publicrunwayColor(feet)
+      publicdeathProbability(runwayMonths)
+      publicproductCost(founder)
+      publicproductMvpGain(founder)
+      publicmarketingEarlyUsersGain(founder)
+      publicmarketingHypeGain(founder)
+      publicclampSlidersToCap(product, tech, marketing, sale...)
+      publiceffectiveManagementCap(v)
+    }
+
+    class File_d_unityprojects_moregames_bullsbears_web_src_pages_venturedashboardpage_recentactivitysection_tsx["d:/unityprojects/moregames/bullsbears/web/src/pages/venturedashboardpage/recentactivitysection.tsx"] {
+      «TypeScript»
+      +jsxFileName
+      +entriesRaw
+      +entries
+      publicRecentActivitySection()
+    }
+
+    class Class_d_unityprojects_moregames_bullsbears_web_src_index_css_216[":root"] {
+      «CSS»
+      +--font-display : var = Oswald, sans-serif
+      +--font-mono : var = IBM Plex Mono, monospace
+    }
+
+    class Class_d_unityprojects_moregames_bullsbears_web_src_index_css_217["@theme"] {
+      «CSS»
+      +--font-display : var = Oswald, sans-serif
+      +--font-mono : var = IBM Plex Mono, monospace
+    }
+
+    class Class_d_unityprojects_moregames_bullsbears_web_src_index_css_218[".animate-ticker"] {
+      «CSS»
+      +animation = ticker-marquee 80s linear infi...
+    }
+
+    class Class_d_unityprojects_moregames_bullsbears_web_src_index_css_219[".animate-news-headline-ticker"] {
+      «CSS»
+      +animation = ticker-marquee 100s linear inf...
+    }
+
+    class Class_d_unityprojects_moregames_bullsbears_web_src_index_css_220[".animate-venture-enter"] {
+      «CSS»
+      +animation = venture-dashboard-enter 0.3s e...
+    }
+
+    class Class_D_UnityProjects_MoreGames_BullsBears_web_src_components_ErrorBoundary_tsx_221["ErrorBoundary"] {
       «CLASS»
-      publicconstructor()
-      publicanalyze(options, websiteFolder, websit...)
-      publiconerror(err)
-      publicidentifyFiles(fileList, cfg)
+      publicconstructor(props)
+      publicgetDerivedStateFromError(error)
+      publiccomponentDidCatch(error, errorInfo)
+      publicrender()
     }
 
-    class Class_d_Git_wavi_src_parsers_css_js_25["Css"] {
-      «CLASS»
-      publicconstructor()
-      publicparse(fileClass)
-      publicsafeParseCss(node, data)
-      publicwalkCssAst(parentFile, ast)
-    }
-
-    class Class_d_Git_wavi_src_parsers_html_js_26["Html"] {
-      «CLASS»
-      publicconstructor()
-      publicparse(fileClass)
-      publicsafeParseDom(node, data)
-      publicwalkDom(, parentFile)
-      publicvisitElement(, elem, parentNode, parentFil...)
-    }
-
-    class Class_d_Git_wavi_src_parsers_javascript_js_27["JavascriptParser"] {
-      «CLASS»
-      publicconstructor()
-      publicparse(filePath)
-      publicsafeParse(pathStr, code)
-      publicanalyze(pathStr, ast)
-    }
-
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_utils_utils_js : jsImport
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_lib_config_js : jsImport
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_lib_cache_js : jsImport
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_parsers_registry_js : jsImport
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_lib_database_js : jsImport
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_lib_fileidentifier_js : jsImport
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_lib_parserrunner_js : jsImport
-    File_d_git_wavi_src_index_js --> File_d_git_wavi_src_lib_outputwriter_js : jsImport
-    File_d_git_wavi_src_index_js *-- Class_d_Git_wavi_src_index_js_24 : composition
-    File_d_git_wavi_src_lib_database_js --> File_d_git_wavi_src_utils_parsershelper_js : jsImport
-    File_d_git_wavi_src_lib_outputwriter_js --> File_d_git_wavi_src_utils_utils_js : jsImport
-    File_d_git_wavi_src_lib_outputwriter_js --> File_d_git_wavi_src_lib_graph_js : jsImport
-    File_d_git_wavi_src_lib_outputwriter_js --> File_d_git_wavi_src_lib_recommendationengine_js : jsImport
-    File_d_git_wavi_src_lib_fileidentifier_js --> File_d_git_wavi_src_utils_utils_js : jsImport
-    File_d_git_wavi_src_lib_parserrunner_js --> File_d_git_wavi_src_utils_utils_js : jsImport
-    File_d_git_wavi_src_parsers_css_js --> File_d_git_wavi_src_utils_utils_js : jsImport
-    File_d_git_wavi_src_parsers_css_js --> File_d_git_wavi_src_lib_database_js : jsImport
-    File_d_git_wavi_src_parsers_css_js --> File_d_git_wavi_src_parsers_css_rulehandler_js : jsImport
-    File_d_git_wavi_src_parsers_css_js *-- Class_d_Git_wavi_src_parsers_css_js_25 : composition
-    File_d_git_wavi_src_parsers_html_js --> File_d_git_wavi_src_utils_utils_js : jsImport
-    File_d_git_wavi_src_parsers_html_js --> File_d_git_wavi_src_lib_database_js : jsImport
-    File_d_git_wavi_src_parsers_html_js --> File_d_git_wavi_src_parsers_html_scriptlinkresolver_js : jsImport
-    File_d_git_wavi_src_parsers_html_js *-- Class_d_Git_wavi_src_parsers_html_js_26 : composition
-    File_d_git_wavi_src_parsers_javascript_js --> File_d_git_wavi_src_utils_utils_js : jsImport
-    File_d_git_wavi_src_parsers_javascript_js --> File_d_git_wavi_src_lib_database_js : jsImport
-    File_d_git_wavi_src_parsers_javascript_js --> File_d_git_wavi_src_utils_parsershelper_js : jsImport
-    File_d_git_wavi_src_parsers_javascript_js --> File_d_git_wavi_src_parsers_javascript_importextractor_js : jsImport
-    File_d_git_wavi_src_parsers_javascript_js *-- Class_d_Git_wavi_src_parsers_javascript_js_27 : composition
-    File_d_git_wavi_src_parsers_registry_js --> File_d_git_wavi_src_parsers_html_js : jsImport
-    File_d_git_wavi_src_parsers_registry_js --> File_d_git_wavi_src_parsers_css_js : jsImport
-    File_d_git_wavi_src_parsers_registry_js --> File_d_git_wavi_src_parsers_javascript_js : jsImport
-    File_d_git_wavi_src_lib_recommendationengine_js --> File_d_git_wavi_src_lib_sourcecoderules_js : jsImport
-    File_d_git_wavi_src_utils_utils_js --> File_d_git_wavi_src_utils_pathandfile_js : jsImport
-    File_d_git_wavi_src_utils_utils_js --> File_d_git_wavi_src_utils_timer_js : jsImport
-    File_d_git_wavi_src_utils_utils_js --> File_d_git_wavi_src_utils_scan_js : jsImport
-    File_d_git_wavi_src_utils_utils_js --> File_d_git_wavi_src_utils_parsershelper_js : jsImport
+    File_d_unityprojects_moregames_bullsbears_web_src_index_css *-- Class_d_unityprojects_moregames_bullsbears_web_src_index_css_216 : composition
+    File_d_unityprojects_moregames_bullsbears_web_src_index_css *-- Class_d_unityprojects_moregames_bullsbears_web_src_index_css_217 : composition
+    File_d_unityprojects_moregames_bullsbears_web_src_index_css *-- Class_d_unityprojects_moregames_bullsbears_web_src_index_css_218 : composition
+    File_d_unityprojects_moregames_bullsbears_web_src_index_css *-- Class_d_unityprojects_moregames_bullsbears_web_src_index_css_219 : composition
+    File_d_unityprojects_moregames_bullsbears_web_src_index_css *-- Class_d_unityprojects_moregames_bullsbears_web_src_index_css_220 : composition
+    File_d_unityprojects_moregames_bullsbears_web_src_main_tsx --> File_d_unityprojects_moregames_bullsbears_web_src_app_tsx : jsImport
+    File_d_unityprojects_moregames_bullsbears_web_src_main_tsx --> File_d_unityprojects_moregames_bullsbears_web_src_index_css : jsImport
+    File_d_unityprojects_moregames_bullsbears_web_src_components_errorboundary_tsx *-- Class_D_UnityProjects_MoreGames_BullsBears_web_src_components_ErrorBoundary_tsx_221 : composition
+    File_d_unityprojects_moregames_bullsbears_web_src_pages_marketshubpage_tsx --> File_d_unityprojects_moregames_bullsbears_web_src_pages_marketpage_tsx : jsImport

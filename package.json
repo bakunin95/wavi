@@ -6,7 +6,11 @@
   "url": "https://github.com/bakunin95/wavi",
   "scripts": {
     "test": "mocha",
-    "example": "node bin/wavi es5/example/website_example es5/example/result/example.mmd --no-cache --json --json-index"
+    "example": "node bin/wavi es5/example/website_example es5/example/result/example.mmd --no-cache --json --json-index",
+    "example:ts": "node bin/wavi examples/typescript_example examples/typescript_example/result/wavi.mmd --no-cache --json --json-index --recommendations",
+    "dashboard": "node dashboard/server.js",
+    "dashboard:app": "electron dashboard/electron-main.js",
+    "g": "node bin/wavi-g-local.js"
   },
   "repository": {
     "type": "git",
@@ -27,11 +31,14 @@
     "async": "^2.1.4",
     "cheerio": "^0.22.0",
     "css": "^2.2.1",
+    "express": "^4.21.0",
     "mkdirp": "^0.5.1",
+    "sucrase": "^3.35.1",
     "underscore": "^1.8.3"
   },
   "optionalDependencies": {
-    "@mermaid-js/mermaid-cli": "^11.12.0"
+    "@mermaid-js/mermaid-cli": "^11.12.0",
+    "electron": "^33.4.11"
   },
   "devDependencies": {
     "mocha": "^10.0.0"

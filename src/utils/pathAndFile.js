@@ -1,4 +1,5 @@
 "use strict";
+// Leaf module: no outgoing imports; provides path and file read/write/normalize for parsers and pipeline.
 var fs = require("fs");
 var path = require("path");
 

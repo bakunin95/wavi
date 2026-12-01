@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wavi Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://unpkg.com/vis-data@7.1.9/standalone/umd/vis-data.min.js"></script>
+  <script src="https://unpkg.com/vis-network@9.1.2/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Wavi Dashboard</h1>
+    <div class="run-form">
+      <div class="folder-selector-card">
+        <div class="folder-selector-row">
+          <div class="folder-icon-wrap" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5h16.5m-16.5-6.75h16.5m-16.5-6.75H3.75m0 0h.375a2.25 2.25 0 0 1 2.25 2.25v.375M3.75 19.5v-9.75h.375a2.25 2.25 0 0 1 2.25 2.25v.375m0 0h15m-9.75 0v.375m0-9.75v.375m0 9.75v.375" />
+            </svg>
+          </div>
+          <div class="folder-input-wrap">
+            <label for="folderPath" class="visually-hidden">Folder to analyze</label>
+            <input type="text" id="folderPath" placeholder="Paste or type folder path (e.g. D:\Git\myapp\src)" />
+          </div>
+          <button type="button" class="browse-btn" id="browseBtn">Select folder</button>
+          <button type="button" class="run-btn" id="runBtn">Run wavi</button>
+        </div>
+        <p class="hint" id="folderHint">Enter the full path to the project folder. For a real folder picker, run the desktop app: <code>wavi -g</code></p>
+      </div>
+      <div id="runStatus" class="status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="diagram" role="tab" aria-selected="true">Diagram</button>
+      <button type="button" class="tab" data-tab="graph" role="tab" aria-selected="false">Graph</button>
+      <button type="button" class="tab" data-tab="data" role="tab" aria-selected="false">Data</button>
+      <button type="button" class="tab" data-tab="recommendations" role="tab" aria-selected="false">Recommendations</button>
+    </nav>
+
+    <section id="panel-diagram" class="panel active" role="tabpanel">
+      <div class="panel-header">Mermaid class diagram</div>
+      <div id="diagramContainer" class="diagram-container">
+        <div id="diagramPlaceholder" class="placeholder">Run wavi to see the diagram.</div>
+        <div id="diagramMermaid" class="mermaid-wrap"></div>
+        <div id="diagramSvg" class="svg-wrap"></div>
+      </div>
+    </section>
+
+    <section id="panel-graph" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">Interactive graph (nodes &amp; edges)</div>
+      <div class="graph-toolbar">
+        <button type="button" id="graphZoomIn" title="Zoom in">Zoom in</button>
+        <button type="button" id="graphZoomOut" title="Zoom out">Zoom out</button>
+        <button type="button" id="graphFit" title="Fit to view">Fit view</button>
+      </div>
+      <div id="graphContainer" class="graph-container">
+        <div id="graphPlaceholder" class="placeholder">Run wavi to see the graph.</div>
+        <div class="graph-view-wrap">
+          <div id="graphNetwork"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-data" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">Classes and relations</div>
+      <div class="data-tabs">
+        <button type="button" class="data-tab active" data-data-tab="classes">Classes</button>
+        <button type="button" class="data-tab" data-data-tab="relations">Relations</button>
+      </div>
+      <div id="dataClasses" class="data-panel">
+        <div id="classesPlaceholder" class="placeholder">Run wavi to see classes.</div>
+        <div id="classesTableWrap"></div>
+      </div>
+      <div id="dataRelations" class="data-panel" hidden>
+        <div id="relationsPlaceholder" class="placeholder">Run wavi to see relations.</div>
+        <div id="relationsTableWrap"></div>
+      </div>
+    </section>
+
+    <section id="panel-recommendations" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">Static analysis recommendations</div>
+      <div id="recommendationsContainer" class="recommendations-container">
+        <div id="recommendationsPlaceholder" class="placeholder">Run wavi to see recommendations.</div>
+        <div id="recommendationsContent" class="markdown-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

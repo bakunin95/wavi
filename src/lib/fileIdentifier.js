@@ -10,7 +10,7 @@ var utils = require("../utils/utils");
  * @param {Object} model - In-memory model (addClass, getClasses, etc.)
  * @returns {Promise<Array<{ name: string, id: number, cluster: string }>>}
  */
-function run(fileList, cfg, extensionTypeMap, model) {
+function identifyFiles(fileList, cfg, extensionTypeMap, model) {
   var extensions = (cfg && cfg.extensions) ? cfg.extensions : ["js", "html", "css"];
   return new Promise(function (resolve) {
     var newList = [];
@@ -29,4 +29,4 @@ function run(fileList, cfg, extensionTypeMap, model) {
   });
 }
 
-module.exports = { run: run };
+module.exports = { identifyFiles: identifyFiles };

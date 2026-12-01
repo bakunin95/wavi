@@ -1,4 +1,5 @@
 "use strict";
+// Leaf module: no outgoing imports; reserved for future persistent store (e.g. .wavi/store.json). Not currently used.
 var fs = require("fs");
 var path = require("path");
 

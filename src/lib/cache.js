@@ -1,4 +1,5 @@
 "use strict";
+// Leaf module: no outgoing imports; provides file-hash cache load/save and filesToParse for the analyzer.
 var fs = require("fs");
 var path = require("path");
 var crypto = require("crypto");

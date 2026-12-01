@@ -8,6 +8,7 @@ var parsed = parseArgs({
   options: {
     config: { type: "string" },
     output: { type: "string", short: "o" },
+    extensions: { type: "string" },
     json: { type: "boolean" },
     dot: { type: "boolean" },
     progress: { type: "boolean" },
@@ -15,7 +16,9 @@ var parsed = parseArgs({
     help: { type: "boolean", short: "h" },
     mermaid: { type: "boolean" },
     "json-index": { type: "boolean" },
-    recommendations: { type: "boolean" }
+    recommendations: { type: "boolean" },
+    dashboard: { type: "boolean", short: "g" },
+    web: { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -24,10 +27,14 @@ var argv = Object.assign({ _: parsed.positionals }, parsed.values);
 
 if (argv.help || argv.h) {
   console.log("Usage: wavi <path/to/website> [path/to/output/folder-or-file.mmd] [options]");
+  console.log("       wavi -g   Start the dashboard (no folder required)");
   console.log("");
   console.log("Options:");
+  console.log("  -g, --dashboard   Start the desktop app (local folder picker)");
+  console.log("  --web             With -g: start web server only (no Electron, type path in browser)");
   console.log("  --config <path>    Path to wavi.config.json");
   console.log("  --output, -o <path>  Output Mermaid path or folder (overrides positional)");
+  console.log("  --extensions <list>   Comma-separated extensions (e.g. js,ts,tsx,html,css). Use --extensions=... to avoid ordering issues.");
   console.log("  --json             Write data.json and relations.json next to output");
   console.log("  --dot              (Deprecated, no-op) legacy flag, ignored");
   console.log("  --mermaid          (Deprecated, no-op) Mermaid is always written");
@@ -39,11 +46,34 @@ if (argv.help || argv.h) {
   process.exit(0);
 }
 
+if (argv.dashboard || argv.g) {
+  if (argv.web) {
+    require(path.join(__dirname, "..", "dashboard", "server.js"));
+    return;
+  }
+  try {
+    var electron = require("electron");
+    var spawn = require("child_process").spawn;
+    var child = spawn(electron, [path.join(__dirname, "..", "dashboard", "electron-main.js")], {
+      stdio: "inherit"
+    });
+    child.on("close", function (code) {
+      process.exit(code || 0);
+    });
+  } catch (e) {
+    console.error("wavi -g requires Electron. Install it: npm install electron");
+    console.error("Or run the web dashboard: wavi -g --web");
+    process.exit(1);
+  }
+  return;
+}
+
 var websiteFolder = argv._[0];
 if (!websiteFolder) {
   console.log("You need to provide the path to the folder you want to analyze.");
   console.log("ex: wavi path/to/website path/to/result/diagram.mmd");
   console.log("    wavi path/to/website --output out --json --progress");
+  console.log("    wavi -g   Start the dashboard");
   process.exit(1);
 }
 
@@ -59,14 +89,26 @@ websiteFolder = path.normalize(websiteFolder);
 var options = {
   EXPERIMENTAL: false,
   configPath: argv.config || undefined,
-  writeJson: argv.json === true,
+  // Sensible defaults so callers don't have to pass a ton of flags:
+  // - JSON (data.json / relations.json) ON by default
+  // - JSON index (wavi-graph.json) ON by default
+  // - Recommendations ON by default
+  writeJson: argv.json !== false,
   writeDot: false,
   writeMermaid: true,
-  writeJsonIndex: argv["json-index"] === true,
-  writeRecommendations: argv.recommendations === true,
+  writeJsonIndex: argv["json-index"] !== false,
+  writeRecommendations: argv.recommendations !== false,
   useCache: argv["no-cache"] !== true,
   progress: argv.progress === true
 };
+var defaultExtensions = ["js", "ts", "tsx", "jsx", "html", "css"];
+if (argv.extensions && typeof argv.extensions === "string" && argv.extensions.trim()) {
+  options.extensions = argv.extensions.split(",").map(function (s) {
+    return s.trim();
+  }).filter(Boolean);
+} else {
+  options.extensions = defaultExtensions;
+}
 
 var wavi = require("../src/index");
 wavi.analyze(options, websiteFolder, websiteTarget);
