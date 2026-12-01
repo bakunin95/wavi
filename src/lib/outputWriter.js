@@ -50,11 +50,30 @@ function renderMmdToSvg(mermaidPath, svgPath) {
  * @param {Array} relations - From db.getRelations()
  * @returns {Promise<void>}
  */
+/**
+ * Mermaid labels and ids are made from file names. Strip the analysed folder so the
+ * diagram is the same on every machine (a CI runner and a laptop produce identical text).
+ * data.json keeps absolute names.
+ */
+function relativeToRoot(classes, rootFolder) {
+  if (!rootFolder) return classes;
+  var root = String(rootFolder).replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase() + "/";
+  function strip(value) {
+    if (typeof value !== "string" || value.toLowerCase().indexOf(root) !== 0) return value;
+    return value.slice(root.length);
+  }
+  return classes.map(function (cls) {
+    var changed = strip(cls.name) !== cls.name || strip(cls.file) !== cls.file;
+    if (!changed) return cls;
+    return Object.assign({}, cls, { name: strip(cls.name), file: strip(cls.file) });
+  });
+}
+
 function write(options, websiteTarget, classes, relations) {
   var writeJson = options.writeJson === true;
   var writeJsonIndex = options.writeJsonIndex === true;
   var outDir = path.dirname(websiteTarget);
-  var mermaidText = graph.createMermaid(options, classes, relations);
+  var mermaidText = graph.createMermaid(options, relativeToRoot(classes, options.rootFolder), relations);
 
   var promises = [];
 

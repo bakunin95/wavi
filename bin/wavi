@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 
+var fs = require("fs");
+var os = require("os");
 var path = require("path");
 var parseArgs = require("node:util").parseArgs;
+var checkDiagram = require("../src/lib/check").checkDiagram;
 
 var parsed = parseArgs({
   args: process.argv.slice(2),
@@ -18,7 +21,8 @@ var parsed = parseArgs({
     "json-index": { type: "boolean" },
     recommendations: { type: "boolean" },
     dashboard: { type: "boolean", short: "g" },
-    web: { type: "boolean" }
+    web: { type: "boolean" },
+    check: { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -40,6 +44,7 @@ if (argv.help || argv.h) {
   console.log("  --mermaid          (Deprecated, no-op) Mermaid is always written");
   console.log("  --json-index       Write compact wavi-graph.json (nodes/edges) next to output");
   console.log("  --recommendations  Write recommendation.md with static analysis suggestions (requires --json-index)");
+  console.log("  --check            Do not write the diagram; exit 1 if the committed .mmd differs from the current code");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
   console.log("  --progress         Show parsing progress");
   console.log("  --help, -h         Show this help");
@@ -111,6 +116,44 @@ if (argv.extensions && typeof argv.extensions === "string" && argv.extensions.tr
 }
 
 var wavi = require("../src/index");
+
+// --check: generate into a temp folder and compare with the committed diagram. Never writes the target.
+var checkTarget = null;
+var tmpDir = null;
+if (argv.check) {
+  checkTarget = websiteTarget;
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-check-"));
+  websiteTarget = path.join(tmpDir, path.basename(checkTarget));
+  options.writeJson = false;
+  options.writeJsonIndex = false;
+  options.writeRecommendations = false;
+}
+
+function finishCheck() {
+  var committedMmd = checkTarget.replace(/\.svg$/i, ".mmd");
+  var generatedMmd = websiteTarget.replace(/\.svg$/i, ".mmd");
+  var result = checkDiagram(committedMmd, generatedMmd);
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+  if (result.missing) {
+    console.error("wavi --check: " + committedMmd + " does not exist. Generate it and commit it first.");
+    process.exitCode = 1;
+    return;
+  }
+  if (result.upToDate) {
+    console.log("wavi --check: " + committedMmd + " is up to date.");
+    return;
+  }
+  console.error("wavi --check: " + committedMmd + " is out of date. Regenerate it and commit the result.");
+  result.removed.slice(0, 20).forEach(function (l) { console.error("  - " + l); });
+  result.added.slice(0, 20).forEach(function (l) { console.error("  + " + l); });
+  process.exitCode = 1;
+}
+
 wavi.analyze(options, websiteFolder, websiteTarget).then(function (ok) {
-  if (!ok) process.exitCode = 1;
+  if (!ok) {
+    process.exitCode = 1;
+    if (tmpDir) fs.rmSync(tmpDir, { recursive: true, force: true });
+    return;
+  }
+  if (checkTarget) finishCheck();
 });

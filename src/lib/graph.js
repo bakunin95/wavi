@@ -26,39 +26,60 @@ function sanitizeMermaidLine(s) {
   return s.replace(/[\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
 }
 
+function compareStrings(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 /**
  * Format all class blocks for Mermaid. Mutates cls._mermaidId. Returns { lines, byId }.
+ *
+ * Output depends only on the content of each class, never on its numeric key or on parse order.
+ * Blocks are sorted by content and non-file ids get an index within their base name, so the same
+ * code always produces the same text. That keeps committed diagrams stable and diff-friendly.
  */
 function formatClassBlocks(classes) {
-  var lines = [];
   var byId = {};
   classes.forEach(function (cls) {
     byId[cls.key] = cls;
   });
-  var sorted = _.sortBy(classes, function (c) { return c.key; });
 
-  sorted.forEach(function (cls) {
+  var entries = classes.map(function (cls) {
     var isFileLevel = cls.is_global === true;
     var prefix = isFileLevel ? "File_" : "Class_";
     var displayName = (isFileLevel && cls.name) ? cls.name : (cls.name || ("class_" + cls.key));
     var aliasSource = (cls.file || cls.name || ("class_" + cls.key));
-    var alias = normalizeId(prefix, aliasSource);
-    if (!isFileLevel) alias = alias + "_" + cls.key;
-    cls._mermaidId = alias;
 
-    var stereotype = getStereotype(cls.type);
     var body = [];
+    var stereotype = getStereotype(cls.type);
     if (stereotype) body.push("«" + stereotype + "»");
-
-    var uniqueProps = _.unique(cls.properties || []);
-    uniqueProps.forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
-    var uniqueMethods = _.unique(cls.methods || []);
-    uniqueMethods.forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
+    _.unique(cls.properties || []).forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
+    _.unique(cls.methods || []).forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
 
     var safeLabel = displayName.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\]/g, "\\]");
-    var header = "    class " + alias + '["' + safeLabel + '"] {';
-    lines.push(header);
-    body.forEach(function (b) { lines.push("      " + b); });
+    return {
+      cls: cls,
+      isFileLevel: isFileLevel,
+      base: normalizeId(prefix, aliasSource),
+      label: safeLabel,
+      body: body,
+      sortKey: normalizeId(prefix, aliasSource) + "\u0000" + displayName + "\u0000" + body.join("\n")
+    };
+  });
+
+  entries.sort(function (a, b) { return compareStrings(a.sortKey, b.sortKey); });
+
+  var counts = {};
+  var lines = [];
+  entries.forEach(function (e) {
+    var alias = e.base;
+    if (!e.isFileLevel) {
+      counts[e.base] = (counts[e.base] || 0) + 1;
+      alias = e.base + "_" + counts[e.base];
+    }
+    e.cls._mermaidId = alias;
+
+    lines.push("    class " + alias + '["' + e.label + '"] {');
+    e.body.forEach(function (b) { lines.push("      " + b); });
     lines.push("    }");
     lines.push("");
   });
@@ -67,7 +88,8 @@ function formatClassBlocks(classes) {
 }
 
 /**
- * Format relation edges for Mermaid. byId must have _mermaidId set on classes.
+ * Format relation edges for Mermaid, sorted so the output does not depend on discovery order.
+ * byId must have _mermaidId set on classes.
  */
 function formatRelationLines(relations, byId) {
   var lines = [];
@@ -81,7 +103,7 @@ function formatRelationLines(relations, byId) {
     var label = rel.relationship ? rel.relationship : "relation";
     lines.push("    " + fromId + " " + arrow + " " + toId + " : " + label);
   });
-  return lines;
+  return lines.sort(compareStrings);
 }
 
 module.exports = {

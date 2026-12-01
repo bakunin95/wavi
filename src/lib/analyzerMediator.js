@@ -24,6 +24,7 @@ function onerror(err) {
 async function analyze(options, websiteFolder, websiteTarget) {
   websiteFolder = path.resolve(websiteFolder).replace(/\\/g, "/");
   websiteTarget = path.resolve(websiteTarget).replace(/\\/g, "/");
+  options.rootFolder = websiteFolder;
 
   if (typeof db.reset === "function") {
     db.reset();
