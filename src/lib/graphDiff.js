@@ -46,7 +46,7 @@ function fileOf(node) {
 
 /**
  * Load and normalise a wavi-graph.json.
- * @returns {{ nodes: Object, edges: Array, files: Array }}
+ * @returns {{ nodes: Object, edges: Array, schemaVersion: (number|null) }}
  * nodes maps stable id -> node; edges carry stable from/to.
  */
 function loadGraph(filePath) {
@@ -66,7 +66,12 @@ function loadGraph(filePath) {
       file: node.file || node.path || "",
       path: node.path || node.file || node.name || "",
       isGlobal: node.isGlobal === true,
-      capabilities: node.capabilities || []
+      capabilities: node.capabilities || [],
+      // Kept for readers that want member detail (MCP get_file_context);
+      // the diff itself ignores them.
+      properties: node.properties || [],
+      methods: node.methods || [],
+      summary: node.summary || ""
     };
   });
   var edges = (raw.edges || []).map(function (edge) {
@@ -82,7 +87,7 @@ function loadGraph(filePath) {
       label: label
     };
   });
-  return { nodes: nodes, edges: edges };
+  return { nodes: nodes, edges: edges, schemaVersion: raw.schemaVersion || null };
 }
 
 function nodeIdByKey(rawNodes, key) {

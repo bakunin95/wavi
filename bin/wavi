@@ -33,7 +33,8 @@ var parsed = parseArgs({
     text: { type: "boolean" },
     rules: { type: "string" },
     baseline: { type: "string" },
-    sarif: { type: "string" }
+    sarif: { type: "string" },
+    stdout: { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -43,6 +44,8 @@ var argv = Object.assign({ _: parsed.positionals }, parsed.values);
 if (argv.help || argv.h) {
   console.log("Usage: wavi <path/to/website> [path/to/output/folder-or-file.mmd] [options]");
   console.log("       wavi diff <old-graph.json> <new-graph.json> [--json]   Semantic diff between two wavi-graph.json files");
+  console.log("       wavi mcp [graph.json]                                  MCP server over wavi-graph.json, on stdio (default: wavi-graph.json)");
+  console.log("       wavi brief [graph.json] [output] [--stdout]            Generate an AGENTS.md brief from the graph (default output: AGENTS.md)");
   console.log("       wavi -g   Start the dashboard (no folder required)");
   console.log("");
   console.log("Options:");
@@ -67,6 +70,7 @@ if (argv.help || argv.h) {
   console.log("  --rules <file>     Check the generated graph against architecture rules (forbid/noCycles/maxFanOut); exit 1 on violations");
   console.log("  --baseline <file>  Waive known violations by id (JSON array or { \"waived\": [...] }); stale waivers are reported");
   console.log("  --sarif <file>     Also write violations as SARIF 2.1.0 for PR annotations");
+  console.log("  --stdout           With brief: print the brief instead of writing the file");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
   console.log("  --progress         Show parsing progress");
   console.log("  --help, -h         Show this help");
@@ -118,6 +122,51 @@ if (argv._[0] === "diff") {
     }, null, 2));
   } else {
     console.log(graphDiff.formatDiff(diff, oldGraph, newGraph));
+  }
+  return;
+}
+
+// wavi mcp [graph.json]: MCP server over wavi-graph.json, on stdio.
+// The graph is the ground truth; the server only answers from it. Startup
+// chatter goes to stderr so stdout stays pure JSON-RPC for the MCP client.
+if (argv._[0] === "mcp") {
+  var mcpServer = require("../src/lib/mcpServer");
+  var serveStdio = require("../src/lib/mcpStdio").serveStdio;
+  var mcpGraphPath = argv._[1] || "wavi-graph.json";
+  var mcpServerInstance;
+  try {
+    mcpServerInstance = mcpServer.createMcpServer(mcpGraphPath);
+  } catch (err) {
+    console.error(err.message);
+    console.error("Generate one first: wavi <folder> <output.mmd>  (writes wavi-graph.json next to the output)");
+    process.exit(1);
+  }
+  console.error("wavi mcp: serving " + mcpGraphPath + " (" +
+    Object.keys(mcpServerInstance.fileNodes).length + " files) over stdio");
+  serveStdio(mcpServerInstance);
+  return;
+}
+
+// wavi brief [graph.json] [output]: generate an AGENTS.md brief from the graph.
+if (argv._[0] === "brief") {
+  var briefGraphDiff = require("../src/lib/graphDiff");
+  var briefLib = require("../src/lib/brief");
+  var briefGraphPath = argv._[1] || "wavi-graph.json";
+  var briefOutput = argv._[2] || "AGENTS.md";
+  var briefGraph;
+  try {
+    briefGraph = briefGraphDiff.loadGraph(briefGraphPath);
+  } catch (err) {
+    console.error(err.message);
+    console.error("Generate one first: wavi <folder> <output.mmd>  (writes wavi-graph.json next to the output)");
+    process.exit(1);
+  }
+  var briefText = briefLib.generateBrief(briefGraph, { graphPath: briefGraphPath });
+  if (argv.stdout) {
+    process.stdout.write(briefText);
+  } else {
+    fs.writeFileSync(briefOutput, briefText, "utf8");
+    console.log("Brief written to " + briefOutput);
   }
   return;
 }

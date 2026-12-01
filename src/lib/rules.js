@@ -62,10 +62,10 @@ function loadJson(filePath, what) {
   return raw;
 }
 
-function loadRules(filePath) {
-  var raw = loadJson(filePath, "rules file");
+/** Validate and normalise a rules object (from a file, or inline from an MCP call). */
+function normalizeRules(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-    throw new Error("wavi --rules: rules file " + filePath + " must be a JSON object");
+    throw new Error("wavi --rules: rules must be a JSON object");
   }
   var rules = {
     forbid: Array.isArray(raw.forbid) ? raw.forbid : [],
@@ -80,13 +80,21 @@ function loadRules(filePath) {
   return rules;
 }
 
-function loadBaseline(filePath) {
-  var raw = loadJson(filePath, "baseline file");
-  var list = Array.isArray(raw) ? raw : raw.waived;
+function loadRules(filePath) {
+  return normalizeRules(loadJson(filePath, "rules file"));
+}
+
+/** Validate and normalise a baseline (array, or { "waived": [...] }). */
+function normalizeBaseline(raw) {
+  var list = Array.isArray(raw) ? raw : (raw && raw.waived);
   if (!Array.isArray(list)) {
-    throw new Error("wavi --rules: baseline file " + filePath + " must be a JSON array or { \"waived\": [...] }");
+    throw new Error("wavi --rules: baseline must be a JSON array or { \"waived\": [...] }");
   }
   return new Set(list.map(String));
+}
+
+function loadBaseline(filePath) {
+  return normalizeBaseline(loadJson(filePath, "baseline file"));
 }
 
 function fileOf(node) {
@@ -280,6 +288,8 @@ module.exports = {
   globMatch: globMatch,
   loadRules: loadRules,
   loadBaseline: loadBaseline,
+  normalizeRules: normalizeRules,
+  normalizeBaseline: normalizeBaseline,
   evaluateRules: evaluateRules,
   formatViolations: formatViolations,
   writeSarif: writeSarif,
