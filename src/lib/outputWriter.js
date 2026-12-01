@@ -5,6 +5,7 @@ var spawnSync = require("child_process").spawnSync;
 var _ = require("underscore")._;
 var utils = require("../utils/utils");
 var graph = require("./graph");
+var tree = require("./tree");
 var recommendationEngine = require("./recommendationEngine");
 
 /**
@@ -83,6 +84,12 @@ function write(options, websiteTarget, classes, relations) {
       utils.writefile(path.join(outDir, "relations.json"))(JSON.stringify(relations, null, 2))
     );
     console.log("JSON written to " + path.join(outDir, "data.json") + " and relations.json");
+  }
+
+  if (options.writeTree === true) {
+    var treePayload = tree.buildTree(classes, relations, options.rootFolder);
+    promises.push(utils.writefile(path.join(outDir, "tree.json"))(JSON.stringify(treePayload, null, 2)));
+    console.log("Tree JSON written to " + path.join(outDir, "tree.json"));
   }
 
   if (writeJsonIndex) {
