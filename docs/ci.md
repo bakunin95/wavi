@@ -62,6 +62,7 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 | `upload-artifact` | `false` | Upload the generated diagram as a workflow artifact (not in check mode). |
 | `architecture` | `false` | Also write the readable flowchart view (`<output>-architecture.mmd`, one node per file). Required when `comment` is `true`. |
 | `architecture-detail` | `medium` | How much each file shows in the architecture view: `low` (file + what it is or does), `medium` (+ labelled functions and properties, 8 per section), `high` (+ all functions and properties, labelled, no cap). |
+| `git-ref` | (none) | Branch or ref for the GitHub links in the architecture view. Empty means the repo's default branch from `refs/remotes/origin/HEAD`; no links when it cannot be resolved. |
 | `comment` | `false` | Post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on `pull_request` events. |
 | `token` | (none) | Token used to post the PR comment. Required when `comment` is `true`: pass `${{ secrets.GITHUB_TOKEN }}` from the calling workflow — a composite action cannot read secrets itself. Pass a PAT only for fork PRs, whose default token is read-only. |
 | `rules` | (none) | Path to a rules file (`forbid` / `noCycles` / `maxFanOut`). If set, the job fails when the generated graph violates a rule. See `docs/DIFF_AND_RULES.md`. |

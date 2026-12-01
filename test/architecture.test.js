@@ -41,6 +41,20 @@ function model() {
   return { classes: classes, relations: relations };
 }
 
+// A fake git repo: config with an origin remote, a recorded default branch,
+// and no HEAD file unless a test writes one (CI checks out a detached HEAD).
+// Returns the repo root; the analysed folder is <root>/site.
+function gitRepoFixture(defaultBranch, config) {
+  var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-gitbase-"));
+  fs.mkdirSync(path.join(root, ".git", "refs", "remotes", "origin"), { recursive: true });
+  fs.writeFileSync(path.join(root, ".git", "config"), config || '[remote "origin"]\n\turl = https://github.com/example/repo.git\n');
+  if (defaultBranch) {
+    fs.writeFileSync(path.join(root, ".git", "refs", "remotes", "origin", "HEAD"), "ref: refs/remotes/origin/" + defaultBranch + "\n");
+  }
+  fs.mkdirSync(path.join(root, "site"));
+  return root;
+}
+
 describe("architecture view", function () {
   this.timeout(60000);
 
@@ -218,17 +232,54 @@ describe("architecture view", function () {
   });
 
   it("resolves GitHub click links from the enclosing repo, and none without one", function () {
-    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-gitbase-"));
-    fs.mkdirSync(path.join(root, ".git"), { recursive: true });
-    fs.writeFileSync(path.join(root, ".git", "config"), '[remote "origin"]\n\turl = https://github.com/example/repo.git\n');
-    fs.writeFileSync(path.join(root, ".git", "HEAD"), "ref: refs/heads/main\n");
+    var root = gitRepoFixture("main");
     var site = path.join(root, "site");
-    fs.mkdirSync(site);
     var base = view.resolveGitBase(site);
     assert.ok(base, "no git base resolved");
     assert.strictEqual(base.baseUrl, "https://github.com/example/repo/blob/main");
     assert.strictEqual(base.analysedRel, "site");
     assert.strictEqual(view.resolveGitBase(fs.mkdtempSync(path.join(os.tmpdir(), "wavi-nogit-"))), null);
+  });
+
+  it("--git-ref wins over the default branch, and refs/heads/ is stripped", function () {
+    var root = gitRepoFixture("main");
+    var site = path.join(root, "site");
+    assert.strictEqual(view.resolveGitBase(site, "feature/x").baseUrl, "https://github.com/example/repo/blob/feature/x");
+    assert.strictEqual(view.resolveGitBase(site, "refs/heads/release").baseUrl, "https://github.com/example/repo/blob/release");
+    assert.strictEqual(view.resolveGitBase(site, "refs/remotes/origin/other").baseUrl, "https://github.com/example/repo/blob/other");
+  });
+
+  it("reads the url from [remote \"origin\"], not the first url in the config", function () {
+    var config = '[remote "upstream"]\n\turl = git@gitlab.com:other/repo.git\n[remote "origin"]\n\turl = https://github.com/example/repo.git\n';
+    var root = gitRepoFixture("main", config);
+    assert.strictEqual(view.resolveGitBase(path.join(root, "site")).baseUrl, "https://github.com/example/repo/blob/main");
+    var noOrigin = gitRepoFixture("main", '[remote "upstream"]\n\turl = https://github.com/example/repo.git\n');
+    assert.strictEqual(view.resolveGitBase(path.join(noOrigin, "site")), null);
+  });
+
+  it("resolves links on a detached HEAD, and none when no ref can be found", function () {
+    var root = gitRepoFixture("main");
+    // CI checks out a detached HEAD: a raw SHA, no ref line. Links must survive it.
+    fs.writeFileSync(path.join(root, ".git", "HEAD"), "9a79895d9430b1c2d3e4f5a6b7c8d9e0f1a2b3c4\n");
+    assert.strictEqual(view.resolveGitBase(path.join(root, "site")).baseUrl, "https://github.com/example/repo/blob/main");
+    var noRef = gitRepoFixture(null);
+    assert.strictEqual(view.resolveGitBase(path.join(noRef, "site")), null);
+    assert.strictEqual(view.resolveGitBase(path.join(noRef, "site"), "main").baseUrl, "https://github.com/example/repo/blob/main");
+  });
+
+  it("--git-ref sets the branch in the generated diagram and Markdown links", function () {
+    var root = gitRepoFixture("main");
+    var site = path.join(root, "site");
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
+    fs.mkdirSync(path.join(site, "lib"));
+    fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--architecture-md", "--git-ref", "feature/x"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var text = fs.readFileSync(path.join(root, "out", "architecture-architecture.mmd"), "utf8");
+    assert.ok(text.indexOf("https://github.com/example/repo/blob/feature/x/site/index.js") !== -1, text);
+    var md = fs.readFileSync(path.join(root, "out", "architecture-architecture.md"), "utf8");
+    assert.ok(md.indexOf("https://github.com/example/repo/blob/feature/x/site/index.js") !== -1, md);
   });
 
   it("--architecture writes <name>-architecture.mmd next to the diagram", function () {

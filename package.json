@@ -6,7 +6,7 @@
   "url": "https://github.com/bakunin95/wavi",
   "scripts": {
     "test": "mocha",
-    "example": "node bin/wavi es5/example/website_example es5/example/result/example.mmd --no-cache --json --json-index",
+    "example": "node bin/wavi es5/example/website_example es5/example/result/example.mmd --no-cache --json --json-index --architecture --architecture-md --git-ref master",
     "example:ts": "node bin/wavi examples/typescript_example examples/typescript_example/result/wavi.mmd --no-cache --json --json-index --recommendations",
     "dashboard": "node dashboard/server.js",
     "dashboard:app": "electron dashboard/electron-main.js",

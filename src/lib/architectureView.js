@@ -104,13 +104,23 @@ function typeLabel(type) {
 
 /**
  * Find the GitHub blob base URL for the analysed folder, by walking up to the enclosing
- * git repository. Reads .git/config (remote origin) and .git/HEAD (current branch) from
- * disk only; no git binary, no network. Returns null when there is no git repo, no
- * GitHub remote, or no branch — the diagram is still written, just without click links.
+ * git repository. Reads .git/config ([remote "origin"] only) and the ref to link to
+ * from disk only; no git binary, no network. Returns null when there is no git repo,
+ * no GitHub remote, or no ref — the diagram is still written, just without click links.
+ *
+ * The ref never comes from the checked-out branch: .git/HEAD points at whatever branch
+ * (or detached commit) the checkout happens to be on, so links built from it go stale
+ * after a merge and differ between a local run and CI — GitHub Actions checks out a
+ * detached HEAD, which used to drop the links entirely (the PR comment had none).
+ * Instead the ref is, in order:
+ *   1. the explicit --git-ref value (e.g. master, or a PR branch);
+ *   2. the repo's recorded default branch, from refs/remotes/origin/HEAD.
+ * When neither resolves there are no links — the same output on every machine.
  * @param {string} rootFolder - Analysed folder (absolute or relative)
+ * @param {string} [gitRef] - Explicit ref to link to (see --git-ref)
  * @returns {{ baseUrl: string, gitRoot: string, analysedRel: string } | null}
  */
-function resolveGitBase(rootFolder) {
+function resolveGitBase(rootFolder, gitRef) {
   if (!rootFolder) return null;
   var dir = path.resolve(String(rootFolder));
   var gitDir = null;
@@ -142,28 +152,46 @@ function resolveGitBase(rootFolder) {
   if (!gitDir || !gitRoot) return null;
 
   var config = null;
-  var head = null;
   try { config = fs.readFileSync(path.join(gitDir, "config"), "utf8"); } catch (e) { return null; }
-  try { head = fs.readFileSync(path.join(gitDir, "HEAD"), "utf8").trim(); } catch (e) { return null; }
 
-  var branchMatch = head.match(/^ref:\s*refs\/heads\/(.+)$/);
-  if (!branchMatch) return null;
-  var branch = branchMatch[1];
+  // The ref: explicit --git-ref wins; else the default branch recorded in
+  // refs/remotes/origin/HEAD. The checked-out branch is never read.
+  var ref = gitRef ? String(gitRef).trim() : "";
+  ref = ref.replace(/^refs\/heads\//, "").replace(/^refs\/remotes\/origin\//, "");
+  if (!ref) {
+    try {
+      var headRef = fs.readFileSync(path.join(gitDir, "refs", "remotes", "origin", "HEAD"), "utf8").trim();
+      var headMatch = headRef.match(/^ref:\s*refs\/remotes\/origin\/(.+)$/);
+      if (headMatch) ref = headMatch[1];
+    } catch (e) { /* no recorded default branch; fall through to no links */ }
+  }
+  if (!ref) return null;
 
-  // Remote origin URL: https://github.com/owner/repo(.git), git@github.com:owner/repo(.git),
-  // or ssh://git@github.com/owner/repo(.git). Only the owner/repo part is kept.
-  var urlMatch = config.match(/url\s*=\s*([^\r\n]+)/);
-  if (!urlMatch) return null;
-  var repoMatch = String(urlMatch[1]).trim().match(/github\.com[/:]([^/\s]+\/[^/\s]+?)(?:\.git)?\s*$/);
+  // Remote origin URL: only the [remote "origin"] section, not the first
+  // url = anywhere in the file (another remote's URL would point elsewhere).
+  var url = remoteOriginUrl(config);
+  if (!url) return null;
+  var repoMatch = url.match(/github\.com[/:]([^/\s]+\/[^/\s]+?)(?:\.git)?\s*$/);
   if (!repoMatch) return null;
 
   var analysedRel = path.relative(gitRoot, path.resolve(String(rootFolder))).replace(/\\/g, "/");
   if (analysedRel === ".") analysedRel = "";
   return {
-    baseUrl: "https://github.com/" + repoMatch[1] + "/blob/" + branch,
+    baseUrl: "https://github.com/" + repoMatch[1] + "/blob/" + ref,
     gitRoot: gitRoot,
     analysedRel: analysedRel
   };
+}
+
+/** The url = line inside the [remote "origin"] section of a git config, or null. */
+function remoteOriginUrl(config) {
+  var start = config.indexOf('[remote "origin"]');
+  if (start === -1) return null;
+  var rest = config.slice(start);
+  var nextSection = rest.indexOf("\n[", 1);
+  var section = nextSection === -1 ? rest : rest.slice(0, nextSection);
+  var urlMatch = section.match(/url\s*=\s*([^\r\n]+)/);
+  return urlMatch ? urlMatch[1].trim() : null;
 }
 
 function fileUrl(gitBase, filePath) {
@@ -330,7 +358,7 @@ function collectArchitecture(classes, relations) {
  * Build the architecture flowchart from the canonical model (same input as graph.createMermaid).
  * @param {Array} classes - Canonical classes (see canonical.js)
  * @param {Array} relations - Canonical relations
- * @param {Object} [options] - { rootFolder } for GitHub click links, { architectureDetail }
+ * @param {Object} [options] - { rootFolder } for GitHub click links, { gitRef } for the ref the links point at, { architectureDetail }
  * @returns {string} Mermaid flowchart text, or "" when there are no files to draw
  */
 function createArchitectureDiagram(classes, relations, options) {
@@ -341,7 +369,7 @@ function createArchitectureDiagram(classes, relations, options) {
   var membersByFile = collected.membersByFile;
   var detail = detailLevel(options);
 
-  var gitBase = resolveGitBase(options && options.rootFolder);
+  var gitBase = resolveGitBase(options && options.rootFolder, options && options.gitRef);
 
   // Top-level folders, sorted, decide the colour of every node inside them.
   var topGroups = [];
@@ -459,7 +487,7 @@ function createArchitectureDiagram(classes, relations, options) {
  * a git repo, like the diagram's click links.
  * @param {Array} classes - Canonical classes (see canonical.js)
  * @param {Array} relations - Canonical relations
- * @param {Object} [options] - { rootFolder } for GitHub links, { architectureDetail }
+ * @param {Object} [options] - { rootFolder } for GitHub links, { gitRef } for the ref the links point at, { architectureDetail }
  * @returns {string} Markdown text, or "" when there are no files to list
  */
 function createArchitectureMarkdown(classes, relations, options) {
@@ -468,7 +496,7 @@ function createArchitectureMarkdown(classes, relations, options) {
   var nodes = collected.nodes;
   var edges = collected.edges;
   var detail = detailLevel(options);
-  var gitBase = resolveGitBase(options && options.rootFolder);
+  var gitBase = resolveGitBase(options && options.rootFolder, options && options.gitRef);
 
   var lines = [];
   lines.push("# Architecture");
