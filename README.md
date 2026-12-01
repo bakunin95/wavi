@@ -93,28 +93,23 @@ WAVI keeps a content-hash cache in `.wavi/` inside the analyzed folder. Unchange
 
 ## Examples
 
-The repository includes an example in `es5/example`:
+The repository includes three kinds of example.
+
+**The sample site** in `es5/example/website_example` (HTML, CSS and JavaScript). The viewer below shows its diagram:
 
 ```bash
 npm run example
 ```
 
-This runs WAVI on `es5/example/website_example` and writes the results to `es5/example/result/`. The committed output is there to read: [es5/example/result/example.mmd](es5/example/result/example.mmd) is the diagram, and `data.json` holds the same model as a tree. The start of the diagram looks like this:
+This writes the results to `es5/example/result/`: `example.mmd` (the diagram to commit), `example.html` (open it in a browser to view and zoom it), and the JSON files. A screenshot of the viewer:
 
-```mermaid
-classDiagram
-    class Class_a_html_1["body"] {
-      «BODY»
-    }
+![The sample site, drawn by WAVI](docs/images/example.png)
 
-    class Class_a_html_2["head"] {
-      «HEAD»
-    }
+**Library examples** in [examples/libraries](examples/libraries/README.md): eight small, popular packages (ms, semver, uuid, nanoid, dayjs, chalk, minimist, debug), each with its own viewer page.
 
-    class Class_a_html_3["html"] {
-      «HTML»
-    }
-```
+**Feature samples**: [examples/typescript_example](examples/typescript_example) (TypeScript modules) and [examples/html_form_example](examples/html_form_example) (links, forms, inputs and buttons).
+
+Each example folder can be regenerated with `node bin/wavi <folder> <output>.mmd --html`. Add `--text` for a plain-text tree and `--by-folder` for one diagram per folder.
 
 ## Plugins
 
