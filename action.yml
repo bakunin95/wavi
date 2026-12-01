@@ -34,6 +34,10 @@ inputs:
     description: "If true, also write the readable flowchart view (<output>-architecture.mmd, one node per file). Required when comment is true."
     required: false
     default: "false"
+  architecture-detail:
+    description: "How much each file shows in the architecture view (diagram and Markdown): low (file + what it is or does), medium (default: + labelled functions and properties, 8 per section), high (+ all functions and properties, labelled, no cap)."
+    required: false
+    default: "medium"
   comment:
     description: "If true, post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on pull_request events. Needs pull-requests: write permission."
     required: false
@@ -90,6 +94,7 @@ runs:
         WAVI_OUTPUT: ${{ inputs.output }}
         WAVI_CHECK: ${{ inputs.check }}
         WAVI_ARCHITECTURE: ${{ inputs.architecture }}
+        WAVI_ARCHITECTURE_DETAIL: ${{ inputs.architecture-detail }}
         WAVI_RULES: ${{ inputs.rules }}
         WAVI_BASELINE: ${{ inputs.baseline }}
         WAVI_VERSION: ${{ inputs.wavi-version }}
@@ -98,6 +103,7 @@ runs:
         args=()
         if [ "$WAVI_CHECK" = "true" ]; then args+=(--check); fi
         if [ "$WAVI_ARCHITECTURE" = "true" ]; then args+=(--architecture); fi
+        if [ -n "$WAVI_ARCHITECTURE_DETAIL" ]; then args+=(--architecture-detail "$WAVI_ARCHITECTURE_DETAIL"); fi
         if [ -n "$WAVI_RULES" ]; then args+=(--rules "$WAVI_RULES"); fi
         if [ -n "$WAVI_BASELINE" ]; then args+=(--baseline "$WAVI_BASELINE"); fi
         if [ "$WAVI_VERSION" = "local" ]; then

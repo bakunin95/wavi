@@ -51,7 +51,9 @@ wavi <folder> [output] [options]
 - `--json-index`: write `wavi-graph.json`, a compact nodes/edges file (written by default)
 - `--recommendations`: write `recommendation.md` with static suggestions; needs `--json-index` (written by default)
 - `--no-detail`: draw files and classes as boxes without properties and methods. The default draws every recorded member and behavioural fact. A committed `.mmd` made with `--no-detail` must be checked with `--no-detail` too.
-- `--architecture`: also write `<name>-architecture.mmd`, a flowchart with one node per file, files grouped in nested `subgraph`s by folder, edges labelled in plain English (`imports`, `loads script`, `links to`, `styles`), each node listing the file's functions (its own, plus its composed classes'), falling back to its most concrete behaviour when it has one, then to its properties, coloured by folder group with a soft palette, and a click link to the file on GitHub when the analysed folder is inside a git repo. `--check` checks this file too.
+- `--architecture`: also write `<name>-architecture.mmd`, a flowchart with one node per file, files grouped in nested `subgraph`s by folder, edges labelled in plain English (`imports`, `loads script`, `links to`, `styles`). Every node has the same shape — the file path, what the file is or does (its most concrete behaviour, else its type), then its functions and properties under plain `functions:` / `properties:` labels — coloured by folder group with a soft palette, and a click link to the file on GitHub when the analysed folder is inside a git repo. `--check` checks this file too.
+- `--architecture-md`: also write `<name>-architecture.md`, the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library, no browser, no SVG. Works without `--architecture`, and `--check` checks it too.
+- `--architecture-detail <low|medium|high>`: how much each file shows in the architecture view (diagram and Markdown). `low`: file + what it is or does. `medium` (default): + labelled functions and properties, 8 per section, then `+N more`. `high`: + all functions and properties, labelled, no cap.
 - `--no-report`: do not write `<name>-report.md`
 - `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
 - `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
@@ -68,6 +70,7 @@ For `wavi src docs/architecture.mmd`:
 
 - `architecture.mmd`: the Mermaid `classDiagram`. This is the file to commit and to check in CI.
 - `architecture-architecture.mmd`: the Mermaid `flowchart` (only with `--architecture`). One node per file, grouped by folder — the readable-at-a-glance view. Every node and edge comes from the same parsed model as the class diagram, so it cannot invent a file or a link.
+- `architecture-architecture.md`: the same view as Markdown (only with `--architecture-md`). One section per file, grouped by folder, then the edges in plain English — readable on GitHub with no diagram library.
 - `architecture-report.md`: the behavioural view: pages and navigation, script side effects, stylesheet reach, design tokens, orphan files.
 - `data.json`: the model as a tree: `{ root, relations }`, where `root` holds `folders`, `files` and `members`.
 - `relations.json`: the relations as a flat list of edges.
@@ -95,7 +98,14 @@ The class diagram is exhaustive — every file and every unit inside it — whic
 wavi src docs/architecture.mmd --architecture
 ```
 
-It is a `flowchart LR` with one node per file, grouped in nested subgraphs by folder, edges in plain English, and a body listing the file's functions (its own, plus its composed classes' — no cap), falling back to its most concrete behaviour when it has one ("dialog alert — This is bar.js", "navigation b.html — internal page"), then to its properties, then to its file type, so no node has an empty body. It runs left-to-right so the pages sit in a column on the left and the assets in columns on the right, instead of a tall top-to-bottom diagram that is mostly empty air. When the analysed folder is inside a git repository with a GitHub remote, each node is a click link to that file on the current branch. Member-to-member edges are lifted to their owning files and de-duplicated; `composition` edges never appear as edges, because the composed members are listed on the file's own node.
+It is a `flowchart LR` with one node per file, grouped in nested subgraphs by folder, edges in plain English. Every node has the same shape, so it reads at a glance: the file path, what the file is or does (its most concrete behaviour — "dialog alert — This is bar.js", "navigation b.html — internal page" — else its file type), then its functions and properties under plain `functions:` / `properties:` labels. How much each node shows is the detail level (`--architecture-detail low|medium|high`): `low` is file + what it is; `medium` (default) lists functions and properties, 8 per section, then `+N more`; `high` lists them all, labelled, no cap. The class diagram stays the exhaustive view — everything is listed there. It runs left-to-right so the pages sit in a column on the left and the assets in columns on the right, instead of a tall top-to-bottom diagram that is mostly empty air. When the analysed folder is inside a git repository with a GitHub remote, each node is a click link to that file on the current branch. Member-to-member edges are lifted to their owning files and de-duplicated; `composition` edges never appear as edges, because the composed members are listed on the file's own node.
+
+The same view renders as Markdown with `--architecture-md` — one section per file, grouped by folder, then the edges in plain English — so it reads on GitHub with no diagram library, no browser, no SVG, and diffs like any other Markdown file:
+
+```bash
+wavi src docs/architecture.mmd --architecture-md
+# writes docs/architecture-architecture.md
+```
 
 Use the class diagram to prove the structure, and the architecture view to explain it. Both are generated from the same model, and `--check` verifies both, so neither can drift from the code — or from each other.
 
