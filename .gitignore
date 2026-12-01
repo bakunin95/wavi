@@ -13,3 +13,8 @@ docs/WAVI_NEXT.md
 
 examples/typescript_example/result/
 .wavi/
+
+# Dogfood output from running wavi on the repo itself — never commit it.
+data.json
+relations.json
+wavi-graph.json
