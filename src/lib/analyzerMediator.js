@@ -29,6 +29,7 @@ async function analyze(options, websiteFolder, websiteTarget) {
   if (typeof db.reset === "function") {
     db.reset();
   }
+  db.setRootFolder(websiteFolder);
 
   var useCache = options.useCache !== false;
   var showProgress = options.progress === true;
@@ -90,7 +91,7 @@ async function analyze(options, websiteFolder, websiteTarget) {
 
   var classes = db.getClasses();
   var relations = db.getRelations();
-  await outputWriter.write(options, websiteTarget, classes, relations);
+  await outputWriter.write(options, websiteTarget, classes, relations, db.getTree());
 
   var propertiesCount = 0;
   var methodsCount = 0;

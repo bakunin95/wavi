@@ -96,7 +96,7 @@ function filesToParse(files, cache, contentByPath) {
 }
 
 var snapshotFile = "model.json";
-var snapshotVersion = 1;
+var snapshotVersion = 2;
 
 function getSnapshotPath(websiteFolder) {
   return path.join(websiteFolder, cacheDir, snapshotFile);

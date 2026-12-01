@@ -44,14 +44,6 @@ function renderMmdToSvg(mermaidPath, svgPath) {
 }
 
 /**
- * Write data.json, relations.json, wavi-graph.json (if options), .mmd, .svg, and optionally recommendation.md to the target directory.
- * @param {Object} options - writeJson, writeJsonIndex, writeRecommendations (requires writeJsonIndex)
- * @param {string} websiteTarget - Output path (file or dir); .mmd is written next to it
- * @param {Array} classes - From db.getClasses()
- * @param {Array} relations - From db.getRelations()
- * @returns {Promise<void>}
- */
-/**
  * Mermaid labels and ids are made from file names. Strip the analysed folder so the
  * diagram is the same on every machine (a CI runner and a laptop produce identical text).
  * data.json keeps absolute names.
@@ -70,7 +62,16 @@ function relativeToRoot(classes, rootFolder) {
   });
 }
 
-function write(options, websiteTarget, classes, relations) {
+/**
+ * Write data.json (the class tree), relations.json, wavi-graph.json, .mmd, .svg and recommendation.md.
+ * @param {Object} options - writeJson, writeJsonIndex, writeRecommendations (requires writeJsonIndex)
+ * @param {string} websiteTarget - Output path (file or dir); .mmd is written next to it
+ * @param {Array} classes - From db.getClasses() (flat view, used for Mermaid and the graph index)
+ * @param {Array} relations - From db.getRelations()
+ * @param {{ root: Object, relations: Array }} [treeData] - From db.getTree(); built from classes if omitted
+ * @returns {Promise<void>}
+ */
+function write(options, websiteTarget, classes, relations, treeData) {
   var writeJson = options.writeJson === true;
   var writeJsonIndex = options.writeJsonIndex === true;
   var outDir = path.dirname(websiteTarget);
@@ -79,17 +80,12 @@ function write(options, websiteTarget, classes, relations) {
   var promises = [];
 
   if (writeJson) {
+    var payload = treeData || tree.buildTree(classes, relations, options.rootFolder);
     promises.push(
-      utils.writefile(path.join(outDir, "data.json"))(JSON.stringify(classes, null, 2)),
+      utils.writefile(path.join(outDir, "data.json"))(JSON.stringify(payload, null, 2)),
       utils.writefile(path.join(outDir, "relations.json"))(JSON.stringify(relations, null, 2))
     );
-    console.log("JSON written to " + path.join(outDir, "data.json") + " and relations.json");
-  }
-
-  if (options.writeTree === true) {
-    var treePayload = tree.buildTree(classes, relations, options.rootFolder);
-    promises.push(utils.writefile(path.join(outDir, "tree.json"))(JSON.stringify(treePayload, null, 2)));
-    console.log("Tree JSON written to " + path.join(outDir, "tree.json"));
+    console.log("JSON written to " + path.join(outDir, "data.json") + " (tree) and relations.json");
   }
 
   if (writeJsonIndex) {

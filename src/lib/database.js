@@ -1,18 +1,28 @@
 var _ = require('underscore')._;
 var parsersHelper = require("../utils/parsersHelper");
+var tree = require("./tree");
 
-/** In-memory analysis model: classes, relations, identifiedFiles, directoryTree. Injected into pipeline steps. */
+/**
+ * In-memory analysis model. Classes are stored in a folder/file tree (see tree.js); getClasses() is a
+ * flat view derived from it. Parsers use the same methods as before.
+ */
 var db = module.exports = {
-        classes: [],
+        store: tree.createStore(null),
+        flat: null,
         relations: [],
         count: 0,
         warnings: [],
         reset: function () {
-                db.classes = [];
+                db.store = tree.createStore(db.store.rootFolder);
+                db.flat = null;
                 db.relations = [];
                 db.count = 0;
                 db.warnings = [];
                 db.identifiedFiles = undefined;
+        },
+        setRootFolder: function (rootFolder) {
+                db.store = tree.createStore(rootFolder);
+                db.flat = null;
         },
         addProperty: function (classId, property) {
                 property.name = parsersHelper.removeSpecialChar(property.name);
@@ -26,8 +36,9 @@ var db = module.exports = {
                         if (property.value !== null && property.value !== "" && property.value !== undefined && property.value !== "null") {
                                 prop += " = " + property.value;
                         }
-                        if (db.classes[classId].properties.indexOf(prop) === -1) {
-                                db.classes[classId].properties.push(prop);
+                        var cls = db.getClass(classId);
+                        if (cls.properties.indexOf(prop) === -1) {
+                                cls.properties.push(prop);
                         }
                 }
         },
@@ -35,7 +46,7 @@ var db = module.exports = {
                 if (classId !== undefined) {
                         method.name = parsersHelper.removeSpecialChar(parsersHelper.reduceLength(method.name, 30));
                         method.value = parsersHelper.removeSpecialChar(parsersHelper.reduceLength(method.value, 30));
-                        db.classes[classId].methods.push(method.visibility + method.name + "(" + method.value + ")");
+                        db.getClass(classId).methods.push(method.visibility + method.name + "(" + method.value + ")");
                 }
         },
         addClass: function (myClass) {
@@ -46,11 +57,13 @@ var db = module.exports = {
                 myClass.properties = [];
                 myClass.methods = [];
                 db.count++;
-                db.classes.push(myClass);
+                tree.insertClass(db.store, myClass);
+                db.flat = null;
                 return db.count - 1;
         },
+        /** Merge fields into a stored class. Changing name or file after insertion does not move it in the tree. */
         setClass: function (key, newClass) {
-                db.classes[key] = _.extend(db.classes[key], newClass);
+                _.extend(db.getClass(key), newClass);
         },
         addRelations: function (rel) {
                 var exists = db.relations.some(function (r) {
@@ -59,10 +72,15 @@ var db = module.exports = {
                 if (!exists) db.relations.push(rel);
         },
         getClass: function (classId) {
-                return db.classes[classId];
+                return db.store.index[classId];
         },
         getClasses: function () {
-                return db.classes;
+                if (!db.flat) db.flat = tree.listClasses(db.store);
+                return db.flat;
+        },
+        /** Tree view of the model: { root, relations }. This is what data.json holds. */
+        getTree: function () {
+                return tree.serialize(db.store, db.relations);
         },
         getRelations() {
                 return db.relations;
@@ -80,16 +98,16 @@ var db = module.exports = {
         getIdentifiedFiles: function () {
                 return db.identifiedFiles;
         },
-        setDirectoryTree: function (tree) {
-                db.directoryTree = tree;
+        setDirectoryTree: function (dirTree) {
+                db.directoryTree = dirTree;
         },
         getDirectoryTree: function () {
                 return db.directoryTree;
         },
-        /** Plain-data copy of the model, for the cache snapshot. */
+        /** Plain-data copy of the model for the cache snapshot. The classes are stored as the tree. */
         snapshot: function () {
                 return {
-                        classes: db.classes,
+                        tree: tree.toRaw(db.store),
                         relations: db.relations,
                         warnings: db.warnings,
                         identifiedFiles: db.identifiedFiles || []
@@ -97,10 +115,11 @@ var db = module.exports = {
         },
         /** Replace the model with a snapshot made by snapshot(). */
         restore: function (model) {
-                db.classes = model.classes || [];
+                db.store = tree.fromRaw(model.tree);
+                db.flat = null;
                 db.relations = model.relations || [];
                 db.warnings = model.warnings || [];
                 db.identifiedFiles = model.identifiedFiles || [];
-                db.count = db.classes.length;
+                db.count = db.getClasses().reduce(function (max, c) { return Math.max(max, c.key + 1); }, 0);
         }
 }

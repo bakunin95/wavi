@@ -22,8 +22,7 @@ var parsed = parseArgs({
     recommendations: { type: "boolean" },
     dashboard: { type: "boolean", short: "g" },
     web: { type: "boolean" },
-    check: { type: "boolean" },
-    "no-tree": { type: "boolean" }
+    check: { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -103,8 +102,6 @@ var options = {
   writeDot: false,
   writeMermaid: true,
   writeJsonIndex: argv["json-index"] !== false,
-  // Tree JSON (tree.json): folders -> files -> members, relations as edges. ON by default.
-  writeTree: argv["no-tree"] !== true,
   writeRecommendations: argv.recommendations !== false,
   useCache: argv["no-cache"] !== true,
   progress: argv.progress === true
@@ -130,7 +127,6 @@ if (argv.check) {
   options.writeJson = false;
   options.writeJsonIndex = false;
   options.writeRecommendations = false;
-  options.writeTree = false;
 }
 
 function finishCheck() {
