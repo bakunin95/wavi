@@ -162,7 +162,7 @@ function write(options, websiteTarget, classes, relations) {
   }
 
   return Promise.all(promises).then(function () {
-    renderMmdToSvg(mermaidPath, svgPath);
+    if (options.writeSvg !== false) renderMmdToSvg(mermaidPath, svgPath);
     if (options.writeHtml === true) {
       writeHtmlPage(outDir, mermaidName, mermaidText, svgPath);
     }

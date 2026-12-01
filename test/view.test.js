@@ -69,6 +69,19 @@ describe("Mermaid view", function () {
     assert.ok(fs.existsSync(path.join(dir, "lib__router.mmd")));
   });
 
+  it("--no-svg writes the .mmd and .html but no .svg", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-nosvg-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(site);
+    fs.writeFileSync(path.join(site, "a.js"), "function a() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--html"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    assert.ok(fs.existsSync(out));
+    assert.ok(fs.existsSync(path.join(root, "out", "architecture.html")));
+    assert.ok(!fs.existsSync(path.join(root, "out", "architecture.svg")));
+  });
+
   it("--detail draws properties and methods", function () {
     var mmd = run(["--detail"]);
     assert.ok(mmd.indexOf("+hello()") !== -1, mmd);
