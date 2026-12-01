@@ -115,7 +115,7 @@ runs:
         GITHUB_TOKEN: ${{ inputs.token }}
         GITHUB_REPOSITORY: ${{ github.repository }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
-        GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+        WAVI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         WAVI_OUTPUT: ${{ inputs.output }}
         WAVI_ARCHITECTURE: ${{ inputs.architecture }}
         WAVI_ACTION_PATH: ${{ github.action_path }}
