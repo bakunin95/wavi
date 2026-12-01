@@ -90,9 +90,9 @@ describe("architecture view", function () {
     assert.ok(text.indexOf("classDef archGroup0 fill:#e8eefc") !== -1, text);
     assert.ok(text.indexOf("archJs") === -1, text);
     // Subtitle is the concrete behaviour, and the header states the file/edge counts.
-    // A file with no behaviour gets no subtitle: no repeated "JavaScript" under every node.
+    // A file with no behaviour falls back to its type, so no node has an empty body.
     assert.ok(text.indexOf("GET /api/score") !== -1, text);
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript"]') !== -1, text);
     assert.ok(text.indexOf("Defines objects") === -1, text);
     assert.ok(text.indexOf("%% WAVI architecture — 3 files, 2 file-to-file edges.") !== -1, text);
     assert.ok(text.indexOf('%%{init: {"flowchart"') !== -1, text);

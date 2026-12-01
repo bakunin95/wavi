@@ -87,6 +87,16 @@ function groupColour(topGroup, topGroups) {
   return { name: "archGroup" + (index % GROUP_COLOURS.length), colour: GROUP_COLOURS[index % GROUP_COLOURS.length] };
 }
 
+function typeLabel(type) {
+  var t = String(type || "").toLowerCase();
+  if (t === "js" || t === "jsx") return "JavaScript";
+  if (t === "ts" || t === "tsx") return "TypeScript";
+  if (t === "html") return "HTML";
+  if (t === "css") return "CSS";
+  if (t === "json") return "JSON";
+  return t ? t.toUpperCase() : "";
+}
+
 /**
  * Find the GitHub blob base URL for the analysed folder, by walking up to the enclosing
  * git repository. Reads .git/config (remote origin) and .git/HEAD (current branch) from
@@ -240,7 +250,7 @@ function createArchitectureDiagram(classes, relations, options) {
   // diagram is empty air (the sample site rendered mostly blank). In LR the pages
   // sit in a column on the left and the assets in columns on the right, edges stay
   // short and horizontal, and the subgraphs stay compact.
-  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 20, \"rankSpacing\": 30, \"htmlLabels\": true}}}%%");
+  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 16, \"rankSpacing\": 24, \"htmlLabels\": true}}}%%");
   lines.push("%% WAVI architecture — " + nodes.length + " files, " + edges.length + " file-to-file edges. One node per file; every edge is a real reference in the code.");
   lines.push("flowchart LR");
   lines.push("");
@@ -258,12 +268,15 @@ function createArchitectureDiagram(classes, relations, options) {
 
   function nodeLine(node, indent) {
     // Subtitle: the file's most concrete behaviour ("network GET — /api/users").
-    // "Defines objects (1)" is not behaviour, so it never appears here. A file with no
-    // behaviour gets no subtitle at all: repeating "JavaScript" under every node only
-    // adds noise, and the file extension already says what type it is.
+    // "Defines objects (1)" is not behaviour, so it never appears here. A file with
+    // no behaviour falls back to its type ("JavaScript", "CSS", "HTML"): dropping the
+    // subtitle entirely left those nodes with an empty body under the filename, which
+    // reads as broken. The extension also says the type, but the second line is what
+    // makes every node look finished.
     var behaviour = capabilities.forDiagram(node.cls.capabilities || [], 1);
+    var subtitle = behaviour.length ? behaviour[0] : typeLabel(node.cls.type);
     var label = node.file;
-    if (behaviour.length) label += "<br/>" + cleanLabel(behaviour[0], 60);
+    if (subtitle) label += "<br/>" + cleanLabel(subtitle, 60);
     return indent + node.id + '["' + escapeLabel(label) + '"]';
   }
 

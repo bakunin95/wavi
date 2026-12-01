@@ -1,4 +1,4 @@
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 30, "htmlLabels": true}}}%%
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "htmlLabels": true}}}%%
 %% WAVI architecture — 8 files, 11 file-to-file edges. One node per file; every edge is a real reference in the code.
 flowchart LR
 
@@ -8,15 +8,15 @@ flowchart LR
 
     File_a_html["a.html<br/>navigation b.html — internal page"]
     File_b_html["b.html<br/>navigation c.html — internal page"]
-    File_c_html["c.html"]
+    File_c_html["c.html<br/>HTML"]
     subgraph group_css["css"]
-        File_css_a_css["css/a.css"]
-        File_css_main_css["css/main.css"]
+        File_css_a_css["css/a.css<br/>CSS"]
+        File_css_main_css["css/main.css<br/>CSS"]
     end
 
     subgraph group_js["js"]
         File_js_s_js["js/s.js<br/>dialog alert — This is bar.js"]
-        File_js_s1_js["js/s1.js"]
+        File_js_s1_js["js/s1.js<br/>JavaScript"]
         File_js_sClass_js["js/sClass.js<br/>dialog alert — This is foo.js"]
     end
 
