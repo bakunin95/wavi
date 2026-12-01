@@ -3,10 +3,12 @@
 //
 // The classDiagram is the exhaustive view: every file and every unit inside it, with every
 // member. That is the right thing to commit and check, but it is unreadable at a glance on a
-// real codebase (WAVI's own src/ is 56 classes / 637 lines). This view is the opposite trade:
-// one node per file, members hidden, files grouped by folder, edges labelled in plain English.
-// Every node and every edge still comes from the parsed model — nothing is invented, nothing
-// is sampled. A node that is not in wavi-graph.json is not in this diagram.
+// real codebase (WAVI's own src/ is 56 classes / 637 lines). This view is the readable trade:
+// one node per file, files grouped by folder, edges labelled in plain English — and the node
+// body lists the file's functions, so the diagram says what each file does instead of only
+// naming it. Every node, every function and every edge still comes from the parsed model —
+// nothing is invented, nothing is sampled. A node that is not in wavi-graph.json is not in
+// this diagram, and a function that is not in the code is not in a node.
 //
 // Output is a Mermaid flowchart (flowchart LR), not a classDiagram, so it renders the same
 // way in GitHub Markdown, the Mermaid Live Editor and the --html viewer.
@@ -234,6 +236,42 @@ function createArchitectureDiagram(classes, relations, options) {
       compareStrings(a.relationship, b.relationship);
   });
 
+  // The functions each file defines: its own methods plus the methods of the classes
+  // and objects composed into it (same file). A file that only defines an object
+  // literal (var api = { get(), post() }) shows those functions on its own node
+  // instead of an empty body. Methods are stored as strings like "+name(params)";
+  // the leading visibility sign is dropped here. No cap: a function that exists in
+  // the code is shown, however many there are — cutting the list would hide exactly
+  // what this view is for.
+  function memberName(member) {
+    var s = String(member || "");
+    if (s.charAt(0) === "+" || s.charAt(0) === "-" || s.charAt(0) === "#") s = s.slice(1);
+    return s;
+  }
+  var membersByFile = {};
+  nodes.forEach(function (node) {
+    membersByFile[node.file] = { methods: [], properties: [] };
+  });
+  // Two passes so the file's own members always come before its composed
+  // classes' members.
+  [true, false].forEach(function (ownOnly) {
+    (classes || []).forEach(function (cls) {
+      if ((cls.is_global === true) !== ownOnly) return;
+      // File classes carry the path in `name`, not `file` — same fallback as the node building above.
+      var owner = String(cls.file || cls.name || "").replace(/\\/g, "/");
+      var entry = membersByFile[owner];
+      if (!entry) return;
+      (cls.methods || []).forEach(function (m) {
+        var name = memberName(m);
+        if (name && entry.methods.indexOf(name) === -1) entry.methods.push(name);
+      });
+      (cls.properties || []).forEach(function (p) {
+        var name = memberName(p);
+        if (name && entry.properties.indexOf(name) === -1) entry.properties.push(name);
+      });
+    });
+  });
+
   var gitBase = resolveGitBase(options && options.rootFolder);
 
   // Top-level folders, sorted, decide the colour of every node inside them.
@@ -251,7 +289,7 @@ function createArchitectureDiagram(classes, relations, options) {
   // sit in a column on the left and the assets in columns on the right, edges stay
   // short and horizontal, and the subgraphs stay compact.
   lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 16, \"rankSpacing\": 24, \"htmlLabels\": true}}}%%");
-  lines.push("%% WAVI architecture — " + nodes.length + " files, " + edges.length + " file-to-file edges. One node per file; every edge is a real reference in the code.");
+  lines.push("%% WAVI architecture — " + nodes.length + " files, " + edges.length + " file-to-file edges. One node per file, each node listing the file's functions; every edge is a real reference in the code.");
   lines.push("flowchart LR");
   lines.push("");
   var usedColours = {};
@@ -267,17 +305,31 @@ function createArchitectureDiagram(classes, relations, options) {
   lines.push("");
 
   function nodeLine(node, indent) {
-    // Subtitle: the file's most concrete behaviour ("network GET — /api/users").
-    // "Defines objects (1)" is not behaviour, so it never appears here. A file with
-    // no behaviour falls back to its type ("JavaScript", "CSS", "HTML"): dropping the
-    // subtitle entirely left those nodes with an empty body under the filename, which
-    // reads as broken. The extension also says the type, but the second line is what
-    // makes every node look finished.
-    var behaviour = capabilities.forDiagram(node.cls.capabilities || [], 1);
-    var subtitle = behaviour.length ? behaviour[0] : typeLabel(node.cls.type);
-    var label = node.file;
-    if (subtitle) label += "<br/>" + cleanLabel(subtitle, 60);
-    return indent + node.id + '["' + escapeLabel(label) + '"]';
+    // Body: the file's functions, one per line. A file with no functions falls back
+    // to its most concrete behaviour ("network GET — /api/users", "navigation b.html —
+    // internal page"), then to its properties, then to its type ("JavaScript", "CSS",
+    // "HTML"). Behaviour beats properties: for a page, what it links to says more
+    // than its stylesheet link, and for a script the functions say more than either.
+    // "Defines objects (1)" is not behaviour, so it never appears here. Dropping the
+    // body entirely left nodes with an empty body under the filename, which reads as
+    // broken — and a node that only says "JavaScript" says nothing about the file.
+    var members = membersByFile[node.file] || { methods: [], properties: [] };
+    var lines = [node.file];
+    if (members.methods.length) {
+      members.methods.forEach(function (m) { lines.push(m); });
+    } else {
+      var behaviour = capabilities.forDiagram(node.cls.capabilities || [], 1);
+      if (behaviour.length) {
+        lines.push(cleanLabel(behaviour[0], 60));
+      } else if (members.properties.length) {
+        members.properties.forEach(function (p) { lines.push(p); });
+      } else {
+        var type = typeLabel(node.cls.type);
+        if (type) lines.push(type);
+      }
+    }
+    var label = lines.map(escapeLabel).join("<br/>");
+    return indent + node.id + '["' + label + '"]';
   }
 
   // Folder tree, nested: lib contains lib/recommendationEngine, parsers contains
