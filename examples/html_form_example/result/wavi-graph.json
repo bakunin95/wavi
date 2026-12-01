@@ -9,7 +9,20 @@
       "fill": "lightyellow",
       "cluster": "cluster_0",
       "properties": [],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "dom",
+          "name": "getElementById",
+          "detail": "login",
+          "line": 1
+        },
+        {
+          "kind": "module",
+          "name": "CommonJS"
+        }
+      ],
+      "summary": ""
     },
     {
       "id": 1,
@@ -20,19 +33,110 @@
       "fill": "lightsalmon",
       "cluster": "cluster_1",
       "properties": [
-        "+meta : meta",
-        "+title : title",
-        "+link : link = style.css",
-        "+link : a = index.html",
-        "+link : a = about.html",
-        "+label : label",
-        "+inputuser : input",
-        "+input : input",
-        "+button : button",
-        "+button.secondary : button",
-        "+script : script = app.js"
+        "+title : page = Sign in",
+        "+link : link = style.css"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "asset",
+          "name": "script",
+          "detail": "app.js"
+        },
+        {
+          "kind": "asset",
+          "name": "stylesheet",
+          "detail": "style.css"
+        },
+        {
+          "kind": "form",
+          "name": "POST",
+          "detail": "/login"
+        },
+        {
+          "kind": "htmlClass",
+          "name": "card"
+        },
+        {
+          "kind": "htmlClass",
+          "name": "secondary"
+        },
+        {
+          "kind": "htmlId",
+          "name": "login"
+        },
+        {
+          "kind": "htmlId",
+          "name": "user"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "a"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "body"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "button"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "form"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "head"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "html"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "input"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "label"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "link"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "meta"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "nav"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "script"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "title"
+        },
+        {
+          "kind": "navigation",
+          "name": "about.html",
+          "detail": "external link"
+        },
+        {
+          "kind": "navigation",
+          "name": "index.html",
+          "detail": "internal page"
+        },
+        {
+          "kind": "page",
+          "name": "Sign in"
+        }
+      ],
+      "summary": "Navigates the page (2)."
     },
     {
       "id": 2,
@@ -43,46 +147,26 @@
       "fill": "lightgreen",
       "cluster": "cluster_2",
       "properties": [],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "selector",
+          "name": "body"
+        },
+        {
+          "kind": "styles",
+          "name": "pages",
+          "detail": "1"
+        },
+        {
+          "kind": "stylesheet",
+          "name": "1 rule"
+        }
+      ],
+      "summary": ""
     },
     {
       "id": 3,
-      "name": "body",
-      "type": "body",
-      "file": "index.html",
-      "path": "index.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_1",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 4,
-      "name": "head",
-      "type": "head",
-      "file": "index.html",
-      "path": "index.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_1",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 5,
-      "name": "html",
-      "type": "html",
-      "file": "index.html",
-      "path": "index.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_1",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 6,
       "name": "login",
       "type": "form",
       "file": "index.html",
@@ -90,11 +174,21 @@
       "isGlobal": false,
       "fill": "pink",
       "cluster": "cluster_1",
-      "properties": [],
-      "methods": []
+      "properties": [
+        "+method = POST",
+        "+action = /login",
+        "+label : label",
+        "+input#user : input",
+        "+input : input",
+        "+button : button",
+        "+button.secondary : button"
+      ],
+      "methods": [],
+      "capabilities": [],
+      "summary": ""
     },
     {
-      "id": 7,
+      "id": 4,
       "name": "nav",
       "type": "nav",
       "file": "index.html",
@@ -103,10 +197,12 @@
       "fill": "pink",
       "cluster": "cluster_1",
       "properties": [],
-      "methods": []
+      "methods": [],
+      "capabilities": [],
+      "summary": ""
     },
     {
-      "id": 8,
+      "id": 5,
       "name": "body",
       "type": "css",
       "file": "style.css",
@@ -117,7 +213,9 @@
       "properties": [
         "+margin = 0"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [],
+      "summary": ""
     }
   ],
   "edges": [
@@ -155,32 +253,16 @@
     },
     {
       "id": "e4",
-      "from": 1,
-      "to": 5,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
+      "from": 2,
+      "to": 1,
+      "relationship": "styles",
+      "label": "styles",
+      "cluster": true
     },
     {
       "id": "e5",
-      "from": 1,
-      "to": 6,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e6",
-      "from": 1,
-      "to": 7,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e7",
       "from": 2,
-      "to": 8,
+      "to": 5,
       "relationship": "composition",
       "label": "composition",
       "cluster": false

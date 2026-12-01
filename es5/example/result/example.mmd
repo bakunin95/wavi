@@ -1,60 +1,20 @@
 classDiagram
-    class Class_a_html_1["body"] {
-      «BODY»
-    }
-
-    class Class_a_html_2["head"] {
-      «HEAD»
-    }
-
-    class Class_a_html_3["html"] {
-      «HTML»
-    }
-
-    class Class_b_html_1["body"] {
-      «BODY»
-    }
-
-    class Class_b_html_2["head"] {
-      «HEAD»
-    }
-
-    class Class_b_html_3["html"] {
-      «HTML»
-    }
-
-    class Class_c_html_1["body"] {
-      «BODY»
-    }
-
-    class Class_c_html_2["head"] {
-      «HEAD»
-    }
-
-    class Class_c_html_3["html"] {
-      «HTML»
-    }
-
     class File_a_html["a.html"] {
       «HTML»
-      +link : link = cssa.css
-      +link : a = b.html
-      +link : a = c.html
-      +script : script = jss1.js
+      +navigation b.html — internal page
+      +navigation c.html — internal page
+      +link : link = css/a.css
     }
 
     class File_b_html["b.html"] {
       «HTML»
-      +link : link = cssmain.css
-      +link : a = c.html
-      +script : script = jss.js
+      +navigation c.html — internal page
+      +link : link = css/main.css
     }
 
     class File_c_html["c.html"] {
       «HTML»
-      +link : link = cssa.css
-      +script : script = jss.js
-      +script : script = jssClass.js
+      +link : link = css/a.css
     }
 
     namespace dir_css {
@@ -63,17 +23,9 @@ classDiagram
         +font-size = 12px
       }
 
-      class Class_css_main_css_1["bar"] {
+      class Class_css_main_css_1["body"] {
         «CSS»
-      }
-
-      class Class_css_main_css_2["body"] {
-        «CSS»
-        +background-color = ccc
-      }
-
-      class Class_css_main_css_3["foo"] {
-        «CSS»
+        +background-color = #ccc
       }
 
       class File_css_a_css["css/a.css"] {
@@ -86,19 +38,28 @@ classDiagram
     }
 
     namespace dir_js {
+      class Class_js_sClass_js_1["fooClass"] {
+        «OBJECT»
+        +varA = a
+        +varB = b
+        +fooFuncA()
+        +fooFuncB()
+      }
+
       class File_js_s1_js["js/s1.js"] {
         «JavaScript»
       }
 
       class File_js_sClass_js["js/sClass.js"] {
         «JavaScript»
+        +dialog alert — This is foo.js
         +c
         +d
-        +fooClass
       }
 
       class File_js_s_js["js/s.js"] {
         «JavaScript»
+        +dialog alert — This is bar.js
         +a
         +b
         +barFunc()
@@ -106,23 +67,19 @@ classDiagram
       }
     }
 
-    File_a_html *-- Class_a_html_1 : composition
-    File_a_html *-- Class_a_html_2 : composition
-    File_a_html *-- Class_a_html_3 : composition
+    File_a_html --> File_b_html : navigatesTo
+    File_a_html --> File_c_html : navigatesTo
     File_a_html --> File_css_a_css : htmlToCss
     File_a_html --> File_js_s1_js : htmlToJs
-    File_b_html *-- Class_b_html_1 : composition
-    File_b_html *-- Class_b_html_2 : composition
-    File_b_html *-- Class_b_html_3 : composition
+    File_b_html --> File_c_html : navigatesTo
     File_b_html --> File_css_main_css : htmlToCss
     File_b_html --> File_js_s_js : htmlToJs
-    File_c_html *-- Class_c_html_1 : composition
-    File_c_html *-- Class_c_html_2 : composition
-    File_c_html *-- Class_c_html_3 : composition
     File_c_html --> File_css_a_css : htmlToCss
     File_c_html --> File_js_sClass_js : htmlToJs
     File_c_html --> File_js_s_js : htmlToJs
     File_css_a_css *-- Class_css_a_css_1 : composition
     File_css_main_css *-- Class_css_main_css_1 : composition
-    File_css_main_css *-- Class_css_main_css_2 : composition
-    File_css_main_css *-- Class_css_main_css_3 : composition
+    File_css_main_css --> File_a_html : styles
+    File_css_main_css --> File_b_html : styles
+    File_css_main_css --> File_c_html : styles
+    File_js_sClass_js *-- Class_js_sClass_js_1 : composition

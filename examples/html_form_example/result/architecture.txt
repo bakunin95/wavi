@@ -1,32 +1,28 @@
 .
 ├── app.js [JS]
 ├── index.html [HTML]
-│     +meta : meta
-│     +title : title
+│     form POST — /login
+│     navigation about.html — external link
+│     navigation index.html — internal page
+│     +title : page = Sign in
 │     +link : link = style.css
-│     +link : a = index.html
-│     +link : a = about.html
-│     +label : label
-│     +inputuser : input
-│     +input : input
-│     +button : button
-│     +button.secondary : button
-│     +script : script = app.js
-│   class body
-│   class head
-│   class html
 │   class login
+│       +method = POST
+│       +action = /login
+│       +label : label
+│       +input#user : input
+│       +input : input
+│       +button : button
+│       +button.secondary : button
 │   class nav
 └── style.css [CSS]
     class body
         +margin = 0
 
-Relations (8):
-  index.html *-- body  (composition)
-  index.html *-- head  (composition)
-  index.html *-- html  (composition)
+Relations (6):
   index.html *-- login  (composition)
   index.html *-- nav  (composition)
   index.html --> app.js  (htmlToJs)
   index.html --> style.css  (htmlToCss)
   style.css *-- body  (composition)
+  style.css --> index.html  (styles)

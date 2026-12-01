@@ -32,6 +32,13 @@ async function parse(fileClass) {
     const [node, data] = await utils.read_node(fileClass);
     const ast = safeParseCss(node, data);
     await walkCssAst(node, ast);
+    const ruleCount = db.getClasses().filter(function (cls) {
+      return cls.is_global !== true && cls.file === node.name && cls.type === "css";
+    }).length;
+    db.addCapability(node.key, {
+      kind: "stylesheet",
+      name: ruleCount + " rule" + (ruleCount === 1 ? "" : "s")
+    });
   } catch (err) {
     db.addWarning(
       "CSS parse error in " +

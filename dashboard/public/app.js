@@ -19,6 +19,8 @@
   var classesTableWrap = document.getElementById("classesTableWrap");
   var relationsPlaceholder = document.getElementById("relationsPlaceholder");
   var relationsTableWrap = document.getElementById("relationsTableWrap");
+  var reportPlaceholder = document.getElementById("reportPlaceholder");
+  var reportContent = document.getElementById("reportContent");
   var recommendationsPlaceholder = document.getElementById("recommendationsPlaceholder");
   var recommendationsContent = document.getElementById("recommendationsContent");
 
@@ -180,7 +182,13 @@
             var label = n.name || n.path || String(n.id);
             if (label.length > 50) label = label.slice(-50);
             var color = darkNodeColors[n.fill] || "#3a4a6c";
-            return { id: n.id, label: label, title: n.name || n.path, color: color, border: "#4a5568" };
+            var tooltip = (n.path || n.name || String(n.id)) + (n.summary ? "\n" + n.summary : "");
+            if (Array.isArray(n.capabilities) && n.capabilities.length) {
+              tooltip += "\n" + n.capabilities.slice(0, 10).map(function (c) {
+                return c.kind + (c.name ? " " + c.name : "") + (c.detail ? " — " + c.detail : "");
+              }).join("\n");
+            }
+            return { id: n.id, label: label, title: tooltip, color: color, border: "#4a5568" };
           })
         );
         var visEdges = new vis.DataSet(
@@ -329,6 +337,33 @@
     return div.innerHTML;
   }
 
+  function renderReport(artifacts) {
+    if (!reportPlaceholder || !reportContent) return;
+    reportPlaceholder.style.display = "block";
+    reportContent.classList.remove("active");
+    reportContent.innerHTML = "";
+
+    var url = artifacts["wavi-report.md"];
+    if (!url) return;
+
+    fetch(url)
+      .then(function (r) {
+        return r.text();
+      })
+      .then(function (md) {
+        reportPlaceholder.style.display = "none";
+        if (window.marked) {
+          reportContent.innerHTML = marked.parse(md);
+        } else {
+          reportContent.textContent = md;
+        }
+        reportContent.classList.add("active");
+      })
+      .catch(function () {
+        reportPlaceholder.textContent = "Could not load the report.";
+      });
+  }
+
   function renderRecommendations(artifacts) {
     recommendationsPlaceholder.style.display = "block";
     recommendationsContent.classList.remove("active");
@@ -360,6 +395,7 @@
     renderDiagram(artifacts);
     renderGraph(artifacts);
     renderData(artifacts);
+    renderReport(artifacts);
     renderRecommendations(artifacts);
   }
 

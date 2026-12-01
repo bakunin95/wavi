@@ -8,6 +8,11 @@ var _ = require("underscore")._;
 function handleRule(rule, parentFile, parentNode, db, utils) {
   if (!rule) return;
 
+  if (rule.type === "import" && rule.import) {
+    db.addCapability(parentFile.key, { kind: "import", name: "css", detail: rule.import });
+    return;
+  }
+
   if (rule.type === "media" && rule.rules && rule.rules.length > 0) {
     handleMedia(rule, parentFile, parentNode, db);
     return;
@@ -20,6 +25,7 @@ function handleRule(rule, parentFile, parentNode, db, utils) {
 
 function handleMedia(rule, parentFile, parentNode, db) {
   var mediaName = "@media " + (rule.media || "");
+  db.addCapability(parentFile.key, { kind: "media", name: rule.media || "", detail: "@media" });
   var mediaClassId = db.addClass({
     name: mediaName,
     fill: "palegreen",
@@ -51,8 +57,12 @@ function handleSelector(rule, parentFile, parentNode, db, utils) {
     .join(", ");
   if (!selectorText) return;
 
+  // An empty rule documents nothing and only adds a box; the declaration count is the useful fact.
+  var declarationCount = rule.declarations ? rule.declarations.length : 0;
+  if (declarationCount === 0) return;
+
+  db.addCapability(parentFile.key, { kind: "selector", name: selectorText });
   var name = utils.escapeHTML(selectorText);
-  var value = (rule.declarations ? rule.declarations.length : 0) + " props";
   var classId = db.addClass({
     name: name,
     fill: "palegreen",
@@ -78,6 +88,7 @@ function handleSelector(rule, parentFile, parentNode, db, utils) {
           type: "var",
           visibility: "+"
         });
+        db.addCapability(parentFile.key, { kind: "token", name: propName, detail: propValue });
       } else {
         db.addProperty(classId, {
           name: propName,

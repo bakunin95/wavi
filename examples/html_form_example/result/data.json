@@ -11,6 +11,18 @@
         "path": "app.js",
         "key": 0,
         "fileType": "js",
+        "capabilities": [
+          {
+            "kind": "dom",
+            "name": "getElementById",
+            "detail": "login",
+            "line": 1
+          },
+          {
+            "kind": "module",
+            "name": "CommonJS"
+          }
+        ],
         "members": []
       },
       {
@@ -19,41 +31,129 @@
         "path": "index.html",
         "key": 1,
         "fileType": "html",
+        "capabilities": [
+          {
+            "kind": "asset",
+            "name": "script",
+            "detail": "app.js"
+          },
+          {
+            "kind": "asset",
+            "name": "stylesheet",
+            "detail": "style.css"
+          },
+          {
+            "kind": "form",
+            "name": "POST",
+            "detail": "/login"
+          },
+          {
+            "kind": "htmlClass",
+            "name": "card"
+          },
+          {
+            "kind": "htmlClass",
+            "name": "secondary"
+          },
+          {
+            "kind": "htmlId",
+            "name": "login"
+          },
+          {
+            "kind": "htmlId",
+            "name": "user"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "a"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "body"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "button"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "form"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "head"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "html"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "input"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "label"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "link"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "meta"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "nav"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "script"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "title"
+          },
+          {
+            "kind": "navigation",
+            "name": "about.html",
+            "detail": "external link"
+          },
+          {
+            "kind": "navigation",
+            "name": "index.html",
+            "detail": "internal page"
+          },
+          {
+            "kind": "page",
+            "name": "Sign in"
+          }
+        ],
         "members": [
           {
             "key": 3,
-            "name": "body",
-            "type": "body",
-            "properties": [],
-            "methods": []
+            "name": "login",
+            "type": "form",
+            "properties": [
+              "+method = POST",
+              "+action = /login",
+              "+label : label",
+              "+input#user : input",
+              "+input : input",
+              "+button : button",
+              "+button.secondary : button"
+            ],
+            "methods": [],
+            "capabilities": []
           },
           {
             "key": 4,
-            "name": "head",
-            "type": "head",
-            "properties": [],
-            "methods": []
-          },
-          {
-            "key": 5,
-            "name": "html",
-            "type": "html",
-            "properties": [],
-            "methods": []
-          },
-          {
-            "key": 6,
-            "name": "login",
-            "type": "form",
-            "properties": [],
-            "methods": []
-          },
-          {
-            "key": 7,
             "name": "nav",
             "type": "nav",
             "properties": [],
-            "methods": []
+            "methods": [],
+            "capabilities": []
           }
         ]
       },
@@ -63,15 +163,31 @@
         "path": "style.css",
         "key": 2,
         "fileType": "css",
+        "capabilities": [
+          {
+            "kind": "selector",
+            "name": "body"
+          },
+          {
+            "kind": "styles",
+            "name": "pages",
+            "detail": "1"
+          },
+          {
+            "kind": "stylesheet",
+            "name": "1 rule"
+          }
+        ],
         "members": [
           {
-            "key": 8,
+            "key": 5,
             "name": "body",
             "type": "css",
             "properties": [
               "+margin = 0"
             ],
-            "methods": []
+            "methods": [],
+            "capabilities": []
           }
         ]
       }
@@ -107,29 +223,15 @@
       "toPath": "index.html"
     },
     {
-      "from": 1,
-      "to": 5,
-      "relationship": "composition",
-      "fromPath": "index.html",
-      "toPath": "index.html"
-    },
-    {
-      "from": 1,
-      "to": 6,
-      "relationship": "composition",
-      "fromPath": "index.html",
-      "toPath": "index.html"
-    },
-    {
-      "from": 1,
-      "to": 7,
-      "relationship": "composition",
-      "fromPath": "index.html",
+      "from": 2,
+      "to": 1,
+      "relationship": "styles",
+      "fromPath": "style.css",
       "toPath": "index.html"
     },
     {
       "from": 2,
-      "to": 8,
+      "to": 5,
       "relationship": "composition",
       "fromPath": "style.css",
       "toPath": "style.css"

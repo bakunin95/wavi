@@ -4,6 +4,12 @@ var _ = require("underscore")._;
 var db = require("../lib/database");
 var scriptLinkResolver = require("./html/scriptLinkResolver");
 
+// Document skeleton tags say nothing about the application, so they stay transparent:
+// no box and no property, but their children are still visited.
+var TRANSPARENT_TAGS = { html: true, head: true, body: true };
+// Leaf tags that carry no documentation value of their own.
+var IGNORED_LEAF_TAGS = { meta: true, base: true, br: true, hr: true, wbr: true, title: true };
+
 function safeParseDom(node, data) {
   try {
     return cheerio.load(data);
@@ -13,6 +19,43 @@ function safeParseDom(node, data) {
         (node && node.name ? node.name : "unknown file")
     );
     return cheerio.load("");
+  }
+}
+
+/** Resolve a local href/action to an identified file, ignoring anchors, queries and external URLs. */
+function resolveLocalFile(rawValue, parentFile, extension) {
+  if (!rawValue) return null;
+  var value = String(rawValue).trim();
+  if (!value || value.charAt(0) === "#" || /^(mailto:|tel:|javascript:|data:|https?:|\/\/)/i.test(value)) return null;
+  value = value.split("#")[0].split("?")[0];
+  if (!value) return null;
+  var correctedPath = utils.normalizePathForMatch(
+    utils.correctPathSync(value, parentFile.name, extension),
+    parentFile.name
+  );
+  return _.findWhere(db.getIdentifiedFiles() || [], { name: correctedPath }) || null;
+}
+
+function addPageEdge(parentFile, target, relationship) {
+  if (!target || target.id === parentFile.key) return;
+  db.addRelations({
+    from: parentFile.key,
+    to: target.id,
+    relationship: relationship,
+    cluster: true
+  });
+}
+
+/** Remember which tags, classes and ids a page uses, so stylesheets can be matched to pages later. */
+function recordElementFacts($, elem, tag, parentFile) {
+  db.addCapability(parentFile.key, { kind: "htmlTag", name: tag });
+  var idAttr = $(elem).attr("id");
+  if (idAttr) db.addCapability(parentFile.key, { kind: "htmlId", name: idAttr });
+  var classAttr = $(elem).attr("class");
+  if (classAttr) {
+    classAttr.split(/\s+/).filter(Boolean).forEach(function (name) {
+      db.addCapability(parentFile.key, { kind: "htmlClass", name: name });
+    });
   }
 }
 
@@ -28,29 +71,28 @@ async function visitNode($, elem, parentNode, parentFile) {
   if (!tagNode || !tagNode.tagName) return;
 
   const tag = tagNode.tagName;
-  let currentKey = parentFile.key;
+  let currentKey = parentNode ? parentNode.key : parentFile.key;
   let currentNode = parentNode;
+  const transparent = TRANSPARENT_TAGS[tag] === true;
+
+  // Record every element, including html/head/body: selectors such as `body { ... }` need them.
+  recordElementFacts($, elem, tag, parentFile);
 
   if (tag === "script") {
     const src = $(elem).attr("src");
     if (src) {
       scriptLinkResolver.addResource(src, parentFile, ".js", "htmlToJs", db, utils);
+      db.addCapability(parentFile.key, { kind: "asset", name: "script", detail: src });
     } else {
+      // Inline scripts are behaviour, but not a structural unit: record a short preview instead of a box.
       const scriptName = $(elem).attr("id") || "inline script";
-      const classId = db.addClass({
+      const code = String($(elem).html() || "").trim();
+      const firstLine = code.split(/\r?\n/)[0];
+      db.addCapability(parentFile.key, {
+        kind: "inlineScript",
         name: scriptName,
-        fill: "khaki",
-        type: "inline script",
-        file: parentFile.name,
-        cluster: parentFile.cluster
+        detail: firstLine
       });
-      db.addRelations({
-        from: currentKey,
-        to: classId,
-        relationship: "composition"
-      });
-      currentKey = classId;
-      currentNode = db.getClass(classId);
     }
   }
 
@@ -58,25 +100,18 @@ async function visitNode($, elem, parentNode, parentFile) {
     const href = $(elem).attr("href");
     if (href) {
       scriptLinkResolver.addResource(href, parentFile, undefined, "htmlToCss", db, utils);
+      db.addCapability(parentFile.key, { kind: "asset", name: "stylesheet", detail: href });
     }
   }
 
   if (tag === "style" && $(elem).children().length === 0) {
     const styleName = $(elem).attr("id") || "inline style";
-    const classId = db.addClass({
+    const css = String($(elem).html() || "").trim();
+    db.addCapability(parentFile.key, {
+      kind: "inlineStyle",
       name: styleName,
-      fill: "palegreen",
-      type: "inline style",
-      file: parentFile.name,
-      cluster: parentFile.cluster
+      detail: css ? css.split(/\r?\n/)[0] : ""
     });
-    db.addRelations({
-      from: currentKey,
-      to: classId,
-      relationship: "composition"
-    });
-    currentKey = classId;
-    currentNode = db.getClass(classId);
   }
 
   if (tag === "template") {
@@ -88,17 +123,36 @@ async function visitNode($, elem, parentNode, parentFile) {
       file: parentFile.name,
       cluster: parentFile.cluster
     });
-    db.addRelations({
-      from: currentKey,
-      to: classId,
-      relationship: "composition"
-    });
+    db.addRelations({ from: currentKey, to: classId, relationship: "composition" });
     currentKey = classId;
     currentNode = db.getClass(classId);
   }
 
+  if (tag === "a" || tag === "area") {
+    const href = $(elem).attr("href");
+    const target = resolveLocalFile(href, parentFile);
+    if (target) addPageEdge(parentFile, target, "navigatesTo");
+    if (href) {
+      db.addCapability(parentFile.key, {
+        kind: "navigation",
+        name: href,
+        detail: target ? "internal page" : "external link"
+      });
+    }
+  }
+
+  if (tag === "form") {
+    const action = $(elem).attr("action") || "";
+    const method = ($(elem).attr("method") || "get").toUpperCase();
+    db.addCapability(parentFile.key, { kind: "form", name: method, detail: action || "(same page)" });
+    const target = resolveLocalFile(action, parentFile);
+    if (target) addPageEdge(parentFile, target, "submitsTo");
+  }
+
   const hasChildren = $(elem).children().length > 0;
-  if (!hasChildren && tag !== "style" && tag !== "template") {
+  const handledInline = tag === "script" || tag === "style" || tag === "template";
+
+  if (!hasChildren && !handledInline && !transparent && !IGNORED_LEAF_TAGS[tag]) {
     let name = tag;
     const idAttr = $(elem).attr("id");
     const classAttr = $(elem).attr("class");
@@ -117,23 +171,22 @@ async function visitNode($, elem, parentNode, parentFile) {
     }
 
     let value;
-    if (_.contains(["link", "a"], tag)) {
+    if (tag === "link") {
       value = $(elem).attr("href");
-    }
-    if (tag === "script") {
+    } else if (tag === "script" || tag === "img" || tag === "iframe" || tag === "source") {
       value = $(elem).attr("src");
     }
-    if (tag === "a") {
-      name = "link";
-    }
 
-    db.addProperty(currentKey, {
-      name: name,
-      value: value,
-      type: type,
-      visibility: "+"
-    });
-  } else if (hasChildren && tag !== "script" && tag !== "style" && tag !== "template") {
+    // Anchors already produce a navigation capability and edge; a duplicate property would only add noise.
+    if (tag !== "a" && tag !== "area") {
+      db.addProperty(currentKey, {
+        name: name,
+        value: value,
+        type: type,
+        visibility: "+"
+      });
+    }
+  } else if (hasChildren && !handledInline && !transparent) {
     const displayName =
       $(elem).attr("id") ||
       $(elem).attr("class") ||
@@ -151,6 +204,10 @@ async function visitNode($, elem, parentNode, parentFile) {
       to: classId,
       relationship: "composition"
     });
+    if (tag === "form") {
+      db.addProperty(classId, { name: "method", value: ($(elem).attr("method") || "GET").toUpperCase(), type: "", visibility: "+" });
+      db.addProperty(classId, { name: "action", value: $(elem).attr("action") || "", type: "", visibility: "+" });
+    }
     currentKey = classId;
     currentNode = db.getClass(classId);
   }
@@ -165,6 +222,17 @@ async function parse(fileClass) {
   try {
     const [node, data] = await utils.read_node(fileClass);
     const $ = safeParseDom(node, data);
+
+    const title = $("title").first().text().trim();
+    const lang = $("html").first().attr("lang") || "";
+    if (title) db.addProperty(node.key, { name: "title", value: title, type: "page", visibility: "+" });
+    if (lang) db.addProperty(node.key, { name: "lang", value: lang, type: "page", visibility: "+" });
+    db.addCapability(node.key, {
+      kind: "page",
+      name: title,
+      detail: lang ? "lang=" + lang : ""
+    });
+
     await walkDom($, node);
   } catch (err) {
     db.addWarning(
@@ -176,4 +244,4 @@ async function parse(fileClass) {
   }
 }
 
-module.exports = { parse: parse };
+module.exports = { parse: parse, resolveLocalFile: resolveLocalFile };

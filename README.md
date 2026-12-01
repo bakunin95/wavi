@@ -1,8 +1,10 @@
 # WAVI: architecture documentation for web codebases
 
-WAVI reads a Node.js web application (JavaScript, TypeScript, JSX/TSX, HTML, CSS) and writes a Mermaid class diagram: the files, how they reference each other, and what each file contains. The diagram is plain text, so it lives in your repository next to the code and is reviewed like any other change.
+WAVI reads a Node.js web application (JavaScript, TypeScript, JSX/TSX, HTML, CSS) and writes a Mermaid class diagram plus an architecture report: the files, how they reference each other, what each file contains, and what it does. The diagram and the report are plain text, so they live in your repository next to the code and are reviewed like any other change.
 
 WAVI reads static code. It does not run your application.
+
+The diagram answers "what is here and what contains what". The report answers "where does this page navigate, what does this script call, and which pages does this stylesheet style". See [docs/SEMANTICS.md](docs/SEMANTICS.md) for the exact per-language contract, the edge legend and what WAVI deliberately ignores.
 
 Use it in two ways:
 
@@ -20,7 +22,8 @@ npm install -g wavi
 ## Quick start
 
 ```bash
-# write docs/architecture.mmd, plus data.json, relations.json, wavi-graph.json and recommendation.md next to it
+# write docs/architecture.mmd and docs/architecture-report.md, plus data.json,
+# relations.json, wavi-graph.json and recommendation.md next to them
 wavi src docs/architecture.mmd
 
 # exit with code 1 if docs/architecture.mmd no longer matches the code (writes nothing)
@@ -47,7 +50,8 @@ wavi <folder> [output] [options]
 - `--json`: write `data.json` and `relations.json` (written by default; there is no flag to turn it off)
 - `--json-index`: write `wavi-graph.json`, a compact nodes/edges file (written by default)
 - `--recommendations`: write `recommendation.md` with static suggestions; needs `--json-index` (written by default)
-- `--detail`: draw every property and method in the `.mmd`. The default view shows files and classes as boxes, which keeps large codebases readable. A committed `.mmd` made with `--detail` must be checked with `--detail` too.
+- `--no-detail`: draw files and classes as boxes without properties and methods. The default draws every recorded member and behavioural fact. A committed `.mmd` made with `--no-detail` must be checked with `--no-detail` too.
+- `--no-report`: do not write `<name>-report.md`
 - `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
 - `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
 - `--no-cache`: ignore the file cache and parse every file
@@ -62,14 +66,24 @@ wavi <folder> [output] [options]
 For `wavi src docs/architecture.mmd`:
 
 - `architecture.mmd`: the Mermaid `classDiagram`. This is the file to commit and to check in CI.
+- `architecture-report.md`: the behavioural view: pages and navigation, script side effects, stylesheet reach, design tokens, orphan files.
 - `data.json`: the model as a tree: `{ root, relations }`, where `root` holds `folders`, `files` and `members`.
 - `relations.json`: the relations as a flat list of edges.
-- `wavi-graph.json`: nodes and edges for other tools.
+- `wavi-graph.json`: nodes and edges for other tools, including each file's `capabilities` and a `summary`.
 - `recommendation.md`: static suggestions about the code.
 
 If mermaid-cli is installed (`npm install @mermaid-js/mermaid-cli`), an `.svg` is rendered from the `.mmd` as well.
 
 Paths in the diagram are relative to the analyzed folder, so the same code produces the same diagram on every machine.
+
+## Reading the diagram
+
+- A **file box** is named by its path. Inside it, behavioural facts come first (`event click — button#save`, `network POST — /api/users`), then the properties and methods the file declares.
+- A **unit box** is something inside a file: an HTML element with children, a non-empty CSS rule, a JS scope, function, class or object literal.
+- **Arrows** are typed: `composition` (contains), `jsImport`, `renders`, `htmlToJs`, `htmlToCss`, `navigatesTo`, `submitsTo`, `styles`. The legend is in [docs/SEMANTICS.md](docs/SEMANTICS.md#edge-legend).
+- **Noise is removed on purpose**: `html`, `head` and `body` are not drawn; empty CSS rules are not drawn; anchors are edges, not duplicate properties.
+
+The report next to the diagram is the place to read *behaviour*: a script with no observable side effects says "declarations only", and each fact points to the line that produced it.
 
 ## Configuration file
 
@@ -101,7 +115,7 @@ The repository includes three kinds of example.
 npm run example
 ```
 
-This writes the results to `es5/example/result/`: `example.mmd` (the diagram to commit), `example.html` (open it in a browser to view and zoom it), and the JSON files. A screenshot of the viewer:
+This writes the results to `es5/example/result/`: `example.mmd` (the diagram to commit), `example-report.md` (what the pages and scripts do), `example.html` (open it in a browser to view and zoom it), and the JSON files. A screenshot of the viewer:
 
 ![The sample site, drawn by WAVI](docs/images/example.png)
 

@@ -1,5 +1,6 @@
 var _ = require('underscore')._;
 var parsersHelper = require("../utils/parsersHelper");
+var capabilities = require("./capabilities");
 var tree = require("./tree");
 
 /**
@@ -26,9 +27,9 @@ var db = module.exports = {
         },
         addProperty: function (classId, property) {
                 property.name = parsersHelper.removeSpecialChar(property.name);
-                property.name = parsersHelper.reduceLength(property.name, 30)
+                property.name = parsersHelper.reduceLength(property.name, 40)
                 if (classId !== undefined && property.name !== undefined && property.name !== "") {
-                        property.value = parsersHelper.removeSpecialChar(parsersHelper.reduceLength(property.value, 30));
+                        property.value = parsersHelper.removeSpecialChar(parsersHelper.reduceLength(property.value, 60));
                         let prop = property.visibility + property.name;
                         if (property.type !== null && property.type !== "" && property.type !== "undefined") {
                                 prop += " : " + property.type;
@@ -45,9 +46,23 @@ var db = module.exports = {
         addMethod: function (classId, method) {
                 if (classId !== undefined) {
                         method.name = parsersHelper.removeSpecialChar(parsersHelper.reduceLength(method.name, 30));
-                        method.value = parsersHelper.removeSpecialChar(parsersHelper.reduceLength(method.value, 30));
+                        method.value = parsersHelper.removeSpecialChar(parsersHelper.reduceLength(method.value, 60));
                         db.getClass(classId).methods.push(method.visibility + method.name + "(" + method.value + ")");
                 }
+        },
+        /**
+         * Record one behavioural fact about a class: what the file does, in addition to what it contains.
+         * Facts are de-duplicated and sorted so the output stays deterministic.
+         */
+        addCapability: function (classId, capability) {
+                var cls = classId === undefined ? null : db.getClass(classId);
+                if (!cls) return;
+                if (!cls.capabilities) cls.capabilities = [];
+                capabilities.add(cls.capabilities, capability);
+        },
+        getCapabilities: function (classId) {
+                var cls = classId === undefined ? null : db.getClass(classId);
+                return cls && cls.capabilities ? cls.capabilities : [];
         },
         addClass: function (myClass) {
                 myClass.key = db.count;
@@ -56,6 +71,7 @@ var db = module.exports = {
                 }
                 myClass.properties = [];
                 myClass.methods = [];
+                myClass.capabilities = [];
                 db.count++;
                 tree.insertClass(db.store, myClass);
                 db.flat = null;

@@ -42,6 +42,7 @@
       <button type="button" class="tab active" data-tab="diagram" role="tab" aria-selected="true">Diagram</button>
       <button type="button" class="tab" data-tab="graph" role="tab" aria-selected="false">Graph</button>
       <button type="button" class="tab" data-tab="data" role="tab" aria-selected="false">Data</button>
+      <button type="button" class="tab" data-tab="report" role="tab" aria-selected="false">Report</button>
       <button type="button" class="tab" data-tab="recommendations" role="tab" aria-selected="false">Recommendations</button>
     </nav>
 
@@ -83,6 +84,14 @@
       <div id="dataRelations" class="data-panel" hidden>
         <div id="relationsPlaceholder" class="placeholder">Run wavi to see relations.</div>
         <div id="relationsTableWrap"></div>
+      </div>
+    </section>
+
+    <section id="panel-report" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">Architecture report: what pages, scripts and stylesheets do</div>
+      <div id="reportContainer" class="recommendations-container">
+        <div id="reportPlaceholder" class="placeholder">Run wavi to see the report.</div>
+        <div id="reportContent" class="markdown-body"></div>
       </div>
     </section>
 

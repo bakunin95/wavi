@@ -1,7 +1,7 @@
 {
   "name": "wavi",
-  "version": "2.1.2",
-  "description": "Generate a class diagram for node.js web application inspired by the Web Application Extension (WAE) for UML. Document your application with wavi.",
+  "version": "2.2.0",
+  "description": "Document a Node.js web application from its source: a deterministic Mermaid architecture diagram and a report of what pages, scripts and stylesheets actually do.",
   "main": "src/index.js",
   "url": "https://github.com/bakunin95/wavi",
   "scripts": {

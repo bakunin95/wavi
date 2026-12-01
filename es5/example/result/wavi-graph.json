@@ -9,12 +9,59 @@
       "fill": "lightsalmon",
       "cluster": "cluster_0",
       "properties": [
-        "+link : link = cssa.css",
-        "+link : a = b.html",
-        "+link : a = c.html",
-        "+script : script = jss1.js"
+        "+link : link = css/a.css"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "asset",
+          "name": "script",
+          "detail": "js/s1.js"
+        },
+        {
+          "kind": "asset",
+          "name": "stylesheet",
+          "detail": "css/a.css"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "a"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "body"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "head"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "html"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "link"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "script"
+        },
+        {
+          "kind": "navigation",
+          "name": "b.html",
+          "detail": "internal page"
+        },
+        {
+          "kind": "navigation",
+          "name": "c.html",
+          "detail": "internal page"
+        },
+        {
+          "kind": "page"
+        }
+      ],
+      "summary": "Navigates the page (2)."
     },
     {
       "id": 1,
@@ -25,11 +72,54 @@
       "fill": "lightsalmon",
       "cluster": "cluster_1",
       "properties": [
-        "+link : link = cssmain.css",
-        "+link : a = c.html",
-        "+script : script = jss.js"
+        "+link : link = css/main.css"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "asset",
+          "name": "script",
+          "detail": "js/s.js"
+        },
+        {
+          "kind": "asset",
+          "name": "stylesheet",
+          "detail": "css/main.css"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "a"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "body"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "head"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "html"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "link"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "script"
+        },
+        {
+          "kind": "navigation",
+          "name": "c.html",
+          "detail": "internal page"
+        },
+        {
+          "kind": "page"
+        }
+      ],
+      "summary": "Navigates the page (1)."
     },
     {
       "id": 2,
@@ -40,11 +130,50 @@
       "fill": "lightsalmon",
       "cluster": "cluster_2",
       "properties": [
-        "+link : link = cssa.css",
-        "+script : script = jss.js",
-        "+script : script = jssClass.js"
+        "+link : link = css/a.css"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "asset",
+          "name": "script",
+          "detail": "js/s.js"
+        },
+        {
+          "kind": "asset",
+          "name": "script",
+          "detail": "js/sClass.js"
+        },
+        {
+          "kind": "asset",
+          "name": "stylesheet",
+          "detail": "css/a.css"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "body"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "head"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "html"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "link"
+        },
+        {
+          "kind": "htmlTag",
+          "name": "script"
+        },
+        {
+          "kind": "page"
+        }
+      ],
+      "summary": ""
     },
     {
       "id": 3,
@@ -55,7 +184,18 @@
       "fill": "lightgreen",
       "cluster": "cluster_3",
       "properties": [],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "selector",
+          "name": "p"
+        },
+        {
+          "kind": "stylesheet",
+          "name": "1 rule"
+        }
+      ],
+      "summary": ""
     },
     {
       "id": 4,
@@ -66,7 +206,23 @@
       "fill": "lightgreen",
       "cluster": "cluster_4",
       "properties": [],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "selector",
+          "name": "body"
+        },
+        {
+          "kind": "styles",
+          "name": "pages",
+          "detail": "3"
+        },
+        {
+          "kind": "stylesheet",
+          "name": "1 rule"
+        }
+      ],
+      "summary": ""
     },
     {
       "id": 5,
@@ -83,7 +239,20 @@
       "methods": [
         "+barFunc()",
         "+barFuncB()"
-      ]
+      ],
+      "capabilities": [
+        {
+          "kind": "dialog",
+          "name": "alert",
+          "detail": "This is bar.js",
+          "line": 1
+        },
+        {
+          "kind": "module",
+          "name": "CommonJS"
+        }
+      ],
+      "summary": "Shows a dialog (1)."
     },
     {
       "id": 6,
@@ -94,7 +263,14 @@
       "fill": "lightyellow",
       "cluster": "cluster_6",
       "properties": [],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "module",
+          "name": "CommonJS"
+        }
+      ],
+      "summary": ""
     },
     {
       "id": 7,
@@ -106,121 +282,30 @@
       "cluster": "cluster_7",
       "properties": [
         "+c",
-        "+d",
-        "+fooClass"
+        "+d"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [
+        {
+          "kind": "dialog",
+          "name": "alert",
+          "detail": "This is foo.js",
+          "line": 1
+        },
+        {
+          "kind": "module",
+          "name": "CommonJS"
+        },
+        {
+          "kind": "object",
+          "name": "fooClass",
+          "detail": "4 members"
+        }
+      ],
+      "summary": "Shows a dialog (1); defines objects (1)."
     },
     {
       "id": 8,
-      "name": "body",
-      "type": "body",
-      "file": "a.html",
-      "path": "a.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_0",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 9,
-      "name": "head",
-      "type": "head",
-      "file": "a.html",
-      "path": "a.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_0",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 10,
-      "name": "html",
-      "type": "html",
-      "file": "a.html",
-      "path": "a.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_0",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 11,
-      "name": "body",
-      "type": "body",
-      "file": "b.html",
-      "path": "b.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_1",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 12,
-      "name": "head",
-      "type": "head",
-      "file": "b.html",
-      "path": "b.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_1",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 13,
-      "name": "html",
-      "type": "html",
-      "file": "b.html",
-      "path": "b.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_1",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 14,
-      "name": "body",
-      "type": "body",
-      "file": "c.html",
-      "path": "c.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_2",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 15,
-      "name": "head",
-      "type": "head",
-      "file": "c.html",
-      "path": "c.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_2",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 16,
-      "name": "html",
-      "type": "html",
-      "file": "c.html",
-      "path": "c.html",
-      "isGlobal": false,
-      "fill": "pink",
-      "cluster": "cluster_2",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 17,
       "name": "p",
       "type": "css",
       "file": "css/a.css",
@@ -231,22 +316,12 @@
       "properties": [
         "+font-size = 12px"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [],
+      "summary": ""
     },
     {
-      "id": 18,
-      "name": "bar",
-      "type": "css",
-      "file": "css/main.css",
-      "path": "css/main.css",
-      "isGlobal": false,
-      "fill": "palegreen",
-      "cluster": "cluster_4",
-      "properties": [],
-      "methods": []
-    },
-    {
-      "id": 19,
+      "id": 9,
       "name": "body",
       "type": "css",
       "file": "css/main.css",
@@ -255,26 +330,52 @@
       "fill": "palegreen",
       "cluster": "cluster_4",
       "properties": [
-        "+background-color = ccc"
+        "+background-color = #ccc"
       ],
-      "methods": []
+      "methods": [],
+      "capabilities": [],
+      "summary": ""
     },
     {
-      "id": 20,
-      "name": "foo",
-      "type": "css",
-      "file": "css/main.css",
-      "path": "css/main.css",
+      "id": 10,
+      "name": "fooClass",
+      "type": "object",
+      "file": "js/sClass.js",
+      "path": "js/sClass.js",
       "isGlobal": false,
-      "fill": "palegreen",
-      "cluster": "cluster_4",
-      "properties": [],
-      "methods": []
+      "fill": "lavender",
+      "cluster": "cluster_7",
+      "properties": [
+        "+varA = a",
+        "+varB = b"
+      ],
+      "methods": [
+        "+fooFuncA()",
+        "+fooFuncB()"
+      ],
+      "capabilities": [],
+      "summary": ""
     }
   ],
   "edges": [
     {
       "id": "e0",
+      "from": 0,
+      "to": 1,
+      "relationship": "navigatesTo",
+      "label": "navigatesTo",
+      "cluster": true
+    },
+    {
+      "id": "e1",
+      "from": 0,
+      "to": 2,
+      "relationship": "navigatesTo",
+      "label": "navigatesTo",
+      "cluster": true
+    },
+    {
+      "id": "e2",
       "from": 0,
       "to": 3,
       "relationship": "htmlToCss",
@@ -282,7 +383,7 @@
       "cluster": true
     },
     {
-      "id": "e1",
+      "id": "e3",
       "from": 0,
       "to": 6,
       "relationship": "htmlToJs",
@@ -290,28 +391,12 @@
       "cluster": true
     },
     {
-      "id": "e2",
-      "from": 0,
-      "to": 8,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e3",
-      "from": 0,
-      "to": 9,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
       "id": "e4",
-      "from": 0,
-      "to": 10,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
+      "from": 1,
+      "to": 2,
+      "relationship": "navigatesTo",
+      "label": "navigatesTo",
+      "cluster": true
     },
     {
       "id": "e5",
@@ -331,30 +416,6 @@
     },
     {
       "id": "e7",
-      "from": 1,
-      "to": 11,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e8",
-      "from": 1,
-      "to": 12,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e9",
-      "from": 1,
-      "to": 13,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e10",
       "from": 2,
       "to": 3,
       "relationship": "htmlToCss",
@@ -362,7 +423,7 @@
       "cluster": true
     },
     {
-      "id": "e11",
+      "id": "e8",
       "from": 2,
       "to": 5,
       "relationship": "htmlToJs",
@@ -370,7 +431,7 @@
       "cluster": true
     },
     {
-      "id": "e12",
+      "id": "e9",
       "from": 2,
       "to": 7,
       "relationship": "htmlToJs",
@@ -378,57 +439,49 @@
       "cluster": true
     },
     {
-      "id": "e13",
-      "from": 2,
-      "to": 14,
+      "id": "e10",
+      "from": 3,
+      "to": 8,
       "relationship": "composition",
       "label": "composition",
       "cluster": false
     },
     {
+      "id": "e11",
+      "from": 4,
+      "to": 0,
+      "relationship": "styles",
+      "label": "styles",
+      "cluster": true
+    },
+    {
+      "id": "e12",
+      "from": 4,
+      "to": 1,
+      "relationship": "styles",
+      "label": "styles",
+      "cluster": true
+    },
+    {
+      "id": "e13",
+      "from": 4,
+      "to": 2,
+      "relationship": "styles",
+      "label": "styles",
+      "cluster": true
+    },
+    {
       "id": "e14",
-      "from": 2,
-      "to": 15,
+      "from": 4,
+      "to": 9,
       "relationship": "composition",
       "label": "composition",
       "cluster": false
     },
     {
       "id": "e15",
-      "from": 2,
-      "to": 16,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e16",
-      "from": 3,
-      "to": 17,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e17",
-      "from": 4,
-      "to": 18,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e18",
-      "from": 4,
-      "to": 19,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
-    },
-    {
-      "id": "e19",
-      "from": 4,
-      "to": 20,
+      "from": 7,
+      "to": 10,
       "relationship": "composition",
       "label": "composition",
       "cluster": false

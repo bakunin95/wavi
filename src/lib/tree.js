@@ -83,7 +83,8 @@ function memberView(cls) {
     name: cls.name,
     type: cls.type || null,
     properties: (cls.properties || []).slice(),
-    methods: (cls.methods || []).slice()
+    methods: (cls.methods || []).slice(),
+    capabilities: (cls.capabilities || []).slice()
   };
 }
 
@@ -108,6 +109,7 @@ function serialize(store, relations) {
         path: f.path,
         key: rec ? rec.key : null,
         fileType: rec ? (rec.type || null) : null,
+        capabilities: rec ? (rec.capabilities || []).slice() : [],
         members: members
       };
     });

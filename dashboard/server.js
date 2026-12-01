@@ -25,6 +25,7 @@ var ARTIFACT_NAMES = [
   "data.json",
   "relations.json",
   "wavi-graph.json",
+  "wavi-report.md",
   "recommendation.md"
 ];
 

@@ -22,23 +22,14 @@
     "relationship": "composition"
   },
   {
-    "from": 1,
-    "to": 5,
-    "relationship": "composition"
-  },
-  {
-    "from": 1,
-    "to": 6,
-    "relationship": "composition"
-  },
-  {
-    "from": 1,
-    "to": 7,
-    "relationship": "composition"
+    "from": 2,
+    "to": 1,
+    "relationship": "styles",
+    "cluster": true
   },
   {
     "from": 2,
-    "to": 8,
+    "to": 5,
     "relationship": "composition"
   }
 ]

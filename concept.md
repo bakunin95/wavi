@@ -55,16 +55,24 @@ A **class** is a box in the diagram. It is either:
 
 Relations are edges between classes. They describe:
 
-- **References between files**: HTML → script (`<script src>`), HTML → stylesheet (`<link href>`), JS/TS → JS/TS (`import`, `require`).
+- **References between files**: HTML → script (`<script src>`), HTML → stylesheet (`<link href>`), JS/TS → JS/TS (`import`, `require`, JSX component usage).
+- **Navigation between pages**: `<a href>` → `navigatesTo`, `<form action>` → `submitsTo`.
+- **Reachability**: a stylesheet → a page whose tags, classes or ids its selectors target (`styles`).
 - **Containment** within a file: parent element → child element, stylesheet → rule, outer scope → inner function.
 
 File-to-file relations are drawn as cluster-level edges, so each file reads as one group in the diagram.
 
+### 4.2.1 What a file does
+
+Structure alone does not explain a web app. Each file also carries **capabilities**: small facts `{ kind, name, detail, line }` such as `network POST — /api/users`, `event click — button#save`, `token --brand — #0af`, `route GET /users` or `component App`. Capabilities are recorded statically from the AST and the DOM/CSS ASTs, written to the JSON outputs, summarised in `<name>-report.md`, and the behavioural kinds are drawn inside the file box. A file with no observable behaviour is reported as "declarations only" rather than looking identical to a file that fetches data.
+
 ### 4.3 Visual Encoding
 
 - **Fill colour** shows the file type (HTML, CSS, JS, TS, TSX, JSX, JSON).
-- **Stereotypes** («HTML», «CSS», «JavaScript», …) label the kind of artifact.
-- **Arrows** show relations. Containment is drawn as composition.
+- **Stereotypes** («HTML», «CSS», «JavaScript», «OBJECT», …) label the kind of artifact.
+- **Arrows** show relations. Containment is drawn as composition; navigation, imports, JSX rendering and stylesheet reach have their own labels.
+- **Capability lines** inside a file box answer "what does this file do?" before its declarations.
+- **Noise is suppressed**: document skeleton tags (`html`, `head`, `body`), empty CSS rules and duplicate anchor properties are not drawn.
 
 ---
 
@@ -84,20 +92,26 @@ File-to-file relations are drawn as cluster-level edges, so each file reads as o
 ### 5.3 HTML Parsing
 
 - Parsed with Cheerio.
-- `<script src>` and `<link href>` are resolved relative to the page and become file-to-file relations.
-- Elements with children become classes with a containment relation from their parent. Leaf attributes such as `id`, `href` and `src` become properties.
+- `<script src>` and `<link href>` are resolved relative to the page and become `htmlToJs` / `htmlToCss` relations.
+- `<a href>` and `<area href>` become `navigatesTo` relations; `<form action>` becomes `submitsTo`.
+- Page title and `lang` are recorded. Tags, classes and ids are recorded so a stylesheet can be matched to the pages it styles.
+- Elements with children become classes with a containment relation from their parent. Leaf attributes such as `href` and `src` become properties.
+- Inline `<script>` and `<style>` are recorded as capabilities with a one-line preview. `html`, `head` and `body` are transparent: no boxes, but their children are still parsed.
 
 ### 5.4 CSS Parsing
 
 - Parsed with the `css` package into an AST.
-- Each rule becomes a class contained by the stylesheet, and each declaration becomes a property of that rule.
+- Each non-empty rule becomes a class contained by the stylesheet, and each declaration becomes a property of that rule. Empty rules are skipped.
+- Custom properties (`--brand`) become design tokens; `@media` and `@import` are recorded as capabilities.
+- A post-parse pass adds `styles` edges from a stylesheet to each page whose tags/classes/ids match one of its selectors, and marks stylesheets that no scanned page loads.
 
 ### 5.5 JavaScript and TypeScript Parsing
 
-- Parsed with Acorn. TypeScript and TSX are transpiled with Sucrase before parsing, so their types are removed and only the structure remains.
-- Imports and requires are resolved relative to the importing file and become relations.
-- Scopes (functions, blocks) become classes contained by their enclosing scope. Functions become methods; variables and exported assignments become properties.
-- Names and values are sanitised and length-limited so that labels stay readable.
+- Parsed with `oxc-parser`, including TypeScript, TSX and JSX directly.
+- Imports, requires, re-exports and dynamic `import()` are resolved relative to the importing file and become `jsImport` relations. JSX component usage becomes a `renders` relation.
+- Scopes (functions, blocks) become classes contained by their enclosing scope. Functions become methods; variables and exported assignments become properties. Top-level object literals become classes with their own members.
+- A capability reader records dialogs, network calls, events, storage, timers, DOM access, routes, components, hooks, environment reads and exports, each with a line number when available.
+- Names and values are normalised to one line and length-limited so that labels stay readable, without stripping meaningful characters (`#`, `/`, quotes).
 
 ---
 
@@ -106,17 +120,18 @@ File-to-file relations are drawn as cluster-level edges, so each file reads as o
 The in-memory model is a **tree**:
 
 - **Folder** nodes hold `folders` and `files`.
-- **File** nodes hold the file's `fileType`, `path`, a `key`, and `members`.
-- **Member** nodes (classes inside a file) hold `key`, `name`, `type`, `properties[]` and `methods[]`.
+- **File** nodes hold the file's `fileType`, `path`, a `key`, `capabilities[]`, and `members`.
+- **Member** nodes (classes inside a file) hold `key`, `name`, `type`, `properties[]`, `methods[]` and `capabilities[]`.
 - **Relations** are a flat list of edges `{ from, to, relationship, fromPath, toPath }`.
 
-`data.json` is the tree (`{ root, relations }`). `relations.json` is the flat edge list. Internally a key index gives direct access to any class by its id.
+A **capability** is `{ kind, name?, detail?, line? }`, de-duplicated and sorted. `data.json` is the tree (`{ root, relations }`). `relations.json` is the flat edge list. `wavi-graph.json` is the compact nodes/edges form, with each file's capabilities and a one-line summary. Internally a key index gives direct access to any class by its id.
 
 ---
 
 ## 7. Output and Check
 
-- **Mermaid** (`.mmd`) is the primary output and the file that is committed and checked. An SVG is rendered from it when mermaid-cli is installed.
+- **Mermaid** (`.mmd`) is the structural output and the file that is committed and checked. An SVG is rendered from it when mermaid-cli is installed.
+- **`<name>-report.md`** is the behavioural output: pages and navigation, script side effects, stylesheet reach, design tokens and orphan files. It is written next to the diagram unless `--no-report` is passed.
 - **`--check`** generates into a temporary folder, compares the result with the committed `.mmd` (ignoring line order and surrounding whitespace), and exits with code 1 when they differ. It writes nothing to the target.
 - **Cache**: per-file content hashes (`.wavi/cache.json`) and a stored model snapshot (`.wavi/model.json`) let an unchanged codebase skip parsing. A snapshot is only reused when every file hash, the effective configuration and the snapshot version still match.
 
@@ -138,8 +153,8 @@ The in-memory model is a **tree**:
 | **Paradigm** | Static analysis of source files. Nothing is executed. |
 | **Abstraction** | UML-like: classes = files and their members; relations = references and containment. |
 | **Languages** | HTML, CSS, JavaScript, TypeScript (JSX/TSX supported). |
-| **Primary output** | Deterministic Mermaid `classDiagram` text. |
-| **Structured output** | Tree `data.json`, flat `relations.json`, optional `wavi-graph.json`. |
+| **Primary output** | Deterministic Mermaid `classDiagram` text plus a behavioural Markdown report. |
+| **Structured output** | Tree `data.json`, flat `relations.json`, optional `wavi-graph.json` with per-file capabilities. |
 | **State** | In-memory model per run, plus an optional on-disk cache. No database. |
 | **Path handling** | Relative to the analysed folder; identical output across machines. |
 
@@ -147,7 +162,8 @@ The in-memory model is a **tree**:
 
 ## 10. Limitations and Intended Use
 
-- **Static analysis only:** no execution, no dynamic imports, no runtime-loaded resources.
-- **Path resolution:** depends on file paths; generated or external URLs may not resolve.
-- **JavaScript:** focuses on structure (scopes, functions, variables, exports). It is not a type or control-flow analysis.
-- **Purpose:** keeping architecture documentation current and reviewable. It does not replace runtime, security or dependency analysis.
+- **Static analysis only:** no execution, no bundler, no browser. Runtime-loaded resources and dynamically added selectors or listeners are not seen.
+- **Path resolution:** depends on file paths; generated, aliased or external URLs may not resolve, and `node_modules` is not scanned.
+- **JavaScript:** records observable facts (calls, events, routes, components) but is not a type checker or control-flow analysis. Request/response shapes and actual state transitions are out of scope.
+- **Intent:** facts are recorded, not guessed. WAVI does not infer business rules or design patterns from names.
+- **Purpose:** keeping architecture documentation current and reviewable. It does not replace runtime, security or dependency analysis. The exact per-language contract and edge legend are in [docs/SEMANTICS.md](docs/SEMANTICS.md).

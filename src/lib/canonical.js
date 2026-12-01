@@ -25,7 +25,8 @@ function compareStrings(a, b) {
 
 /** Content-based sort key. Two classes with the same key have the same content. */
 function contentKey(cls) {
-  return [cls.file || "", cls.name || "", cls.type || "", cls.is_global ? "0" : "1", JSON.stringify([cls.properties || [], cls.methods || []])].join("\u0000");
+  return [cls.file || "", cls.name || "", cls.type || "", cls.is_global ? "0" : "1",
+    JSON.stringify([cls.properties || [], cls.methods || [], cls.capabilities || []])].join("\u0000");
 }
 
 /**

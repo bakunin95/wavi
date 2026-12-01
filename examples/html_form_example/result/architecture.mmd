@@ -1,21 +1,16 @@
 classDiagram
-    class Class_index_html_1["body"] {
-      «BODY»
-    }
-
-    class Class_index_html_2["head"] {
-      «HEAD»
-    }
-
-    class Class_index_html_3["html"] {
-      «HTML»
-    }
-
-    class Class_index_html_4["login"] {
+    class Class_index_html_1["login"] {
       «FORM»
+      +method = POST
+      +action = /login
+      +label : label
+      +input#user : input
+      +input : input
+      +button : button
+      +button.secondary : button
     }
 
-    class Class_index_html_5["nav"] {
+    class Class_index_html_2["nav"] {
       «NAV»
     }
 
@@ -30,17 +25,11 @@ classDiagram
 
     class File_index_html["index.html"] {
       «HTML»
-      +meta : meta
-      +title : title
+      +form POST — /login
+      +navigation about.html — external link
+      +navigation index.html — internal page
+      +title : page = Sign in
       +link : link = style.css
-      +link : a = index.html
-      +link : a = about.html
-      +label : label
-      +inputuser : input
-      +input : input
-      +button : button
-      +button.secondary : button
-      +script : script = app.js
     }
 
     class File_style_css["style.css"] {
@@ -49,9 +38,7 @@ classDiagram
 
     File_index_html *-- Class_index_html_1 : composition
     File_index_html *-- Class_index_html_2 : composition
-    File_index_html *-- Class_index_html_3 : composition
-    File_index_html *-- Class_index_html_4 : composition
-    File_index_html *-- Class_index_html_5 : composition
     File_index_html --> File_app_js : htmlToJs
     File_index_html --> File_style_css : htmlToCss
     File_style_css *-- Class_style_css_1 : composition
+    File_style_css --> File_index_html : styles

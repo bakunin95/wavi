@@ -1,5 +1,6 @@
 // Leaf module: no outgoing imports; provides Mermaid/DOT formatting for the output writer.
 var _ = require("underscore")._;
+var capabilities = require("./capabilities");
 
 function normalizeId(prefix, value) {
   var base = String(value || "")
@@ -66,6 +67,12 @@ function formatClassBlocks(classes, detail) {
     if (stereotype) body.push("«" + stereotype + "»");
     // Properties and methods are drawn by default; the short view (--no-detail) shows files and classes only.
     if (detail) {
+      // Behaviour first: a file box should say what the file does, not only which names it declares.
+      if (isFileLevel) {
+        capabilities.forDiagram(cls.capabilities, 8).forEach(function (line) {
+          body.push(sanitizeMermaidLine("+" + line));
+        });
+      }
       _.unique(cls.properties || []).forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
       _.unique(cls.methods || []).forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
     }

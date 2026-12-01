@@ -2,6 +2,7 @@
 // Plain-text rendering of the model: a folder tree with each file, its classes and members, then the relations.
 // Readable in any terminal, diff-friendly, and no Mermaid or browser needed.
 var graph = require("./graph");
+var capabilities = require("./capabilities");
 
 function displayName(cls) {
   var file = String(cls.file || cls.name || "").replace(/\\/g, "/");
@@ -56,6 +57,11 @@ function renderText(classes, relations) {
 
   function memberLines(cls, prefix) {
     var lines = [];
+    if (cls.is_global === true) {
+      capabilities.forDiagram(cls.capabilities, 8).forEach(function (line) {
+        lines.push(prefix + "  " + line);
+      });
+    }
     (cls.properties || []).forEach(function (p) { lines.push(prefix + "  " + p); });
     (cls.methods || []).forEach(function (m) { lines.push(prefix + "  " + m); });
     return lines;

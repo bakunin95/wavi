@@ -11,6 +11,8 @@ var canonical = require("./canonical");
 var entryPoints = require("./entryPoints");
 var folderDiagrams = require("./folderDiagrams");
 var textDiagram = require("./textDiagram");
+var capabilities = require("./capabilities");
+var architectureReport = require("./architectureReport");
 var recommendationEngine = require("./recommendationEngine");
 
 /**
@@ -173,7 +175,9 @@ function write(options, websiteTarget, classes, relations) {
           fill: cls.fill,
           cluster: cls.cluster,
           properties: _.unique(cls.properties || []),
-          methods: cls.methods || []
+          methods: cls.methods || [],
+          capabilities: cls.capabilities || [],
+          summary: capabilities.summarize(cls.capabilities)
         };
       }),
       edges: relations.map(function (rel, i) {
@@ -201,6 +205,11 @@ function write(options, websiteTarget, classes, relations) {
 
   promises.push(utils.writefile(mermaidPath)(mermaidText));
   console.log("Mermaid diagram written to " + mermaidPath);
+  if (options.writeReport !== false) {
+    var reportPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-report.md"));
+    promises.push(utils.writefile(reportPath)(architectureReport.render(classes, relations)));
+    console.log("Architecture report written to " + reportPath);
+  }
   if (options.writeText === true) {
     var textPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, ".txt"));
     fs.writeFileSync(textPath, textDiagram.renderText(classes, relations), "utf8");

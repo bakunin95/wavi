@@ -16,15 +16,26 @@
             "path": "css/a.css",
             "key": 3,
             "fileType": "css",
+            "capabilities": [
+              {
+                "kind": "selector",
+                "name": "p"
+              },
+              {
+                "kind": "stylesheet",
+                "name": "1 rule"
+              }
+            ],
             "members": [
               {
-                "key": 17,
+                "key": 8,
                 "name": "p",
                 "type": "css",
                 "properties": [
                   "+font-size = 12px"
                 ],
-                "methods": []
+                "methods": [],
+                "capabilities": []
               }
             ]
           },
@@ -34,29 +45,31 @@
             "path": "css/main.css",
             "key": 4,
             "fileType": "css",
-            "members": [
+            "capabilities": [
               {
-                "key": 18,
-                "name": "bar",
-                "type": "css",
-                "properties": [],
-                "methods": []
+                "kind": "selector",
+                "name": "body"
               },
               {
-                "key": 19,
+                "kind": "styles",
+                "name": "pages",
+                "detail": "3"
+              },
+              {
+                "kind": "stylesheet",
+                "name": "1 rule"
+              }
+            ],
+            "members": [
+              {
+                "key": 9,
                 "name": "body",
                 "type": "css",
                 "properties": [
-                  "+background-color = ccc"
+                  "+background-color = #ccc"
                 ],
-                "methods": []
-              },
-              {
-                "key": 20,
-                "name": "foo",
-                "type": "css",
-                "properties": [],
-                "methods": []
+                "methods": [],
+                "capabilities": []
               }
             ]
           }
@@ -74,6 +87,18 @@
             "path": "js/s.js",
             "key": 5,
             "fileType": "js",
+            "capabilities": [
+              {
+                "kind": "dialog",
+                "name": "alert",
+                "detail": "This is bar.js",
+                "line": 1
+              },
+              {
+                "kind": "module",
+                "name": "CommonJS"
+              }
+            ],
             "members": []
           },
           {
@@ -82,6 +107,12 @@
             "path": "js/s1.js",
             "key": 6,
             "fileType": "js",
+            "capabilities": [
+              {
+                "kind": "module",
+                "name": "CommonJS"
+              }
+            ],
             "members": []
           },
           {
@@ -90,7 +121,39 @@
             "path": "js/sClass.js",
             "key": 7,
             "fileType": "js",
-            "members": []
+            "capabilities": [
+              {
+                "kind": "dialog",
+                "name": "alert",
+                "detail": "This is foo.js",
+                "line": 1
+              },
+              {
+                "kind": "module",
+                "name": "CommonJS"
+              },
+              {
+                "kind": "object",
+                "name": "fooClass",
+                "detail": "4 members"
+              }
+            ],
+            "members": [
+              {
+                "key": 10,
+                "name": "fooClass",
+                "type": "object",
+                "properties": [
+                  "+varA = a",
+                  "+varB = b"
+                ],
+                "methods": [
+                  "+fooFuncA()",
+                  "+fooFuncB()"
+                ],
+                "capabilities": []
+              }
+            ]
           }
         ]
       }
@@ -102,29 +165,56 @@
         "path": "a.html",
         "key": 0,
         "fileType": "html",
-        "members": [
+        "capabilities": [
           {
-            "key": 8,
-            "name": "body",
-            "type": "body",
-            "properties": [],
-            "methods": []
+            "kind": "asset",
+            "name": "script",
+            "detail": "js/s1.js"
           },
           {
-            "key": 9,
-            "name": "head",
-            "type": "head",
-            "properties": [],
-            "methods": []
+            "kind": "asset",
+            "name": "stylesheet",
+            "detail": "css/a.css"
           },
           {
-            "key": 10,
-            "name": "html",
-            "type": "html",
-            "properties": [],
-            "methods": []
+            "kind": "htmlTag",
+            "name": "a"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "body"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "head"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "html"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "link"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "script"
+          },
+          {
+            "kind": "navigation",
+            "name": "b.html",
+            "detail": "internal page"
+          },
+          {
+            "kind": "navigation",
+            "name": "c.html",
+            "detail": "internal page"
+          },
+          {
+            "kind": "page"
           }
-        ]
+        ],
+        "members": []
       },
       {
         "type": "file",
@@ -132,29 +222,51 @@
         "path": "b.html",
         "key": 1,
         "fileType": "html",
-        "members": [
+        "capabilities": [
           {
-            "key": 11,
-            "name": "body",
-            "type": "body",
-            "properties": [],
-            "methods": []
+            "kind": "asset",
+            "name": "script",
+            "detail": "js/s.js"
           },
           {
-            "key": 12,
-            "name": "head",
-            "type": "head",
-            "properties": [],
-            "methods": []
+            "kind": "asset",
+            "name": "stylesheet",
+            "detail": "css/main.css"
           },
           {
-            "key": 13,
-            "name": "html",
-            "type": "html",
-            "properties": [],
-            "methods": []
+            "kind": "htmlTag",
+            "name": "a"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "body"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "head"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "html"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "link"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "script"
+          },
+          {
+            "kind": "navigation",
+            "name": "c.html",
+            "detail": "internal page"
+          },
+          {
+            "kind": "page"
           }
-        ]
+        ],
+        "members": []
       },
       {
         "type": "file",
@@ -162,33 +274,65 @@
         "path": "c.html",
         "key": 2,
         "fileType": "html",
-        "members": [
+        "capabilities": [
           {
-            "key": 14,
-            "name": "body",
-            "type": "body",
-            "properties": [],
-            "methods": []
+            "kind": "asset",
+            "name": "script",
+            "detail": "js/s.js"
           },
           {
-            "key": 15,
-            "name": "head",
-            "type": "head",
-            "properties": [],
-            "methods": []
+            "kind": "asset",
+            "name": "script",
+            "detail": "js/sClass.js"
           },
           {
-            "key": 16,
-            "name": "html",
-            "type": "html",
-            "properties": [],
-            "methods": []
+            "kind": "asset",
+            "name": "stylesheet",
+            "detail": "css/a.css"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "body"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "head"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "html"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "link"
+          },
+          {
+            "kind": "htmlTag",
+            "name": "script"
+          },
+          {
+            "kind": "page"
           }
-        ]
+        ],
+        "members": []
       }
     ]
   },
   "relations": [
+    {
+      "from": 0,
+      "to": 1,
+      "relationship": "navigatesTo",
+      "fromPath": "a.html",
+      "toPath": "b.html"
+    },
+    {
+      "from": 0,
+      "to": 2,
+      "relationship": "navigatesTo",
+      "fromPath": "a.html",
+      "toPath": "c.html"
+    },
     {
       "from": 0,
       "to": 3,
@@ -204,25 +348,11 @@
       "toPath": "js/s1.js"
     },
     {
-      "from": 0,
-      "to": 8,
-      "relationship": "composition",
-      "fromPath": "a.html",
-      "toPath": "a.html"
-    },
-    {
-      "from": 0,
-      "to": 9,
-      "relationship": "composition",
-      "fromPath": "a.html",
-      "toPath": "a.html"
-    },
-    {
-      "from": 0,
-      "to": 10,
-      "relationship": "composition",
-      "fromPath": "a.html",
-      "toPath": "a.html"
+      "from": 1,
+      "to": 2,
+      "relationship": "navigatesTo",
+      "fromPath": "b.html",
+      "toPath": "c.html"
     },
     {
       "from": 1,
@@ -237,27 +367,6 @@
       "relationship": "htmlToJs",
       "fromPath": "b.html",
       "toPath": "js/s.js"
-    },
-    {
-      "from": 1,
-      "to": 11,
-      "relationship": "composition",
-      "fromPath": "b.html",
-      "toPath": "b.html"
-    },
-    {
-      "from": 1,
-      "to": 12,
-      "relationship": "composition",
-      "fromPath": "b.html",
-      "toPath": "b.html"
-    },
-    {
-      "from": 1,
-      "to": 13,
-      "relationship": "composition",
-      "fromPath": "b.html",
-      "toPath": "b.html"
     },
     {
       "from": 2,
@@ -281,53 +390,46 @@
       "toPath": "js/sClass.js"
     },
     {
-      "from": 2,
-      "to": 14,
-      "relationship": "composition",
-      "fromPath": "c.html",
-      "toPath": "c.html"
-    },
-    {
-      "from": 2,
-      "to": 15,
-      "relationship": "composition",
-      "fromPath": "c.html",
-      "toPath": "c.html"
-    },
-    {
-      "from": 2,
-      "to": 16,
-      "relationship": "composition",
-      "fromPath": "c.html",
-      "toPath": "c.html"
-    },
-    {
       "from": 3,
-      "to": 17,
+      "to": 8,
       "relationship": "composition",
       "fromPath": "css/a.css",
       "toPath": "css/a.css"
     },
     {
       "from": 4,
-      "to": 18,
+      "to": 0,
+      "relationship": "styles",
+      "fromPath": "css/main.css",
+      "toPath": "a.html"
+    },
+    {
+      "from": 4,
+      "to": 1,
+      "relationship": "styles",
+      "fromPath": "css/main.css",
+      "toPath": "b.html"
+    },
+    {
+      "from": 4,
+      "to": 2,
+      "relationship": "styles",
+      "fromPath": "css/main.css",
+      "toPath": "c.html"
+    },
+    {
+      "from": 4,
+      "to": 9,
       "relationship": "composition",
       "fromPath": "css/main.css",
       "toPath": "css/main.css"
     },
     {
-      "from": 4,
-      "to": 19,
+      "from": 7,
+      "to": 10,
       "relationship": "composition",
-      "fromPath": "css/main.css",
-      "toPath": "css/main.css"
-    },
-    {
-      "from": 4,
-      "to": 20,
-      "relationship": "composition",
-      "fromPath": "css/main.css",
-      "toPath": "css/main.css"
+      "fromPath": "js/sClass.js",
+      "toPath": "js/sClass.js"
     }
   ]
 }

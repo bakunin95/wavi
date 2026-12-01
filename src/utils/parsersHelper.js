@@ -185,28 +185,18 @@ var parsersHelper = module.exports = {
                         return name;
                 }
         },
+        /**
+         * Make a value safe to draw: one line, no surrounding noise. It deliberately keeps characters
+         * such as #, /, quotes and braces, because they carry meaning in CSS values (`#ccc`), paths
+         * (`js/app.js`) and JS strings. Older versions stripped them and silently corrupted the diagram.
+         */
         removeSpecialChar: function (str) {
-                if (str !== null && typeof str === "string" && !_.isUndefined(str)) {
-                        str = str.replace(/\\n/g, "\\n")
-                                .replace(/\\'/g, "\\'")
-                                .replace(/\\l/g, "\\n")
-                                .replace(/\\"/g, '\\"')
-                                .replace(/\\&/g, "\\&")
-                                .replace(/\\r/g, "\\r")
-                                .replace(/\\t/g, "\\t")
-                                .replace(/\\b/g, "\\b")
-                                .replace(/\\f/g, "\\f")
-                                .replace(/\\\//g, "/")
-                                .replace(".prototype.", ".")
-
-                                .replace(/([^\x00-\xFF]|\s)*$/g, '')
-                                .replace(/(\r\n|\n|\r)/gm, "")
-                                .replace(/[`~!@#$%^&*()_|=?;'"\{\}<>\\\/]/gi, '')
-                                .replace("[]", "[?]")
-                        // 
-                        //.replace(/\W/g, '');
-                }
-                return str;
+                if (typeof str !== "string") return str;
+                return str
+                        .replace(/\.prototype\./g, ".")
+                        .replace(/[\r\n\t]+/g, " ")
+                        .replace(/\s+/g, " ")
+                        .trim();
         },
         getPrototypeVar: function (LeftName) {
                 var LeftNameArr = LeftName.split(".");

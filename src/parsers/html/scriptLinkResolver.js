@@ -13,8 +13,12 @@ var _ = require("underscore")._;
  */
 function addResource(rawPath, parentFile, extension, relationship, db, utils) {
   if (!rawPath) return;
+  // A <script src="app.jsx"> already names its extension. Appending ".js" would turn it into "app.jsx.js".
+  var cleanPath = String(rawPath).split("?")[0].split("#")[0];
+  var match = cleanPath.match(/\.[A-Za-z0-9]+$/);
+  var effectiveExtension = match ? match[0] : extension;
   var correctedPath = utils.normalizePathForMatch(
-    utils.correctPathSync(rawPath, parentFile.name, extension),
+    utils.correctPathSync(cleanPath, parentFile.name, effectiveExtension),
     parentFile.name
   );
   var candidate = _.findWhere(db.getIdentifiedFiles(), { name: correctedPath });

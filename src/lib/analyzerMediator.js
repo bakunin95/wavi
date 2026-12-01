@@ -6,6 +6,7 @@ var cache = require("./cache");
 var parsersFacade = require("../parsers/facade");
 var db = require("./database");
 var fileIdentifier = require("./fileIdentifier");
+var semantics = require("./semantics");
 var outputWriter = require("./outputWriter");
 
 /** Extension -> { type, fill } for file identification (data.json / graph). */
@@ -84,6 +85,10 @@ async function analyze(options, websiteFolder, websiteTarget) {
         cache.saveSnapshot(websiteFolder, key, db.snapshot());
       }
     }
+
+    // Cross-language facts that need every file parsed first: which pages a stylesheet styles.
+    // Safe to run on a cache hit too; relations and capabilities are de-duplicated.
+    semantics.linkStylesheets(db);
   } catch (err) {
     onerror(err);
     return false;
