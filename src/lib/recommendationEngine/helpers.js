@@ -135,13 +135,24 @@ function getPathLayer(pathStr) {
   return null;
 }
 
+/**
+ * Count the concept groups (cache, parser, output, ...) that a set of member names touches.
+ * Only the name of each member counts: parameter lists are dropped, and a keyword must match a whole
+ * word (camelCase and snake_case split), so "options" does not match "config" by accident and "already" does not match "read".
+ */
+function memberWords(str) {
+  var name = String(str).replace(/\(.*$/, "").replace(/^[+#~-]+/, "");
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(/[^A-Za-z0-9]+/).map(function (w) { return w.toLowerCase(); }).filter(Boolean);
+}
+
 function countConceptGroups(strings) {
   if (!strings || !strings.length) return 0;
-  var combined = strings.join(" ").toLowerCase();
+  var words = {};
+  strings.forEach(function (s) { memberWords(s).forEach(function (w) { words[w] = true; }); });
   var count = 0;
   for (var g = 0; g < CONCEPT_KEYWORD_GROUPS.length; g++) {
     for (var k = 0; k < CONCEPT_KEYWORD_GROUPS[g].length; k++) {
-      if (combined.indexOf(CONCEPT_KEYWORD_GROUPS[g][k]) !== -1) { count++; break; }
+      if (words[CONCEPT_KEYWORD_GROUPS[g][k]]) { count++; break; }
     }
   }
   return count;
