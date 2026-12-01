@@ -38,25 +38,29 @@ function run(useCache, folder, outDir) {
 
 /** Semantic signature, independent of ids and of the website folder location. */
 function signature(outDir, folder) {
-  var root = norm(folder);
-  var classes = JSON.parse(fs.readFileSync(path.join(outDir, "data.json"), "utf8"));
+  // data.json is the class tree; relations.json is the flat edge list (keys are not stable across runs).
+  var tree = JSON.parse(fs.readFileSync(path.join(outDir, "data.json"), "utf8"));
   var relations = JSON.parse(fs.readFileSync(path.join(outDir, "relations.json"), "utf8"));
-  var names = {};
-  var strip = function (n) {
-    return norm(n).split(root).join("<root>");
-  };
-  classes.forEach(function (c) {
-    names[c.key] = strip(c.name);
-  });
+  var label = {};
+  var cls = [];
+  function visit(folderNode) {
+    folderNode.files.forEach(function (file) {
+      if (file.key !== null) label[file.key] = file.path;
+      var props = [];
+      var meths = [];
+      file.members.forEach(function (m) {
+        label[m.key] = file.path + "::" + m.name;
+        cls.push(label[m.key] + "|" + JSON.stringify(m.properties.slice().sort()) + "|" + JSON.stringify(m.methods.slice().sort()));
+      });
+      cls.push(file.path + "|" + JSON.stringify(props) + "|" + JSON.stringify(meths) + "|" + (file.fileType || ""));
+    });
+    folderNode.folders.forEach(visit);
+  }
+  visit(tree.root);
   var rels = relations.map(function (r) {
-    return names[r.from] + " -> " + names[r.to] + " [" + r.relationship + "]";
+    return label[r.from] + " -> " + label[r.to] + " [" + r.relationship + "]";
   }).sort();
-  var cls = classes.map(function (c) {
-    var props = (c.properties || []).map(strip).sort();
-    var meths = (c.methods || []).map(strip).sort();
-    return strip(c.name) + "|" + JSON.stringify(props) + "|" + JSON.stringify(meths);
-  }).sort();
-  return { relations: rels, classes: cls };
+  return { relations: rels, classes: cls.sort() };
 }
 
 describe("analyzer cache", function () {
