@@ -128,7 +128,10 @@ Relative paths are resolved from the config file's folder. Package names (for ex
 
 - `name`: the parser name
 - `extensions`: the file extensions it handles (these must also be listed in `extensions`)
-- `parse(entry)`: a function that is called for each matching file. `entry` is the file's class entry, whose `name` is the normalized file path.
+- `parse(entry, api)`: called for each matching file. `entry` is the file's class entry (`name` is the normalized file path, `key` its id). `api` has:
+  - `addClass(cls)`: adds a class and returns its key. A class needs `name`, `fill`, `type`, `cluster`, `is_global`, `properties` and `methods`.
+  - `addRelation({ from, to, relationship })`: adds an edge between two keys.
+  - `getClass(key)` and `getClasses()`: read the model.
 
 If a plugin cannot be loaded, WAVI prints a warning and continues without it.
 
