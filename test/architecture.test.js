@@ -103,6 +103,9 @@ describe("architecture view", function () {
     assert.ok(text.indexOf("Defines objects") === -1, text);
     assert.ok(text.indexOf("%% WAVI architecture — 3 files, 2 file-to-file edges.") !== -1, text);
     assert.ok(text.indexOf('%%{init: {"flowchart"') !== -1, text);
+    // Natural size, not scaled-to-fit: a big graph scaled down to its
+    // container is unreadable.
+    assert.ok(text.indexOf('"useMaxWidth": false') !== -1, text);
   });
 
   it("lists the file's functions and properties under labels, after what the file is", function () {

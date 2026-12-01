@@ -357,7 +357,11 @@ function createArchitectureDiagram(classes, relations, options) {
   // diagram is empty air (the sample site rendered mostly blank). In LR the pages
   // sit in a column on the left and the assets in columns on the right, edges stay
   // short and horizontal, and the subgraphs stay compact.
-  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 16, \"rankSpacing\": 24, \"htmlLabels\": true}}}%%");
+  // useMaxWidth false: render at natural size instead of scaling the whole
+  // diagram down to fit its container — scaled-to-fit is unreadable on a
+  // big graph. Mermaid itself (mermaid.live, the --html viewer) respects
+  // this; whether GitHub's preview does is verified on the PR, not assumed.
+  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 16, \"rankSpacing\": 24, \"htmlLabels\": true, \"useMaxWidth\": false}}}%%");
   var detailNote = detail === "low" ? "file + what it is" :
     detail === "high" ? "file + what it is, all functions and properties labelled" :
     "file + what it is, labelled functions and properties (capped at " + MAX_SECTION_ITEMS + " per section; the classDiagram lists everything)";
