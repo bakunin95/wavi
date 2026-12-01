@@ -220,8 +220,27 @@
         .then(function (r) {
           return r.json();
         })
-        .then(function (classes) {
-          if (!Array.isArray(classes) || classes.length === 0) {
+        .then(function (tree) {
+          var classes = [];
+          function walk(folder) {
+            (folder.files || []).forEach(function (file) {
+              (file.members || []).forEach(function (m) {
+                classes.push({
+                  key: m.key,
+                  name: m.name,
+                  type: m.type,
+                  file: file.path,
+                  properties: m.properties,
+                  methods: m.methods
+                });
+              });
+            });
+            (folder.folders || []).forEach(walk);
+          }
+          if (tree && tree.root) {
+            walk(tree.root);
+          }
+          if (classes.length === 0) {
             classesPlaceholder.textContent = "No classes.";
             return;
           }
