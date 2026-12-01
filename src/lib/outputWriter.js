@@ -227,6 +227,14 @@ function write(options, websiteTarget, classes, relations) {
       console.log("Architecture diagram written to " + architecturePath);
     }
   }
+  if (options.writeArchitectureMd === true) {
+    var architectureMd = architectureView.createArchitectureMarkdown(classes, relations, options);
+    if (architectureMd) {
+      var architectureMdPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-architecture.md"));
+      promises.push(utils.writefile(architectureMdPath)(architectureMd));
+      console.log("Architecture Markdown written to " + architectureMdPath);
+    }
+  }
   if (options.writeReport !== false) {
     var reportPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-report.md"));
     promises.push(utils.writefile(reportPath)(architectureReport.render(classes, relations)));

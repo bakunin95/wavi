@@ -29,6 +29,8 @@ var parsed = parseArgs({
     "by-folder": { type: "boolean" },
     "no-report": { type: "boolean" },
     architecture: { type: "boolean" },
+    "architecture-md": { type: "boolean" },
+    "architecture-detail": { type: "string" },
     "no-svg": { type: "boolean" },
     text: { type: "boolean" },
     rules: { type: "string" },
@@ -65,6 +67,8 @@ if (argv.help || argv.h) {
   console.log("  --by-folder        Also write one .mmd per folder into <name>-folders/ (each with its neighbours)");
   console.log("  --no-report        Do not write <name>-report.md (pages, behaviour, stylesheet reach)");
   console.log("  --architecture     Also write <name>-architecture.mmd: a flowchart with one node per file, grouped by folder, with plain-English edge labels and GitHub links when the folder is in a git repo");
+  console.log("  --architecture-md  Also write <name>-architecture.md: the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library. Works without --architecture.");
+  console.log("  --architecture-detail <low|medium|high>  How much each file shows in the architecture view (diagram and Markdown). low: file + what it is or does. medium (default): + labelled functions and properties, 8 per section. high: + all functions and properties, labelled, no cap.");
   console.log("  --text             Also write a plain-text .txt: folder tree, classes, members and relations");
   console.log("  --no-svg           Do not render the .svg (needs Chrome via mermaid-cli); the .mmd and .html are still written");
   console.log("  --rules <file>     Check the generated graph against architecture rules (forbid/noCycles/maxFanOut); exit 1 on violations");
@@ -171,6 +175,11 @@ if (argv._[0] === "brief") {
   return;
 }
 
+if (argv["architecture-detail"] && ["low", "medium", "high"].indexOf(argv["architecture-detail"]) === -1) {
+  console.error("Unknown --architecture-detail: " + argv["architecture-detail"] + " (expected low, medium or high)");
+  process.exit(1);
+}
+
 var websiteFolder = argv._[0];
 if (!websiteFolder) {
   console.log("You need to provide the path to the folder you want to analyze.");
@@ -206,6 +215,8 @@ var options = {
   detail: argv["no-detail"] !== true,
   byFolder: argv["by-folder"] === true,
   writeArchitecture: argv.architecture === true,
+  writeArchitectureMd: argv["architecture-md"] === true,
+  architectureDetail: argv["architecture-detail"] || "medium",
   writeReport: argv["no-report"] !== true,
   writeSvg: argv["no-svg"] !== true,
   writeText: argv.text === true,
@@ -259,6 +270,11 @@ function finishCheck() {
     var committedArch = committedMmd.replace(/\.mmd$/i, "-architecture.mmd");
     var generatedArch = generatedMmd.replace(/\.mmd$/i, "-architecture.mmd");
     ok = checkOneFile(committedArch, generatedArch) && ok;
+  }
+  if (options.writeArchitectureMd) {
+    var committedArchMd = committedMmd.replace(/\.mmd$/i, "-architecture.md");
+    var generatedArchMd = generatedMmd.replace(/\.mmd$/i, "-architecture.md");
+    ok = checkOneFile(committedArchMd, generatedArchMd) && ok;
   }
   fs.rmSync(tmpDir, { recursive: true, force: true });
   if (!ok) process.exitCode = 1;

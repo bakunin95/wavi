@@ -4,11 +4,14 @@
 // The classDiagram is the exhaustive view: every file and every unit inside it, with every
 // member. That is the right thing to commit and check, but it is unreadable at a glance on a
 // real codebase (WAVI's own src/ is 56 classes / 637 lines). This view is the readable trade:
-// one node per file, files grouped by folder, edges labelled in plain English — and the node
-// body lists the file's functions, so the diagram says what each file does instead of only
-// naming it. Every node, every function and every edge still comes from the parsed model —
-// nothing is invented, nothing is sampled. A node that is not in wavi-graph.json is not in
-// this diagram, and a function that is not in the code is not in a node.
+// one node per file, files grouped by folder, edges labelled in plain English — and every
+// node has the same shape, so it reads at a glance: the file path, what the file is or
+// does, then its functions and properties under plain labels, capped so a box never
+// explodes. How much each node shows is the detail level (low / medium / high), and the
+// same view renders as Markdown (createArchitectureMarkdown) for readers with no diagram
+// library at all. Every node, every function and every edge still comes from the parsed
+// model — nothing is invented, nothing is sampled. A node that is not in wavi-graph.json
+// is not in this diagram, and a function that is not in the code is not in a node.
 //
 // Output is a Mermaid flowchart (flowchart LR), not a classDiagram, so it renders the same
 // way in GitHub Markdown, the Mermaid Live Editor and the --html viewer.
@@ -172,15 +175,62 @@ function fileUrl(gitBase, filePath) {
 }
 
 /**
- * Build the architecture flowchart from the canonical model (same input as graph.createMermaid).
- * @param {Array} classes - Canonical classes (see canonical.js)
- * @param {Array} relations - Canonical relations
- * @param {Object} [options] - { rootFolder } for GitHub click links
- * @returns {string} Mermaid flowchart text, or "" when there are no files to draw
+ * Detail level for the architecture view: "low" (file + what it is or does),
+ * "medium" (plus labelled functions and properties, capped — the default),
+ * "high" (plus all functions and properties, labelled, no cap).
+ * Throws on an unknown level so a typo fails loudly instead of silently
+ * rendering the default.
  */
-function createArchitectureDiagram(classes, relations, options) {
+var MAX_SECTION_ITEMS = 8;
+function detailLevel(options) {
+  var level = options && options.architectureDetail != null ? String(options.architectureDetail) : "medium";
+  if (level !== "low" && level !== "medium" && level !== "high") {
+    throw new Error("Unknown architecture detail level: " + level + " (expected low, medium or high)");
+  }
+  return level;
+}
+
+/**
+ * The content of one file's node, in the same shape for both renderings
+ * (diagram and Markdown): the file path, what it is or does, then its
+ * functions and properties under plain labels. Sections are capped at
+ * medium detail and complete at high detail; at low detail there are no
+ * sections at all.
+ * Returns { file, identity, sections: [{ header, items, more, moreWord }] }.
+ * "Defines objects (1)" is not behaviour, so it never appears here.
+ */
+function nodeContent(node, membersByFile, detail) {
+  var members = membersByFile[node.file] || { methods: [], properties: [] };
+  var content = { file: node.file, identity: "", sections: [] };
+  var behaviour = capabilities.forDiagram(node.cls.capabilities || [], 1);
+  if (behaviour.length) {
+    content.identity = cleanLabel(behaviour[0], 60);
+  } else {
+    content.identity = typeLabel(node.cls.type);
+  }
+  if (detail === "low") return content;
+  function section(header, items, moreWord) {
+    if (!items.length) return;
+    var shown = detail === "high" ? items : items.slice(0, MAX_SECTION_ITEMS);
+    content.sections.push({
+      header: header,
+      items: shown,
+      more: items.length - shown.length,
+      moreWord: moreWord
+    });
+  }
+  section("functions:", members.methods, "functions");
+  section("properties:", members.properties, "properties");
+  return content;
+}
+
+/**
+ * The shared model behind both renderings (diagram and Markdown): one node
+ * per file, file-to-file edges, and each file's functions and properties.
+ * Returns { nodes, edges, membersByFile }.
+ */
+function collectArchitecture(classes, relations) {
   var files = (classes || []).filter(function (cls) { return cls.is_global === true; });
-  if (!files.length) return "";
 
   var byKey = {};
   var byFile = {};
@@ -240,9 +290,10 @@ function createArchitectureDiagram(classes, relations, options) {
   // and objects composed into it (same file). A file that only defines an object
   // literal (var api = { get(), post() }) shows those functions on its own node
   // instead of an empty body. Methods are stored as strings like "+name(params)";
-  // the leading visibility sign is dropped here. No cap: a function that exists in
-  // the code is shown, however many there are — cutting the list would hide exactly
-  // what this view is for.
+  // the leading visibility sign is dropped here. Each section is capped (see
+  // nodeContent): this view is the glanceable one, and a file with 50 constants
+  // became a 52-line box of bare names with nothing saying what the box was.
+  // The classDiagram is the exhaustive view — everything is listed there.
   function memberName(member) {
     var s = String(member || "");
     if (s.charAt(0) === "+" || s.charAt(0) === "-" || s.charAt(0) === "#") s = s.slice(1);
@@ -272,6 +323,24 @@ function createArchitectureDiagram(classes, relations, options) {
     });
   });
 
+  return { nodes: nodes, edges: edges, membersByFile: membersByFile };
+}
+
+/**
+ * Build the architecture flowchart from the canonical model (same input as graph.createMermaid).
+ * @param {Array} classes - Canonical classes (see canonical.js)
+ * @param {Array} relations - Canonical relations
+ * @param {Object} [options] - { rootFolder } for GitHub click links, { architectureDetail }
+ * @returns {string} Mermaid flowchart text, or "" when there are no files to draw
+ */
+function createArchitectureDiagram(classes, relations, options) {
+  var collected = collectArchitecture(classes, relations);
+  if (!collected.nodes.length) return "";
+  var nodes = collected.nodes;
+  var edges = collected.edges;
+  var membersByFile = collected.membersByFile;
+  var detail = detailLevel(options);
+
   var gitBase = resolveGitBase(options && options.rootFolder);
 
   // Top-level folders, sorted, decide the colour of every node inside them.
@@ -289,7 +358,10 @@ function createArchitectureDiagram(classes, relations, options) {
   // sit in a column on the left and the assets in columns on the right, edges stay
   // short and horizontal, and the subgraphs stay compact.
   lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 16, \"rankSpacing\": 24, \"htmlLabels\": true}}}%%");
-  lines.push("%% WAVI architecture — " + nodes.length + " files, " + edges.length + " file-to-file edges. One node per file, each node listing the file's functions; every edge is a real reference in the code.");
+  var detailNote = detail === "low" ? "file + what it is" :
+    detail === "high" ? "file + what it is, all functions and properties labelled" :
+    "file + what it is, labelled functions and properties (capped at " + MAX_SECTION_ITEMS + " per section; the classDiagram lists everything)";
+  lines.push("%% WAVI architecture — " + nodes.length + " files, " + edges.length + " file-to-file edges. Detail: " + detail + " — " + detailNote + ". Every edge is a real reference in the code.");
   lines.push("flowchart LR");
   lines.push("");
   var usedColours = {};
@@ -305,29 +377,21 @@ function createArchitectureDiagram(classes, relations, options) {
   lines.push("");
 
   function nodeLine(node, indent) {
-    // Body: the file's functions, one per line. A file with no functions falls back
-    // to its most concrete behaviour ("network GET — /api/users", "navigation b.html —
-    // internal page"), then to its properties, then to its type ("JavaScript", "CSS",
-    // "HTML"). Behaviour beats properties: for a page, what it links to says more
-    // than its stylesheet link, and for a script the functions say more than either.
-    // "Defines objects (1)" is not behaviour, so it never appears here. Dropping the
-    // body entirely left nodes with an empty body under the filename, which reads as
-    // broken — and a node that only says "JavaScript" says nothing about the file.
-    var members = membersByFile[node.file] || { methods: [], properties: [] };
-    var lines = [node.file];
-    if (members.methods.length) {
-      members.methods.forEach(function (m) { lines.push(m); });
-    } else {
-      var behaviour = capabilities.forDiagram(node.cls.capabilities || [], 1);
-      if (behaviour.length) {
-        lines.push(cleanLabel(behaviour[0], 60));
-      } else if (members.properties.length) {
-        members.properties.forEach(function (p) { lines.push(p); });
-      } else {
-        var type = typeLabel(node.cls.type);
-        if (type) lines.push(type);
-      }
-    }
+    // Body, always in the same shape so a node reads at a glance — see
+    // nodeContent for the shape. The labels are plain text on purpose:
+    // GitHub's Mermaid renderer ignores the %%{init}%% config, so no HTML
+    // in labels is relied on. Before, the body was the functions alone — no
+    // label, no cap, and the behaviour/type line dropped out whenever
+    // functions existed — so a file with 50 constants became a 52-line box
+    // of bare names with nothing saying what the box was.
+    var content = nodeContent(node, membersByFile, detail);
+    var lines = [content.file];
+    if (content.identity) lines.push(content.identity);
+    content.sections.forEach(function (section) {
+      lines.push(section.header);
+      section.items.forEach(function (item) { lines.push(item); });
+      if (section.more > 0) lines.push("+" + section.more + " more " + section.moreWord);
+    });
     var label = lines.map(escapeLabel).join("<br/>");
     return indent + node.id + '["' + label + '"]';
   }
@@ -381,8 +445,85 @@ function createArchitectureDiagram(classes, relations, options) {
   return lines.join("\n") + "\n";
 }
 
+/**
+ * The same architecture view as Markdown: one section per file, grouped by
+ * folder, with the same identity line and labelled functions/properties as
+ * the diagram, then the edges in plain English. Renders on GitHub with no
+ * diagram library, no browser, no SVG — just text — and diffs like any
+ * other Markdown file. Same detail levels as the diagram (see detailLevel).
+ * File headings link to the file on GitHub when the analysed folder is in
+ * a git repo, like the diagram's click links.
+ * @param {Array} classes - Canonical classes (see canonical.js)
+ * @param {Array} relations - Canonical relations
+ * @param {Object} [options] - { rootFolder } for GitHub links, { architectureDetail }
+ * @returns {string} Markdown text, or "" when there are no files to list
+ */
+function createArchitectureMarkdown(classes, relations, options) {
+  var collected = collectArchitecture(classes, relations);
+  if (!collected.nodes.length) return "";
+  var nodes = collected.nodes;
+  var edges = collected.edges;
+  var detail = detailLevel(options);
+  var gitBase = resolveGitBase(options && options.rootFolder);
+
+  var lines = [];
+  lines.push("# Architecture");
+  lines.push("");
+  var detailLine = "Detail: " + detail + " — ";
+  if (detail === "low") detailLine += "one line per file saying what it is or does.";
+  else if (detail === "medium") detailLine += "what each file is or does, plus its functions and properties (" + MAX_SECTION_ITEMS + " per section).";
+  else detailLine += "what each file is or does, plus all of its functions and properties.";
+  lines.push(nodes.length + " files, " + edges.length + " file-to-file edges. " + detailLine);
+  lines.push("");
+
+  // Files grouped by folder, folders sorted; nodes are already sorted by file.
+  var byFolder = {};
+  var folders = [];
+  nodes.forEach(function (node) {
+    var folder = folderOf(node.file) || "(root)";
+    if (!byFolder[folder]) { byFolder[folder] = []; folders.push(folder); }
+    byFolder[folder].push(node);
+  });
+  folders.sort(compareStrings);
+  folders.forEach(function (folder) {
+    lines.push("## " + folder);
+    lines.push("");
+    byFolder[folder].forEach(function (node) {
+      var content = nodeContent(node, collected.membersByFile, detail);
+      var url = fileUrl(gitBase, node.file);
+      lines.push("### " + (url ? "[" + node.file + "](" + url + ")" : node.file));
+      lines.push("");
+      if (content.identity) {
+        lines.push(content.identity);
+        lines.push("");
+      }
+      content.sections.forEach(function (section) {
+        lines.push("**" + section.header + "**");
+        lines.push("");
+        section.items.forEach(function (item) { lines.push("- " + item); });
+        if (section.more > 0) lines.push("- +" + section.more + " more " + section.moreWord);
+        lines.push("");
+      });
+    });
+  });
+
+  if (edges.length) {
+    lines.push("## Edges");
+    lines.push("");
+    var nodeById = {};
+    nodes.forEach(function (node) { nodeById[node.id] = node.file; });
+    edges.forEach(function (edge) {
+      lines.push("- " + nodeById[edge.from] + " " + edgeLabel(edge.relationship) + " " + nodeById[edge.to]);
+    });
+    lines.push("");
+  }
+
+  return lines.join("\n");
+}
+
 module.exports = {
   createArchitectureDiagram: createArchitectureDiagram,
+  createArchitectureMarkdown: createArchitectureMarkdown,
   edgeLabel: edgeLabel,
   groupOf: groupOf,
   folderOf: folderOf,

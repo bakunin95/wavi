@@ -1,5 +1,7 @@
 "use strict";
-// --architecture: one node per file, grouped by folder, plain-English edges, each node listing the file's functions.
+// --architecture: one node per file, grouped by folder, plain-English edges, each node
+// shaped the same way — file path, what it is or does, then labelled functions and
+// properties, capped at 8 per section.
 var assert = require("assert");
 var cp = require("child_process");
 var fs = require("fs");
@@ -103,7 +105,7 @@ describe("architecture view", function () {
     assert.ok(text.indexOf('%%{init: {"flowchart"') !== -1, text);
   });
 
-  it("lists the file's functions in the node body, including its composed classes'", function () {
+  it("lists the file's functions and properties under labels, after what the file is", function () {
     var classes = [
       fileClass(0, "lib/util.js", "js", [], { methods: ["+read(path)", "+write(path)"], properties: ["+cacheDir"] }),
       // A member inside lib/util.js: its functions are listed on the file's node, not drawn as a node.
@@ -117,14 +119,89 @@ describe("architecture view", function () {
       { from: 0, to: 3, relationship: "jsImport" }
     ];
     var text = view.createArchitectureDiagram(classes, relations, {});
-    // The file's own functions first, then its composed class's functions; no cap, no "+N more".
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>read(path)<br/>write(path)<br/>run()<br/>stop()"]') !== -1, text);
-    // A file with no functions shows its properties; the member class itself is never a node.
-    assert.ok(text.indexOf('File_index_js["index.js<br/>version"]') !== -1, text);
+    // Title, then what the file is, then labelled sections: the file's own
+    // functions first, then its composed class's functions, then properties.
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>read(path)<br/>write(path)<br/>run()<br/>stop()<br/>properties:<br/>cacheDir<br/>size"]') !== -1, text);
+    // A file with no functions still shows its type line, then its properties; the member class itself is never a node.
+    assert.ok(text.indexOf('File_index_js["index.js<br/>JavaScript<br/>properties:<br/>version"]') !== -1, text);
     assert.ok(text.indexOf("Store") === -1, text);
-    // With neither, the behaviour is the body, and then the file type.
+    // With neither, the behaviour is the second line, and then the file type.
     assert.ok(text.indexOf('File_lib_empty_js["lib/empty.js<br/>network GET /api/score"]') !== -1, text);
     assert.ok(text.indexOf('File_style_css["style.css<br/>CSS"]') !== -1, text);
+  });
+
+  it("caps each section at 8 items and counts the rest, so a box never explodes", function () {
+    var methods = [];
+    var properties = [];
+    for (var i = 1; i <= 12; i++) methods.push("+fn" + i + "()");
+    for (var j = 1; j <= 10; j++) properties.push("+const" + j + " = " + j);
+    var classes = [
+      fileClass(0, "lib/big.js", "js", [], { methods: methods, properties: properties })
+    ];
+    var text = view.createArchitectureDiagram(classes, [], {});
+    // First 8 of each section, then the count; the 9th item never appears.
+    assert.ok(text.indexOf('File_lib_big_js["lib/big.js<br/>JavaScript<br/>functions:<br/>fn1()<br/>fn2()<br/>fn3()<br/>fn4()<br/>fn5()<br/>fn6()<br/>fn7()<br/>fn8()<br/>+4 more functions<br/>properties:<br/>const1 = 1<br/>const2 = 2<br/>const3 = 3<br/>const4 = 4<br/>const5 = 5<br/>const6 = 6<br/>const7 = 7<br/>const8 = 8<br/>+2 more properties"]') !== -1, text);
+    assert.ok(text.indexOf("fn9()") === -1, text);
+    assert.ok(text.indexOf("const9") === -1, text);
+  });
+
+  it("detail levels: low shows file + identity only, high shows everything uncapped", function () {
+    var methods = [];
+    for (var i = 1; i <= 12; i++) methods.push("+fn" + i + "()");
+    var classes = [
+      fileClass(0, "lib/big.js", "js", [], { methods: methods, properties: ["+a", "+b"] }),
+      fileClass(1, "lib/plain.js", "js")
+    ];
+    var low = view.createArchitectureDiagram(classes, [], { architectureDetail: "low" });
+    assert.ok(low.indexOf('File_lib_big_js["lib/big.js<br/>JavaScript"]') !== -1, low);
+    assert.ok(low.indexOf("functions:") === -1, low);
+    assert.ok(low.indexOf("fn1()") === -1, low);
+    assert.ok(low.indexOf("Detail: low") !== -1, low);
+    var high = view.createArchitectureDiagram(classes, [], { architectureDetail: "high" });
+    assert.ok(high.indexOf("fn12()") !== -1, high);
+    assert.ok(high.indexOf("more functions") === -1, high);
+    assert.ok(high.indexOf("Detail: high") !== -1, high);
+    assert.throws(function () {
+      view.createArchitectureDiagram(classes, [], { architectureDetail: "huge" });
+    }, /Unknown architecture detail level/);
+  });
+
+  it("renders the same view as Markdown: folders, files, identity, labelled lists, edges", function () {
+    var classes = [
+      fileClass(0, "lib/util.js", "js", [], { methods: ["+read(path)", "+write(path)"], properties: ["+cacheDir"] }),
+      // A member inside lib/util.js: its functions are listed on the file's section, not as a section.
+      { key: 1, is_global: false, file: "lib/util.js", name: "Store", type: "object", capabilities: [], methods: ["+run()"], properties: [] },
+      fileClass(2, "index.js", "js", [], { methods: [], properties: ["+version"] }),
+      fileClass(3, "style.css", "css")
+    ];
+    var relations = [
+      { from: 2, to: 0, relationship: "jsImport" },
+      { from: 0, to: 3, relationship: "htmlToCss" }
+    ];
+    var md = view.createArchitectureMarkdown(classes, relations, {});
+    assert.ok(md.indexOf("# Architecture\n") === 0, md);
+    assert.ok(md.indexOf("3 files, 2 file-to-file edges. Detail: medium") !== -1, md);
+    assert.ok(md.indexOf("## lib\n") !== -1, md);
+    assert.ok(md.indexOf("### lib/util.js\n") !== -1, md);
+    assert.ok(md.indexOf("JavaScript\n") !== -1, md);
+    assert.ok(md.indexOf("**functions:**\n\n- read(path)\n- write(path)\n- run()\n") !== -1, md);
+    assert.ok(md.indexOf("**properties:**\n\n- cacheDir\n") !== -1, md);
+    assert.ok(md.indexOf("## Edges\n\n- index.js imports lib/util.js\n- lib/util.js loads stylesheet style.css\n") !== -1, md);
+    assert.ok(md.indexOf("Store") === -1, md);
+    assert.strictEqual(view.createArchitectureMarkdown(classes, relations, {}), md);
+    assert.strictEqual(view.createArchitectureMarkdown([], [], {}), "");
+  });
+
+  it("Markdown honours the detail level too", function () {
+    var methods = [];
+    for (var i = 1; i <= 10; i++) methods.push("+fn" + i + "()");
+    var classes = [fileClass(0, "lib/big.js", "js", [], { methods: methods, properties: [] })];
+    var low = view.createArchitectureMarkdown(classes, [], { architectureDetail: "low" });
+    assert.ok(low.indexOf("**functions:**") === -1, low);
+    assert.ok(low.indexOf("fn1()") === -1, low);
+    var high = view.createArchitectureMarkdown(classes, [], { architectureDetail: "high" });
+    assert.ok(high.indexOf("- fn10()\n") !== -1, high);
+    assert.ok(high.indexOf("more functions") === -1, high);
   });
 
   it("labels every known relationship in plain English", function () {
@@ -166,8 +243,8 @@ describe("architecture view", function () {
     assert.ok(text.indexOf("flowchart LR") !== -1, text);
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
-    // The file's functions are listed on its node, not hidden.
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>helper()"]') !== -1, text);
+    // The file's functions are listed on its node, under the label, not hidden.
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>helper()"]') !== -1, text);
   });
 
   it("--check --architecture passes when up to date and fails after a code change", function () {
@@ -186,5 +263,42 @@ describe("architecture view", function () {
     var checkStale = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--check"], { encoding: "utf8" });
     assert.strictEqual(checkStale.status, 1, checkStale.stdout + checkStale.stderr);
     assert.ok(checkStale.stderr.indexOf("architecture-architecture.mmd") !== -1, checkStale.stderr);
+  });
+
+  it("--architecture-md writes <name>-architecture.md, and --architecture-detail high uncaps the diagram", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-md-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(path.join(site, "lib"), { recursive: true });
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
+    var util = "";
+    for (var i = 1; i <= 10; i++) util += "function f" + i + "() {}\n";
+    fs.writeFileSync(path.join(site, "lib", "util.js"), util);
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--architecture-md", "--architecture-detail", "high"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var mdPath = path.join(root, "out", "architecture-architecture.md");
+    assert.ok(fs.existsSync(mdPath), "architecture md missing");
+    var md = fs.readFileSync(mdPath, "utf8");
+    assert.ok(md.indexOf("# Architecture\n") === 0, md);
+    assert.ok(md.indexOf("- f10()\n") !== -1, md);
+    assert.ok(md.indexOf("more functions") === -1, md);
+    var arch = fs.readFileSync(path.join(root, "out", "architecture-architecture.mmd"), "utf8");
+    assert.ok(arch.indexOf("f10()") !== -1, arch);
+    assert.ok(arch.indexOf("Detail: high") !== -1, arch);
+  });
+
+  it("--architecture-md alone writes only the Markdown, and a bad detail level fails", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-md-only-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(site);
+    fs.writeFileSync(path.join(site, "index.js"), "function helper() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-md"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    assert.ok(fs.existsSync(path.join(root, "out", "architecture-architecture.md")), "md missing");
+    assert.ok(!fs.existsSync(path.join(root, "out", "architecture-architecture.mmd")), "flowchart should not exist without --architecture");
+    var bad = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-detail", "huge"], { encoding: "utf8" });
+    assert.notStrictEqual(bad.status, 0, bad.stdout + bad.stderr);
+    assert.ok((bad.stderr + bad.stdout).indexOf("Unknown --architecture-detail") !== -1, bad.stderr + bad.stdout);
   });
 });
