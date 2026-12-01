@@ -110,11 +110,27 @@ function getSnapshotPath(websiteFolder) {
  * @param {Object} cfg - Effective config
  * @returns {string}
  */
-function snapshotKey(files, hashCache, cfg) {
+function snapshotKey(files, hashCache, cfg, extra) {
   var entries = files.map(function (f) {
     return [f, hashCache[f] ? hashCache[f].hash : null];
   }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
-  return hashContent(JSON.stringify({ v: snapshotVersion, files: entries, cfg: cfg }));
+  return hashContent(JSON.stringify({ v: snapshotVersion, files: entries, cfg: cfg, extra: extra || null }));
+}
+
+/**
+ * Content hash of each plugin module. A changed plugin must not reuse a snapshot made by the old one.
+ * Resolved the same way the registry loads plugins; a plugin that cannot be found hashes to null.
+ * @param {string[]} plugins - Plugin specs from config (paths or package names)
+ * @returns {Array<[string, string|null]>}
+ */
+function pluginHashes(plugins) {
+  return (plugins || []).map(function (spec) {
+    try {
+      return [spec, hashContent(fs.readFileSync(require.resolve(spec), "utf8"))];
+    } catch (e) {
+      return [spec, null];
+    }
+  });
 }
 
 /**
@@ -148,6 +164,7 @@ module.exports = {
   hashContent: hashContent,
   filesToParse: filesToParse,
   snapshotKey: snapshotKey,
+  pluginHashes: pluginHashes,
   loadSnapshot: loadSnapshot,
   saveSnapshot: saveSnapshot
 };
