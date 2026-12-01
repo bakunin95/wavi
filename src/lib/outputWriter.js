@@ -1,6 +1,7 @@
 "use strict";
 var path = require("path");
 var fs = require("fs");
+var os = require("os");
 var spawnSync = require("child_process").spawnSync;
 var _ = require("underscore")._;
 var utils = require("../utils/utils");
@@ -32,21 +33,27 @@ function renderMmdToSvg(mermaidPath, svgPath) {
   if (fs.existsSync(configPath)) {
     args.push("-c", configPath);
   }
-  // timeout: mmdc can leave Chrome attached to the output pipe after writing the SVG, which would block forever.
+  // mmdc starts Chrome, which can keep a pipe open after mmdc exits and block spawnSync forever. Output goes to a
+  // log file instead of a pipe, and the timeout is a backstop.
+  var logFile = path.join(os.tmpdir(), "wavi-mmdc-" + process.pid + ".log");
+  var logFd = fs.openSync(logFile, "w");
   var result = spawnSync(mmdcBin, args, {
-    stdio: "pipe",
-    encoding: "utf8",
+    stdio: ["ignore", logFd, logFd],
     shell: process.platform === "win32",
     timeout: 120000
   });
+  fs.closeSync(logFd);
+  var logText = "";
+  try { logText = fs.readFileSync(logFile, "utf8"); } catch (e) { /* no log */ }
+  try { fs.unlinkSync(logFile); } catch (e) { /* already gone */ }
   if (result.error && result.error.code === "ETIMEDOUT" && fs.existsSync(svgPath)) {
     console.log("SVG written to " + svgPath + " (mermaid-cli did not exit in time and was stopped)");
     return;
   }
-  if (result.status === 0) {
+  if (result.status === 0 && fs.existsSync(svgPath)) {
     console.log("SVG written to " + svgPath);
   } else {
-    var err = result.stderr || result.stdout || (result.error && result.error.message) || "unknown error";
+    var err = logText || (result.error && result.error.message) || "unknown error";
     if (typeof err !== "string") err = String(err);
     if (err.trim()) console.warn("mermaid-cli SVG render failed: " + err.trim());
   }
