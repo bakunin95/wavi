@@ -37,7 +37,7 @@ function compareStrings(a, b) {
  * Blocks are sorted by content and non-file ids get an index within their base name, so the same
  * code always produces the same text. That keeps committed diagrams stable and diff-friendly.
  */
-function formatClassBlocks(classes) {
+function formatClassBlocks(classes, detail) {
   var byId = {};
   classes.forEach(function (cls) {
     byId[cls.key] = cls;
@@ -52,8 +52,11 @@ function formatClassBlocks(classes) {
     var body = [];
     var stereotype = getStereotype(cls.type);
     if (stereotype) body.push("«" + stereotype + "»");
-    _.unique(cls.properties || []).forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
-    _.unique(cls.methods || []).forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
+    // Members are only drawn in the detailed view; the default view shows files and classes as boxes.
+    if (detail) {
+      _.unique(cls.properties || []).forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
+      _.unique(cls.methods || []).forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
+    }
 
     var safeLabel = displayName.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\]/g, "\\]");
     return {
@@ -111,7 +114,7 @@ module.exports = {
   getStereotype: getStereotype,
   sanitizeMermaidLine: sanitizeMermaidLine,
   createMermaid: function (options, classes, relations) {
-    var classResult = formatClassBlocks(classes);
+    var classResult = formatClassBlocks(classes, options && options.detail === true);
     var relationLines = formatRelationLines(relations, classResult.byId);
     var allLines = ["classDiagram"].concat(classResult.lines).concat(relationLines);
     return allLines.join("\n");
