@@ -106,6 +106,7 @@ Notes:
 
 - The diagram is generated from the PR's head commit, so the comment always shows the current structure — including on the very first push.
 - The comment names the commit it was generated from, so a reviewer can tell whether it matches the latest push.
+- A **View full size** link above the diagram opens it in Mermaid Live, full-screen and zoomable — GitHub renders the diagram inline in the comment but offers no way to enlarge it there.
 - **Fork PRs:** the default `GITHUB_TOKEN` is read-only on `pull_request` events from forks, so the comment step logs a warning and skips instead of failing the job. To post comments on fork PRs, run the workflow on `pull_request_target` (with the usual care: check out the PR's head explicitly and do not run untrusted code) or pass a PAT via the `token` input.
 - The comment body is capped at GitHub's 65,536-character limit. A diagram too large for a comment fails the step with a clear message; keep the comment for a focused folder (`path: src`) rather than a whole monorepo.
 

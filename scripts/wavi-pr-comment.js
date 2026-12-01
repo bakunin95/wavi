@@ -12,6 +12,7 @@
 //
 // No dependencies: plain Node fetch against api.github.com.
 var fs = require("fs");
+var zlib = require("zlib");
 
 var MARKER = "<!-- wavi-architecture-comment -->";
 var MAX_BODY = 65000; // GitHub comment limit is 65536 characters.
@@ -54,6 +55,26 @@ function countsFrom(diagram) {
   return m ? m[1].trim() : null;
 }
 
+/**
+ * A link that opens the diagram full-size in Mermaid Live (zoom, pan,
+ * download). GitHub renders the diagram inline in the comment but there is
+ * no way to enlarge it there, so the link is the full-size view.
+ *
+ * The URL is the same scheme Mermaid Live's own "Copy link" produces:
+ * `#pako:` + base64url(deflate(JSON state)). Node's zlib deflate is the
+ * same format pako's deflate produces, so no dependency is needed.
+ *
+ * The `mermaid` field must be a JSON *string*, not an object: that is how
+ * Mermaid Live's State type stores it, and the viewer does JSON.parse on
+ * it. Passing an object makes the link fail to load ("Loading URL failed").
+ */
+function mermaidLiveUrl(diagram) {
+  var state = JSON.stringify({ code: String(diagram).trim(), mermaid: JSON.stringify({ theme: "default" }) });
+  var compressed = zlib.deflateSync(Buffer.from(state, "utf8"), { level: 9 });
+  var b64 = compressed.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return "https://mermaid.live/view#pako:" + b64;
+}
+
 function buildCommentBody(diagram, options) {
   var opts = options || {};
   var counts = countsFrom(diagram);
@@ -63,6 +84,8 @@ function buildCommentBody(diagram, options) {
   lines.push("");
   if (counts) lines.push("**" + counts + ".** One node per file; every edge is a real reference in the code.");
   else lines.push("One node per file; every edge is a real reference in the code.");
+  lines.push("");
+  lines.push("[View full size](" + mermaidLiveUrl(diagram) + ") — opens the diagram full-screen in Mermaid Live, where you can zoom, pan and download it.");
   lines.push("");
   lines.push("```mermaid");
   lines.push(String(diagram).trim());
@@ -164,6 +187,7 @@ module.exports = {
   MARKER: MARKER,
   MAX_BODY: MAX_BODY,
   countsFrom: countsFrom,
+  mermaidLiveUrl: mermaidLiveUrl,
   buildCommentBody: buildCommentBody,
   findComment: findComment,
   upsertComment: upsertComment
