@@ -4,20 +4,22 @@ WAVI emits a Mermaid `classDiagram` from the internal model, and — with `--arc
 
 ## Architecture view (`--architecture`)
 
-`<name>-architecture.mmd` is a `flowchart TD`: one node per file, members hidden, files grouped in a `subgraph` per top-level folder (root files stay outside any subgraph). Each node is subtitled with its capability summary ("Shows a dialog (1)") or its file type, coloured by type (JS blue, TS indigo, HTML amber, CSS green), and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch.
+`<name>-architecture.mmd` is a `flowchart LR`: one node per file, members hidden, files grouped in nested `subgraph`s by folder (a folder with subfolders nests them, so no single box holds dozens of files; root files stay outside any subgraph). A node is subtitled with its most concrete behaviour ("dialog alert — This is bar.js", "navigation b.html — internal page"); a file with no behaviour falls back to its type ("JavaScript", "CSS", "HTML"), so no node has an empty body under its filename. Nodes are coloured by top-level folder group, with a soft palette (pale fills, darker strokes and text) assigned deterministically by folder name, and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch. It runs left-to-right, not top-to-bottom: in TD the source pages sat in ranks above the asset folders, so every cross edge spanned the whole height and the middle of the diagram was empty air. In LR the pages sit in a column on the left and the assets in columns on the right, edges stay short and horizontal, and the subgraphs stay compact. A `%%{init}` directive sets the spacing, and a header comment states the file and edge counts.
 
 ```mermaid
-flowchart TD
-    File_a_html["a.html<br/>Navigates the page (2)."]
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "htmlLabels": true}}}%%
+%% WAVI architecture — 8 files, 11 file-to-file edges. One node per file; every edge is a real reference in the code.
+flowchart LR
+    File_a_html["a.html<br/>navigation b.html — internal page"]
 
     subgraph group_js["js"]
-    File_js_s_js["js/s.js<br/>Shows a dialog (1)."]
+    File_js_s_js["js/s.js<br/>dialog alert — This is bar.js"]
     end
 
     File_a_html -->|links to| File_b_html
     File_a_html -->|loads script| File_js_s1_js
     click File_a_html "https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/a.html"
-    class File_a_html archHtml
+    class File_a_html archRoot
 ```
 
 Edges are the file-to-file relations, labelled in plain English:
