@@ -48,7 +48,7 @@ wavi <folder> [output] [options]
 - `--json-index`: write `wavi-graph.json`, a compact nodes/edges file (written by default)
 - `--recommendations`: write `recommendation.md` with static suggestions; needs `--json-index` (written by default)
 - `--detail`: draw every property and method in the `.mmd`. The default view shows files and classes as boxes, which keeps large codebases readable. A committed `.mmd` made with `--detail` must be checked with `--detail` too.
-- `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. Use these for large codebases; the single diagram stays the one to check in CI.
+- `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
 - `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
 - `--no-cache`: ignore the file cache and parse every file
 - `--progress`: show parsing progress
