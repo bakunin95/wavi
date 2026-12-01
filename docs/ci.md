@@ -57,12 +57,55 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 | `wavi-version` | `latest` | npm version of wavi to run. `local` uses the copy in the action's own repository. |
 | `summary` | `true` | Render the diagram in the job summary (GitHub renders Mermaid there). |
 | `upload-artifact` | `false` | Upload the generated diagram as a workflow artifact (not in check mode). |
+| `architecture` | `false` | Also write the readable flowchart view (`<output>-architecture.mmd`, one node per file). Required when `comment` is `true`. |
+| `comment` | `false` | Post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on `pull_request` events. |
+| `token` | (none) | Token used to post the PR comment. Required when `comment` is `true`: pass `${{ secrets.GITHUB_TOKEN }}` from the calling workflow — a composite action cannot read secrets itself. Pass a PAT only for fork PRs, whose default token is read-only. |
 
 ## Outputs
 
 | Output | Meaning |
 |---|---|
 | `diagram` | Path of the diagram file that was written or checked. |
+
+## Comment the diagram on every pull request
+
+A diagram pasted into the PR description goes stale the moment the code changes, and editing the description by hand is a chore nobody does. Let CI own it instead: on every push to a PR, the action regenerates the architecture diagram from the PR's code and posts (or updates) a single comment carrying it. The comment is found by a hidden marker, so one PR gets one comment, updated in place — never a new comment per commit.
+
+```yaml
+name: Architecture diagram comment
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: architecture-comment-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bakunin95/wavi@v3
+        with:
+          path: src
+          output: /tmp/wavi-architecture.mmd
+          architecture: "true"
+          comment: "true"
+          token: ${{ secrets.GITHUB_TOKEN }}
+          summary: "false"
+```
+
+Notes:
+
+- The diagram is generated from the PR's head commit, so the comment always shows the current structure — including on the very first push.
+- The comment names the commit it was generated from, so a reviewer can tell whether it matches the latest push.
+- **Fork PRs:** the default `GITHUB_TOKEN` is read-only on `pull_request` events from forks, so the comment step logs a warning and skips instead of failing the job. To post comments on fork PRs, run the workflow on `pull_request_target` (with the usual care: check out the PR's head explicitly and do not run untrusted code) or pass a PAT via the `token` input.
+- The comment body is capped at GitHub's 65,536-character limit. A diagram too large for a comment fails the step with a clear message; keep the comment for a focused folder (`path: src`) rather than a whole monorepo.
 
 ## Recipes
 
