@@ -1,6 +1,40 @@
 # WAVI Mermaid output format
 
-WAVI emits a Mermaid `classDiagram` from the internal model. The same model is also written as `data.json`, `relations.json`, `wavi-graph.json` and `<name>-report.md`.
+WAVI emits a Mermaid `classDiagram` from the internal model, and — with `--architecture` — a second, summarised `flowchart`. The same model is also written as `data.json`, `relations.json`, `wavi-graph.json` and `<name>-report.md`.
+
+## Architecture view (`--architecture`)
+
+`<name>-architecture.mmd` is a `flowchart TD`: one node per file, members hidden, files grouped in a `subgraph` per top-level folder (root files stay outside any subgraph). Each node is subtitled with its capability summary ("Shows a dialog (1)") or its file type, coloured by type (JS blue, TS indigo, HTML amber, CSS green), and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch.
+
+```mermaid
+flowchart TD
+    File_a_html["a.html<br/>Navigates the page (2)."]
+
+    subgraph group_js["js"]
+    File_js_s_js["js/s.js<br/>Shows a dialog (1)."]
+    end
+
+    File_a_html -->|links to| File_b_html
+    File_a_html -->|loads script| File_js_s1_js
+    click File_a_html "https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/a.html"
+    class File_a_html archHtml
+```
+
+Edges are the file-to-file relations, labelled in plain English:
+
+| Label | Relationship | Meaning |
+|---|---|---|
+| `imports` | `jsImport` | import / require / re-export / dynamic import |
+| `renders` | `renders` | JSX uses a component imported from the target |
+| `loads script` | `htmlToJs` | `<script src>` |
+| `loads stylesheet` | `htmlToCss` | `<link href>` |
+| `links to` | `navigatesTo` | `<a href>` or `<area href>` to a scanned page |
+| `submits to` | `submitsTo` | `<form action>` to a scanned page |
+| `styles` | `styles` | stylesheet selector matches tags/classes/ids on the page |
+
+Rules, so the view stays honest: `composition` edges are dropped (a file containing its own members is not architecture); member-to-member edges are lifted to their owning files and de-duplicated; self-edges are dropped; every node id is the same `File_<path>` id used in the class diagram, so the two views can be cross-checked against each other and against `wavi-graph.json`. The git remote and branch are read from `.git/config` and `.git/HEAD` on disk — no git binary, no network — and when there is no GitHub remote the diagram is written without click links.
+
+`--check` compares the committed architecture file with a fresh generation, exactly like the class diagram.
 
 ## Class conventions
 

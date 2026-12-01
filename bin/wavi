@@ -28,6 +28,7 @@ var parsed = parseArgs({
     "no-detail": { type: "boolean" },
     "by-folder": { type: "boolean" },
     "no-report": { type: "boolean" },
+    architecture: { type: "boolean" },
     "no-svg": { type: "boolean" },
     text: { type: "boolean" }
   },
@@ -56,6 +57,7 @@ if (argv.help || argv.h) {
   console.log("  --no-detail        Draw files and classes only, without properties and methods (default: members are drawn)");
   console.log("  --by-folder        Also write one .mmd per folder into <name>-folders/ (each with its neighbours)");
   console.log("  --no-report        Do not write <name>-report.md (pages, behaviour, stylesheet reach)");
+  console.log("  --architecture     Also write <name>-architecture.mmd: a flowchart with one node per file, grouped by folder, with plain-English edge labels and GitHub links when the folder is in a git repo");
   console.log("  --text             Also write a plain-text .txt: folder tree, classes, members and relations");
   console.log("  --no-svg           Do not render the .svg (needs Chrome via mermaid-cli); the .mmd and .html are still written");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
@@ -120,6 +122,7 @@ var options = {
   writeHtml: argv.html === true,
   detail: argv["no-detail"] !== true,
   byFolder: argv["by-folder"] === true,
+  writeArchitecture: argv.architecture === true,
   writeReport: argv["no-report"] !== true,
   writeSvg: argv["no-svg"] !== true,
   writeText: argv.text === true,
@@ -147,24 +150,33 @@ if (argv.check) {
   options.writeReport = false;
 }
 
+function checkOneFile(committed, generated) {
+  var result = checkDiagram(committed, generated);
+  if (result.missing) {
+    console.error("wavi --check: " + committed + " does not exist. Generate it and commit it first.");
+    return false;
+  }
+  if (result.upToDate) {
+    console.log("wavi --check: " + committed + " is up to date.");
+    return true;
+  }
+  console.error("wavi --check: " + committed + " is out of date. Regenerate it and commit the result.");
+  result.removed.slice(0, 20).forEach(function (l) { console.error("  - " + l); });
+  result.added.slice(0, 20).forEach(function (l) { console.error("  + " + l); });
+  return false;
+}
+
 function finishCheck() {
   var committedMmd = checkTarget.replace(/\.svg$/i, ".mmd");
   var generatedMmd = websiteTarget.replace(/\.svg$/i, ".mmd");
-  var result = checkDiagram(committedMmd, generatedMmd);
+  var ok = checkOneFile(committedMmd, generatedMmd);
+  if (options.writeArchitecture) {
+    var committedArch = committedMmd.replace(/\.mmd$/i, "-architecture.mmd");
+    var generatedArch = generatedMmd.replace(/\.mmd$/i, "-architecture.mmd");
+    ok = checkOneFile(committedArch, generatedArch) && ok;
+  }
   fs.rmSync(tmpDir, { recursive: true, force: true });
-  if (result.missing) {
-    console.error("wavi --check: " + committedMmd + " does not exist. Generate it and commit it first.");
-    process.exitCode = 1;
-    return;
-  }
-  if (result.upToDate) {
-    console.log("wavi --check: " + committedMmd + " is up to date.");
-    return;
-  }
-  console.error("wavi --check: " + committedMmd + " is out of date. Regenerate it and commit the result.");
-  result.removed.slice(0, 20).forEach(function (l) { console.error("  - " + l); });
-  result.added.slice(0, 20).forEach(function (l) { console.error("  + " + l); });
-  process.exitCode = 1;
+  if (!ok) process.exitCode = 1;
 }
 
 wavi.analyze(options, websiteFolder, websiteTarget).then(function (ok) {

@@ -13,6 +13,7 @@ var folderDiagrams = require("./folderDiagrams");
 var textDiagram = require("./textDiagram");
 var capabilities = require("./capabilities");
 var architectureReport = require("./architectureReport");
+var architectureView = require("./architectureView");
 var recommendationEngine = require("./recommendationEngine");
 
 /**
@@ -205,6 +206,14 @@ function write(options, websiteTarget, classes, relations) {
 
   promises.push(utils.writefile(mermaidPath)(mermaidText));
   console.log("Mermaid diagram written to " + mermaidPath);
+  if (options.writeArchitecture === true) {
+    var architectureText = architectureView.createArchitectureDiagram(classes, relations, options);
+    if (architectureText) {
+      var architecturePath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-architecture.mmd"));
+      promises.push(utils.writefile(architecturePath)(architectureText));
+      console.log("Architecture diagram written to " + architecturePath);
+    }
+  }
   if (options.writeReport !== false) {
     var reportPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-report.md"));
     promises.push(utils.writefile(reportPath)(architectureReport.render(classes, relations)));

@@ -66,19 +66,7 @@
   },
   {
     "from": 4,
-    "to": 0,
-    "relationship": "styles",
-    "cluster": true
-  },
-  {
-    "from": 4,
     "to": 1,
-    "relationship": "styles",
-    "cluster": true
-  },
-  {
-    "from": 4,
-    "to": 2,
     "relationship": "styles",
     "cluster": true
   },
