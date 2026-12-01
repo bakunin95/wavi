@@ -41,9 +41,17 @@ function runParsers(parsers, allFiles, toParseSet, showProgress, model) {
   workByParser.forEach(function (p) { totalParse += p.items.length; });
   var doneCount = 0;
 
+  // Narrow API handed to every parser as its second argument. Plugins use this instead of the whole model.
+  var api = {
+    addClass: function (cls) { return model.addClass(cls); },
+    addRelation: function (rel) { model.addRelations(rel); },
+    getClass: function (id) { return model.getClass(id); },
+    getClasses: function () { return model.getClasses(); }
+  };
+
   function wrapProgress(parserOp) {
     return function (item) {
-      return Promise.resolve(parserOp(item)).then(function (r) {
+      return Promise.resolve(parserOp(item, api)).then(function (r) {
         doneCount++;
         if (showProgress) utils.progress(doneCount, totalParse, "Parsing");
         return r;
