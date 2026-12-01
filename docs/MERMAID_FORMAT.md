@@ -34,7 +34,7 @@ Edges are the file-to-file relations, labelled in plain English:
 | `submits to` | `submitsTo` | `<form action>` to a scanned page |
 | `styles` | `styles` | stylesheet selector matches tags/classes/ids on the page |
 
-Rules, so the view stays honest: `composition` edges are dropped (a file containing its own members is not architecture); member-to-member edges are lifted to their owning files and de-duplicated; self-edges are dropped; every node id is the same `File_<path>` id used in the class diagram, so the two views can be cross-checked against each other and against `wavi-graph.json`. The git remote and branch are read from `.git/config` and `.git/HEAD` on disk — no git binary, no network — and when there is no GitHub remote the diagram is written without click links.
+Rules, so the view stays honest: `composition` edges are dropped (a file containing its own members is not architecture); member-to-member edges are lifted to their owning files and de-duplicated; self-edges are dropped; every node id is the same `File_<path>` id used in the class diagram, so the two views can be cross-checked against each other and against `wavi-graph.json`. The git remote comes from the `[remote "origin"]` section of `.git/config`, and the ref from `--git-ref` — or the repo's default branch (`refs/remotes/origin/HEAD`) when it is not given. The checked-out branch is never used, so a local run and CI produce the same links (CI checks out a detached HEAD, which used to drop the links entirely). When there is no GitHub remote or no resolvable ref, the diagram is written without click links. All of it is read from disk — no git binary, no network.
 
 `--check` compares the committed architecture file with a fresh generation, exactly like the class diagram.
 

@@ -30,5 +30,37 @@
   "D:/Git/wavi/es5/example/website_example/js/sClass.js": {
     "hash": "aa2615164cc74fdf8bb7f482813bece8ab872628eaaff63daa3ed8470d9a146d",
     "lastModified": 1773288671908.558
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/a.html": {
+    "hash": "10a702f714a153adef74d684de38e4e33d6f100b2236f0e4f39ab5a123c21386",
+    "lastModified": 1796133667855.9685
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/b.html": {
+    "hash": "1171acf34a2d1b0b3bc0f08b7e862bf90c6ecf1388a64621f9db4bdf87a7d1f3",
+    "lastModified": 1796133667855.9685
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/c.html": {
+    "hash": "75bc45ad228f7ef3ec8871a87cda0a6c839e5343e71b5ba14ea05cf77cf7aa6c",
+    "lastModified": 1796133667856.1223
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/css/main.css": {
+    "hash": "6e064ba4548aa8e3793343f21d4c2f8b12d361cfdd5dd4e049904238455bb4a4",
+    "lastModified": 1796133667856.5232
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/css/a.css": {
+    "hash": "6ec5d1370824f74544d9947ea624621246e8830dc9f8228891e08ac5550beb9f",
+    "lastModified": 1796133667856.1223
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/js/s.js": {
+    "hash": "269ad3cf25b84abe488bf0fef90c5e9577d0e56c58d73a1e7f0a1e95e4cc80bb",
+    "lastModified": 1796133667856.5232
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/js/s1.js": {
+    "hash": "55932950d1832a910042d1d3c457fc87c34b932749bf3ed821b76cceef9c60a7",
+    "lastModified": 1796133667857.0212
+  },
+  "/home/hatch/workspace/wavi-analysis/repo/es5/example/website_example/js/sClass.js": {
+    "hash": "03fad6c1d06754d3f0f285079ae427894653e82b625708ff2fda298b29ad0fec",
+    "lastModified": 1796133667857.0212
   }
 }
