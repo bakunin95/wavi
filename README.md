@@ -95,7 +95,7 @@ The class diagram is exhaustive — every file and every unit inside it — whic
 wavi src docs/architecture.mmd --architecture
 ```
 
-It is a `flowchart TD` with one node per file, grouped by top-level folder, edges in plain English, and a one-line subtitle per file from its capabilities ("Shows a dialog (1)", "Navigates the page (2)"). When the analysed folder is inside a git repository with a GitHub remote, each node is a click link to that file on the current branch. Member-to-member edges are lifted to their owning files and de-duplicated; `composition` edges never appear, because a file containing its own members adds no information at this level.
+It is a `flowchart LR` with one node per file, grouped in nested subgraphs by folder, edges in plain English, and a subtitle only when the file has a concrete behaviour to show ("dialog alert — This is bar.js", "navigation b.html — internal page"). It runs left-to-right so the pages sit in a column on the left and the assets in columns on the right, instead of a tall top-to-bottom diagram that is mostly empty air. When the analysed folder is inside a git repository with a GitHub remote, each node is a click link to that file on the current branch. Member-to-member edges are lifted to their owning files and de-duplicated; `composition` edges never appear, because a file containing its own members adds no information at this level.
 
 Use the class diagram to prove the structure, and the architecture view to explain it. Both are generated from the same model, and `--check` verifies both, so neither can drift from the code — or from each other.
 

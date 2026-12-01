@@ -8,7 +8,7 @@
 // Every node and every edge still comes from the parsed model — nothing is invented, nothing
 // is sampled. A node that is not in wavi-graph.json is not in this diagram.
 //
-// Output is a Mermaid flowchart (flowchart TD), not a classDiagram, so it renders the same
+// Output is a Mermaid flowchart (flowchart LR), not a classDiagram, so it renders the same
 // way in GitHub Markdown, the Mermaid Live Editor and the --html viewer.
 var fs = require("fs");
 var path = require("path");
@@ -235,9 +235,14 @@ function createArchitectureDiagram(classes, relations, options) {
   topGroups.sort(compareStrings);
 
   var lines = [];
-  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 24, \"rankSpacing\": 48, \"htmlLabels\": true}}}%%");
+  // Left-to-right, not top-to-bottom: in TD the source pages sit in ranks above the
+  // asset folders, so every cross edge spans the whole height and the middle of the
+  // diagram is empty air (the sample site rendered mostly blank). In LR the pages
+  // sit in a column on the left and the assets in columns on the right, edges stay
+  // short and horizontal, and the subgraphs stay compact.
+  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 20, \"rankSpacing\": 30, \"htmlLabels\": true}}}%%");
   lines.push("%% WAVI architecture — " + nodes.length + " files, " + edges.length + " file-to-file edges. One node per file; every edge is a real reference in the code.");
-  lines.push("flowchart TD");
+  lines.push("flowchart LR");
   lines.push("");
   var usedColours = {};
   topGroups.forEach(function (top) {

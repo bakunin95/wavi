@@ -40,7 +40,7 @@ describe("architecture view", function () {
   it("draws one node per file, grouped by folder, with plain-English edges", function () {
     var m = model();
     var text = view.createArchitectureDiagram(m.classes, m.relations, {});
-    assert.ok(text.indexOf("flowchart TD") === 0 || text.indexOf("flowchart TD") !== -1, text);
+    assert.ok(text.indexOf("flowchart LR") !== -1, text);
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf('File_index_js["index.js') !== -1, text);
     assert.ok(text.indexOf('File_lib_util_js["lib/util.js') !== -1, text);
@@ -134,7 +134,7 @@ describe("architecture view", function () {
     var archPath = path.join(root, "out", "architecture-architecture.mmd");
     assert.ok(fs.existsSync(archPath), "architecture file missing");
     var text = fs.readFileSync(archPath, "utf8");
-    assert.ok(text.indexOf("flowchart TD") !== -1, text);
+    assert.ok(text.indexOf("flowchart LR") !== -1, text);
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
     assert.ok(text.indexOf("helper()") === -1, text);
