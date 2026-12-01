@@ -53,6 +53,39 @@ function renderMmdToSvg(mermaidPath, svgPath) {
  * @param {Array} relations - From db.getRelations()
  * @returns {Promise<void>}
  */
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Write a standalone page that shows the diagram and its Mermaid source. Embeds the SVG when one was rendered;
+ * otherwise loads Mermaid from a CDN and draws the diagram in the browser.
+ */
+function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
+  var htmlPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, ".html"));
+  var diagram = "";
+  if (fs.existsSync(svgPath)) {
+    diagram = fs.readFileSync(svgPath, "utf8");
+  } else {
+    diagram = '<pre class="mermaid">' + escapeHtml(mermaidText) + "</pre>" +
+      '<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
+      'mermaid.initialize({ startOnLoad: true });</script>';
+  }
+  var page = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>" + escapeHtml(mermaidName) + "</title>" +
+    "<style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}" +
+    "pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body>" +
+    "<h1>" + escapeHtml(mermaidName) + "</h1>" +
+    '<div class="diagram">' + diagram + "</div>" +
+    "<h2>Mermaid source</h2><pre class=\"source\">" + escapeHtml(mermaidText) + "</pre>" +
+    "</body></html>\n";
+  fs.writeFileSync(htmlPath, page, "utf8");
+  console.log("HTML page written to " + htmlPath);
+}
+
 function write(options, websiteTarget, classes, relations) {
   var writeJson = options.writeJson === true;
   var writeJsonIndex = options.writeJsonIndex === true;
@@ -122,6 +155,9 @@ function write(options, websiteTarget, classes, relations) {
 
   return Promise.all(promises).then(function () {
     renderMmdToSvg(mermaidPath, svgPath);
+    if (options.writeHtml === true) {
+      writeHtmlPage(outDir, mermaidName, mermaidText, svgPath);
+    }
     if (options.writeRecommendations === true && writeJsonIndex) {
       return recommendationEngine.runRecommendations({
         outDir: outDir,

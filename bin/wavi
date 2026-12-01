@@ -22,7 +22,8 @@ var parsed = parseArgs({
     recommendations: { type: "boolean" },
     dashboard: { type: "boolean", short: "g" },
     web: { type: "boolean" },
-    check: { type: "boolean" }
+    check: { type: "boolean" },
+    html: { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -45,6 +46,7 @@ if (argv.help || argv.h) {
   console.log("  --json-index       Write compact wavi-graph.json (nodes/edges) next to output");
   console.log("  --recommendations  Write recommendation.md with static analysis suggestions (requires --json-index)");
   console.log("  --check            Do not write the diagram; exit 1 if the committed .mmd differs from the current code");
+  console.log("  --html             Also write a standalone .html page showing the diagram and its source");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
   console.log("  --progress         Show parsing progress");
   console.log("  --help, -h         Show this help");
@@ -104,6 +106,7 @@ var options = {
   writeJsonIndex: argv["json-index"] !== false,
   writeRecommendations: argv.recommendations !== false,
   useCache: argv["no-cache"] !== true,
+  writeHtml: argv.html === true,
   progress: argv.progress === true
 };
 // --extensions overrides wavi.config.json; without it the config (or the built-in default) decides.
