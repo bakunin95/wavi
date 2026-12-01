@@ -127,7 +127,11 @@ async function main(argv) {
     return 2;
   }
   var diagram = fs.readFileSync(file, "utf8");
-  var headSha = process.env.GITHUB_SHA || "";
+  // The head commit, not the merge commit. The runner sets GITHUB_SHA to the
+  // merge commit for pull_request events and a step cannot override it, so
+  // the action passes the head SHA in WAVI_HEAD_SHA instead. Falling back to
+  // GITHUB_SHA keeps local and ad-hoc runs working.
+  var headSha = process.env.WAVI_HEAD_SHA || process.env.GITHUB_SHA || "";
   if (dryRun) {
     process.stdout.write(buildCommentBody(diagram, { headSha: headSha }));
     return 0;
