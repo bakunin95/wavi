@@ -46,6 +46,12 @@ function analyze(pathStr, ast) {
         addImportRelation(node.source.value);
       }
     },
+    // export { default as after } from "./after.js" (barrel files re-export every module)
+    ExportNamedDeclaration(node) {
+      if (node.source && typeof node.source.value === "string") {
+        addImportRelation(node.source.value);
+      }
+    },
     ImportExpression(node) {
       // Dynamic import("x")
       if (node.source && node.source.type === "Literal" && typeof node.source.value === "string") {

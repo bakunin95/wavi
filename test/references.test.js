@@ -48,6 +48,14 @@ describe("references that are not import statements", function () {
     assert.ok(analyse(root).indexOf("a.js -> b.js (jsImport)") !== -1);
   });
 
+  it("follows named re-exports in barrel files", function () {
+    var root = makeSite({
+      "site/index.js": "export { default as after } from './after.js';",
+      "site/after.js": "export default function after() {}"
+    });
+    assert.ok(analyse(root).indexOf("index.js -> after.js (jsImport)") !== -1);
+  });
+
   it("counts an HTML script src as a reference to the script", function () {
     var root = makeSite({
       "site/index.html": "<html><body><script src='app.js'></script></body></html>",
