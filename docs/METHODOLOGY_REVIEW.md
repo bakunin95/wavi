@@ -1,3 +1,5 @@
+> **Historical note (Dec 1, 2026):** this review predates the Dec 2026 revival and describes a codebase that no longer exists in this form — the JavaScript parser now uses oxc-parser, not Acorn at `ecmaVersion: 6`; output is Mermaid, not DOT; the test suite is 104 tests across 19 files, not one file. Its findings may still hold in places, but verify each one against the current code before acting on it. Kept as history, not as a plan.
+
 # WAVI — Full Methodology Review & Modernization Priorities
 
 This document reviews the current methodology, identifies weaknesses and risks, and sets **prioritized** actions to bring this 2017-era project up to date.

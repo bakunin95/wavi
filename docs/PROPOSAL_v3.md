@@ -1,3 +1,5 @@
+> **Historical note (Dec 1, 2026):** this proposal predates the Dec 2026 revival and was not implemented as written. Version 3.0.0 has since shipped (Dec 2026) with a different scope — the guardrail: stable ids, semantic diff, rules, MCP server, architecture view — not the pipeline rewrite proposed here. The cache now persists a model snapshot (`src/lib/cache.js`, `test/cache.test.js`) instead of hashes alone; the other items are unverified against the current code. Kept as history, not as a plan.
+
 # WAVI proposal: 2.1.2 → 3.0.0
 
 Status: proposal (not implemented). Based on a read of `src/`, `bin/wavi`, `test/`, and a reproduction run on `es5/example/website_example`.
