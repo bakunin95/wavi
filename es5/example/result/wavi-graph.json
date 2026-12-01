@@ -70,25 +70,12 @@
     },
     {
       "id": 5,
-      "name": "d:/git/wavi/es5/example/website_example/js/s1.js",
-      "type": "js",
-      "path": "d:/git/wavi/es5/example/website_example/js/s1.js",
-      "isGlobal": true,
-      "fill": "lightyellow",
-      "cluster": "cluster_5",
-      "properties": [
-        "+foo"
-      ],
-      "methods": []
-    },
-    {
-      "id": 6,
       "name": "d:/git/wavi/es5/example/website_example/js/s.js",
       "type": "js",
       "path": "d:/git/wavi/es5/example/website_example/js/s.js",
       "isGlobal": true,
       "fill": "lightyellow",
-      "cluster": "cluster_6",
+      "cluster": "cluster_5",
       "properties": [
         "+a",
         "+b"
@@ -97,6 +84,19 @@
         "publicbarFunc()",
         "publicbarFuncB()"
       ]
+    },
+    {
+      "id": 6,
+      "name": "d:/git/wavi/es5/example/website_example/js/s1.js",
+      "type": "js",
+      "path": "d:/git/wavi/es5/example/website_example/js/s1.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_6",
+      "properties": [
+        "+foo"
+      ],
+      "methods": []
     },
     {
       "id": 7,
@@ -151,6 +151,20 @@
     },
     {
       "id": 11,
+      "name": "p",
+      "type": "css",
+      "file": "d:/git/wavi/es5/example/website_example/css/a.css",
+      "path": "d:/git/wavi/es5/example/website_example/css/a.css",
+      "isGlobal": false,
+      "fill": "palegreen",
+      "cluster": "cluster_3",
+      "properties": [
+        "+font-size = 12px"
+      ],
+      "methods": []
+    },
+    {
+      "id": 12,
       "name": "html",
       "type": "html",
       "file": "d:/git/wavi/es5/example/website_example/c.html",
@@ -162,7 +176,7 @@
       "methods": []
     },
     {
-      "id": 12,
+      "id": 13,
       "name": "head",
       "type": "head",
       "file": "d:/git/wavi/es5/example/website_example/c.html",
@@ -174,7 +188,7 @@
       "methods": []
     },
     {
-      "id": 13,
+      "id": 14,
       "name": "body",
       "type": "body",
       "file": "d:/git/wavi/es5/example/website_example/c.html",
@@ -186,7 +200,7 @@
       "methods": []
     },
     {
-      "id": 14,
+      "id": 15,
       "name": "body",
       "type": "css",
       "file": "d:/git/wavi/es5/example/website_example/css/main.css",
@@ -200,7 +214,7 @@
       "methods": []
     },
     {
-      "id": 15,
+      "id": 16,
       "name": "foo",
       "type": "css",
       "file": "d:/git/wavi/es5/example/website_example/css/main.css",
@@ -212,7 +226,7 @@
       "methods": []
     },
     {
-      "id": 16,
+      "id": 17,
       "name": "bar",
       "type": "css",
       "file": "d:/git/wavi/es5/example/website_example/css/main.css",
@@ -224,7 +238,7 @@
       "methods": []
     },
     {
-      "id": 17,
+      "id": 18,
       "name": "html",
       "type": "html",
       "file": "d:/git/wavi/es5/example/website_example/b.html",
@@ -236,7 +250,7 @@
       "methods": []
     },
     {
-      "id": 18,
+      "id": 19,
       "name": "head",
       "type": "head",
       "file": "d:/git/wavi/es5/example/website_example/b.html",
@@ -248,7 +262,7 @@
       "methods": []
     },
     {
-      "id": 19,
+      "id": 20,
       "name": "body",
       "type": "body",
       "file": "d:/git/wavi/es5/example/website_example/b.html",
@@ -257,20 +271,6 @@
       "fill": "pink",
       "cluster": "cluster_1",
       "properties": [],
-      "methods": []
-    },
-    {
-      "id": 20,
-      "name": "p",
-      "type": "css",
-      "file": "d:/git/wavi/es5/example/website_example/css/a.css",
-      "path": "d:/git/wavi/es5/example/website_example/css/a.css",
-      "isGlobal": false,
-      "fill": "palegreen",
-      "cluster": "cluster_3",
-      "properties": [
-        "+font-size = 12px"
-      ],
       "methods": []
     }
   ],
@@ -310,14 +310,14 @@
     {
       "id": "e4",
       "from": 0,
-      "to": 5,
+      "to": 6,
       "relationship": "htmlToJs",
       "label": "htmlToJs",
       "cluster": true
     },
     {
       "id": "e5",
-      "from": 2,
+      "from": 3,
       "to": 11,
       "relationship": "composition",
       "label": "composition",
@@ -334,42 +334,42 @@
     {
       "id": "e7",
       "from": 2,
-      "to": 3,
-      "relationship": "htmlToCss",
-      "label": "htmlToCss",
-      "cluster": true
-    },
-    {
-      "id": "e8",
-      "from": 2,
       "to": 13,
       "relationship": "composition",
       "label": "composition",
       "cluster": false
     },
     {
+      "id": "e8",
+      "from": 2,
+      "to": 3,
+      "relationship": "htmlToCss",
+      "label": "htmlToCss",
+      "cluster": true
+    },
+    {
       "id": "e9",
       "from": 2,
-      "to": 6,
-      "relationship": "htmlToJs",
-      "label": "htmlToJs",
-      "cluster": true
+      "to": 14,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
     },
     {
       "id": "e10",
       "from": 2,
-      "to": 7,
+      "to": 5,
       "relationship": "htmlToJs",
       "label": "htmlToJs",
       "cluster": true
     },
     {
       "id": "e11",
-      "from": 4,
-      "to": 14,
-      "relationship": "composition",
-      "label": "composition",
-      "cluster": false
+      "from": 2,
+      "to": 7,
+      "relationship": "htmlToJs",
+      "label": "htmlToJs",
+      "cluster": true
     },
     {
       "id": "e12",
@@ -389,7 +389,7 @@
     },
     {
       "id": "e14",
-      "from": 1,
+      "from": 4,
       "to": 17,
       "relationship": "composition",
       "label": "composition",
@@ -406,34 +406,34 @@
     {
       "id": "e16",
       "from": 1,
-      "to": 4,
-      "relationship": "htmlToCss",
-      "label": "htmlToCss",
-      "cluster": true
-    },
-    {
-      "id": "e17",
-      "from": 1,
       "to": 19,
       "relationship": "composition",
       "label": "composition",
       "cluster": false
     },
     {
-      "id": "e18",
+      "id": "e17",
       "from": 1,
-      "to": 6,
-      "relationship": "htmlToJs",
-      "label": "htmlToJs",
+      "to": 4,
+      "relationship": "htmlToCss",
+      "label": "htmlToCss",
       "cluster": true
     },
     {
-      "id": "e19",
-      "from": 3,
+      "id": "e18",
+      "from": 1,
       "to": 20,
       "relationship": "composition",
       "label": "composition",
       "cluster": false
+    },
+    {
+      "id": "e19",
+      "from": 1,
+      "to": 5,
+      "relationship": "htmlToJs",
+      "label": "htmlToJs",
+      "cluster": true
     }
   ]
 }
