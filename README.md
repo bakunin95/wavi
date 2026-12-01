@@ -1,11 +1,13 @@
-# WAVI Web Application Viewer 2 (Node.js)
+# WAVI: architecture documentation for web codebases
 
-Generate a svg class diagram (and optional Mermaid text diagram) for your node.js web application.
+WAVI documents a Node.js web application (JavaScript, TypeScript, HTML and CSS) as a diagram: which files exist, how they link to each other, and what each class or module contains. The diagram is plain Mermaid text, so it lives in your repository next to the code and is reviewed like any other change.
 
-WAVI is intended for developers who wish to document their web application or as a reverse engineering tool to recover 
-the structure of a web application.
+Use it in two ways:
 
-Web applications pose unique challenges when it comes to understanding and maintaining their heterogeneous structures, which often involve complex interactions between elements from different languages. Accurate and up-to-date documentation is rarely available and this calls for the proposal of reverse engineering approaches for the recovery and representation of such structures. The proposed package presents our ongoing work on Web Application Viewer (WAVI), a tool able to reverse engineer a web application's structure.
+- **Generate** a diagram locally with the CLI, or
+- **Enforce** it in CI: the GitHub Action fails a pull request when the committed diagram no longer matches the code. See [docs/ci.md](docs/ci.md).
+
+WAVI reads static code. It does not run your application.
 
 
 ## Installation
@@ -21,6 +23,18 @@ In Ubuntu, add sudo if needed:
 ```bash
 sudo npm install -g wavi
 ```
+
+## Quick start
+
+```bash
+# write docs/architecture.mmd (plus data.json and relations.json next to it)
+wavi src docs/architecture.mmd
+
+# fail with exit code 1 if docs/architecture.mmd no longer matches the code (writes nothing)
+wavi src docs/architecture.mmd --check
+```
+
+Commit `docs/architecture.mmd`. Then add the GitHub Action from [docs/ci.md](docs/ci.md) so CI runs the same `--check`.
 
 ## Usage in your terminal (CLI)
 
