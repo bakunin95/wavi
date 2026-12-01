@@ -106,13 +106,11 @@ var options = {
   useCache: argv["no-cache"] !== true,
   progress: argv.progress === true
 };
-var defaultExtensions = ["js", "ts", "tsx", "jsx", "html", "css"];
+// --extensions overrides wavi.config.json; without it the config (or the built-in default) decides.
 if (argv.extensions && typeof argv.extensions === "string" && argv.extensions.trim()) {
   options.extensions = argv.extensions.split(",").map(function (s) {
     return s.trim();
   }).filter(Boolean);
-} else {
-  options.extensions = defaultExtensions;
 }
 
 var wavi = require("../src/index");

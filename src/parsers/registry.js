@@ -41,6 +41,7 @@ function loadPlugins(cfg) {
         plugins.push(parserStrategy.createParserStrategy(plugin));
       }
     } catch (e) {
+      console.warn("wavi: could not load plugin \"" + mod + "\": " + (e && e.message ? e.message : e));
     }
   });
   return plugins;

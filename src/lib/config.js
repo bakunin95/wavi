@@ -4,7 +4,7 @@ var path = require("path");
 var fs = require("fs");
 
 var defaultConfig = {
-  extensions: ["js", "ts", "tsx", "html", "css"],
+  extensions: ["js", "ts", "tsx", "jsx", "html", "css"],
   excludeDirs: ["node_modules"],
   includeNodeModules: false
 };
@@ -47,10 +47,17 @@ function loadConfig(websiteFolder, configPath) {
   try {
     var content = fs.readFileSync(configPathToUse, "utf8");
     var data = JSON.parse(content);
+    var configDir = path.dirname(configPathToUse);
     return {
       extensions: Array.isArray(data.extensions) ? data.extensions : defaultConfig.extensions,
       excludeDirs: Array.isArray(data.excludeDirs) ? data.excludeDirs : defaultConfig.excludeDirs,
-      includeNodeModules: typeof data.includeNodeModules === "boolean" ? data.includeNodeModules : defaultConfig.includeNodeModules
+      includeNodeModules: typeof data.includeNodeModules === "boolean" ? data.includeNodeModules : defaultConfig.includeNodeModules,
+      // Relative plugin paths ("./my-plugin.js") are relative to the config file; package names are left as they are.
+      plugins: Array.isArray(data.plugins)
+        ? data.plugins.map(function (p) {
+            return typeof p === "string" && /^\.{1,2}[\\/]/.test(p) ? path.resolve(configDir, p) : p;
+          })
+        : []
     };
   } catch (e) {
     return Object.assign({}, defaultConfig);
