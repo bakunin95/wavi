@@ -83,19 +83,54 @@ function escapeHtml(text) {
  */
 function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
   var htmlPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, ".html"));
-  // Mermaid draws the diagram in the browser from the text, so the page needs a browser with JavaScript and
-  // internet access (for the Mermaid script on the CDN).
-  var diagram = '<pre class="mermaid">' + escapeHtml(mermaidText) + "</pre>" +
-    '<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
+  // Mermaid draws the diagram in the browser from the text, so the page needs JavaScript and internet access
+  // (for the Mermaid script on the CDN). The viewer lets you zoom (wheel, buttons, double-click) and pan (drag).
+  var style = "*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" +
+    "color:#1f2933;background:#f5f6f8}" +
+    "header{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;background:#fff;" +
+    "border-bottom:1px solid #e4e7eb}header h1{font-size:15px;font-weight:600;margin:0}" +
+    ".tools button{font:inherit;font-size:14px;min-width:34px;height:30px;margin-left:6px;border:1px solid #cbd2d9;" +
+    "background:#fff;border-radius:6px;cursor:pointer}.tools button:hover{background:#f0f4f8}" +
+    "#vp{position:absolute;top:48px;left:0;right:0;bottom:0;overflow:hidden;cursor:grab;user-select:none}" +
+    "#vp.drag{cursor:grabbing}#stage{position:absolute;left:0;top:0;transform-origin:0 0}" +
+    "#stage svg{max-width:none!important;background:#fff}";
+  var script = '<script type="module">' +
+    'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
     // maxTextSize: Mermaid's default (50,000 characters) rejects large architectures; mermaid-config.json uses the same limit.
-    'mermaid.initialize({ startOnLoad: true, maxTextSize: 500000 });</script>';
+    'mermaid.initialize({ startOnLoad: false, maxTextSize: 500000, look: "neo", theme: "base", ' +
+    '  themeVariables: { fontFamily: "system-ui, Segoe UI, sans-serif", fontSize: "14px", primaryColor: "#eef3ff",' +
+    '    primaryBorderColor: "#5b7bd5", primaryTextColor: "#1f2933", lineColor: "#7b8794", tertiaryColor: "#f5f7fa" } });' +
+    'await mermaid.run({ querySelector: ".mermaid" });' +
+    'const vp = document.getElementById("vp"), stage = document.getElementById("stage");' +
+    'let s = 1, x = 0, y = 0;' +
+    'function apply() { stage.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; }' +
+    'function size() { const svg = stage.querySelector("svg"); const vb = svg.viewBox.baseVal; return { w: vb.width, h: vb.height, el: svg }; }' +
+    'function fit() { const d = size(); d.el.style.width = d.w + "px"; d.el.style.height = d.h + "px";' +
+    '  s = Math.min(vp.clientWidth / d.w, vp.clientHeight / d.h, 1) * 0.98;' +
+    '  x = (vp.clientWidth - d.w * s) / 2; y = (vp.clientHeight - d.h * s) / 2; apply(); }' +
+    'function zoomAt(px, py, f) { x = px - (px - x) * f; y = py - (py - y) * f; s *= f; apply(); }' +
+    'function zoomCenter(f) { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, f); }' +
+    'vp.addEventListener("wheel", function (e) { e.preventDefault(); const r = vp.getBoundingClientRect();' +
+    '  zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });' +
+    'let drag = null;' +
+    'vp.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY }; vp.classList.add("drag"); vp.setPointerCapture(e.pointerId); });' +
+    'vp.addEventListener("pointermove", function (e) { if (!drag) return; x += e.clientX - drag.x; y += e.clientY - drag.y;' +
+    '  drag = { x: e.clientX, y: e.clientY }; apply(); });' +
+    'vp.addEventListener("pointerup", function () { drag = null; vp.classList.remove("drag"); });' +
+    'vp.addEventListener("dblclick", fit);' +
+    'document.getElementById("zin").onclick = function () { zoomCenter(1.25); };' +
+    'document.getElementById("zout").onclick = function () { zoomCenter(1 / 1.25); };' +
+    'document.getElementById("fit").onclick = fit;' +
+    'window.addEventListener("resize", fit);' +
+    'fit();' +
+    "</script>";
   var page = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>" + escapeHtml(mermaidName) + "</title>" +
-    "<style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}" +
-    "pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body>" +
-    "<h1>" + escapeHtml(mermaidName) + "</h1>" +
-    '<div class="diagram">' + diagram + "</div>" +
-    "<details><summary>Mermaid source</summary><pre class=\"source\">" + escapeHtml(mermaidText) + "</pre></details>" +
-    "</body></html>\n";
+    "<style>" + style + "</style></head><body>" +
+    "<header><h1>" + escapeHtml(mermaidName.replace(/\.mmd$/i, "")) + "</h1>" +
+    '<div class="tools"><button id="zout" title="Zoom out">&minus;</button><button id="zin" title="Zoom in">+</button>' +
+    '<button id="fit" title="Fit to window">Fit</button></div></header>' +
+    '<div id="vp"><div id="stage"><pre class="mermaid">' + escapeHtml(mermaidText) + "</pre></div></div>" +
+    script + "</body></html>\n";
   fs.writeFileSync(htmlPath, page, "utf8");
   console.log("HTML page written to " + htmlPath);
 }
