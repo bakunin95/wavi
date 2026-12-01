@@ -59,7 +59,7 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 | `upload-artifact` | `false` | Upload the generated diagram as a workflow artifact (not in check mode). |
 | `architecture` | `false` | Also write the readable flowchart view (`<output>-architecture.mmd`, one node per file). Required when `comment` is `true`. |
 | `comment` | `false` | Post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on `pull_request` events. |
-| `token` | (workflow `GITHUB_TOKEN`) | Token used to post the PR comment. Pass a PAT only for fork PRs, whose default token is read-only. |
+| `token` | (none) | Token used to post the PR comment. Required when `comment` is `true`: pass `${{ secrets.GITHUB_TOKEN }}` from the calling workflow — a composite action cannot read secrets itself. Pass a PAT only for fork PRs, whose default token is read-only. |
 
 ## Outputs
 
@@ -96,6 +96,7 @@ jobs:
           output: /tmp/wavi-architecture.mmd
           architecture: "true"
           comment: "true"
+          token: ${{ secrets.GITHUB_TOKEN }}
           summary: "false"
 ```
 

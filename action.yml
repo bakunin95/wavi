@@ -39,7 +39,7 @@ inputs:
     required: false
     default: "false"
   token:
-    description: "Token used to post the PR comment. Defaults to the workflow's GITHUB_TOKEN; pass a PAT only for fork PRs, whose default token is read-only."
+    description: "Token used to post the PR comment. Required when comment is true: pass ${{ secrets.GITHUB_TOKEN }} from the calling workflow. Composite actions cannot read secrets themselves, so there is no default. Pass a PAT only for fork PRs, whose default token is read-only."
     required: false
     default: ""
 
@@ -100,7 +100,7 @@ runs:
       if: inputs.comment == 'true' && github.event_name == 'pull_request'
       shell: bash
       env:
-        GITHUB_TOKEN: ${{ inputs.token != '' && inputs.token || secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ inputs.token }}
         GITHUB_REPOSITORY: ${{ github.repository }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
         GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
