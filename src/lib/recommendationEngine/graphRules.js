@@ -77,13 +77,19 @@ function runGraphRules(ctx) {
     }
   });
 
-  var maxId = -1;
-  nodes.forEach(function (n) { if (n.id > maxId) maxId = n.id; });
-  var nNodes = maxId + 1;
-  var sccs = tarjanSCC(nNodes, jsImportEdges);
+  // Tarjan works on numeric indices 0..N-1; node ids are stable strings now
+  // (see stableId.js), so translate the import edges to indices and the
+  // resulting components back to node ids.
+  var indexOfId = {};
+  nodes.forEach(function (n, i) { indexOfId[n.id] = i; });
+  var indexedEdges = jsImportEdges
+    .filter(function (e) { return indexOfId[e.from] !== undefined && indexOfId[e.to] !== undefined; })
+    .map(function (e) { return { from: indexOfId[e.from], to: indexOfId[e.to] }; });
+  var sccs = tarjanSCC(nodes.length, indexedEdges);
   sccs.forEach(function (scc) {
     if (scc.length <= 1) return;
-    var names = scc.map(function (id) {
+    var names = scc.map(function (i) {
+      var id = nodes[i].id;
       var n = nodeById[id];
       return n ? (n.name || n.path || "id " + id) : "id " + id;
     });

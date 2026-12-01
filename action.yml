@@ -42,6 +42,14 @@ inputs:
     description: "Token used to post the PR comment. Required when comment is true: pass the workflow's GITHUB_TOKEN from the calling workflow (token: secrets.GITHUB_TOKEN). Composite actions cannot read secrets themselves, so there is no default. Pass a PAT only for fork PRs, whose default token is read-only."
     required: false
     default: ""
+  rules:
+    description: "Path to a rules file (forbid / noCycles / maxFanOut). If set, the action fails when the generated graph violates a rule. See docs/DIFF_AND_RULES.md."
+    required: false
+    default: ""
+  baseline:
+    description: "Path to a baseline file waiving known violations by id. Only used when rules is set."
+    required: false
+    default: ""
 
 outputs:
   diagram:
@@ -82,12 +90,16 @@ runs:
         WAVI_OUTPUT: ${{ inputs.output }}
         WAVI_CHECK: ${{ inputs.check }}
         WAVI_ARCHITECTURE: ${{ inputs.architecture }}
+        WAVI_RULES: ${{ inputs.rules }}
+        WAVI_BASELINE: ${{ inputs.baseline }}
         WAVI_VERSION: ${{ inputs.wavi-version }}
         WAVI_ACTION_PATH: ${{ github.action_path }}
       run: |
         args=()
         if [ "$WAVI_CHECK" = "true" ]; then args+=(--check); fi
         if [ "$WAVI_ARCHITECTURE" = "true" ]; then args+=(--architecture); fi
+        if [ -n "$WAVI_RULES" ]; then args+=(--rules "$WAVI_RULES"); fi
+        if [ -n "$WAVI_BASELINE" ]; then args+=(--baseline "$WAVI_BASELINE"); fi
         if [ "$WAVI_VERSION" = "local" ]; then
           wavi_cmd=(node "$WAVI_ACTION_PATH/bin/wavi")
         else

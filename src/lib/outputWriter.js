@@ -164,10 +164,20 @@ function write(options, websiteTarget, classes, relations) {
   }
 
   if (writeJsonIndex) {
+    // wavi-graph.json is the machine-readable substrate (diff, rules, MCP):
+    // node and edge ids are stable (see stableId.js), so a graph written
+    // today can be compared with one written next month. The old positional
+    // numbers survive as `key` for readers that used them; nothing in-repo
+    // depends on them (all lookups join on id).
+    var stableEdgeId = require("./stableId").stableEdgeId;
+    var nodeByKey = {};
+    classes.forEach(function (cls) { nodeByKey[cls.key] = cls; });
     var indexPayload = {
+      schemaVersion: 1,
       nodes: classes.map(function (cls) {
         return {
-          id: cls.key,
+          id: cls.id,
+          key: cls.key,
           name: cls.name,
           type: cls.type,
           file: cls.file,
@@ -181,13 +191,16 @@ function write(options, websiteTarget, classes, relations) {
           summary: capabilities.summarize(cls.capabilities)
         };
       }),
-      edges: relations.map(function (rel, i) {
+      edges: relations.map(function (rel) {
+        var fromCls = nodeByKey[rel.from];
+        var toCls = nodeByKey[rel.to];
+        var label = rel.label != null ? rel.label : rel.relationship;
         return {
-          id: "e" + i,
-          from: rel.from,
-          to: rel.to,
+          id: stableEdgeId(fromCls ? fromCls.id : String(rel.from), toCls ? toCls.id : String(rel.to), rel.relationship, label),
+          from: fromCls ? fromCls.id : String(rel.from),
+          to: toCls ? toCls.id : String(rel.to),
           relationship: rel.relationship,
-          label: rel.label != null ? rel.label : rel.relationship,
+          label: label,
           cluster: rel.cluster === true
         };
       })

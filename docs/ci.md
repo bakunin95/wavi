@@ -60,6 +60,8 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 | `architecture` | `false` | Also write the readable flowchart view (`<output>-architecture.mmd`, one node per file). Required when `comment` is `true`. |
 | `comment` | `false` | Post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on `pull_request` events. |
 | `token` | (none) | Token used to post the PR comment. Required when `comment` is `true`: pass `${{ secrets.GITHUB_TOKEN }}` from the calling workflow — a composite action cannot read secrets itself. Pass a PAT only for fork PRs, whose default token is read-only. |
+| `rules` | (none) | Path to a rules file (`forbid` / `noCycles` / `maxFanOut`). If set, the job fails when the generated graph violates a rule. See `docs/DIFF_AND_RULES.md`. |
+| `baseline` | (none) | Path to a baseline file waiving known violations by id. Only used when `rules` is set. |
 
 ## Outputs
 
