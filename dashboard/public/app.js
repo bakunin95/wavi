@@ -12,6 +12,7 @@
   var diagramPlaceholder = document.getElementById("diagramPlaceholder");
   var diagramMermaid = document.getElementById("diagramMermaid");
   var diagramSvg = document.getElementById("diagramSvg");
+  var diagramViewer = document.getElementById("diagramViewer");
   var graphPlaceholder = document.getElementById("graphPlaceholder");
   var graphNetwork = document.getElementById("graphNetwork");
   var classesPlaceholder = document.getElementById("classesPlaceholder");
@@ -92,6 +93,16 @@
   }
 
   function renderDiagram(artifacts) {
+    // The HTML viewer (zoom, pan, fit) is the main view; the raw Mermaid below is the fallback.
+    if (artifacts["wavi.html"]) {
+      diagramPlaceholder.style.display = "none";
+      diagramMermaid.classList.remove("active");
+      diagramSvg.classList.remove("active");
+      diagramViewer.src = artifacts["wavi.html"];
+      diagramViewer.classList.add("active");
+      return;
+    }
+    diagramViewer.classList.remove("active");
     diagramPlaceholder.classList.remove("active");
     diagramMermaid.classList.remove("active");
     diagramSvg.classList.remove("active");
