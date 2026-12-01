@@ -35,22 +35,6 @@ classDiagram
       «HTML»
     }
 
-    class Class_css_a_css_1["p"] {
-      «CSS»
-    }
-
-    class Class_css_main_css_1["bar"] {
-      «CSS»
-    }
-
-    class Class_css_main_css_2["body"] {
-      «CSS»
-    }
-
-    class Class_css_main_css_3["foo"] {
-      «CSS»
-    }
-
     class File_a_html["a.html"] {
       «HTML»
     }
@@ -63,24 +47,44 @@ classDiagram
       «HTML»
     }
 
-    class File_css_a_css["css/a.css"] {
-      «CSS»
+    namespace dir_css {
+      class Class_css_a_css_1["p"] {
+        «CSS»
+      }
+
+      class Class_css_main_css_1["bar"] {
+        «CSS»
+      }
+
+      class Class_css_main_css_2["body"] {
+        «CSS»
+      }
+
+      class Class_css_main_css_3["foo"] {
+        «CSS»
+      }
+
+      class File_css_a_css["css/a.css"] {
+        «CSS»
+      }
+
+      class File_css_main_css["css/main.css"] {
+        «CSS»
+      }
     }
 
-    class File_css_main_css["css/main.css"] {
-      «CSS»
-    }
+    namespace dir_js {
+      class File_js_s1_js["js/s1.js"] {
+        «JavaScript»
+      }
 
-    class File_js_s1_js["js/s1.js"] {
-      «JavaScript»
-    }
+      class File_js_sClass_js["js/sClass.js"] {
+        «JavaScript»
+      }
 
-    class File_js_sClass_js["js/sClass.js"] {
-      «JavaScript»
-    }
-
-    class File_js_s_js["js/s.js"] {
-      «JavaScript»
+      class File_js_s_js["js/s.js"] {
+        «JavaScript»
+      }
     }
 
     File_a_html *-- Class_a_html_1 : composition

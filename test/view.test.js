@@ -30,6 +30,24 @@ describe("Mermaid view", function () {
     assert.ok(mmd.indexOf("+counter") === -1, mmd);
   });
 
+  it("groups classes by folder and keeps root files outside any namespace", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-ns-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(path.join(site, "lib", "router"), { recursive: true });
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/router/route.js');");
+    fs.writeFileSync(path.join(site, "lib", "router", "route.js"), "function route() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var mmd = fs.readFileSync(out, "utf8");
+    assert.ok(mmd.indexOf("namespace dir_lib_router {") !== -1, mmd);
+    assert.ok(mmd.indexOf('class File_index_js["index.js"] {') !== -1, mmd);
+    var block = mmd.slice(mmd.indexOf("namespace dir_lib_router {"));
+    block = block.slice(0, block.indexOf("\n    }"));
+    assert.ok(block.indexOf('["lib/router/route.js"]') !== -1, block);
+    assert.ok(block.indexOf('["index.js"]') === -1, block);
+  });
+
   it("--detail draws properties and methods", function () {
     var mmd = run(["--detail"]);
     assert.ok(mmd.indexOf("+hello()") !== -1, mmd);

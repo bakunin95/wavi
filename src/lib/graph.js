@@ -30,6 +30,18 @@ function compareStrings(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+/** Folder (relative to the analysed root) that holds a class's file, or "" for the root. */
+function folderOf(cls) {
+  var file = String(cls.file || cls.name || "").replace(/\\/g, "/");
+  var idx = file.lastIndexOf("/");
+  return idx > 0 ? file.slice(0, idx) : "";
+}
+
+/** Mermaid namespace names must be plain words, so the folder path is flattened. */
+function namespaceName(folder) {
+  return "dir_" + folder.replace(/[^A-Za-z0-9]+/g, "_");
+}
+
 /**
  * Format all class blocks for Mermaid. Mutates cls._mermaidId. Returns { lines, byId }.
  *
@@ -71,8 +83,10 @@ function formatClassBlocks(classes, detail) {
 
   entries.sort(function (a, b) { return compareStrings(a.sortKey, b.sortKey); });
 
+  // Group by the folder of each class's file. Files at the analysed root stay outside any namespace.
   var counts = {};
-  var lines = [];
+  var rootLines = [];
+  var folders = {};
   entries.forEach(function (e) {
     var alias = e.base;
     if (!e.isFileLevel) {
@@ -81,8 +95,25 @@ function formatClassBlocks(classes, detail) {
     }
     e.cls._mermaidId = alias;
 
-    lines.push("    class " + alias + '["' + e.label + '"] {');
-    e.body.forEach(function (b) { lines.push("      " + b); });
+    var target = rootLines;
+    var indent = "    ";
+    var folder = folderOf(e.cls);
+    if (folder) {
+      if (!folders[folder]) folders[folder] = [];
+      target = folders[folder];
+      indent = "      ";
+    }
+    target.push(indent + "class " + alias + '["' + e.label + '"] {');
+    e.body.forEach(function (b) { target.push(indent + "  " + b); });
+    target.push(indent + "}");
+    target.push("");
+  });
+
+  var lines = rootLines.slice();
+  Object.keys(folders).sort(compareStrings).forEach(function (folder) {
+    lines.push("    namespace " + namespaceName(folder) + " {");
+    folders[folder].forEach(function (l) { lines.push(l); });
+    if (lines[lines.length - 1] === "") lines.pop();
     lines.push("    }");
     lines.push("");
   });
