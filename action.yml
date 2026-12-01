@@ -39,7 +39,7 @@ inputs:
     required: false
     default: "false"
   token:
-    description: "Token used to post the PR comment. Required when comment is true: pass ${{ secrets.GITHUB_TOKEN }} from the calling workflow. Composite actions cannot read secrets themselves, so there is no default. Pass a PAT only for fork PRs, whose default token is read-only."
+    description: "Token used to post the PR comment. Required when comment is true: pass the workflow's GITHUB_TOKEN from the calling workflow (token: secrets.GITHUB_TOKEN). Composite actions cannot read secrets themselves, so there is no default. Pass a PAT only for fork PRs, whose default token is read-only."
     required: false
     default: ""
 
