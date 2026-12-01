@@ -68,16 +68,12 @@ function escapeHtml(text) {
  */
 function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
   var htmlPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, ".html"));
-  var diagram = "";
-  if (fs.existsSync(svgPath)) {
-    diagram = fs.readFileSync(svgPath, "utf8");
-  } else {
-    diagram = '<pre class="mermaid">' + escapeHtml(mermaidText) + "</pre>" +
-      '<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
-      'mermaid.initialize({ startOnLoad: true });</script>';
-  }
+  // The page draws the Mermaid text itself, so it works without a rendered SVG or a local Chrome.
+  var diagram = '<pre class="mermaid">' + escapeHtml(mermaidText) + "</pre>" +
+    '<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
+    'mermaid.initialize({ startOnLoad: true });</script>';
   var page = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>" + escapeHtml(mermaidName) + "</title>" +
-    "<style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}" +
+    "<style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}" +
     "pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body>" +
     "<h1>" + escapeHtml(mermaidName) + "</h1>" +
     '<div class="diagram">' + diagram + "</div>" +

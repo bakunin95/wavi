@@ -1,0 +1,210 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>example.mmd</title><style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body><h1>example.mmd</h1><div class="diagram"><pre class="mermaid">classDiagram
+    class Class_a_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_a_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_a_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_b_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_b_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_b_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_c_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_c_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_c_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_css_a_css_1[&quot;p&quot;] {
+      «CSS»
+    }
+
+    class Class_css_main_css_1[&quot;bar&quot;] {
+      «CSS»
+    }
+
+    class Class_css_main_css_2[&quot;body&quot;] {
+      «CSS»
+    }
+
+    class Class_css_main_css_3[&quot;foo&quot;] {
+      «CSS»
+    }
+
+    class File_a_html[&quot;a.html&quot;] {
+      «HTML»
+    }
+
+    class File_b_html[&quot;b.html&quot;] {
+      «HTML»
+    }
+
+    class File_c_html[&quot;c.html&quot;] {
+      «HTML»
+    }
+
+    class File_css_a_css[&quot;css/a.css&quot;] {
+      «CSS»
+    }
+
+    class File_css_main_css[&quot;css/main.css&quot;] {
+      «CSS»
+    }
+
+    class File_js_s1_js[&quot;js/s1.js&quot;] {
+      «JavaScript»
+    }
+
+    class File_js_sClass_js[&quot;js/sClass.js&quot;] {
+      «JavaScript»
+    }
+
+    class File_js_s_js[&quot;js/s.js&quot;] {
+      «JavaScript»
+    }
+
+    File_a_html *-- Class_a_html_1 : composition
+    File_a_html *-- Class_a_html_2 : composition
+    File_a_html *-- Class_a_html_3 : composition
+    File_a_html --&gt; File_css_a_css : htmlToCss
+    File_a_html --&gt; File_js_s1_js : htmlToJs
+    File_b_html *-- Class_b_html_1 : composition
+    File_b_html *-- Class_b_html_2 : composition
+    File_b_html *-- Class_b_html_3 : composition
+    File_b_html --&gt; File_css_main_css : htmlToCss
+    File_b_html --&gt; File_js_s_js : htmlToJs
+    File_c_html *-- Class_c_html_1 : composition
+    File_c_html *-- Class_c_html_2 : composition
+    File_c_html *-- Class_c_html_3 : composition
+    File_c_html --&gt; File_css_a_css : htmlToCss
+    File_c_html --&gt; File_js_sClass_js : htmlToJs
+    File_c_html --&gt; File_js_s_js : htmlToJs
+    File_css_a_css *-- Class_css_a_css_1 : composition
+    File_css_main_css *-- Class_css_main_css_1 : composition
+    File_css_main_css *-- Class_css_main_css_2 : composition
+    File_css_main_css *-- Class_css_main_css_3 : composition</pre><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true });</script></div><h2>Mermaid source</h2><pre class="source">classDiagram
+    class Class_a_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_a_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_a_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_b_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_b_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_b_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_c_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_c_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_c_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_css_a_css_1[&quot;p&quot;] {
+      «CSS»
+    }
+
+    class Class_css_main_css_1[&quot;bar&quot;] {
+      «CSS»
+    }
+
+    class Class_css_main_css_2[&quot;body&quot;] {
+      «CSS»
+    }
+
+    class Class_css_main_css_3[&quot;foo&quot;] {
+      «CSS»
+    }
+
+    class File_a_html[&quot;a.html&quot;] {
+      «HTML»
+    }
+
+    class File_b_html[&quot;b.html&quot;] {
+      «HTML»
+    }
+
+    class File_c_html[&quot;c.html&quot;] {
+      «HTML»
+    }
+
+    class File_css_a_css[&quot;css/a.css&quot;] {
+      «CSS»
+    }
+
+    class File_css_main_css[&quot;css/main.css&quot;] {
+      «CSS»
+    }
+
+    class File_js_s1_js[&quot;js/s1.js&quot;] {
+      «JavaScript»
+    }
+
+    class File_js_sClass_js[&quot;js/sClass.js&quot;] {
+      «JavaScript»
+    }
+
+    class File_js_s_js[&quot;js/s.js&quot;] {
+      «JavaScript»
+    }
+
+    File_a_html *-- Class_a_html_1 : composition
+    File_a_html *-- Class_a_html_2 : composition
+    File_a_html *-- Class_a_html_3 : composition
+    File_a_html --&gt; File_css_a_css : htmlToCss
+    File_a_html --&gt; File_js_s1_js : htmlToJs
+    File_b_html *-- Class_b_html_1 : composition
+    File_b_html *-- Class_b_html_2 : composition
+    File_b_html *-- Class_b_html_3 : composition
+    File_b_html --&gt; File_css_main_css : htmlToCss
+    File_b_html --&gt; File_js_s_js : htmlToJs
+    File_c_html *-- Class_c_html_1 : composition
+    File_c_html *-- Class_c_html_2 : composition
+    File_c_html *-- Class_c_html_3 : composition
+    File_c_html --&gt; File_css_a_css : htmlToCss
+    File_c_html --&gt; File_js_sClass_js : htmlToJs
+    File_c_html --&gt; File_js_s_js : htmlToJs
+    File_css_a_css *-- Class_css_a_css_1 : composition
+    File_css_main_css *-- Class_css_main_css_1 : composition
+    File_css_main_css *-- Class_css_main_css_2 : composition
+    File_css_main_css *-- Class_css_main_css_3 : composition</pre></body></html>

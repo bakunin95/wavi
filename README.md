@@ -47,6 +47,8 @@ wavi <folder> [output] [options]
 - `--json`: write `data.json` and `relations.json` (written by default; there is no flag to turn it off)
 - `--json-index`: write `wavi-graph.json`, a compact nodes/edges file (written by default)
 - `--recommendations`: write `recommendation.md` with static suggestions; needs `--json-index` (written by default)
+- `--detail`: draw every property and method in the `.mmd`. The default view shows files and classes as boxes, which keeps large codebases readable. A committed `.mmd` made with `--detail` must be checked with `--detail` too.
+- `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
 - `--no-cache`: ignore the file cache and parse every file
 - `--progress`: show parsing progress
 - `-g`, `--dashboard`: start the desktop dashboard (requires Electron); add `--web` to run only the web server
