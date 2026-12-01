@@ -77,6 +77,22 @@ describe("Mermaid view", function () {
     assert.ok(fs.existsSync(path.join(dir, "lib__router.mmd")));
   });
 
+  it("--text writes a folder tree with members and a relations list", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-text-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(path.join(site, "lib"), { recursive: true });
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
+    fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--text"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var txt = fs.readFileSync(path.join(root, "out", "architecture.txt"), "utf8");
+    assert.ok(txt.indexOf("lib/") !== -1, txt);
+    assert.ok(txt.indexOf("util.js [JS]") !== -1, txt);
+    assert.ok(txt.indexOf("+helper()") !== -1, txt);
+    assert.ok(txt.indexOf("index.js --> lib/util.js  (jsImport)") !== -1, txt);
+  });
+
   it("--no-svg writes the .mmd and .html but no .svg", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-nosvg-"));
     var site = path.join(root, "site");

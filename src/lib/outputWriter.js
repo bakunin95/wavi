@@ -10,6 +10,7 @@ var tree = require("./tree");
 var canonical = require("./canonical");
 var entryPoints = require("./entryPoints");
 var folderDiagrams = require("./folderDiagrams");
+var textDiagram = require("./textDiagram");
 var recommendationEngine = require("./recommendationEngine");
 
 /**
@@ -165,6 +166,11 @@ function write(options, websiteTarget, classes, relations) {
 
   promises.push(utils.writefile(mermaidPath)(mermaidText));
   console.log("Mermaid diagram written to " + mermaidPath);
+  if (options.writeText === true) {
+    var textPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, ".txt"));
+    fs.writeFileSync(textPath, textDiagram.renderText(classes, relations), "utf8");
+    console.log("Text diagram written to " + textPath);
+  }
   if (options.byFolder === true) {
     folderDiagrams.writeFolderDiagrams(options, outDir, mermaidName, classes, relations);
   }
