@@ -64,7 +64,7 @@ function formatClassBlocks(classes, detail) {
     var body = [];
     var stereotype = getStereotype(cls.type);
     if (stereotype) body.push("«" + stereotype + "»");
-    // Members are only drawn in the detailed view; the default view shows files and classes as boxes.
+    // Properties and methods are drawn by default; the short view (--no-detail) shows files and classes only.
     if (detail) {
       _.unique(cls.properties || []).forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
       _.unique(cls.methods || []).forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
@@ -146,7 +146,8 @@ module.exports = {
   sanitizeMermaidLine: sanitizeMermaidLine,
   folderOf: folderOf,
   createMermaid: function (options, classes, relations) {
-    var classResult = formatClassBlocks(classes, options && options.detail === true);
+    // Members are drawn unless the caller asks for the short view (detail: false).
+    var classResult = formatClassBlocks(classes, !(options && options.detail === false));
     var relationLines = formatRelationLines(relations, classResult.byId);
     var allLines = ["classDiagram"].concat(classResult.lines).concat(relationLines);
     return allLines.join("\n");

@@ -22,8 +22,16 @@ function run(extraArgs) {
 describe("Mermaid view", function () {
   this.timeout(60000);
 
-  it("default view leaves members out of the boxes but keeps the classes", function () {
+  it("default view draws the members of files and classes", function () {
     var mmd = run([]);
+    assert.ok(mmd.indexOf('File_a_js["a.js"]') !== -1, mmd);
+    assert.ok(mmd.indexOf('["Foo"]') !== -1, mmd);
+    assert.ok(mmd.indexOf("+hello()") !== -1, mmd);
+    assert.ok(mmd.indexOf("+counter") !== -1, mmd);
+  });
+
+  it("--no-detail leaves members out of the boxes but keeps the classes", function () {
+    var mmd = run(["--no-detail"]);
     assert.ok(mmd.indexOf('File_a_js["a.js"]') !== -1, mmd);
     assert.ok(mmd.indexOf('["Foo"]') !== -1, mmd);
     assert.ok(mmd.indexOf("+hello()") === -1, mmd);

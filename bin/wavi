@@ -25,6 +25,7 @@ var parsed = parseArgs({
     check: { type: "boolean" },
     html: { type: "boolean" },
     detail: { type: "boolean" },
+    "no-detail": { type: "boolean" },
     "by-folder": { type: "boolean" },
     "no-svg": { type: "boolean" }
   },
@@ -50,7 +51,7 @@ if (argv.help || argv.h) {
   console.log("  --recommendations  Write recommendation.md with static analysis suggestions (requires --json-index)");
   console.log("  --check            Do not write the diagram; exit 1 if the committed .mmd differs from the current code");
   console.log("  --html             Also write a standalone .html page showing the diagram and its source");
-  console.log("  --detail           Draw every property and method in the .mmd (default: files and classes only)");
+  console.log("  --no-detail        Draw files and classes only, without properties and methods (default: members are drawn)");
   console.log("  --by-folder        Also write one .mmd per folder into <name>-folders/ (each with its neighbours)");
   console.log("  --no-svg           Do not render the .svg (needs Chrome via mermaid-cli); the .mmd and .html are still written");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
@@ -113,7 +114,7 @@ var options = {
   writeRecommendations: argv.recommendations !== false,
   useCache: argv["no-cache"] !== true,
   writeHtml: argv.html === true,
-  detail: argv.detail === true,
+  detail: argv["no-detail"] !== true,
   byFolder: argv["by-folder"] === true,
   writeSvg: argv["no-svg"] !== true,
   progress: argv.progress === true
