@@ -13,7 +13,7 @@ Use it in two ways:
 
 ## Installation
 
-Requires Node.js 18 or newer.
+Requires Node.js 20.19+ or 22.12+. The JavaScript and TypeScript parser uses oxc-parser's native binding, which needs those versions (CI pins Node 22).
 
 ```bash
 npm install -g wavi
@@ -54,9 +54,14 @@ wavi <folder> [output] [options]
 - `--architecture`: also write `<name>-architecture.mmd`, a flowchart with one node per file, files grouped in nested `subgraph`s by folder, edges labelled in plain English (`imports`, `loads script`, `links to`, `styles`). Every node has the same shape — the file path, what the file is or does (its most concrete behaviour, else its type), then its functions and properties under plain `functions:` / `properties:` labels — coloured by folder group with a soft palette, and a click link to the file on GitHub when the analysed folder is inside a git repo. `--check` checks this file too.
 - `--architecture-md`: also write `<name>-architecture.md`, the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library, no browser, no SVG. Works without `--architecture`, and `--check` checks it too.
 - `--architecture-detail <low|medium|high>`: how much each file shows in the architecture view (diagram and Markdown). `low`: file + what it is or does. `medium` (default): + labelled functions and properties, 8 per section, then `+N more`. `high`: + all functions and properties, labelled, no cap.
+- `--text`: also write a plain-text `.txt` with the folder tree, classes, members and relations
+- `--rules <file>`: check the generated graph against architecture rules (`forbid` / `noCycles` / `maxFanOut`); exit 1 on violations. See "Semantic diff and rules" below.
+- `--baseline <file>`: waive known violations by stable id; stale waivers are reported instead of silently kept
+- `--sarif <file>`: also write violations as SARIF 2.1.0 for PR annotations
 - `--no-report`: do not write `<name>-report.md`
 - `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
 - `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
+- `--no-svg`: do not render the `.svg` (needs Chrome via mermaid-cli; see [docs/MERMAID_FORMAT.md](docs/MERMAID_FORMAT.md#optional-image-export))
 - `--no-cache`: ignore the file cache and parse every file
 - `--progress`: show parsing progress
 - `-g`, `--dashboard`: start the desktop dashboard (requires Electron); add `--web` to run only the web server
@@ -77,7 +82,7 @@ For `wavi src docs/architecture.mmd`:
 - `wavi-graph.json`: nodes and edges for other tools, including each file's `capabilities` and a `summary`.
 - `recommendation.md`: static suggestions about the code.
 
-If mermaid-cli is installed (`npm install @mermaid-js/mermaid-cli`), an `.svg` is rendered from the `.mmd` as well.
+If mermaid-cli is installed (`npm install @mermaid-js/mermaid-cli`) and Chrome is available for Puppeteer (`npx puppeteer browsers install chrome`), an `.svg` is rendered from the `.mmd` as well. See [docs/MERMAID_FORMAT.md](docs/MERMAID_FORMAT.md#optional-image-export).
 
 Paths in the diagram are relative to the analyzed folder, so the same code produces the same diagram on every machine.
 
@@ -157,7 +162,7 @@ Add a `wavi.config.json` to your project root, or pass one with `--config`:
 
 ## Cache
 
-WAVI keeps a content-hash cache in `.wavi/` inside the analyzed folder. Unchanged files are not parsed again, and when nothing has changed the previous result is reused. Add `**/.wavi/model.json` to your `.gitignore`; `.wavi/cache.json` can be committed if you want CI to start warm. Use `--no-cache` to force a full run.
+WAVI keeps a content-hash cache and a model snapshot in `.wavi/` inside the analyzed folder. Unchanged files are not parsed again, and when nothing has changed the previous result is reused. Add `.wavi/` to your `.gitignore` — the cache is a local speed-up, not something to commit; a run without it just parses everything and rebuilds it. Use `--no-cache` to force a full run.
 
 ## Examples
 
@@ -169,7 +174,7 @@ The repository includes three kinds of example.
 npm run example
 ```
 
-This writes the results to `es5/example/result/`: `example.mmd` (the diagram to commit), `example-report.md` (what the pages and scripts do), `example.html` (open it in a browser to view and zoom it), and the JSON files. A screenshot of the viewer:
+This writes the results to `es5/example/result/`: `example.mmd` (the diagram to commit), `example-report.md` (what the pages and scripts do), and the JSON files (`data.json`, `relations.json`, `wavi-graph.json`, `recommendation.md`). Add `--architecture --architecture-md --html` for the readable architecture view and a viewer page you can open in a browser to pan and zoom the diagram. A screenshot of the viewer:
 
 ![The sample site, drawn by WAVI](docs/images/example.png)
 

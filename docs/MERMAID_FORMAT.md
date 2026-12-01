@@ -4,16 +4,16 @@ WAVI emits a Mermaid `classDiagram` from the internal model, and — with `--arc
 
 ## Architecture view (`--architecture`)
 
-`<name>-architecture.mmd` is a `flowchart LR`: one node per file, files grouped in nested `subgraph`s by folder (a folder with subfolders nests them, so no single box holds dozens of files; root files stay outside any subgraph). Every node has the same shape: the file path, what the file is or does — its most concrete behaviour ("dialog alert — This is bar.js", "navigation b.html — internal page"), else its type ("JavaScript", "CSS", "HTML") — then its functions and properties under plain `functions:` / `properties:` labels. How much each node shows is the detail level (`--architecture-detail low|medium|high`): `low` is file + what it is; `medium` (default) lists functions and properties, 8 per section, then `+N more`; `high` lists them all, labelled, no cap. The same view renders as Markdown with `--architecture-md` (`<name>-architecture.md`: one section per file, grouped by folder, then the edges in plain English). Nodes are coloured by top-level folder group, with a soft palette (pale fills, darker strokes and text) assigned deterministically by folder name, and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch. It runs left-to-right, not top-to-bottom: in TD the source pages sat in ranks above the asset folders, so every cross edge spanned the whole height and the middle of the diagram was empty air. In LR the pages sit in a column on the left and the assets in columns on the right, edges stay short and horizontal, and the subgraphs stay compact. A `%%{init}` directive sets the spacing, and a header comment states the file and edge counts and the detail level.
+`<name>-architecture.mmd` is a `flowchart LR`: one node per file, files grouped in nested `subgraph`s by folder (a folder with subfolders nests them, so no single box holds dozens of files; root files stay outside any subgraph). Every node has the same shape: the file path, what the file is or does — its most concrete behaviour ("dialog alert — This is bar.js", "navigation b.html — internal page"), else its type ("JavaScript", "CSS", "HTML") — then its functions and properties under plain `functions:` / `properties:` labels. How much each node shows is the detail level (`--architecture-detail low|medium|high`): `low` is file + what it is; `medium` (default) lists functions and properties, 8 per section, then `+N more`; `high` lists them all, labelled, no cap. The same view renders as Markdown with `--architecture-md` (`<name>-architecture.md`: one section per file, grouped by folder, then the edges in plain English). Nodes are coloured by top-level folder group, with a soft palette (pale fills, darker strokes and text) assigned deterministically by folder name, and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch. It runs left-to-right, not top-to-bottom: in TD the source pages sat in ranks above the asset folders, so every cross edge spanned the whole height and the middle of the diagram was empty air. In LR the pages sit in a column on the left and the assets in columns on the right, edges stay short and horizontal, and the subgraphs stay compact. A `%%{init}` directive sets the spacing and keeps the diagram at its natural size (`useMaxWidth: false` — scaled-to-fit is unreadable on a big graph), and a header comment states the file and edge counts and the detail level.
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "htmlLabels": true}}}%%
-%% WAVI architecture — 8 files, 11 file-to-file edges. One node per file; every edge is a real reference in the code.
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "htmlLabels": true, "useMaxWidth": false}}}%%
+%% WAVI architecture — 8 files, 11 file-to-file edges. Detail: medium — file + what it is, labelled functions and properties (capped at 8 per section; the classDiagram lists everything). Every edge is a real reference in the code.
 flowchart LR
     File_a_html["a.html<br/>navigation b.html — internal page"]
 
     subgraph group_js["js"]
-    File_js_s_js["js/s.js<br/>dialog alert — This is bar.js"]
+    File_js_s_js["js/s.js<br/>dialog alert — This is bar.js<br/>functions:<br/>showBar()"]
     end
 
     File_a_html -->|links to| File_b_html
@@ -117,6 +117,7 @@ WAVI renders an `.svg` with mermaid-cli when it is installed:
 
 ```bash
 npm install -g @mermaid-js/mermaid-cli
+npx puppeteer browsers install chrome   # mmdc needs a Chrome binary; without it, it fails with "Could not find Chrome"
 mmdc -i graph.mmd -o graph.svg
 ```
 
