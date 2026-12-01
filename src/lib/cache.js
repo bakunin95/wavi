@@ -134,6 +134,23 @@ function pluginHashes(plugins) {
 }
 
 /**
+ * Hash of wavi's own JavaScript sources under src. A change to a parser or the model changes the output,
+ * so the snapshot must not be reused across such changes.
+ */
+function engineHash() {
+  var root = path.resolve(__dirname, "..");
+  var h = crypto.createHash("sha256");
+  (function walk(dir) {
+    fs.readdirSync(dir).sort().forEach(function (name) {
+      var full = path.join(dir, name);
+      if (fs.statSync(full).isDirectory()) walk(full);
+      else if (name.endsWith(".js")) h.update(name + "\0" + fs.readFileSync(full, "utf8") + "\0");
+    });
+  })(root);
+  return h.digest("hex");
+}
+
+/**
  * Load the stored model snapshot. Returns null if missing or unreadable.
  * @param {string} websiteFolder
  * @returns {{ key: string, model: Object }|null}
@@ -165,6 +182,7 @@ module.exports = {
   filesToParse: filesToParse,
   snapshotKey: snapshotKey,
   pluginHashes: pluginHashes,
+  engineHash: engineHash,
   loadSnapshot: loadSnapshot,
   saveSnapshot: saveSnapshot
 };

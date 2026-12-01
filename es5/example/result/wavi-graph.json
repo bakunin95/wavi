@@ -81,8 +81,8 @@
         "+b"
       ],
       "methods": [
-        "publicbarFunc()",
-        "publicbarFuncB()"
+        "+barFunc()",
+        "+barFuncB()"
       ]
     },
     {
@@ -93,9 +93,7 @@
       "isGlobal": true,
       "fill": "lightyellow",
       "cluster": "cluster_6",
-      "properties": [
-        "+foo"
-      ],
+      "properties": [],
       "methods": []
     },
     {

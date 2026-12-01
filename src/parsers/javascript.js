@@ -21,6 +21,12 @@ function safeParse(pathStr, code, filePath) {
   }
 }
 
+function isRequireCall(node) {
+  if (!node) return false;
+  if (node.type === "MemberExpression") return isRequireCall(node.object);
+  return node.type === "CallExpression" && node.callee && node.callee.type === "Identifier" && node.callee.name === "require";
+}
+
 function analyze(pathStr, ast) {
   const identifiedFiles = db.getIdentifiedFiles() || [];
   const normalizedPath = utils.normalizePathForMatch(pathStr);
@@ -78,7 +84,7 @@ function analyze(pathStr, ast) {
                 name: name,
                 value: params,
                 type: "",
-                visibility: "public"
+                visibility: "+"
               });
             }
           }
@@ -92,22 +98,27 @@ function analyze(pathStr, ast) {
         name: node.id.name,
         value: params,
         type: "",
-        visibility: "public"
-      });
-    },
-    VariableDeclaration(node) {
-      node.declarations.forEach(function (decl) {
-        if (decl.id && decl.id.type === "Identifier") {
-          const name = decl.id.name;
-          db.addProperty(fileClassId, {
-            name: name,
-            value: "",
-            type: "",
-            visibility: "+"
-          });
-        }
+        visibility: "+"
       });
     }
+  });
+
+  // Module-scope variables only (a walk over every node would also count locals inside functions).
+  // `var x = require(...)` is a dependency, already counted as an import, so it is not state.
+  ast.body.forEach(function (stmt) {
+    var decl = stmt.type === "ExportNamedDeclaration" && stmt.declaration ? stmt.declaration : stmt;
+    if (decl.type !== "VariableDeclaration") return;
+    decl.declarations.forEach(function (d) {
+      if (isRequireCall(d.init)) return;
+      if (d.id && d.id.type === "Identifier") {
+        db.addProperty(fileClassId, {
+          name: d.id.name,
+          value: "",
+          type: "",
+          visibility: "+"
+        });
+      }
+    });
   });
 }
 

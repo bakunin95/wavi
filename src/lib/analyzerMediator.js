@@ -58,7 +58,7 @@ async function analyze(options, websiteFolder, websiteTarget) {
     var key = null;
     if (useCache) {
       hashCache = cache.filesToParse(allFiles, cache.loadCache(websiteFolder)).cache;
-      key = cache.snapshotKey(allFiles, hashCache, cfg, { plugins: cache.pluginHashes(cfg.plugins) });
+      key = cache.snapshotKey(allFiles, hashCache, cfg, { plugins: cache.pluginHashes(cfg.plugins), engine: cache.engineHash() });
       var snap = cache.loadSnapshot(websiteFolder);
       if (snap && snap.key === key && snap.model) {
         db.restore(snap.model);
