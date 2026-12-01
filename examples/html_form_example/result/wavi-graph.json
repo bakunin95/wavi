@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "app.js",
+      "type": "js",
+      "path": "app.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_0",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 1,
+      "name": "index.html",
+      "type": "html",
+      "path": "index.html",
+      "isGlobal": true,
+      "fill": "lightsalmon",
+      "cluster": "cluster_1",
+      "properties": [
+        "+meta : meta",
+        "+title : title",
+        "+link : link = style.css",
+        "+link : a = index.html",
+        "+link : a = about.html",
+        "+label : label",
+        "+inputuser : input",
+        "+input : input",
+        "+button : button",
+        "+button.secondary : button",
+        "+script : script = app.js"
+      ],
+      "methods": []
+    },
+    {
+      "id": 2,
+      "name": "style.css",
+      "type": "css",
+      "path": "style.css",
+      "isGlobal": true,
+      "fill": "lightgreen",
+      "cluster": "cluster_2",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 3,
+      "name": "body",
+      "type": "body",
+      "file": "index.html",
+      "path": "index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 4,
+      "name": "head",
+      "type": "head",
+      "file": "index.html",
+      "path": "index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 5,
+      "name": "html",
+      "type": "html",
+      "file": "index.html",
+      "path": "index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 6,
+      "name": "login",
+      "type": "form",
+      "file": "index.html",
+      "path": "index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 7,
+      "name": "nav",
+      "type": "nav",
+      "file": "index.html",
+      "path": "index.html",
+      "isGlobal": false,
+      "fill": "pink",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 8,
+      "name": "body",
+      "type": "css",
+      "file": "style.css",
+      "path": "style.css",
+      "isGlobal": false,
+      "fill": "palegreen",
+      "cluster": "cluster_2",
+      "properties": [
+        "+margin = 0"
+      ],
+      "methods": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": 1,
+      "to": 0,
+      "relationship": "htmlToJs",
+      "label": "htmlToJs",
+      "cluster": true
+    },
+    {
+      "id": "e1",
+      "from": 1,
+      "to": 2,
+      "relationship": "htmlToCss",
+      "label": "htmlToCss",
+      "cluster": true
+    },
+    {
+      "id": "e2",
+      "from": 1,
+      "to": 3,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e3",
+      "from": 1,
+      "to": 4,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e4",
+      "from": 1,
+      "to": 5,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e5",
+      "from": 1,
+      "to": 6,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e6",
+      "from": 1,
+      "to": 7,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e7",
+      "from": 2,
+      "to": 8,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+.
+├── app.js [JS]
+├── index.html [HTML]
+│     +meta : meta
+│     +title : title
+│     +link : link = style.css
+│     +link : a = index.html
+│     +link : a = about.html
+│     +label : label
+│     +inputuser : input
+│     +input : input
+│     +button : button
+│     +button.secondary : button
+│     +script : script = app.js
+│   class body
+│   class head
+│   class html
+│   class login
+│   class nav
+└── style.css [CSS]
+    class body
+        +margin = 0
+
+Relations (8):
+  index.html *-- body  (composition)
+  index.html *-- head  (composition)
+  index.html *-- html  (composition)
+  index.html *-- login  (composition)
+  index.html *-- nav  (composition)
+  index.html --> app.js  (htmlToJs)
+  index.html --> style.css  (htmlToCss)
+  style.css *-- body  (composition)
