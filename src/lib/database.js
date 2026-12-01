@@ -11,6 +11,7 @@ var db = module.exports = {
                 db.classes = [];
                 db.relations = [];
                 db.count = 0;
+                db.warnings = [];
                 db.identifiedFiles = undefined;
         },
         addProperty: function (classId, property) {
@@ -84,5 +85,22 @@ var db = module.exports = {
         },
         getDirectoryTree: function () {
                 return db.directoryTree;
+        },
+        /** Plain-data copy of the model, for the cache snapshot. */
+        snapshot: function () {
+                return {
+                        classes: db.classes,
+                        relations: db.relations,
+                        warnings: db.warnings,
+                        identifiedFiles: db.identifiedFiles || []
+                };
+        },
+        /** Replace the model with a snapshot made by snapshot(). */
+        restore: function (model) {
+                db.classes = model.classes || [];
+                db.relations = model.relations || [];
+                db.warnings = model.warnings || [];
+                db.identifiedFiles = model.identifiedFiles || [];
+                db.count = db.classes.length;
         }
 }

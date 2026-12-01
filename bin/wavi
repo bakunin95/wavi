@@ -111,4 +111,6 @@ if (argv.extensions && typeof argv.extensions === "string" && argv.extensions.tr
 }
 
 var wavi = require("../src/index");
-wavi.analyze(options, websiteFolder, websiteTarget);
+wavi.analyze(options, websiteFolder, websiteTarget).then(function (ok) {
+  if (!ok) process.exitCode = 1;
+});

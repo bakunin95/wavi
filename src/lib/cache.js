@@ -95,10 +95,59 @@ function filesToParse(files, cache, contentByPath) {
   return { toParse: toParse, cache: nextCache };
 }
 
+var snapshotFile = "model.json";
+var snapshotVersion = 1;
+
+function getSnapshotPath(websiteFolder) {
+  return path.join(websiteFolder, cacheDir, snapshotFile);
+}
+
+/**
+ * Key that identifies one exact analysis input: every scanned file's content hash, the effective config, and the snapshot format version.
+ * If the key matches the stored snapshot, the stored model is still correct.
+ * @param {string[]} files - Scanned files
+ * @param {Object} hashCache - map from filesToParse().cache (must hold an entry for every file)
+ * @param {Object} cfg - Effective config
+ * @returns {string}
+ */
+function snapshotKey(files, hashCache, cfg) {
+  var entries = files.map(function (f) {
+    return [f, hashCache[f] ? hashCache[f].hash : null];
+  }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+  return hashContent(JSON.stringify({ v: snapshotVersion, files: entries, cfg: cfg }));
+}
+
+/**
+ * Load the stored model snapshot. Returns null if missing or unreadable.
+ * @param {string} websiteFolder
+ * @returns {{ key: string, model: Object }|null}
+ */
+function loadSnapshot(websiteFolder) {
+  try {
+    return JSON.parse(fs.readFileSync(getSnapshotPath(websiteFolder), "utf8"));
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * Store the full model produced by a complete parse, so an unchanged tree can reuse it.
+ * @param {string} websiteFolder
+ * @param {string} key - from snapshotKey()
+ * @param {Object} model - from db.snapshot()
+ */
+function saveSnapshot(websiteFolder, key, model) {
+  fs.mkdirSync(path.join(websiteFolder, cacheDir), { recursive: true });
+  fs.writeFileSync(getSnapshotPath(websiteFolder), JSON.stringify({ key: key, model: model }), "utf8");
+}
+
 module.exports = {
   loadCache: loadCache,
   saveCache: saveCache,
   getCachePath: getCachePath,
   hashContent: hashContent,
-  filesToParse: filesToParse
+  filesToParse: filesToParse,
+  snapshotKey: snapshotKey,
+  loadSnapshot: loadSnapshot,
+  saveSnapshot: saveSnapshot
 };

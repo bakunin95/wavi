@@ -48,33 +48,43 @@ async function analyze(options, websiteFolder, websiteTarget) {
     var allFiles = scanResult.files;
     db.setDirectoryTree(scanResult.tree);
 
-    var toParse = allFiles;
-    var cacheData = {};
+    // Parsing is all-or-nothing. Parsers write into one shared model, so a partial parse
+    // would drop the relations and members of unchanged files. The cache therefore only
+    // skips the whole parse when nothing it depends on has changed.
+    var reused = false;
+    var hashCache = null;
+    var key = null;
     if (useCache) {
-      cacheData.old = cache.loadCache(websiteFolder);
-      var result = cache.filesToParse(allFiles, cacheData.old);
-      toParse = result.toParse;
-      cacheData.next = result.cache;
-      if (toParse.length < allFiles.length) {
-        console.log("Cache: skipping " + (allFiles.length - toParse.length) + " unchanged files.");
+      hashCache = cache.filesToParse(allFiles, cache.loadCache(websiteFolder)).cache;
+      key = cache.snapshotKey(allFiles, hashCache, cfg);
+      var snap = cache.loadSnapshot(websiteFolder);
+      if (snap && snap.key === key && snap.model) {
+        db.restore(snap.model);
+        reused = true;
+        console.log("Cache: no changes since last run, reusing " + db.getClasses().length + " classes.");
       }
     }
 
-    var identifiedFiles = await fileIdentifier.identifyFiles(allFiles, cfg, extensionTypeMap, db);
-    db.setIdentifiedFiles(identifiedFiles);
+    if (!reused) {
+      var identifiedFiles = await fileIdentifier.identifyFiles(allFiles, cfg, extensionTypeMap, db);
+      db.setIdentifiedFiles(identifiedFiles);
 
-    var parsers = parsersFacade.getParsers(cfg);
-    var toParseSet = {};
-    toParse.forEach(function (p) {
-      toParseSet[utils.normalizePathForMatch(p)] = true;
-    });
+      var parsers = parsersFacade.getParsers(cfg);
+      var toParseSet = {};
+      allFiles.forEach(function (p) {
+        toParseSet[utils.normalizePathForMatch(p)] = true;
+      });
 
-    await parsersFacade.runParsers(parsers, allFiles, toParseSet, showProgress, db);
+      await parsersFacade.runParsers(parsers, allFiles, toParseSet, showProgress, db);
 
-    if (useCache && cacheData.next) cache.saveCache(websiteFolder, cacheData.next);
+      if (useCache) {
+        cache.saveCache(websiteFolder, hashCache);
+        cache.saveSnapshot(websiteFolder, key, db.snapshot());
+      }
+    }
   } catch (err) {
     onerror(err);
-    return;
+    return false;
   }
 
   var classes = db.getClasses();
@@ -89,6 +99,7 @@ async function analyze(options, websiteFolder, websiteTarget) {
   });
   utils.stopTimer();
   console.log("Summary: " + classes.length + " classes, " + relations.length + " relations, " + propertiesCount + " properties, " + methodsCount + " methods.");
+  return true;
 }
 
 function identifyFiles(fileList, cfg) {
