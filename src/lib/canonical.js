@@ -3,6 +3,12 @@
 // Every output (Mermaid, data.json, relations.json, wavi-graph.json, recommendations) is written from
 // the canonical form: paths relative to the analysed folder, classes sorted by content and renumbered,
 // relations sorted and remapped to the new keys.
+//
+// Renumbering is for internal mapping only. The public identity of a class is
+// its stable id (see stableId.js): derived from its file and name, so it
+// survives additions, deletions and reordering, and a diff between two runs
+// means something. Two classes with the same stable id (e.g. two identical
+// anonymous members in one file) get a ~2, ~3 suffix in sorted order.
 
 /**
  * Make a path relative to the analysed folder. Values outside the folder are returned unchanged.
@@ -35,6 +41,8 @@ function contentKey(cls) {
  * @param {string} [rootFolder] - Analysed folder
  * @returns {{ classes: Array, relations: Array }}
  */
+var stableId = require("./stableId").stableId;
+
 function canonicalize(classes, relations, rootFolder) {
   var entries = classes.map(function (cls) {
     var copy = Object.assign({}, cls, {
@@ -47,6 +55,21 @@ function canonicalize(classes, relations, rootFolder) {
 
   entries.sort(function (a, b) {
     return compareStrings(a.sort, b.sort) || compareStrings(a.oldKey, b.oldKey);
+  });
+
+  // Stable ids, with a deterministic suffix when two classes collide
+  // (identical anonymous members in one file). The suffix follows sorted
+  // order, so it is the same on every run.
+  var seenIds = {};
+  entries.forEach(function (entry) {
+    var base = stableId(entry.cls);
+    if (seenIds[base] === undefined) {
+      seenIds[base] = 0;
+      entry.cls.id = base;
+    } else {
+      seenIds[base] += 1;
+      entry.cls.id = base + "~" + (seenIds[base] + 1);
+    }
   });
 
   // Cluster labels (one per file) are handed out in scan order, so renumber them by sorted file path.

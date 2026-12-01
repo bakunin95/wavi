@@ -30,7 +30,10 @@ var parsed = parseArgs({
     "no-report": { type: "boolean" },
     architecture: { type: "boolean" },
     "no-svg": { type: "boolean" },
-    text: { type: "boolean" }
+    text: { type: "boolean" },
+    rules: { type: "string" },
+    baseline: { type: "string" },
+    sarif: { type: "string" }
   },
   allowPositionals: true
 });
@@ -39,6 +42,7 @@ var argv = Object.assign({ _: parsed.positionals }, parsed.values);
 
 if (argv.help || argv.h) {
   console.log("Usage: wavi <path/to/website> [path/to/output/folder-or-file.mmd] [options]");
+  console.log("       wavi diff <old-graph.json> <new-graph.json> [--json]   Semantic diff between two wavi-graph.json files");
   console.log("       wavi -g   Start the dashboard (no folder required)");
   console.log("");
   console.log("Options:");
@@ -60,6 +64,9 @@ if (argv.help || argv.h) {
   console.log("  --architecture     Also write <name>-architecture.mmd: a flowchart with one node per file, grouped by folder, with plain-English edge labels and GitHub links when the folder is in a git repo");
   console.log("  --text             Also write a plain-text .txt: folder tree, classes, members and relations");
   console.log("  --no-svg           Do not render the .svg (needs Chrome via mermaid-cli); the .mmd and .html are still written");
+  console.log("  --rules <file>     Check the generated graph against architecture rules (forbid/noCycles/maxFanOut); exit 1 on violations");
+  console.log("  --baseline <file>  Waive known violations by id (JSON array or { \"waived\": [...] }); stale waivers are reported");
+  console.log("  --sarif <file>     Also write violations as SARIF 2.1.0 for PR annotations");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
   console.log("  --progress         Show parsing progress");
   console.log("  --help, -h         Show this help");
@@ -84,6 +91,33 @@ if (argv.dashboard || argv.g) {
     console.error("wavi -g requires Electron. Install it: npm install electron");
     console.error("Or run the web dashboard: wavi -g --web");
     process.exit(1);
+  }
+  return;
+}
+
+// wavi diff <old-graph.json> <new-graph.json> [--json]: semantic diff.
+// No website is analysed here; the two graphs are the inputs.
+if (argv._[0] === "diff") {
+  var graphDiff = require("../src/lib/graphDiff");
+  var oldPath = argv._[1];
+  var newPath = argv._[2];
+  if (!oldPath || !newPath) {
+    console.error("Usage: wavi diff <old-graph.json> <new-graph.json> [--json]");
+    process.exit(1);
+  }
+  var oldGraph = graphDiff.loadGraph(oldPath);
+  var newGraph = graphDiff.loadGraph(newPath);
+  var diff = graphDiff.diffGraphs(oldGraph, newGraph);
+  if (argv.json) {
+    console.log(JSON.stringify({
+      addedFiles: diff.addedFiles.map(function (n) { return n.path; }),
+      removedFiles: diff.removedFiles.map(function (n) { return n.path; }),
+      addedEdges: diff.addedEdges.map(function (e) { return { from: e.from, to: e.to, relationship: e.relationship, label: e.label }; }),
+      removedEdges: diff.removedEdges.map(function (e) { return { from: e.from, to: e.to, relationship: e.relationship, label: e.label }; }),
+      capabilityChanges: diff.capabilityChanges.map(function (c) { return { file: c.file, added: c.added, removed: c.removed }; })
+    }, null, 2));
+  } else {
+    console.log(graphDiff.formatDiff(diff, oldGraph, newGraph));
   }
   return;
 }
@@ -149,6 +183,8 @@ if (argv.check) {
   options.writeRecommendations = false;
   options.writeReport = false;
 }
+// --rules needs the generated wavi-graph.json even in --check mode.
+if (argv.rules) options.writeJsonIndex = true;
 
 function checkOneFile(committed, generated) {
   var result = checkDiagram(committed, generated);
@@ -186,4 +222,60 @@ wavi.analyze(options, websiteFolder, websiteTarget).then(function (ok) {
     return;
   }
   if (checkTarget) finishCheck();
+  if (argv.rules) runRules();
 });
+
+function runRules() {
+  var rulesLib = require("../src/lib/rules");
+  var graphDiff = require("../src/lib/graphDiff");
+  var rules;
+  try {
+    rules = rulesLib.loadRules(argv.rules);
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 1;
+    return;
+  }
+  var baseline = null;
+  if (argv.baseline) {
+    try {
+      baseline = rulesLib.loadBaseline(argv.baseline);
+    } catch (err) {
+      console.error(err.message);
+      process.exitCode = 1;
+      return;
+    }
+  }
+  var graphPath = path.join(path.dirname(websiteTarget), "wavi-graph.json");
+  var graph;
+  try {
+    graph = graphDiff.loadGraph(graphPath);
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 1;
+    return;
+  }
+  var result = rulesLib.evaluateRules(graph, rules, baseline);
+  var text = rulesLib.formatViolations(result);
+  if (text) console.log(text);
+  var total = result.violations.length + result.waived.length;
+  if (result.violations.length === 0 && result.staleWaivers.length === 0) {
+    console.log("wavi --rules: no violations" + (total ? " (" + result.waived.length + " waived)" : "") + ".");
+  } else if (result.violations.length === 0) {
+    console.log("wavi --rules: no violations, but " + result.staleWaivers.length + " stale waiver(s) — drop them from the baseline.");
+  } else {
+    console.error("wavi --rules: " + result.violations.length + " violation(s)" +
+      (result.waived.length ? ", " + result.waived.length + " waived" : "") + ".");
+  }
+  if (argv.sarif) {
+    try {
+      rulesLib.writeSarif(argv.sarif, result, argv.rules);
+      console.log("SARIF written to " + argv.sarif);
+    } catch (err) {
+      console.error("wavi --rules: cannot write SARIF: " + err.message);
+      process.exitCode = 1;
+      return;
+    }
+  }
+  if (result.violations.length) process.exitCode = 1;
+}

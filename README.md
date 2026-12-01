@@ -99,6 +99,25 @@ It is a `flowchart LR` with one node per file, grouped in nested subgraphs by fo
 
 Use the class diagram to prove the structure, and the architecture view to explain it. Both are generated from the same model, and `--check` verifies both, so neither can drift from the code — or from each other.
 
+## Semantic diff and rules
+
+A diagram is cheap; a check that stops architecture from drifting is the point. `wavi-graph.json` carries stable ids (`file:src/pages/home.js`, not positional numbers), so two graphs can be compared:
+
+```bash
+wavi diff old-graph.json new-graph.json
+# 8 architecture changes: 3 file(s) added, 0 removed, 5 edge(s) added, ...
+# + file lib/rules.js
+# + lib/canonical.js imports lib/stableId.js
+```
+
+And rules fail CI when the architecture breaks a promise:
+
+```bash
+wavi src docs/architecture.mmd --rules wavi-rules.json --baseline wavi-baseline.json --sarif wavi.sarif
+```
+
+`wavi-rules.json` supports `forbid` (glob pairs, e.g. pages must not import server code), `noCycles`, and `maxFanOut`; the baseline waives known violations by stable id, and stale waivers are reported instead of silently kept. See `docs/DIFF_AND_RULES.md`.
+
 ## Configuration file
 
 Add a `wavi.config.json` to your project root, or pass one with `--config`:

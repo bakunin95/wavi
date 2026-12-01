@@ -567,10 +567,16 @@ function runRules(indexes, options) {
   });
 
   // --- RB-9: Long-Range Circular Dependency (cycle spans multiple path layers) ---
-  var maxId = -1;
-  nodes.forEach(function (n) { if (n.id > maxId) maxId = n.id; });
-  var nNodes = maxId + 1;
-  var sccsForRb9 = tarjanSCC(nNodes, jsImportEdges);
+  // Tarjan works on numeric indices 0..N-1; node ids are stable strings now
+  // (see stableId.js), so translate the import edges to indices and the
+  // resulting components back to node ids.
+  var indexOfIdRb9 = {};
+  nodes.forEach(function (n, i) { indexOfIdRb9[n.id] = i; });
+  var indexedEdgesRb9 = jsImportEdges
+    .filter(function (e) { return indexOfIdRb9[e.from] !== undefined && indexOfIdRb9[e.to] !== undefined; })
+    .map(function (e) { return { from: indexOfIdRb9[e.from], to: indexOfIdRb9[e.to] }; });
+  var sccsForRb9 = tarjanSCC(nodes.length, indexedEdgesRb9)
+    .map(function (scc) { return scc.map(function (i) { return nodes[i].id; }); });
   sccsForRb9.forEach(function (scc) {
     if (scc.length <= 1) return;
     var layers = {};
