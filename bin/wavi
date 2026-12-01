@@ -23,7 +23,7 @@ var parsed = parseArgs({
     dashboard: { type: "boolean", short: "g" },
     web: { type: "boolean" },
     check: { type: "boolean" },
-    tree: { type: "boolean" }
+    "no-tree": { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -104,7 +104,7 @@ var options = {
   writeMermaid: true,
   writeJsonIndex: argv["json-index"] !== false,
   // Tree JSON (tree.json): folders -> files -> members, relations as edges. ON by default.
-  writeTree: argv.tree !== false,
+  writeTree: argv["no-tree"] !== true,
   writeRecommendations: argv.recommendations !== false,
   useCache: argv["no-cache"] !== true,
   progress: argv.progress === true
