@@ -12,10 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # oxc-parser needs Node 20.19+ or 22.12+; 22 is the supported line.
+          node-version: 22
           cache: npm
-      - name: Install (no optional Electron / Chrome)
-        run: npm ci --omit=optional
+      - name: Install (skip Electron and Chrome binary downloads)
+        # Do not use --omit=optional: oxc-parser ships its native binding as an optional dependency.
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+          PUPPETEER_SKIP_DOWNLOAD: "1"
+        run: npm ci
       - name: Unit and integration tests
         run: npm test
 

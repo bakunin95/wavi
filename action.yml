@@ -42,19 +42,24 @@ runs:
     - name: Set up Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 20
+        # oxc-parser needs Node 20.19+ or 22.12+.
+        node-version: 22
 
     - name: Install wavi
       shell: bash
       env:
         WAVI_VERSION: ${{ inputs.wavi-version }}
         WAVI_ACTION_PATH: ${{ github.action_path }}
+        # Skip Electron and Chrome binary downloads; CI only needs .mmd output.
+        # Do not use --omit=optional: oxc-parser needs its optional native binding.
+        ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+        PUPPETEER_SKIP_DOWNLOAD: "1"
       run: |
-        # --omit=optional skips Electron and mermaid-cli, which CI does not need for .mmd output.
         if [ "$WAVI_VERSION" = "local" ]; then
-          npm install -g --omit=optional "$WAVI_ACTION_PATH"
+          # Run from this checkout: install its dependencies, no global install.
+          (cd "$WAVI_ACTION_PATH" && npm ci)
         else
-          npm install -g --omit=optional "wavi@$WAVI_VERSION"
+          npm install -g "wavi@$WAVI_VERSION"
         fi
 
     - name: Run wavi
@@ -64,10 +69,17 @@ runs:
         WAVI_PATH: ${{ inputs.path }}
         WAVI_OUTPUT: ${{ inputs.output }}
         WAVI_CHECK: ${{ inputs.check }}
+        WAVI_VERSION: ${{ inputs.wavi-version }}
+        WAVI_ACTION_PATH: ${{ github.action_path }}
       run: |
         args=()
         if [ "$WAVI_CHECK" = "true" ]; then args+=(--check); fi
-        wavi "$WAVI_PATH" "$WAVI_OUTPUT" "${args[@]}"
+        if [ "$WAVI_VERSION" = "local" ]; then
+          wavi_cmd=(node "$WAVI_ACTION_PATH/bin/wavi")
+        else
+          wavi_cmd=(wavi)
+        fi
+        "${wavi_cmd[@]}" "$WAVI_PATH" "$WAVI_OUTPUT" "${args[@]}"
         echo "diagram=$WAVI_OUTPUT" >> "$GITHUB_OUTPUT"
 
     - name: Add diagram to job summary
