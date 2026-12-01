@@ -215,7 +215,7 @@
         {
           "kind": "styles",
           "name": "pages",
-          "detail": "3"
+          "detail": "1"
         },
         {
           "kind": "stylesheet",
@@ -449,7 +449,7 @@
     {
       "id": "e11",
       "from": 4,
-      "to": 0,
+      "to": 1,
       "relationship": "styles",
       "label": "styles",
       "cluster": true
@@ -457,29 +457,13 @@
     {
       "id": "e12",
       "from": 4,
-      "to": 1,
-      "relationship": "styles",
-      "label": "styles",
-      "cluster": true
-    },
-    {
-      "id": "e13",
-      "from": 4,
-      "to": 2,
-      "relationship": "styles",
-      "label": "styles",
-      "cluster": true
-    },
-    {
-      "id": "e14",
-      "from": 4,
       "to": 9,
       "relationship": "composition",
       "label": "composition",
       "cluster": false
     },
     {
-      "id": "e15",
+      "id": "e13",
       "from": 7,
       "to": 10,
       "relationship": "composition",

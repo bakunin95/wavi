@@ -51,6 +51,7 @@ wavi <folder> [output] [options]
 - `--json-index`: write `wavi-graph.json`, a compact nodes/edges file (written by default)
 - `--recommendations`: write `recommendation.md` with static suggestions; needs `--json-index` (written by default)
 - `--no-detail`: draw files and classes as boxes without properties and methods. The default draws every recorded member and behavioural fact. A committed `.mmd` made with `--no-detail` must be checked with `--no-detail` too.
+- `--architecture`: also write `<name>-architecture.mmd`, a flowchart with one node per file (members hidden), grouped by top-level folder, edges labelled in plain English (`imports`, `loads script`, `links to`, `styles`), each node subtitled with what the file does, and a click link to the file on GitHub when the analysed folder is inside a git repo. `--check` checks this file too.
 - `--no-report`: do not write `<name>-report.md`
 - `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
 - `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
@@ -66,6 +67,7 @@ wavi <folder> [output] [options]
 For `wavi src docs/architecture.mmd`:
 
 - `architecture.mmd`: the Mermaid `classDiagram`. This is the file to commit and to check in CI.
+- `architecture-architecture.mmd`: the Mermaid `flowchart` (only with `--architecture`). One node per file, grouped by folder — the readable-at-a-glance view. Every node and edge comes from the same parsed model as the class diagram, so it cannot invent a file or a link.
 - `architecture-report.md`: the behavioural view: pages and navigation, script side effects, stylesheet reach, design tokens, orphan files.
 - `data.json`: the model as a tree: `{ root, relations }`, where `root` holds `folders`, `files` and `members`.
 - `relations.json`: the relations as a flat list of edges.
@@ -84,6 +86,18 @@ Paths in the diagram are relative to the analyzed folder, so the same code produ
 - **Noise is removed on purpose**: `html`, `head` and `body` are not drawn; empty CSS rules are not drawn; anchors are edges, not duplicate properties.
 
 The report next to the diagram is the place to read *behaviour*: a script with no observable side effects says "declarations only", and each fact points to the line that produced it.
+
+## Architecture view
+
+The class diagram is exhaustive — every file and every unit inside it — which makes it the right file to commit and check, and the wrong thing to read at a glance on a large codebase. `--architecture` writes a second diagram for reading:
+
+```bash
+wavi src docs/architecture.mmd --architecture
+```
+
+It is a `flowchart TD` with one node per file, grouped by top-level folder, edges in plain English, and a one-line subtitle per file from its capabilities ("Shows a dialog (1)", "Navigates the page (2)"). When the analysed folder is inside a git repository with a GitHub remote, each node is a click link to that file on the current branch. Member-to-member edges are lifted to their owning files and de-duplicated; `composition` edges never appear, because a file containing its own members adds no information at this level.
+
+Use the class diagram to prove the structure, and the architecture view to explain it. Both are generated from the same model, and `--check` verifies both, so neither can drift from the code — or from each other.
 
 ## Configuration file
 
