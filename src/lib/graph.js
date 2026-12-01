@@ -144,6 +144,7 @@ module.exports = {
   normalizeId: normalizeId,
   getStereotype: getStereotype,
   sanitizeMermaidLine: sanitizeMermaidLine,
+  folderOf: folderOf,
   createMermaid: function (options, classes, relations) {
     var classResult = formatClassBlocks(classes, options && options.detail === true);
     var relationLines = formatRelationLines(relations, classResult.byId);

@@ -48,6 +48,24 @@ describe("Mermaid view", function () {
     assert.ok(block.indexOf('["index.js"]') === -1, block);
   });
 
+  it("--by-folder writes one diagram per folder, with the neighbours of that folder", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-byf-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(path.join(site, "lib", "router"), { recursive: true });
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/router/route.js');");
+    fs.writeFileSync(path.join(site, "lib", "router", "route.js"), "function route() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--by-folder"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var dir = path.join(root, "out", "architecture-folders");
+    var routerMmd = fs.readFileSync(path.join(dir, "lib__router.mmd"), "utf8");
+    var rootMmd = fs.readFileSync(path.join(dir, "_root.mmd"), "utf8");
+    assert.ok(routerMmd.indexOf('["lib/router/route.js"]') !== -1, routerMmd);
+    assert.ok(routerMmd.indexOf('["index.js"]') !== -1, "neighbour missing:\n" + routerMmd);
+    assert.ok(rootMmd.indexOf('["index.js"]') !== -1, rootMmd);
+    assert.ok(rootMmd.indexOf("route.js") !== -1, "neighbour missing:\n" + rootMmd);
+  });
+
   it("--detail draws properties and methods", function () {
     var mmd = run(["--detail"]);
     assert.ok(mmd.indexOf("+hello()") !== -1, mmd);

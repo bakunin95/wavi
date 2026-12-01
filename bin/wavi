@@ -24,7 +24,8 @@ var parsed = parseArgs({
     web: { type: "boolean" },
     check: { type: "boolean" },
     html: { type: "boolean" },
-    detail: { type: "boolean" }
+    detail: { type: "boolean" },
+    "by-folder": { type: "boolean" }
   },
   allowPositionals: true
 });
@@ -49,6 +50,7 @@ if (argv.help || argv.h) {
   console.log("  --check            Do not write the diagram; exit 1 if the committed .mmd differs from the current code");
   console.log("  --html             Also write a standalone .html page showing the diagram and its source");
   console.log("  --detail           Draw every property and method in the .mmd (default: files and classes only)");
+  console.log("  --by-folder        Also write one .mmd per folder into <name>-folders/ (each with its neighbours)");
   console.log("  --no-cache         Disable file hash cache (re-parse all files)");
   console.log("  --progress         Show parsing progress");
   console.log("  --help, -h         Show this help");
@@ -110,6 +112,7 @@ var options = {
   useCache: argv["no-cache"] !== true,
   writeHtml: argv.html === true,
   detail: argv.detail === true,
+  byFolder: argv["by-folder"] === true,
   progress: argv.progress === true
 };
 // --extensions overrides wavi.config.json; without it the config (or the built-in default) decides.
