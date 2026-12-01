@@ -21,6 +21,36 @@ function safeParse(pathStr, code, filePath) {
   }
 }
 
+/** Visibility symbol for a TypeScript accessibility modifier. */
+function visibilityOf(accessibility) {
+  if (accessibility === "private") return "-";
+  if (accessibility === "protected") return "#";
+  return "+";
+}
+
+/** Readable type for a TypeScript type annotation (keywords and simple references); "" when unknown. */
+function typeNameOf(annotation) {
+  var node = annotation && annotation.type === "TSTypeAnnotation" ? annotation.typeAnnotation : annotation;
+  if (!node) return "";
+  var keywords = {
+    TSStringKeyword: "string", TSNumberKeyword: "number", TSBooleanKeyword: "boolean", TSVoidKeyword: "void",
+    TSAnyKeyword: "any", TSUnknownKeyword: "unknown", TSNullKeyword: "null", TSUndefinedKeyword: "undefined",
+    TSNeverKeyword: "never", TSBigIntKeyword: "bigint", TSSymbolKeyword: "symbol", TSObjectKeyword: "object"
+  };
+  if (keywords[node.type]) return keywords[node.type];
+  if (node.type === "TSTypeReference" && node.typeName) {
+    return node.typeName.name || (node.typeName.right && node.typeName.right.name) || "";
+  }
+  if (node.type === "TSArrayType") return typeNameOf(node.elementType) + "[]";
+  return "";
+}
+
+function keyNameOf(key) {
+  if (!key) return "";
+  if (key.type === "Identifier") return key.name;
+  return key.value != null ? String(key.value) : "";
+}
+
 function isRequireCall(node) {
   if (!node) return false;
   if (node.type === "MemberExpression") return isRequireCall(node.object);
@@ -73,6 +103,54 @@ function analyze(pathStr, ast) {
         });
       }
     },
+    TSInterfaceDeclaration(node) {
+      if (!node.id || !node.id.name) return;
+      const interfaceId = db.addClass({
+        name: node.id.name,
+        fill: "honeydew",
+        type: "interface",
+        file: pathStr,
+        cluster: fileInfo.cluster
+      });
+      db.addRelations({ from: fileClassId, to: interfaceId, relationship: "composition" });
+      const members = (node.body && node.body.body) || [];
+      members.forEach(function (member) {
+        if (member.type === "TSPropertySignature" && member.key) {
+          const name = keyNameOf(member.key);
+          if (name) db.addProperty(interfaceId, { name: name, value: "", type: typeNameOf(member.typeAnnotation), visibility: "+" });
+        } else if (member.type === "TSMethodSignature" && member.key) {
+          const name = keyNameOf(member.key);
+          if (name) db.addMethod(interfaceId, { name: name, value: parsersHelper.getParams(member.params || []), type: typeNameOf(member.returnType), visibility: "+" });
+        }
+      });
+    },
+    TSEnumDeclaration(node) {
+      if (!node.id || !node.id.name) return;
+      const enumId = db.addClass({
+        name: node.id.name,
+        fill: "mistyrose",
+        type: "enum",
+        file: pathStr,
+        cluster: fileInfo.cluster
+      });
+      db.addRelations({ from: fileClassId, to: enumId, relationship: "composition" });
+      const list = (node.body && node.body.members) || node.members || [];
+      list.forEach(function (member) {
+        const name = keyNameOf(member.id);
+        if (name) db.addProperty(enumId, { name: name, value: "", type: "", visibility: "+" });
+      });
+    },
+    TSTypeAliasDeclaration(node) {
+      if (!node.id || !node.id.name) return;
+      const aliasId = db.addClass({
+        name: node.id.name,
+        fill: "aliceblue",
+        type: "type",
+        file: pathStr,
+        cluster: fileInfo.cluster
+      });
+      db.addRelations({ from: fileClassId, to: aliasId, relationship: "composition" });
+    },
     ClassDeclaration(node) {
       if (!node.id || !node.id.name) return;
       const classId = db.addClass({
@@ -91,14 +169,24 @@ function analyze(pathStr, ast) {
       if (Array.isArray(body)) {
         body.forEach(function (member) {
           if (member.type === "MethodDefinition" && member.key && member.value) {
-            const name = member.key.type === "Identifier" ? member.key.name : (member.key.value != null ? String(member.key.value) : "");
+            const name = keyNameOf(member.key);
             if (name) {
               const params = parsersHelper.getParams(member.value.params || []);
               db.addMethod(classId, {
                 name: name,
                 value: params,
-                type: "",
-                visibility: "+"
+                type: typeNameOf(member.value.returnType),
+                visibility: visibilityOf(member.accessibility)
+              });
+            }
+          } else if (member.type === "PropertyDefinition" && member.key) {
+            const name = keyNameOf(member.key);
+            if (name) {
+              db.addProperty(classId, {
+                name: name,
+                value: "",
+                type: typeNameOf(member.typeAnnotation),
+                visibility: visibilityOf(member.accessibility)
               });
             }
           }
