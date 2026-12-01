@@ -7,6 +7,8 @@ var astWalk = require("./astWalk");
 /** oxc language for a file, chosen by extension. TypeScript is parsed directly, no transpile step. */
 function languageFor(filePath) {
   var ext = path.extname(filePath || "").toLowerCase();
+  // Declaration files allow `const x: T;` without an initializer, which only the dts mode accepts.
+  if (/\.d\.[cm]?ts$/i.test(filePath || "")) return "dts";
   if (ext === ".ts") return "ts";
   if (ext === ".tsx") return "tsx";
   if (ext === ".jsx") return "jsx";

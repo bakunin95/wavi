@@ -100,6 +100,13 @@ async function analyze(options, websiteFolder, websiteTarget) {
     methodsCount += (cls.methods && cls.methods.length) || 0;
   });
   utils.stopTimer();
+  // Files that failed to parse contribute nothing; say so instead of dropping them silently.
+  var warnings = db.getWarnings ? db.getWarnings() : [];
+  if (warnings.length) {
+    console.warn("wavi: " + warnings.length + " file(s) could not be fully parsed and are missing from the diagram:");
+    warnings.slice(0, 10).forEach(function (w) { console.warn("  - " + w); });
+    if (warnings.length > 10) console.warn("  ... and " + (warnings.length - 10) + " more");
+  }
   console.log("Summary: " + classes.length + " classes, " + relations.length + " relations, " + propertiesCount + " properties, " + methodsCount + " methods.");
   return true;
 }
