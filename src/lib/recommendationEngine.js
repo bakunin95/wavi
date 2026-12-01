@@ -65,6 +65,7 @@ function runRules(indexes, options) {
   var opts = options || {};
   var c = constants;
   var entryBasenames = opts.entryBasenames || c.DEFAULT_ENTRY_BASENAMES;
+  var entryPaths = opts.entryPaths || [];
   var filePropertyCountLimit = opts.filePropertyCountLimit !== undefined ? opts.filePropertyCountLimit : c.DEFAULT_FILE_PROPERTY_COUNT_LIMIT;
   var fileFanOutLimit = opts.fileFanOutLimit !== undefined ? opts.fileFanOutLimit : c.DEFAULT_FILE_FAN_OUT_LIMIT;
   var fileMethodCountLimit = opts.fileMethodCountLimit !== undefined ? opts.fileMethodCountLimit : c.DEFAULT_FILE_METHOD_COUNT_LIMIT;
@@ -108,6 +109,7 @@ function runRules(indexes, options) {
 
   var optsForRules = {
     entryBasenames: entryBasenames,
+    entryPaths: entryPaths,
     filePropertyCountLimit: filePropertyCountLimit,
     fileFanOutLimit: fileFanOutLimit,
     fileMethodCountLimit: fileMethodCountLimit,
@@ -171,7 +173,7 @@ function runRules(indexes, options) {
   var DP_MESSAGES = constants.DP_MESSAGES;
 
   // --- AC-2: Too Many Layers (max dependency chain depth) ---
-  var entryIds = nodes.filter(function (n) { return isFileNode(n) && isEntry(n, entryBasenames); }).map(function (n) { return n.id; });
+  var entryIds = nodes.filter(function (n) { return isFileNode(n) && isEntry(n, entryBasenames, entryPaths); }).map(function (n) { return n.id; });
   if (entryIds.length > 0) {
     var depth = {};
     nodeIds.forEach(function (id) { depth[id] = -1; });

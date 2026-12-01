@@ -20,6 +20,7 @@ function runGraphRules(ctx) {
   var nodes = indexes.nodes;
 
   var entryBasenames = opts.entryBasenames;
+  var entryPaths = opts.entryPaths || [];
   var filePropertyCountLimit = opts.filePropertyCountLimit;
   var fileFanOutLimit = opts.fileFanOutLimit;
   var fileMethodCountLimit = opts.fileMethodCountLimit;
@@ -38,7 +39,7 @@ function runGraphRules(ctx) {
   nodes.forEach(function (node) {
     if (!isFileNode(node)) return;
     if (incomingJsImport[node.id] !== 0) return;
-    if (isEntry(node, entryBasenames)) return;
+    if (isEntry(node, entryBasenames, entryPaths)) return;
     addFinding("dead-code", "Dead Code", "high", nodeItem(node, "No incoming imports and not an entry point. Remove if truly dead or document its purpose."));
   });
 
@@ -176,7 +177,7 @@ function runGraphRules(ctx) {
   nodes.forEach(function (node) {
     if (!isFileNode(node)) return;
     if ((outgoingJsImport[node.id] || 0) !== 0) return;
-    if (isEntry(node, entryBasenames)) return;
+    if (isEntry(node, entryBasenames, entryPaths)) return;
     addFinding("isolated-module", "Isolated Module (No Dependencies)", "info", nodeItem(node, "Zero outgoing imports and not entry. Evaluate if needed or extract as library."));
   });
 

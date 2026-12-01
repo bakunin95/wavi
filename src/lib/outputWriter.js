@@ -7,6 +7,7 @@ var utils = require("../utils/utils");
 var graph = require("./graph");
 var tree = require("./tree");
 var canonical = require("./canonical");
+var entryPoints = require("./entryPoints");
 var recommendationEngine = require("./recommendationEngine");
 
 /**
@@ -161,7 +162,8 @@ function write(options, websiteTarget, classes, relations) {
     if (options.writeRecommendations === true && writeJsonIndex) {
       return recommendationEngine.runRecommendations({
         outDir: outDir,
-        runSourceCodeRules: true
+        runSourceCodeRules: true,
+        entryPaths: options.rootFolder ? entryPoints.findEntryPaths(options.rootFolder) : []
       }).then(function () {});
     }
   });

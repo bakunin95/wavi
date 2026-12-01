@@ -184,10 +184,11 @@ function getNormalizedMethodNames(node) {
   return node.methods.map(normalizeMethodName).filter(Boolean);
 }
 
-function isEntry(node, entryBasenames) {
+function isEntry(node, entryBasenames, entryPaths) {
   var p = node.path || node.name || "";
+  if (entryPaths && entryPaths.indexOf(p.split(path.sep).join("/")) !== -1) return true;
   var base = path.basename(p);
-  return entryBasenames && entryBasenames.indexOf(base) !== -1;
+  return !!(entryBasenames && entryBasenames.indexOf(base) !== -1);
 }
 
 function isFileNode(node) {
