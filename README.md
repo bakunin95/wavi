@@ -118,6 +118,17 @@ wavi src docs/architecture.mmd --rules wavi-rules.json --baseline wavi-baseline.
 
 `wavi-rules.json` supports `forbid` (glob pairs, e.g. pages must not import server code), `noCycles`, and `maxFanOut`; the baseline waives known violations by stable id, and stale waivers are reported instead of silently kept. See `docs/DIFF_AND_RULES.md`.
 
+## MCP server and the brief
+
+The graph is also for agents. `wavi mcp` serves it over stdio — no hosting, no network, answers only from the graph:
+
+```bash
+wavi mcp docs/wavi-graph.json
+# tools: get_file_context, get_dependents, get_routes, get_impact, check_rules
+```
+
+And `wavi brief` generates an `AGENTS.md` from the graph (counts, hubs, routes, the checks that must stay green) so a fresh agent starts from ground truth instead of re-reading the tree. The graph's shape is pinned by `docs/wavi-graph.schema.json` (`schemaVersion: 1`). See `docs/MCP.md`.
+
 ## Configuration file
 
 Add a `wavi.config.json` to your project root, or pass one with `--config`:
