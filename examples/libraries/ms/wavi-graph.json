@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "index.js",
+      "type": "js",
+      "path": "index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_0",
+      "properties": [
+        "+s",
+        "+m",
+        "+h",
+        "+d",
+        "+w",
+        "+y"
+      ],
+      "methods": [
+        "+parse(str)",
+        "+fmtShort(ms)",
+        "+fmtLong(ms)",
+        "+plural(ms, msAbs, n, name)"
+      ]
+    }
+  ],
+  "edges": []
+}

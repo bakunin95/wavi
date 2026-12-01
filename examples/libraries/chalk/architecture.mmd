@@ -1,0 +1,53 @@
+classDiagram
+    namespace dir_source {
+      class Class_source_index_js_1["Chalk"] {
+        «CLASS»
+      }
+
+      class File_source_index_d_ts["source/index.d.ts"] {
+        «TypeScript»
+      }
+
+      class File_source_index_js["source/index.js"] {
+        «JavaScript»
+      }
+
+      class File_source_utilities_js["source/utilities.js"] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_source_vendor_ansi_styles {
+      class File_source_vendor_ansi_styles_index_d_ts["source/vendor/ansi-styles/index.d.ts"] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_ansi_styles_index_js["source/vendor/ansi-styles/index.js"] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_source_vendor_supports_color {
+      class File_source_vendor_supports_color_browser_d_ts["source/vendor/supports-color/browser.d.ts"] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_supports_color_browser_js["source/vendor/supports-color/browser.js"] {
+        «JavaScript»
+      }
+
+      class File_source_vendor_supports_color_index_d_ts["source/vendor/supports-color/index.d.ts"] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_supports_color_index_js["source/vendor/supports-color/index.js"] {
+        «JavaScript»
+      }
+    }
+
+    File_source_index_d_ts --> File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_index_d_ts --> File_source_vendor_supports_color_index_js : jsImport
+    File_source_index_js *-- Class_source_index_js_1 : composition
+    File_source_index_js --> File_source_utilities_js : jsImport
+    File_source_index_js --> File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_vendor_supports_color_browser_d_ts --> File_source_vendor_supports_color_index_js : jsImport

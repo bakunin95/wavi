@@ -1,0 +1,1387 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [
+      {
+        "type": "folder",
+        "name": "bin",
+        "path": "bin",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "semver.js",
+            "path": "bin/semver.js",
+            "key": 0,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "classes",
+        "path": "classes",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "comparator.js",
+            "path": "classes/comparator.js",
+            "key": 1,
+            "fileType": "js",
+            "members": [
+              {
+                "key": 48,
+                "name": "Comparator",
+                "type": "class",
+                "properties": [],
+                "methods": [
+                  "+ANY()",
+                  "+constructor(comp, options)",
+                  "+parse(comp)",
+                  "+toString()",
+                  "+test(version)",
+                  "+intersects(comp, options)"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "index.js",
+            "path": "classes/index.js",
+            "key": 2,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "range.js",
+            "path": "classes/range.js",
+            "key": 3,
+            "fileType": "js",
+            "members": [
+              {
+                "key": 49,
+                "name": "Range",
+                "type": "class",
+                "properties": [],
+                "methods": [
+                  "+constructor(range, options)",
+                  "+range()",
+                  "+format()",
+                  "+toString()",
+                  "+parseRange(range)",
+                  "+intersects(range, options)",
+                  "+test(version)"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "semver.js",
+            "path": "classes/semver.js",
+            "key": 4,
+            "fileType": "js",
+            "members": [
+              {
+                "key": 50,
+                "name": "SemVer",
+                "type": "class",
+                "properties": [],
+                "methods": [
+                  "+constructor(version, options)",
+                  "+format()",
+                  "+toString()",
+                  "+compare(other)",
+                  "+compareMain(other)",
+                  "+comparePre(other)",
+                  "+compareBuild(other)",
+                  "+inc(release, identifier, identifie...)"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "functions",
+        "path": "functions",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "clean.js",
+            "path": "functions/clean.js",
+            "key": 5,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "cmp.js",
+            "path": "functions/cmp.js",
+            "key": 6,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "coerce.js",
+            "path": "functions/coerce.js",
+            "key": 7,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "compare-build.js",
+            "path": "functions/compare-build.js",
+            "key": 8,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "compare-loose.js",
+            "path": "functions/compare-loose.js",
+            "key": 9,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "compare.js",
+            "path": "functions/compare.js",
+            "key": 10,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "diff.js",
+            "path": "functions/diff.js",
+            "key": 11,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "eq.js",
+            "path": "functions/eq.js",
+            "key": 12,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "gt.js",
+            "path": "functions/gt.js",
+            "key": 13,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "gte.js",
+            "path": "functions/gte.js",
+            "key": 14,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "inc.js",
+            "path": "functions/inc.js",
+            "key": 15,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "lt.js",
+            "path": "functions/lt.js",
+            "key": 16,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "lte.js",
+            "path": "functions/lte.js",
+            "key": 17,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "major.js",
+            "path": "functions/major.js",
+            "key": 18,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "minor.js",
+            "path": "functions/minor.js",
+            "key": 19,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "neq.js",
+            "path": "functions/neq.js",
+            "key": 20,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "parse.js",
+            "path": "functions/parse.js",
+            "key": 21,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "patch.js",
+            "path": "functions/patch.js",
+            "key": 22,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "prerelease.js",
+            "path": "functions/prerelease.js",
+            "key": 23,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "rcompare.js",
+            "path": "functions/rcompare.js",
+            "key": 24,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "rsort.js",
+            "path": "functions/rsort.js",
+            "key": 25,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "satisfies.js",
+            "path": "functions/satisfies.js",
+            "key": 26,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sort.js",
+            "path": "functions/sort.js",
+            "key": 27,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "valid.js",
+            "path": "functions/valid.js",
+            "key": 28,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "internal",
+        "path": "internal",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "constants.js",
+            "path": "internal/constants.js",
+            "key": 30,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "debug.js",
+            "path": "internal/debug.js",
+            "key": 31,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "identifiers.js",
+            "path": "internal/identifiers.js",
+            "key": 32,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "lrucache.js",
+            "path": "internal/lrucache.js",
+            "key": 33,
+            "fileType": "js",
+            "members": [
+              {
+                "key": 51,
+                "name": "LRUCache",
+                "type": "class",
+                "properties": [],
+                "methods": [
+                  "+constructor()",
+                  "+get(key)",
+                  "+delete(key)",
+                  "+set(key, value)"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "parse-options.js",
+            "path": "internal/parse-options.js",
+            "key": 34,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "re.js",
+            "path": "internal/re.js",
+            "key": 35,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "ranges",
+        "path": "ranges",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "gtr.js",
+            "path": "ranges/gtr.js",
+            "key": 37,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "intersects.js",
+            "path": "ranges/intersects.js",
+            "key": 38,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ltr.js",
+            "path": "ranges/ltr.js",
+            "key": 39,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "max-satisfying.js",
+            "path": "ranges/max-satisfying.js",
+            "key": 40,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "min-satisfying.js",
+            "path": "ranges/min-satisfying.js",
+            "key": 41,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "min-version.js",
+            "path": "ranges/min-version.js",
+            "key": 42,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "outside.js",
+            "path": "ranges/outside.js",
+            "key": 43,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "simplify.js",
+            "path": "ranges/simplify.js",
+            "key": 44,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "subset.js",
+            "path": "ranges/subset.js",
+            "key": 45,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "to-comparators.js",
+            "path": "ranges/to-comparators.js",
+            "key": 46,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "valid.js",
+            "path": "ranges/valid.js",
+            "key": 47,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "type": "file",
+        "name": "index.js",
+        "path": "index.js",
+        "key": 29,
+        "fileType": "js",
+        "members": []
+      },
+      {
+        "type": "file",
+        "name": "preload.js",
+        "path": "preload.js",
+        "key": 36,
+        "fileType": "js",
+        "members": []
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": 0,
+      "to": 34,
+      "relationship": "jsImport",
+      "fromPath": "bin/semver.js",
+      "toPath": "internal/parse-options.js"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "classes/comparator.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "classes/comparator.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 1,
+      "to": 6,
+      "relationship": "jsImport",
+      "fromPath": "classes/comparator.js",
+      "toPath": "functions/cmp.js"
+    },
+    {
+      "from": 1,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "classes/comparator.js",
+      "toPath": "internal/debug.js"
+    },
+    {
+      "from": 1,
+      "to": 34,
+      "relationship": "jsImport",
+      "fromPath": "classes/comparator.js",
+      "toPath": "internal/parse-options.js"
+    },
+    {
+      "from": 1,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "classes/comparator.js",
+      "toPath": "internal/re.js"
+    },
+    {
+      "from": 1,
+      "to": 48,
+      "relationship": "composition",
+      "fromPath": "classes/comparator.js",
+      "toPath": "classes/comparator.js"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "classes/index.js",
+      "toPath": "classes/comparator.js"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "classes/index.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "classes/index.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "classes/range.js",
+      "toPath": "classes/comparator.js"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "classes/range.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 3,
+      "to": 30,
+      "relationship": "jsImport",
+      "fromPath": "classes/range.js",
+      "toPath": "internal/constants.js"
+    },
+    {
+      "from": 3,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "classes/range.js",
+      "toPath": "internal/debug.js"
+    },
+    {
+      "from": 3,
+      "to": 33,
+      "relationship": "jsImport",
+      "fromPath": "classes/range.js",
+      "toPath": "internal/lrucache.js"
+    },
+    {
+      "from": 3,
+      "to": 34,
+      "relationship": "jsImport",
+      "fromPath": "classes/range.js",
+      "toPath": "internal/parse-options.js"
+    },
+    {
+      "from": 3,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "classes/range.js",
+      "toPath": "internal/re.js"
+    },
+    {
+      "from": 3,
+      "to": 49,
+      "relationship": "composition",
+      "fromPath": "classes/range.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 4,
+      "to": 30,
+      "relationship": "jsImport",
+      "fromPath": "classes/semver.js",
+      "toPath": "internal/constants.js"
+    },
+    {
+      "from": 4,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "classes/semver.js",
+      "toPath": "internal/debug.js"
+    },
+    {
+      "from": 4,
+      "to": 32,
+      "relationship": "jsImport",
+      "fromPath": "classes/semver.js",
+      "toPath": "internal/identifiers.js"
+    },
+    {
+      "from": 4,
+      "to": 34,
+      "relationship": "jsImport",
+      "fromPath": "classes/semver.js",
+      "toPath": "internal/parse-options.js"
+    },
+    {
+      "from": 4,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "classes/semver.js",
+      "toPath": "internal/re.js"
+    },
+    {
+      "from": 4,
+      "to": 50,
+      "relationship": "composition",
+      "fromPath": "classes/semver.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 5,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "functions/clean.js",
+      "toPath": "functions/parse.js"
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "relationship": "jsImport",
+      "fromPath": "functions/cmp.js",
+      "toPath": "functions/eq.js"
+    },
+    {
+      "from": 6,
+      "to": 13,
+      "relationship": "jsImport",
+      "fromPath": "functions/cmp.js",
+      "toPath": "functions/gt.js"
+    },
+    {
+      "from": 6,
+      "to": 14,
+      "relationship": "jsImport",
+      "fromPath": "functions/cmp.js",
+      "toPath": "functions/gte.js"
+    },
+    {
+      "from": 6,
+      "to": 16,
+      "relationship": "jsImport",
+      "fromPath": "functions/cmp.js",
+      "toPath": "functions/lt.js"
+    },
+    {
+      "from": 6,
+      "to": 17,
+      "relationship": "jsImport",
+      "fromPath": "functions/cmp.js",
+      "toPath": "functions/lte.js"
+    },
+    {
+      "from": 6,
+      "to": 20,
+      "relationship": "jsImport",
+      "fromPath": "functions/cmp.js",
+      "toPath": "functions/neq.js"
+    },
+    {
+      "from": 7,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/coerce.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 7,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "functions/coerce.js",
+      "toPath": "functions/parse.js"
+    },
+    {
+      "from": 7,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "functions/coerce.js",
+      "toPath": "internal/re.js"
+    },
+    {
+      "from": 8,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/compare-build.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/compare-loose.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 10,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/compare.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 11,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "functions/diff.js",
+      "toPath": "functions/parse.js"
+    },
+    {
+      "from": 12,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/eq.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 13,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/gt.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 14,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/gte.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 15,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/inc.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 16,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/lt.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 17,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/lte.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 18,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/major.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 19,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/minor.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 20,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/neq.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 21,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/parse.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 22,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "functions/patch.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 23,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "functions/prerelease.js",
+      "toPath": "functions/parse.js"
+    },
+    {
+      "from": 24,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "functions/rcompare.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 25,
+      "to": 8,
+      "relationship": "jsImport",
+      "fromPath": "functions/rsort.js",
+      "toPath": "functions/compare-build.js"
+    },
+    {
+      "from": 26,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "functions/satisfies.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 27,
+      "to": 8,
+      "relationship": "jsImport",
+      "fromPath": "functions/sort.js",
+      "toPath": "functions/compare-build.js"
+    },
+    {
+      "from": 28,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "functions/valid.js",
+      "toPath": "functions/parse.js"
+    },
+    {
+      "from": 29,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "classes/comparator.js"
+    },
+    {
+      "from": 29,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 29,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 29,
+      "to": 5,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/clean.js"
+    },
+    {
+      "from": 29,
+      "to": 6,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/cmp.js"
+    },
+    {
+      "from": 29,
+      "to": 7,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/coerce.js"
+    },
+    {
+      "from": 29,
+      "to": 8,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/compare-build.js"
+    },
+    {
+      "from": 29,
+      "to": 9,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/compare-loose.js"
+    },
+    {
+      "from": 29,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 29,
+      "to": 11,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/diff.js"
+    },
+    {
+      "from": 29,
+      "to": 12,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/eq.js"
+    },
+    {
+      "from": 29,
+      "to": 13,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/gt.js"
+    },
+    {
+      "from": 29,
+      "to": 14,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/gte.js"
+    },
+    {
+      "from": 29,
+      "to": 15,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/inc.js"
+    },
+    {
+      "from": 29,
+      "to": 16,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/lt.js"
+    },
+    {
+      "from": 29,
+      "to": 17,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/lte.js"
+    },
+    {
+      "from": 29,
+      "to": 18,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/major.js"
+    },
+    {
+      "from": 29,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/minor.js"
+    },
+    {
+      "from": 29,
+      "to": 20,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/neq.js"
+    },
+    {
+      "from": 29,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/parse.js"
+    },
+    {
+      "from": 29,
+      "to": 22,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/patch.js"
+    },
+    {
+      "from": 29,
+      "to": 23,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/prerelease.js"
+    },
+    {
+      "from": 29,
+      "to": 24,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/rcompare.js"
+    },
+    {
+      "from": 29,
+      "to": 25,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/rsort.js"
+    },
+    {
+      "from": 29,
+      "to": 26,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/satisfies.js"
+    },
+    {
+      "from": 29,
+      "to": 27,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/sort.js"
+    },
+    {
+      "from": 29,
+      "to": 28,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "functions/valid.js"
+    },
+    {
+      "from": 29,
+      "to": 30,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "internal/constants.js"
+    },
+    {
+      "from": 29,
+      "to": 32,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "internal/identifiers.js"
+    },
+    {
+      "from": 29,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "internal/re.js"
+    },
+    {
+      "from": 29,
+      "to": 37,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/gtr.js"
+    },
+    {
+      "from": 29,
+      "to": 38,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/intersects.js"
+    },
+    {
+      "from": 29,
+      "to": 39,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/ltr.js"
+    },
+    {
+      "from": 29,
+      "to": 40,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/max-satisfying.js"
+    },
+    {
+      "from": 29,
+      "to": 41,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/min-satisfying.js"
+    },
+    {
+      "from": 29,
+      "to": 42,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/min-version.js"
+    },
+    {
+      "from": 29,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/outside.js"
+    },
+    {
+      "from": 29,
+      "to": 44,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/simplify.js"
+    },
+    {
+      "from": 29,
+      "to": 45,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/subset.js"
+    },
+    {
+      "from": 29,
+      "to": 46,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/to-comparators.js"
+    },
+    {
+      "from": 29,
+      "to": 47,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "ranges/valid.js"
+    },
+    {
+      "from": 33,
+      "to": 51,
+      "relationship": "composition",
+      "fromPath": "internal/lrucache.js",
+      "toPath": "internal/lrucache.js"
+    },
+    {
+      "from": 35,
+      "to": 30,
+      "relationship": "jsImport",
+      "fromPath": "internal/re.js",
+      "toPath": "internal/constants.js"
+    },
+    {
+      "from": 35,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "internal/re.js",
+      "toPath": "internal/debug.js"
+    },
+    {
+      "from": 36,
+      "to": 29,
+      "relationship": "jsImport",
+      "fromPath": "preload.js",
+      "toPath": "index.js"
+    },
+    {
+      "from": 37,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "ranges/gtr.js",
+      "toPath": "ranges/outside.js"
+    },
+    {
+      "from": 38,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/intersects.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 39,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "ranges/ltr.js",
+      "toPath": "ranges/outside.js"
+    },
+    {
+      "from": 40,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/max-satisfying.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 40,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "ranges/max-satisfying.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 41,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/min-satisfying.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 41,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "ranges/min-satisfying.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 42,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/min-version.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 42,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "ranges/min-version.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 42,
+      "to": 13,
+      "relationship": "jsImport",
+      "fromPath": "ranges/min-version.js",
+      "toPath": "functions/gt.js"
+    },
+    {
+      "from": 43,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "classes/comparator.js"
+    },
+    {
+      "from": 43,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 43,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "classes/semver.js"
+    },
+    {
+      "from": 43,
+      "to": 13,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "functions/gt.js"
+    },
+    {
+      "from": 43,
+      "to": 14,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "functions/gte.js"
+    },
+    {
+      "from": 43,
+      "to": 16,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "functions/lt.js"
+    },
+    {
+      "from": 43,
+      "to": 17,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "functions/lte.js"
+    },
+    {
+      "from": 43,
+      "to": 26,
+      "relationship": "jsImport",
+      "fromPath": "ranges/outside.js",
+      "toPath": "functions/satisfies.js"
+    },
+    {
+      "from": 44,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "ranges/simplify.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 44,
+      "to": 26,
+      "relationship": "jsImport",
+      "fromPath": "ranges/simplify.js",
+      "toPath": "functions/satisfies.js"
+    },
+    {
+      "from": 45,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "ranges/subset.js",
+      "toPath": "classes/comparator.js"
+    },
+    {
+      "from": 45,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/subset.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 45,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "ranges/subset.js",
+      "toPath": "functions/compare.js"
+    },
+    {
+      "from": 45,
+      "to": 26,
+      "relationship": "jsImport",
+      "fromPath": "ranges/subset.js",
+      "toPath": "functions/satisfies.js"
+    },
+    {
+      "from": 46,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/to-comparators.js",
+      "toPath": "classes/range.js"
+    },
+    {
+      "from": 47,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "ranges/valid.js",
+      "toPath": "classes/range.js"
+    }
+  ]
+}

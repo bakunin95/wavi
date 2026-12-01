@@ -1,0 +1,23 @@
+classDiagram
+    namespace dir_src {
+      class File_src_browser_js["src/browser.js"] {
+        «JavaScript»
+      }
+
+      class File_src_common_js["src/common.js"] {
+        «JavaScript»
+      }
+
+      class File_src_index_js["src/index.js"] {
+        «JavaScript»
+      }
+
+      class File_src_node_js["src/node.js"] {
+        «JavaScript»
+      }
+    }
+
+    File_src_browser_js --> File_src_common_js : jsImport
+    File_src_index_js --> File_src_browser_js : jsImport
+    File_src_index_js --> File_src_node_js : jsImport
+    File_src_node_js --> File_src_common_js : jsImport

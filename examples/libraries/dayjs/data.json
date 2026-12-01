@@ -1,0 +1,5135 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [
+      {
+        "type": "folder",
+        "name": "esm",
+        "path": "esm",
+        "folders": [
+          {
+            "type": "folder",
+            "name": "locale",
+            "path": "esm/locale",
+            "folders": [],
+            "files": [
+              {
+                "type": "file",
+                "name": "af.js",
+                "path": "esm/locale/af.js",
+                "key": 4,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "am.js",
+                "path": "esm/locale/am.js",
+                "key": 5,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar-dz.js",
+                "path": "esm/locale/ar-dz.js",
+                "key": 6,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar-iq.js",
+                "path": "esm/locale/ar-iq.js",
+                "key": 7,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar-kw.js",
+                "path": "esm/locale/ar-kw.js",
+                "key": 8,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar-ly.js",
+                "path": "esm/locale/ar-ly.js",
+                "key": 9,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar-ma.js",
+                "path": "esm/locale/ar-ma.js",
+                "key": 10,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar-sa.js",
+                "path": "esm/locale/ar-sa.js",
+                "key": 11,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar-tn.js",
+                "path": "esm/locale/ar-tn.js",
+                "key": 12,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ar.js",
+                "path": "esm/locale/ar.js",
+                "key": 13,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "az.js",
+                "path": "esm/locale/az.js",
+                "key": 14,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "be.js",
+                "path": "esm/locale/be.js",
+                "key": 15,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "bg.js",
+                "path": "esm/locale/bg.js",
+                "key": 16,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "bi.js",
+                "path": "esm/locale/bi.js",
+                "key": 17,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "bm.js",
+                "path": "esm/locale/bm.js",
+                "key": 18,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "bn-bd.js",
+                "path": "esm/locale/bn-bd.js",
+                "key": 19,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "bn.js",
+                "path": "esm/locale/bn.js",
+                "key": 20,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "bo.js",
+                "path": "esm/locale/bo.js",
+                "key": 21,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "br.js",
+                "path": "esm/locale/br.js",
+                "key": 22,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "bs.js",
+                "path": "esm/locale/bs.js",
+                "key": 23,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ca.js",
+                "path": "esm/locale/ca.js",
+                "key": 24,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "cs.js",
+                "path": "esm/locale/cs.js",
+                "key": 25,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "cv.js",
+                "path": "esm/locale/cv.js",
+                "key": 26,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "cy.js",
+                "path": "esm/locale/cy.js",
+                "key": 27,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "da.js",
+                "path": "esm/locale/da.js",
+                "key": 28,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "de-at.js",
+                "path": "esm/locale/de-at.js",
+                "key": 29,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "de-ch.js",
+                "path": "esm/locale/de-ch.js",
+                "key": 30,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "de.js",
+                "path": "esm/locale/de.js",
+                "key": 31,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "dv.js",
+                "path": "esm/locale/dv.js",
+                "key": 32,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "el.js",
+                "path": "esm/locale/el.js",
+                "key": 33,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-au.js",
+                "path": "esm/locale/en-au.js",
+                "key": 34,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-ca.js",
+                "path": "esm/locale/en-ca.js",
+                "key": 35,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-gb.js",
+                "path": "esm/locale/en-gb.js",
+                "key": 36,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-ie.js",
+                "path": "esm/locale/en-ie.js",
+                "key": 37,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-il.js",
+                "path": "esm/locale/en-il.js",
+                "key": 38,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-in.js",
+                "path": "esm/locale/en-in.js",
+                "key": 39,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-nz.js",
+                "path": "esm/locale/en-nz.js",
+                "key": 40,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-sg.js",
+                "path": "esm/locale/en-sg.js",
+                "key": 41,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en-tt.js",
+                "path": "esm/locale/en-tt.js",
+                "key": 42,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "en.js",
+                "path": "esm/locale/en.js",
+                "key": 43,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "eo.js",
+                "path": "esm/locale/eo.js",
+                "key": 44,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "es-do.js",
+                "path": "esm/locale/es-do.js",
+                "key": 45,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "es-mx.js",
+                "path": "esm/locale/es-mx.js",
+                "key": 46,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "es-pr.js",
+                "path": "esm/locale/es-pr.js",
+                "key": 47,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "es-us.js",
+                "path": "esm/locale/es-us.js",
+                "key": 48,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "es.js",
+                "path": "esm/locale/es.js",
+                "key": 49,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "et.js",
+                "path": "esm/locale/et.js",
+                "key": 50,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "eu.js",
+                "path": "esm/locale/eu.js",
+                "key": 51,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "fa.js",
+                "path": "esm/locale/fa.js",
+                "key": 52,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "fi.js",
+                "path": "esm/locale/fi.js",
+                "key": 53,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "fo.js",
+                "path": "esm/locale/fo.js",
+                "key": 54,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "fr-ca.js",
+                "path": "esm/locale/fr-ca.js",
+                "key": 55,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "fr-ch.js",
+                "path": "esm/locale/fr-ch.js",
+                "key": 56,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "fr.js",
+                "path": "esm/locale/fr.js",
+                "key": 57,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "fy.js",
+                "path": "esm/locale/fy.js",
+                "key": 58,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ga.js",
+                "path": "esm/locale/ga.js",
+                "key": 59,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "gd.js",
+                "path": "esm/locale/gd.js",
+                "key": 60,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "gl.js",
+                "path": "esm/locale/gl.js",
+                "key": 61,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "gom-latn.js",
+                "path": "esm/locale/gom-latn.js",
+                "key": 62,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "gu.js",
+                "path": "esm/locale/gu.js",
+                "key": 63,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "he.js",
+                "path": "esm/locale/he.js",
+                "key": 64,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "hi.js",
+                "path": "esm/locale/hi.js",
+                "key": 65,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "hr.js",
+                "path": "esm/locale/hr.js",
+                "key": 66,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ht.js",
+                "path": "esm/locale/ht.js",
+                "key": 67,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "hu.js",
+                "path": "esm/locale/hu.js",
+                "key": 68,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "hy-am.js",
+                "path": "esm/locale/hy-am.js",
+                "key": 69,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "id.js",
+                "path": "esm/locale/id.js",
+                "key": 70,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "index.d.ts",
+                "path": "esm/locale/index.d.ts",
+                "key": 71,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "is.js",
+                "path": "esm/locale/is.js",
+                "key": 72,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "it-ch.js",
+                "path": "esm/locale/it-ch.js",
+                "key": 73,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "it.js",
+                "path": "esm/locale/it.js",
+                "key": 74,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ja.js",
+                "path": "esm/locale/ja.js",
+                "key": 75,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "jv.js",
+                "path": "esm/locale/jv.js",
+                "key": 76,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ka.js",
+                "path": "esm/locale/ka.js",
+                "key": 77,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "kk.js",
+                "path": "esm/locale/kk.js",
+                "key": 78,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "km.js",
+                "path": "esm/locale/km.js",
+                "key": 79,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "kn.js",
+                "path": "esm/locale/kn.js",
+                "key": 80,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ko.js",
+                "path": "esm/locale/ko.js",
+                "key": 81,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ku.js",
+                "path": "esm/locale/ku.js",
+                "key": 82,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ky.js",
+                "path": "esm/locale/ky.js",
+                "key": 83,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "lb.js",
+                "path": "esm/locale/lb.js",
+                "key": 84,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "lo.js",
+                "path": "esm/locale/lo.js",
+                "key": 85,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "lt.js",
+                "path": "esm/locale/lt.js",
+                "key": 86,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "lv.js",
+                "path": "esm/locale/lv.js",
+                "key": 87,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "me.js",
+                "path": "esm/locale/me.js",
+                "key": 88,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "mi.js",
+                "path": "esm/locale/mi.js",
+                "key": 89,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "mk.js",
+                "path": "esm/locale/mk.js",
+                "key": 90,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ml.js",
+                "path": "esm/locale/ml.js",
+                "key": 91,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "mn.js",
+                "path": "esm/locale/mn.js",
+                "key": 92,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "mr.js",
+                "path": "esm/locale/mr.js",
+                "key": 93,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ms-my.js",
+                "path": "esm/locale/ms-my.js",
+                "key": 94,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ms.js",
+                "path": "esm/locale/ms.js",
+                "key": 95,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "mt.js",
+                "path": "esm/locale/mt.js",
+                "key": 96,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "my.js",
+                "path": "esm/locale/my.js",
+                "key": 97,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nb.js",
+                "path": "esm/locale/nb.js",
+                "key": 98,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ne.js",
+                "path": "esm/locale/ne.js",
+                "key": 99,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nl-be.js",
+                "path": "esm/locale/nl-be.js",
+                "key": 100,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nl.js",
+                "path": "esm/locale/nl.js",
+                "key": 101,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nn.js",
+                "path": "esm/locale/nn.js",
+                "key": 102,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "oc-lnc.js",
+                "path": "esm/locale/oc-lnc.js",
+                "key": 103,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "pa-in.js",
+                "path": "esm/locale/pa-in.js",
+                "key": 104,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "pl.js",
+                "path": "esm/locale/pl.js",
+                "key": 105,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "pt-br.js",
+                "path": "esm/locale/pt-br.js",
+                "key": 106,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "pt.js",
+                "path": "esm/locale/pt.js",
+                "key": 107,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rn.js",
+                "path": "esm/locale/rn.js",
+                "key": 108,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ro.js",
+                "path": "esm/locale/ro.js",
+                "key": 109,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ru.js",
+                "path": "esm/locale/ru.js",
+                "key": 110,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rw.js",
+                "path": "esm/locale/rw.js",
+                "key": 111,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sd.js",
+                "path": "esm/locale/sd.js",
+                "key": 112,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "se.js",
+                "path": "esm/locale/se.js",
+                "key": 113,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "si.js",
+                "path": "esm/locale/si.js",
+                "key": 114,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sk.js",
+                "path": "esm/locale/sk.js",
+                "key": 115,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sl.js",
+                "path": "esm/locale/sl.js",
+                "key": 116,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sq.js",
+                "path": "esm/locale/sq.js",
+                "key": 117,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sr-cyrl.js",
+                "path": "esm/locale/sr-cyrl.js",
+                "key": 118,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sr.js",
+                "path": "esm/locale/sr.js",
+                "key": 119,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ss.js",
+                "path": "esm/locale/ss.js",
+                "key": 120,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sv-fi.js",
+                "path": "esm/locale/sv-fi.js",
+                "key": 121,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sv.js",
+                "path": "esm/locale/sv.js",
+                "key": 122,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sw.js",
+                "path": "esm/locale/sw.js",
+                "key": 123,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ta.js",
+                "path": "esm/locale/ta.js",
+                "key": 124,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "te.js",
+                "path": "esm/locale/te.js",
+                "key": 125,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tet.js",
+                "path": "esm/locale/tet.js",
+                "key": 126,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tg.js",
+                "path": "esm/locale/tg.js",
+                "key": 127,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "th.js",
+                "path": "esm/locale/th.js",
+                "key": 128,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tk.js",
+                "path": "esm/locale/tk.js",
+                "key": 129,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tl-ph.js",
+                "path": "esm/locale/tl-ph.js",
+                "key": 130,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tlh.js",
+                "path": "esm/locale/tlh.js",
+                "key": 131,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tr.js",
+                "path": "esm/locale/tr.js",
+                "key": 132,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.d.ts",
+                "path": "esm/locale/types.d.ts",
+                "key": 133,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tzl.js",
+                "path": "esm/locale/tzl.js",
+                "key": 134,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tzm-latn.js",
+                "path": "esm/locale/tzm-latn.js",
+                "key": 135,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "tzm.js",
+                "path": "esm/locale/tzm.js",
+                "key": 136,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ug-cn.js",
+                "path": "esm/locale/ug-cn.js",
+                "key": 137,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uk.js",
+                "path": "esm/locale/uk.js",
+                "key": 138,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "ur.js",
+                "path": "esm/locale/ur.js",
+                "key": 139,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uz-latn.js",
+                "path": "esm/locale/uz-latn.js",
+                "key": 140,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uz.js",
+                "path": "esm/locale/uz.js",
+                "key": 141,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "vi.js",
+                "path": "esm/locale/vi.js",
+                "key": 142,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "x-pseudo.js",
+                "path": "esm/locale/x-pseudo.js",
+                "key": 143,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "yo.js",
+                "path": "esm/locale/yo.js",
+                "key": 144,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "zh-cn.js",
+                "path": "esm/locale/zh-cn.js",
+                "key": 145,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "zh-hk.js",
+                "path": "esm/locale/zh-hk.js",
+                "key": 146,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "zh-tw.js",
+                "path": "esm/locale/zh-tw.js",
+                "key": 147,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "zh.js",
+                "path": "esm/locale/zh.js",
+                "key": 148,
+                "fileType": "js",
+                "members": []
+              }
+            ]
+          },
+          {
+            "type": "folder",
+            "name": "plugin",
+            "path": "esm/plugin",
+            "folders": [
+              {
+                "type": "folder",
+                "name": "advancedFormat",
+                "path": "esm/plugin/advancedFormat",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/advancedFormat/index.d.ts",
+                    "key": 149,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/advancedFormat/index.js",
+                    "key": 150,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "arraySupport",
+                "path": "esm/plugin/arraySupport",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/arraySupport/index.d.ts",
+                    "key": 151,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/arraySupport/index.js",
+                    "key": 152,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "badMutable",
+                "path": "esm/plugin/badMutable",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/badMutable/index.d.ts",
+                    "key": 153,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/badMutable/index.js",
+                    "key": 154,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "bigIntSupport",
+                "path": "esm/plugin/bigIntSupport",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/bigIntSupport/index.d.ts",
+                    "key": 155,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/bigIntSupport/index.js",
+                    "key": 156,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "buddhistEra",
+                "path": "esm/plugin/buddhistEra",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/buddhistEra/index.d.ts",
+                    "key": 157,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/buddhistEra/index.js",
+                    "key": 158,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "calendar",
+                "path": "esm/plugin/calendar",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/calendar/index.d.ts",
+                    "key": 159,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/calendar/index.js",
+                    "key": 160,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "customParseFormat",
+                "path": "esm/plugin/customParseFormat",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/customParseFormat/index.d.ts",
+                    "key": 161,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/customParseFormat/index.js",
+                    "key": 162,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "dayOfYear",
+                "path": "esm/plugin/dayOfYear",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/dayOfYear/index.d.ts",
+                    "key": 163,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/dayOfYear/index.js",
+                    "key": 164,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "devHelper",
+                "path": "esm/plugin/devHelper",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/devHelper/index.d.ts",
+                    "key": 165,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/devHelper/index.js",
+                    "key": 166,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "duration",
+                "path": "esm/plugin/duration",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/duration/index.d.ts",
+                    "key": 167,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/duration/index.js",
+                    "key": 168,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isBetween",
+                "path": "esm/plugin/isBetween",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isBetween/index.d.ts",
+                    "key": 169,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isBetween/index.js",
+                    "key": 170,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isLeapYear",
+                "path": "esm/plugin/isLeapYear",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isLeapYear/index.d.ts",
+                    "key": 171,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isLeapYear/index.js",
+                    "key": 172,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isMoment",
+                "path": "esm/plugin/isMoment",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isMoment/index.d.ts",
+                    "key": 173,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isMoment/index.js",
+                    "key": 174,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isSameOrAfter",
+                "path": "esm/plugin/isSameOrAfter",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isSameOrAfter/index.d.ts",
+                    "key": 175,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isSameOrAfter/index.js",
+                    "key": 176,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isSameOrBefore",
+                "path": "esm/plugin/isSameOrBefore",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isSameOrBefore/index.d.ts",
+                    "key": 177,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isSameOrBefore/index.js",
+                    "key": 178,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isToday",
+                "path": "esm/plugin/isToday",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isToday/index.d.ts",
+                    "key": 179,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isToday/index.js",
+                    "key": 180,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isTomorrow",
+                "path": "esm/plugin/isTomorrow",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isTomorrow/index.d.ts",
+                    "key": 181,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isTomorrow/index.js",
+                    "key": 182,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isYesterday",
+                "path": "esm/plugin/isYesterday",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isYesterday/index.d.ts",
+                    "key": 183,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isYesterday/index.js",
+                    "key": 184,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isoWeek",
+                "path": "esm/plugin/isoWeek",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isoWeek/index.d.ts",
+                    "key": 185,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isoWeek/index.js",
+                    "key": 186,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "isoWeeksInYear",
+                "path": "esm/plugin/isoWeeksInYear",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/isoWeeksInYear/index.d.ts",
+                    "key": 187,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/isoWeeksInYear/index.js",
+                    "key": 188,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "localeData",
+                "path": "esm/plugin/localeData",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/localeData/index.d.ts",
+                    "key": 189,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/localeData/index.js",
+                    "key": 190,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "localizedFormat",
+                "path": "esm/plugin/localizedFormat",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/localizedFormat/index.d.ts",
+                    "key": 191,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/localizedFormat/index.js",
+                    "key": 192,
+                    "fileType": "js",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "utils.js",
+                    "path": "esm/plugin/localizedFormat/utils.js",
+                    "key": 193,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "minMax",
+                "path": "esm/plugin/minMax",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/minMax/index.d.ts",
+                    "key": 194,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/minMax/index.js",
+                    "key": 195,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "negativeYear",
+                "path": "esm/plugin/negativeYear",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/negativeYear/index.d.ts",
+                    "key": 196,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/negativeYear/index.js",
+                    "key": 197,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "objectSupport",
+                "path": "esm/plugin/objectSupport",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/objectSupport/index.d.ts",
+                    "key": 198,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/objectSupport/index.js",
+                    "key": 199,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "pluralGetSet",
+                "path": "esm/plugin/pluralGetSet",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/pluralGetSet/index.d.ts",
+                    "key": 200,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/pluralGetSet/index.js",
+                    "key": 201,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "preParsePostFormat",
+                "path": "esm/plugin/preParsePostFormat",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/preParsePostFormat/index.d.ts",
+                    "key": 202,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/preParsePostFormat/index.js",
+                    "key": 203,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "quarterOfYear",
+                "path": "esm/plugin/quarterOfYear",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/quarterOfYear/index.d.ts",
+                    "key": 204,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/quarterOfYear/index.js",
+                    "key": 205,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "relativeTime",
+                "path": "esm/plugin/relativeTime",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/relativeTime/index.d.ts",
+                    "key": 206,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/relativeTime/index.js",
+                    "key": 207,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "timezone",
+                "path": "esm/plugin/timezone",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/timezone/index.d.ts",
+                    "key": 208,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/timezone/index.js",
+                    "key": 209,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "toArray",
+                "path": "esm/plugin/toArray",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/toArray/index.d.ts",
+                    "key": 210,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/toArray/index.js",
+                    "key": 211,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "toObject",
+                "path": "esm/plugin/toObject",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/toObject/index.d.ts",
+                    "key": 212,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/toObject/index.js",
+                    "key": 213,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "updateLocale",
+                "path": "esm/plugin/updateLocale",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/updateLocale/index.d.ts",
+                    "key": 214,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/updateLocale/index.js",
+                    "key": 215,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "utc",
+                "path": "esm/plugin/utc",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/utc/index.d.ts",
+                    "key": 216,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/utc/index.js",
+                    "key": 217,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "weekOfYear",
+                "path": "esm/plugin/weekOfYear",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/weekOfYear/index.d.ts",
+                    "key": 218,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/weekOfYear/index.js",
+                    "key": 219,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "weekYear",
+                "path": "esm/plugin/weekYear",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/weekYear/index.d.ts",
+                    "key": 220,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/weekYear/index.js",
+                    "key": 221,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "weekday",
+                "path": "esm/plugin/weekday",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "esm/plugin/weekday/index.d.ts",
+                    "key": 222,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "esm/plugin/weekday/index.js",
+                    "key": 223,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              }
+            ],
+            "files": []
+          }
+        ],
+        "files": [
+          {
+            "type": "file",
+            "name": "constant.js",
+            "path": "esm/constant.js",
+            "key": 1,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.d.ts",
+            "path": "esm/index.d.ts",
+            "key": 2,
+            "fileType": "ts",
+            "members": [
+              {
+                "key": 445,
+                "name": "Dayjs",
+                "type": "class",
+                "properties": [],
+                "methods": [
+                  "+constructor(config)",
+                  "+clone()",
+                  "+isValid()",
+                  "+year()",
+                  "+year(value)",
+                  "+month()",
+                  "+month(value)",
+                  "+date()",
+                  "+date(value)",
+                  "+day()",
+                  "+day(value)",
+                  "+hour()",
+                  "+hour(value)",
+                  "+minute()",
+                  "+minute(value)",
+                  "+second()",
+                  "+second(value)",
+                  "+millisecond()",
+                  "+millisecond(value)",
+                  "+set(unit, value)",
+                  "+get(unit)",
+                  "+add(value, unit)",
+                  "+subtract(value, unit)",
+                  "+startOf(unit)",
+                  "+endOf(unit)",
+                  "+format(template)",
+                  "+diff(date, unit, float)",
+                  "+valueOf()",
+                  "+unix()",
+                  "+daysInMonth()",
+                  "+toDate()",
+                  "+toJSON()",
+                  "+toISOString()",
+                  "+toString()",
+                  "+utcOffset()",
+                  "+isBefore(date, unit)",
+                  "+isSame(date, unit)",
+                  "+isAfter(date, unit)",
+                  "+locale()",
+                  "+locale(preset, object)"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "index.js",
+            "path": "esm/index.js",
+            "key": 3,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "utils.js",
+            "path": "esm/utils.js",
+            "key": 224,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "locale",
+        "path": "locale",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "af.js",
+            "path": "locale/af.js",
+            "key": 226,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "am.js",
+            "path": "locale/am.js",
+            "key": 227,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar-dz.js",
+            "path": "locale/ar-dz.js",
+            "key": 228,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar-iq.js",
+            "path": "locale/ar-iq.js",
+            "key": 229,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar-kw.js",
+            "path": "locale/ar-kw.js",
+            "key": 230,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar-ly.js",
+            "path": "locale/ar-ly.js",
+            "key": 231,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar-ma.js",
+            "path": "locale/ar-ma.js",
+            "key": 232,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar-sa.js",
+            "path": "locale/ar-sa.js",
+            "key": 233,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar-tn.js",
+            "path": "locale/ar-tn.js",
+            "key": 234,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ar.js",
+            "path": "locale/ar.js",
+            "key": 235,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "az.js",
+            "path": "locale/az.js",
+            "key": 236,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "be.js",
+            "path": "locale/be.js",
+            "key": 237,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bg.js",
+            "path": "locale/bg.js",
+            "key": 238,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bi.js",
+            "path": "locale/bi.js",
+            "key": 239,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bm.js",
+            "path": "locale/bm.js",
+            "key": 240,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bn-bd.js",
+            "path": "locale/bn-bd.js",
+            "key": 241,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bn.js",
+            "path": "locale/bn.js",
+            "key": 242,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bo.js",
+            "path": "locale/bo.js",
+            "key": 243,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "br.js",
+            "path": "locale/br.js",
+            "key": 244,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bs.js",
+            "path": "locale/bs.js",
+            "key": 245,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ca.js",
+            "path": "locale/ca.js",
+            "key": 246,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "cs.js",
+            "path": "locale/cs.js",
+            "key": 247,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "cv.js",
+            "path": "locale/cv.js",
+            "key": 248,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "cy.js",
+            "path": "locale/cy.js",
+            "key": 249,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "da.js",
+            "path": "locale/da.js",
+            "key": 250,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "de-at.js",
+            "path": "locale/de-at.js",
+            "key": 251,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "de-ch.js",
+            "path": "locale/de-ch.js",
+            "key": 252,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "de.js",
+            "path": "locale/de.js",
+            "key": 253,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "dv.js",
+            "path": "locale/dv.js",
+            "key": 254,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "el.js",
+            "path": "locale/el.js",
+            "key": 255,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-au.js",
+            "path": "locale/en-au.js",
+            "key": 256,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-ca.js",
+            "path": "locale/en-ca.js",
+            "key": 257,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-gb.js",
+            "path": "locale/en-gb.js",
+            "key": 258,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-ie.js",
+            "path": "locale/en-ie.js",
+            "key": 259,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-il.js",
+            "path": "locale/en-il.js",
+            "key": 260,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-in.js",
+            "path": "locale/en-in.js",
+            "key": 261,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-nz.js",
+            "path": "locale/en-nz.js",
+            "key": 262,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-sg.js",
+            "path": "locale/en-sg.js",
+            "key": 263,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en-tt.js",
+            "path": "locale/en-tt.js",
+            "key": 264,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "en.js",
+            "path": "locale/en.js",
+            "key": 265,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "eo.js",
+            "path": "locale/eo.js",
+            "key": 266,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "es-do.js",
+            "path": "locale/es-do.js",
+            "key": 267,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "es-mx.js",
+            "path": "locale/es-mx.js",
+            "key": 268,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "es-pr.js",
+            "path": "locale/es-pr.js",
+            "key": 269,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "es-us.js",
+            "path": "locale/es-us.js",
+            "key": 270,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "es.js",
+            "path": "locale/es.js",
+            "key": 271,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "et.js",
+            "path": "locale/et.js",
+            "key": 272,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "eu.js",
+            "path": "locale/eu.js",
+            "key": 273,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "fa.js",
+            "path": "locale/fa.js",
+            "key": 274,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "fi.js",
+            "path": "locale/fi.js",
+            "key": 275,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "fo.js",
+            "path": "locale/fo.js",
+            "key": 276,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "fr-ca.js",
+            "path": "locale/fr-ca.js",
+            "key": 277,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "fr-ch.js",
+            "path": "locale/fr-ch.js",
+            "key": 278,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "fr.js",
+            "path": "locale/fr.js",
+            "key": 279,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "fy.js",
+            "path": "locale/fy.js",
+            "key": 280,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ga.js",
+            "path": "locale/ga.js",
+            "key": 281,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "gd.js",
+            "path": "locale/gd.js",
+            "key": 282,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "gl.js",
+            "path": "locale/gl.js",
+            "key": 283,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "gom-latn.js",
+            "path": "locale/gom-latn.js",
+            "key": 284,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "gu.js",
+            "path": "locale/gu.js",
+            "key": 285,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "he.js",
+            "path": "locale/he.js",
+            "key": 286,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "hi.js",
+            "path": "locale/hi.js",
+            "key": 287,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "hr.js",
+            "path": "locale/hr.js",
+            "key": 288,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ht.js",
+            "path": "locale/ht.js",
+            "key": 289,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "hu.js",
+            "path": "locale/hu.js",
+            "key": 290,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "hy-am.js",
+            "path": "locale/hy-am.js",
+            "key": 291,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "id.js",
+            "path": "locale/id.js",
+            "key": 292,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.d.ts",
+            "path": "locale/index.d.ts",
+            "key": 293,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "is.js",
+            "path": "locale/is.js",
+            "key": 294,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "it-ch.js",
+            "path": "locale/it-ch.js",
+            "key": 295,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "it.js",
+            "path": "locale/it.js",
+            "key": 296,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ja.js",
+            "path": "locale/ja.js",
+            "key": 297,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "jv.js",
+            "path": "locale/jv.js",
+            "key": 298,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ka.js",
+            "path": "locale/ka.js",
+            "key": 299,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "kk.js",
+            "path": "locale/kk.js",
+            "key": 300,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "km.js",
+            "path": "locale/km.js",
+            "key": 301,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "kn.js",
+            "path": "locale/kn.js",
+            "key": 302,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ko.js",
+            "path": "locale/ko.js",
+            "key": 303,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ku.js",
+            "path": "locale/ku.js",
+            "key": 304,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ky.js",
+            "path": "locale/ky.js",
+            "key": 305,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "lb.js",
+            "path": "locale/lb.js",
+            "key": 306,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "lo.js",
+            "path": "locale/lo.js",
+            "key": 307,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "lt.js",
+            "path": "locale/lt.js",
+            "key": 308,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "lv.js",
+            "path": "locale/lv.js",
+            "key": 309,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "me.js",
+            "path": "locale/me.js",
+            "key": 310,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "mi.js",
+            "path": "locale/mi.js",
+            "key": 311,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "mk.js",
+            "path": "locale/mk.js",
+            "key": 312,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ml.js",
+            "path": "locale/ml.js",
+            "key": 313,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "mn.js",
+            "path": "locale/mn.js",
+            "key": 314,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "mr.js",
+            "path": "locale/mr.js",
+            "key": 315,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ms-my.js",
+            "path": "locale/ms-my.js",
+            "key": 316,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ms.js",
+            "path": "locale/ms.js",
+            "key": 317,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "mt.js",
+            "path": "locale/mt.js",
+            "key": 318,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "my.js",
+            "path": "locale/my.js",
+            "key": 319,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "nb.js",
+            "path": "locale/nb.js",
+            "key": 320,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ne.js",
+            "path": "locale/ne.js",
+            "key": 321,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "nl-be.js",
+            "path": "locale/nl-be.js",
+            "key": 322,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "nl.js",
+            "path": "locale/nl.js",
+            "key": 323,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "nn.js",
+            "path": "locale/nn.js",
+            "key": 324,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "oc-lnc.js",
+            "path": "locale/oc-lnc.js",
+            "key": 325,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "pa-in.js",
+            "path": "locale/pa-in.js",
+            "key": 326,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "pl.js",
+            "path": "locale/pl.js",
+            "key": 327,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "pt-br.js",
+            "path": "locale/pt-br.js",
+            "key": 328,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "pt.js",
+            "path": "locale/pt.js",
+            "key": 329,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "rn.js",
+            "path": "locale/rn.js",
+            "key": 330,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ro.js",
+            "path": "locale/ro.js",
+            "key": 331,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ru.js",
+            "path": "locale/ru.js",
+            "key": 332,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "rw.js",
+            "path": "locale/rw.js",
+            "key": 333,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sd.js",
+            "path": "locale/sd.js",
+            "key": 334,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "se.js",
+            "path": "locale/se.js",
+            "key": 335,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "si.js",
+            "path": "locale/si.js",
+            "key": 336,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sk.js",
+            "path": "locale/sk.js",
+            "key": 337,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sl.js",
+            "path": "locale/sl.js",
+            "key": 338,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sq.js",
+            "path": "locale/sq.js",
+            "key": 339,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sr-cyrl.js",
+            "path": "locale/sr-cyrl.js",
+            "key": 340,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sr.js",
+            "path": "locale/sr.js",
+            "key": 341,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ss.js",
+            "path": "locale/ss.js",
+            "key": 342,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sv-fi.js",
+            "path": "locale/sv-fi.js",
+            "key": 343,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sv.js",
+            "path": "locale/sv.js",
+            "key": 344,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "sw.js",
+            "path": "locale/sw.js",
+            "key": 345,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ta.js",
+            "path": "locale/ta.js",
+            "key": 346,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "te.js",
+            "path": "locale/te.js",
+            "key": 347,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tet.js",
+            "path": "locale/tet.js",
+            "key": 348,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tg.js",
+            "path": "locale/tg.js",
+            "key": 349,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "th.js",
+            "path": "locale/th.js",
+            "key": 350,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tk.js",
+            "path": "locale/tk.js",
+            "key": 351,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tl-ph.js",
+            "path": "locale/tl-ph.js",
+            "key": 352,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tlh.js",
+            "path": "locale/tlh.js",
+            "key": 353,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tr.js",
+            "path": "locale/tr.js",
+            "key": 354,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "types.d.ts",
+            "path": "locale/types.d.ts",
+            "key": 355,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tzl.js",
+            "path": "locale/tzl.js",
+            "key": 356,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tzm-latn.js",
+            "path": "locale/tzm-latn.js",
+            "key": 357,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "tzm.js",
+            "path": "locale/tzm.js",
+            "key": 358,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ug-cn.js",
+            "path": "locale/ug-cn.js",
+            "key": 359,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "uk.js",
+            "path": "locale/uk.js",
+            "key": 360,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "ur.js",
+            "path": "locale/ur.js",
+            "key": 361,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "uz-latn.js",
+            "path": "locale/uz-latn.js",
+            "key": 362,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "uz.js",
+            "path": "locale/uz.js",
+            "key": 363,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "vi.js",
+            "path": "locale/vi.js",
+            "key": 364,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "x-pseudo.js",
+            "path": "locale/x-pseudo.js",
+            "key": 365,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "yo.js",
+            "path": "locale/yo.js",
+            "key": 366,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "zh-cn.js",
+            "path": "locale/zh-cn.js",
+            "key": 367,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "zh-hk.js",
+            "path": "locale/zh-hk.js",
+            "key": 368,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "zh-tw.js",
+            "path": "locale/zh-tw.js",
+            "key": 369,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "zh.js",
+            "path": "locale/zh.js",
+            "key": 370,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "plugin",
+        "path": "plugin",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "advancedFormat.d.ts",
+            "path": "plugin/advancedFormat.d.ts",
+            "key": 371,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "advancedFormat.js",
+            "path": "plugin/advancedFormat.js",
+            "key": 372,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "arraySupport.d.ts",
+            "path": "plugin/arraySupport.d.ts",
+            "key": 373,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "arraySupport.js",
+            "path": "plugin/arraySupport.js",
+            "key": 374,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "badMutable.d.ts",
+            "path": "plugin/badMutable.d.ts",
+            "key": 375,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "badMutable.js",
+            "path": "plugin/badMutable.js",
+            "key": 376,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bigIntSupport.d.ts",
+            "path": "plugin/bigIntSupport.d.ts",
+            "key": 377,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bigIntSupport.js",
+            "path": "plugin/bigIntSupport.js",
+            "key": 378,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "buddhistEra.d.ts",
+            "path": "plugin/buddhistEra.d.ts",
+            "key": 379,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "buddhistEra.js",
+            "path": "plugin/buddhistEra.js",
+            "key": 380,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "calendar.d.ts",
+            "path": "plugin/calendar.d.ts",
+            "key": 381,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "calendar.js",
+            "path": "plugin/calendar.js",
+            "key": 382,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "customParseFormat.d.ts",
+            "path": "plugin/customParseFormat.d.ts",
+            "key": 383,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "customParseFormat.js",
+            "path": "plugin/customParseFormat.js",
+            "key": 384,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "dayOfYear.d.ts",
+            "path": "plugin/dayOfYear.d.ts",
+            "key": 385,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "dayOfYear.js",
+            "path": "plugin/dayOfYear.js",
+            "key": 386,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "devHelper.d.ts",
+            "path": "plugin/devHelper.d.ts",
+            "key": 387,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "devHelper.js",
+            "path": "plugin/devHelper.js",
+            "key": 388,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "duration.d.ts",
+            "path": "plugin/duration.d.ts",
+            "key": 389,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "duration.js",
+            "path": "plugin/duration.js",
+            "key": 390,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isBetween.d.ts",
+            "path": "plugin/isBetween.d.ts",
+            "key": 391,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isBetween.js",
+            "path": "plugin/isBetween.js",
+            "key": 392,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isLeapYear.d.ts",
+            "path": "plugin/isLeapYear.d.ts",
+            "key": 393,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isLeapYear.js",
+            "path": "plugin/isLeapYear.js",
+            "key": 394,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isMoment.d.ts",
+            "path": "plugin/isMoment.d.ts",
+            "key": 395,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isMoment.js",
+            "path": "plugin/isMoment.js",
+            "key": 396,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isSameOrAfter.d.ts",
+            "path": "plugin/isSameOrAfter.d.ts",
+            "key": 397,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isSameOrAfter.js",
+            "path": "plugin/isSameOrAfter.js",
+            "key": 398,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isSameOrBefore.d.ts",
+            "path": "plugin/isSameOrBefore.d.ts",
+            "key": 399,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isSameOrBefore.js",
+            "path": "plugin/isSameOrBefore.js",
+            "key": 400,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isToday.d.ts",
+            "path": "plugin/isToday.d.ts",
+            "key": 401,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isToday.js",
+            "path": "plugin/isToday.js",
+            "key": 402,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isTomorrow.d.ts",
+            "path": "plugin/isTomorrow.d.ts",
+            "key": 403,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isTomorrow.js",
+            "path": "plugin/isTomorrow.js",
+            "key": 404,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isYesterday.d.ts",
+            "path": "plugin/isYesterday.d.ts",
+            "key": 405,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isYesterday.js",
+            "path": "plugin/isYesterday.js",
+            "key": 406,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isoWeek.d.ts",
+            "path": "plugin/isoWeek.d.ts",
+            "key": 407,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isoWeek.js",
+            "path": "plugin/isoWeek.js",
+            "key": 408,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isoWeeksInYear.d.ts",
+            "path": "plugin/isoWeeksInYear.d.ts",
+            "key": 409,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "isoWeeksInYear.js",
+            "path": "plugin/isoWeeksInYear.js",
+            "key": 410,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "localeData.d.ts",
+            "path": "plugin/localeData.d.ts",
+            "key": 411,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "localeData.js",
+            "path": "plugin/localeData.js",
+            "key": 412,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "localizedFormat.d.ts",
+            "path": "plugin/localizedFormat.d.ts",
+            "key": 413,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "localizedFormat.js",
+            "path": "plugin/localizedFormat.js",
+            "key": 414,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "minMax.d.ts",
+            "path": "plugin/minMax.d.ts",
+            "key": 415,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "minMax.js",
+            "path": "plugin/minMax.js",
+            "key": 416,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "negativeYear.d.ts",
+            "path": "plugin/negativeYear.d.ts",
+            "key": 417,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "negativeYear.js",
+            "path": "plugin/negativeYear.js",
+            "key": 418,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "objectSupport.d.ts",
+            "path": "plugin/objectSupport.d.ts",
+            "key": 419,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "objectSupport.js",
+            "path": "plugin/objectSupport.js",
+            "key": 420,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "pluralGetSet.d.ts",
+            "path": "plugin/pluralGetSet.d.ts",
+            "key": 421,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "pluralGetSet.js",
+            "path": "plugin/pluralGetSet.js",
+            "key": 422,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "preParsePostFormat.d.ts",
+            "path": "plugin/preParsePostFormat.d.ts",
+            "key": 423,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "preParsePostFormat.js",
+            "path": "plugin/preParsePostFormat.js",
+            "key": 424,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "quarterOfYear.d.ts",
+            "path": "plugin/quarterOfYear.d.ts",
+            "key": 425,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "quarterOfYear.js",
+            "path": "plugin/quarterOfYear.js",
+            "key": 426,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "relativeTime.d.ts",
+            "path": "plugin/relativeTime.d.ts",
+            "key": 427,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "relativeTime.js",
+            "path": "plugin/relativeTime.js",
+            "key": 428,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "timezone.d.ts",
+            "path": "plugin/timezone.d.ts",
+            "key": 429,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "timezone.js",
+            "path": "plugin/timezone.js",
+            "key": 430,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "toArray.d.ts",
+            "path": "plugin/toArray.d.ts",
+            "key": 431,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "toArray.js",
+            "path": "plugin/toArray.js",
+            "key": 432,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "toObject.d.ts",
+            "path": "plugin/toObject.d.ts",
+            "key": 433,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "toObject.js",
+            "path": "plugin/toObject.js",
+            "key": 434,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "updateLocale.d.ts",
+            "path": "plugin/updateLocale.d.ts",
+            "key": 435,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "updateLocale.js",
+            "path": "plugin/updateLocale.js",
+            "key": 436,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "utc.d.ts",
+            "path": "plugin/utc.d.ts",
+            "key": 437,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "utc.js",
+            "path": "plugin/utc.js",
+            "key": 438,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "weekOfYear.d.ts",
+            "path": "plugin/weekOfYear.d.ts",
+            "key": 439,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "weekOfYear.js",
+            "path": "plugin/weekOfYear.js",
+            "key": 440,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "weekYear.d.ts",
+            "path": "plugin/weekYear.d.ts",
+            "key": 441,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "weekYear.js",
+            "path": "plugin/weekYear.js",
+            "key": 442,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "weekday.d.ts",
+            "path": "plugin/weekday.d.ts",
+            "key": 443,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "weekday.js",
+            "path": "plugin/weekday.js",
+            "key": 444,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "type": "file",
+        "name": "dayjs.min.js",
+        "path": "dayjs.min.js",
+        "key": 0,
+        "fileType": "js",
+        "members": []
+      },
+      {
+        "type": "file",
+        "name": "index.d.ts",
+        "path": "index.d.ts",
+        "key": 225,
+        "fileType": "ts",
+        "members": [
+          {
+            "key": 446,
+            "name": "Dayjs",
+            "type": "class",
+            "properties": [],
+            "methods": [
+              "+constructor(config)",
+              "+clone()",
+              "+isValid()",
+              "+year()",
+              "+year(value)",
+              "+month()",
+              "+month(value)",
+              "+date()",
+              "+date(value)",
+              "+day()",
+              "+day(value)",
+              "+hour()",
+              "+hour(value)",
+              "+minute()",
+              "+minute(value)",
+              "+second()",
+              "+second(value)",
+              "+millisecond()",
+              "+millisecond(value)",
+              "+set(unit, value)",
+              "+get(unit)",
+              "+add(value, unit)",
+              "+subtract(value, unit)",
+              "+startOf(unit)",
+              "+endOf(unit)",
+              "+format(template)",
+              "+diff(date, unit, float)",
+              "+valueOf()",
+              "+unix()",
+              "+daysInMonth()",
+              "+toDate()",
+              "+toJSON()",
+              "+toISOString()",
+              "+toString()",
+              "+utcOffset()",
+              "+isBefore(date, unit)",
+              "+isSame(date, unit)",
+              "+isAfter(date, unit)",
+              "+locale()",
+              "+locale(preset, object)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": 2,
+      "to": 445,
+      "relationship": "composition",
+      "fromPath": "esm/index.d.ts",
+      "toPath": "esm/index.d.ts"
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 3,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "esm/index.js",
+      "toPath": "esm/locale/en.js"
+    },
+    {
+      "from": 3,
+      "to": 224,
+      "relationship": "jsImport",
+      "fromPath": "esm/index.js",
+      "toPath": "esm/utils.js"
+    },
+    {
+      "from": 4,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/af.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 5,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/am.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 6,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar-dz.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 7,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar-iq.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 8,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar-kw.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 9,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar-ly.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 10,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar-ma.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 11,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar-sa.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 12,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar-tn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 13,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ar.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 14,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/az.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 15,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/be.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 16,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/bg.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 17,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/bi.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 18,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/bm.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 19,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/bn-bd.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 20,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/bn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 21,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/bo.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 22,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/br.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 23,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/bs.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 24,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ca.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 25,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/cs.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 26,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/cv.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 27,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/cy.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 28,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/da.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 29,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/de-at.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 30,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/de-ch.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 31,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/de.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 32,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/dv.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 33,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/el.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 34,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-au.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 35,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-ca.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 36,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-gb.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 37,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-ie.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 38,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-il.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 39,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-in.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 40,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-nz.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 41,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-sg.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 42,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/en-tt.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 44,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/eo.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 45,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/es-do.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 46,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/es-mx.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 47,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/es-pr.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 48,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/es-us.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 49,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/es.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 50,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/et.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 51,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/eu.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 52,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/fa.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 53,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/fi.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 54,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/fo.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 55,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/fr-ca.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 56,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/fr-ch.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 57,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/fr.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 58,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/fy.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 59,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ga.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 60,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/gd.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 61,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/gl.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 62,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/gom-latn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 63,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/gu.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 64,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/he.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 65,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/hi.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 66,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/hr.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 67,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ht.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 68,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/hu.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 69,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/hy-am.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 70,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/id.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 72,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/is.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 73,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/it-ch.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 74,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/it.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 75,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ja.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 76,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/jv.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 77,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ka.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 78,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/kk.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 79,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/km.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 80,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/kn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 81,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ko.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 82,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ku.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 83,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ky.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 84,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/lb.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 85,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/lo.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 86,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/lt.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 87,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/lv.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 88,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/me.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 89,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/mi.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 90,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/mk.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 91,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ml.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 92,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/mn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 93,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/mr.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 94,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ms-my.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 95,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ms.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 96,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/mt.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 97,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/my.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 98,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/nb.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 99,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ne.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 100,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/nl-be.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 101,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/nl.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 102,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/nn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 103,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/oc-lnc.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 104,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/pa-in.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 105,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/pl.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 106,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/pt-br.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 107,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/pt.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 108,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/rn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 109,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ro.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 110,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ru.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 111,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/rw.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 112,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sd.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 113,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/se.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 114,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/si.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 115,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sk.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 116,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sl.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 117,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sq.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 118,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sr-cyrl.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 119,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sr.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 120,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ss.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 121,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sv-fi.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 122,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sv.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 123,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/sw.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 124,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ta.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 125,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/te.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 126,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tet.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 127,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tg.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 128,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/th.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 129,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tk.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 130,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tl-ph.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 131,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tlh.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 132,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tr.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 134,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tzl.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 135,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tzm-latn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 136,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/tzm.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 137,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ug-cn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 138,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/uk.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 139,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/ur.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 140,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/uz-latn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 141,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/uz.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 142,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/vi.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 143,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/x-pseudo.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 144,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/yo.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 145,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/zh-cn.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 146,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/zh-hk.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 147,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/zh-tw.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 148,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "esm/locale/zh.js",
+      "toPath": "esm/index.js"
+    },
+    {
+      "from": 150,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/advancedFormat/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 158,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/buddhistEra/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 162,
+      "to": 193,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/customParseFormat/index.js",
+      "toPath": "esm/plugin/localizedFormat/utils.js"
+    },
+    {
+      "from": 168,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/duration/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 186,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/isoWeek/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 190,
+      "to": 193,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/localeData/index.js",
+      "toPath": "esm/plugin/localizedFormat/utils.js"
+    },
+    {
+      "from": 192,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/localizedFormat/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 192,
+      "to": 193,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/localizedFormat/index.js",
+      "toPath": "esm/plugin/localizedFormat/utils.js"
+    },
+    {
+      "from": 205,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/quarterOfYear/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 207,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/relativeTime/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 209,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/timezone/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 217,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/utc/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 219,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/plugin/weekOfYear/index.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 224,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "esm/utils.js",
+      "toPath": "esm/constant.js"
+    },
+    {
+      "from": 225,
+      "to": 446,
+      "relationship": "composition",
+      "fromPath": "index.d.ts",
+      "toPath": "index.d.ts"
+    }
+  ]
+}

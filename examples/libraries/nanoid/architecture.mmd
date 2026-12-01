@@ -1,0 +1,55 @@
+classDiagram
+    class File_index_browser_js["index.browser.js"] {
+      «JavaScript»
+    }
+
+    class File_index_d_ts["index.d.ts"] {
+      «TypeScript»
+    }
+
+    class File_index_js["index.js"] {
+      «JavaScript»
+    }
+
+    class File_nanoid_js["nanoid.js"] {
+      «JavaScript»
+    }
+
+    namespace dir_async {
+      class File_async_index_browser_js["async/index.browser.js"] {
+        «JavaScript»
+      }
+
+      class File_async_index_d_ts["async/index.d.ts"] {
+        «TypeScript»
+      }
+
+      class File_async_index_js["async/index.js"] {
+        «JavaScript»
+      }
+
+      class File_async_index_native_js["async/index.native.js"] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_non_secure {
+      class File_non_secure_index_d_ts["non-secure/index.d.ts"] {
+        «TypeScript»
+      }
+
+      class File_non_secure_index_js["non-secure/index.js"] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_url_alphabet {
+      class File_url_alphabet_index_js["url-alphabet/index.js"] {
+        «JavaScript»
+      }
+    }
+
+    File_async_index_js --> File_url_alphabet_index_js : jsImport
+    File_async_index_native_js --> File_url_alphabet_index_js : jsImport
+    File_index_browser_js --> File_url_alphabet_index_js : jsImport
+    File_index_js --> File_url_alphabet_index_js : jsImport

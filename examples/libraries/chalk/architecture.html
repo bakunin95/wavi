@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>architecture.mmd</title><style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body><h1>architecture.mmd</h1><div class="diagram"><pre class="mermaid">classDiagram
+    namespace dir_source {
+      class Class_source_index_js_1[&quot;Chalk&quot;] {
+        «CLASS»
+      }
+
+      class File_source_index_d_ts[&quot;source/index.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_index_js[&quot;source/index.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_source_utilities_js[&quot;source/utilities.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_source_vendor_ansi_styles {
+      class File_source_vendor_ansi_styles_index_d_ts[&quot;source/vendor/ansi-styles/index.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_ansi_styles_index_js[&quot;source/vendor/ansi-styles/index.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_source_vendor_supports_color {
+      class File_source_vendor_supports_color_browser_d_ts[&quot;source/vendor/supports-color/browser.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_supports_color_browser_js[&quot;source/vendor/supports-color/browser.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_source_vendor_supports_color_index_d_ts[&quot;source/vendor/supports-color/index.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_supports_color_index_js[&quot;source/vendor/supports-color/index.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    File_source_index_d_ts --&gt; File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_index_d_ts --&gt; File_source_vendor_supports_color_index_js : jsImport
+    File_source_index_js *-- Class_source_index_js_1 : composition
+    File_source_index_js --&gt; File_source_utilities_js : jsImport
+    File_source_index_js --&gt; File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_vendor_supports_color_browser_d_ts --&gt; File_source_vendor_supports_color_index_js : jsImport</pre><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true, maxTextSize: 500000 });</script></div><h2>Mermaid source</h2><pre class="source">classDiagram
+    namespace dir_source {
+      class Class_source_index_js_1[&quot;Chalk&quot;] {
+        «CLASS»
+      }
+
+      class File_source_index_d_ts[&quot;source/index.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_index_js[&quot;source/index.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_source_utilities_js[&quot;source/utilities.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_source_vendor_ansi_styles {
+      class File_source_vendor_ansi_styles_index_d_ts[&quot;source/vendor/ansi-styles/index.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_ansi_styles_index_js[&quot;source/vendor/ansi-styles/index.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_source_vendor_supports_color {
+      class File_source_vendor_supports_color_browser_d_ts[&quot;source/vendor/supports-color/browser.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_supports_color_browser_js[&quot;source/vendor/supports-color/browser.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_source_vendor_supports_color_index_d_ts[&quot;source/vendor/supports-color/index.d.ts&quot;] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_supports_color_index_js[&quot;source/vendor/supports-color/index.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    File_source_index_d_ts --&gt; File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_index_d_ts --&gt; File_source_vendor_supports_color_index_js : jsImport
+    File_source_index_js *-- Class_source_index_js_1 : composition
+    File_source_index_js --&gt; File_source_utilities_js : jsImport
+    File_source_index_js --&gt; File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_vendor_supports_color_browser_d_ts --&gt; File_source_vendor_supports_color_index_js : jsImport</pre></body></html>

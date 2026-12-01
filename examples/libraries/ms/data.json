@@ -1,0 +1,19 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [],
+    "files": [
+      {
+        "type": "file",
+        "name": "index.js",
+        "path": "index.js",
+        "key": 0,
+        "fileType": "js",
+        "members": []
+      }
+    ]
+  },
+  "relations": []
+}

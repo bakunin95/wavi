@@ -1,0 +1,153 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [
+      {
+        "type": "folder",
+        "name": "async",
+        "path": "async",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "index.browser.js",
+            "path": "async/index.browser.js",
+            "key": 0,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.d.ts",
+            "path": "async/index.d.ts",
+            "key": 1,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.js",
+            "path": "async/index.js",
+            "key": 2,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.native.js",
+            "path": "async/index.native.js",
+            "key": 3,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "non-secure",
+        "path": "non-secure",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "index.d.ts",
+            "path": "non-secure/index.d.ts",
+            "key": 8,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.js",
+            "path": "non-secure/index.js",
+            "key": 9,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "url-alphabet",
+        "path": "url-alphabet",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "index.js",
+            "path": "url-alphabet/index.js",
+            "key": 10,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "type": "file",
+        "name": "index.browser.js",
+        "path": "index.browser.js",
+        "key": 4,
+        "fileType": "js",
+        "members": []
+      },
+      {
+        "type": "file",
+        "name": "index.d.ts",
+        "path": "index.d.ts",
+        "key": 5,
+        "fileType": "ts",
+        "members": []
+      },
+      {
+        "type": "file",
+        "name": "index.js",
+        "path": "index.js",
+        "key": 6,
+        "fileType": "js",
+        "members": []
+      },
+      {
+        "type": "file",
+        "name": "nanoid.js",
+        "path": "nanoid.js",
+        "key": 7,
+        "fileType": "js",
+        "members": []
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": 2,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "async/index.js",
+      "toPath": "url-alphabet/index.js"
+    },
+    {
+      "from": 3,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "async/index.native.js",
+      "toPath": "url-alphabet/index.js"
+    },
+    {
+      "from": 4,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "index.browser.js",
+      "toPath": "url-alphabet/index.js"
+    },
+    {
+      "from": 6,
+      "to": 10,
+      "relationship": "jsImport",
+      "fromPath": "index.js",
+      "toPath": "url-alphabet/index.js"
+    }
+  ]
+}

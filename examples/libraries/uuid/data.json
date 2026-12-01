@@ -1,0 +1,3428 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [
+      {
+        "type": "folder",
+        "name": "dist",
+        "path": "dist",
+        "folders": [
+          {
+            "type": "folder",
+            "name": "cjs",
+            "path": "dist/cjs",
+            "folders": [],
+            "files": [
+              {
+                "type": "file",
+                "name": "index.d.ts",
+                "path": "dist/cjs/index.d.ts",
+                "key": 46,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "index.js",
+                "path": "dist/cjs/index.js",
+                "key": 47,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.d.ts",
+                "path": "dist/cjs/max.d.ts",
+                "key": 48,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.js",
+                "path": "dist/cjs/max.js",
+                "key": 49,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.d.ts",
+                "path": "dist/cjs/md5.d.ts",
+                "key": 50,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.js",
+                "path": "dist/cjs/md5.js",
+                "key": 51,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.d.ts",
+                "path": "dist/cjs/native.d.ts",
+                "key": 52,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.js",
+                "path": "dist/cjs/native.js",
+                "key": 53,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.d.ts",
+                "path": "dist/cjs/nil.d.ts",
+                "key": 54,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.js",
+                "path": "dist/cjs/nil.js",
+                "key": 55,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.d.ts",
+                "path": "dist/cjs/parse.d.ts",
+                "key": 56,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.js",
+                "path": "dist/cjs/parse.js",
+                "key": 57,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.d.ts",
+                "path": "dist/cjs/regex.d.ts",
+                "key": 58,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.js",
+                "path": "dist/cjs/regex.js",
+                "key": 59,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.d.ts",
+                "path": "dist/cjs/rng.d.ts",
+                "key": 60,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.js",
+                "path": "dist/cjs/rng.js",
+                "key": 61,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.d.ts",
+                "path": "dist/cjs/sha1.d.ts",
+                "key": 62,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.js",
+                "path": "dist/cjs/sha1.js",
+                "key": 63,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.d.ts",
+                "path": "dist/cjs/stringify.d.ts",
+                "key": 64,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.js",
+                "path": "dist/cjs/stringify.js",
+                "key": 65,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.d.ts",
+                "path": "dist/cjs/types.d.ts",
+                "key": 66,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.js",
+                "path": "dist/cjs/types.js",
+                "key": 67,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.d.ts",
+                "path": "dist/cjs/uuid-bin.d.ts",
+                "key": 68,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.js",
+                "path": "dist/cjs/uuid-bin.js",
+                "key": 69,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.d.ts",
+                "path": "dist/cjs/v1.d.ts",
+                "key": 70,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.js",
+                "path": "dist/cjs/v1.js",
+                "key": 71,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.d.ts",
+                "path": "dist/cjs/v1ToV6.d.ts",
+                "key": 72,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.js",
+                "path": "dist/cjs/v1ToV6.js",
+                "key": 73,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.d.ts",
+                "path": "dist/cjs/v3.d.ts",
+                "key": 74,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.js",
+                "path": "dist/cjs/v3.js",
+                "key": 75,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.d.ts",
+                "path": "dist/cjs/v35.d.ts",
+                "key": 76,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.js",
+                "path": "dist/cjs/v35.js",
+                "key": 77,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.d.ts",
+                "path": "dist/cjs/v4.d.ts",
+                "key": 78,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.js",
+                "path": "dist/cjs/v4.js",
+                "key": 79,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.d.ts",
+                "path": "dist/cjs/v5.d.ts",
+                "key": 80,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.js",
+                "path": "dist/cjs/v5.js",
+                "key": 81,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.d.ts",
+                "path": "dist/cjs/v6.d.ts",
+                "key": 82,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.js",
+                "path": "dist/cjs/v6.js",
+                "key": 83,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.d.ts",
+                "path": "dist/cjs/v6ToV1.d.ts",
+                "key": 84,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.js",
+                "path": "dist/cjs/v6ToV1.js",
+                "key": 85,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.d.ts",
+                "path": "dist/cjs/v7.d.ts",
+                "key": 86,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.js",
+                "path": "dist/cjs/v7.js",
+                "key": 87,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.d.ts",
+                "path": "dist/cjs/validate.d.ts",
+                "key": 88,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.js",
+                "path": "dist/cjs/validate.js",
+                "key": 89,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.d.ts",
+                "path": "dist/cjs/version.d.ts",
+                "key": 90,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.js",
+                "path": "dist/cjs/version.js",
+                "key": 91,
+                "fileType": "js",
+                "members": []
+              }
+            ]
+          },
+          {
+            "type": "folder",
+            "name": "cjs-browser",
+            "path": "dist/cjs-browser",
+            "folders": [],
+            "files": [
+              {
+                "type": "file",
+                "name": "index.d.ts",
+                "path": "dist/cjs-browser/index.d.ts",
+                "key": 0,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "index.js",
+                "path": "dist/cjs-browser/index.js",
+                "key": 1,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.d.ts",
+                "path": "dist/cjs-browser/max.d.ts",
+                "key": 2,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.js",
+                "path": "dist/cjs-browser/max.js",
+                "key": 3,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.d.ts",
+                "path": "dist/cjs-browser/md5.d.ts",
+                "key": 4,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.js",
+                "path": "dist/cjs-browser/md5.js",
+                "key": 5,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.d.ts",
+                "path": "dist/cjs-browser/native.d.ts",
+                "key": 6,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.js",
+                "path": "dist/cjs-browser/native.js",
+                "key": 7,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.d.ts",
+                "path": "dist/cjs-browser/nil.d.ts",
+                "key": 8,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.js",
+                "path": "dist/cjs-browser/nil.js",
+                "key": 9,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.d.ts",
+                "path": "dist/cjs-browser/parse.d.ts",
+                "key": 10,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.js",
+                "path": "dist/cjs-browser/parse.js",
+                "key": 11,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.d.ts",
+                "path": "dist/cjs-browser/regex.d.ts",
+                "key": 12,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.js",
+                "path": "dist/cjs-browser/regex.js",
+                "key": 13,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.d.ts",
+                "path": "dist/cjs-browser/rng.d.ts",
+                "key": 14,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.js",
+                "path": "dist/cjs-browser/rng.js",
+                "key": 15,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.d.ts",
+                "path": "dist/cjs-browser/sha1.d.ts",
+                "key": 16,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.js",
+                "path": "dist/cjs-browser/sha1.js",
+                "key": 17,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.d.ts",
+                "path": "dist/cjs-browser/stringify.d.ts",
+                "key": 18,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.js",
+                "path": "dist/cjs-browser/stringify.js",
+                "key": 19,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.d.ts",
+                "path": "dist/cjs-browser/types.d.ts",
+                "key": 20,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.js",
+                "path": "dist/cjs-browser/types.js",
+                "key": 21,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.d.ts",
+                "path": "dist/cjs-browser/uuid-bin.d.ts",
+                "key": 22,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.js",
+                "path": "dist/cjs-browser/uuid-bin.js",
+                "key": 23,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.d.ts",
+                "path": "dist/cjs-browser/v1.d.ts",
+                "key": 24,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.js",
+                "path": "dist/cjs-browser/v1.js",
+                "key": 25,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.d.ts",
+                "path": "dist/cjs-browser/v1ToV6.d.ts",
+                "key": 26,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.js",
+                "path": "dist/cjs-browser/v1ToV6.js",
+                "key": 27,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.d.ts",
+                "path": "dist/cjs-browser/v3.d.ts",
+                "key": 28,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.js",
+                "path": "dist/cjs-browser/v3.js",
+                "key": 29,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.d.ts",
+                "path": "dist/cjs-browser/v35.d.ts",
+                "key": 30,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.js",
+                "path": "dist/cjs-browser/v35.js",
+                "key": 31,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.d.ts",
+                "path": "dist/cjs-browser/v4.d.ts",
+                "key": 32,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.js",
+                "path": "dist/cjs-browser/v4.js",
+                "key": 33,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.d.ts",
+                "path": "dist/cjs-browser/v5.d.ts",
+                "key": 34,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.js",
+                "path": "dist/cjs-browser/v5.js",
+                "key": 35,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.d.ts",
+                "path": "dist/cjs-browser/v6.d.ts",
+                "key": 36,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.js",
+                "path": "dist/cjs-browser/v6.js",
+                "key": 37,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.d.ts",
+                "path": "dist/cjs-browser/v6ToV1.d.ts",
+                "key": 38,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.js",
+                "path": "dist/cjs-browser/v6ToV1.js",
+                "key": 39,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.d.ts",
+                "path": "dist/cjs-browser/v7.d.ts",
+                "key": 40,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.js",
+                "path": "dist/cjs-browser/v7.js",
+                "key": 41,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.d.ts",
+                "path": "dist/cjs-browser/validate.d.ts",
+                "key": 42,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.js",
+                "path": "dist/cjs-browser/validate.js",
+                "key": 43,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.d.ts",
+                "path": "dist/cjs-browser/version.d.ts",
+                "key": 44,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.js",
+                "path": "dist/cjs-browser/version.js",
+                "key": 45,
+                "fileType": "js",
+                "members": []
+              }
+            ]
+          },
+          {
+            "type": "folder",
+            "name": "esm",
+            "path": "dist/esm",
+            "folders": [],
+            "files": [
+              {
+                "type": "file",
+                "name": "index.d.ts",
+                "path": "dist/esm/index.d.ts",
+                "key": 138,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "index.js",
+                "path": "dist/esm/index.js",
+                "key": 139,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.d.ts",
+                "path": "dist/esm/max.d.ts",
+                "key": 140,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.js",
+                "path": "dist/esm/max.js",
+                "key": 141,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.d.ts",
+                "path": "dist/esm/md5.d.ts",
+                "key": 142,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.js",
+                "path": "dist/esm/md5.js",
+                "key": 143,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.d.ts",
+                "path": "dist/esm/native.d.ts",
+                "key": 144,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.js",
+                "path": "dist/esm/native.js",
+                "key": 145,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.d.ts",
+                "path": "dist/esm/nil.d.ts",
+                "key": 146,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.js",
+                "path": "dist/esm/nil.js",
+                "key": 147,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.d.ts",
+                "path": "dist/esm/parse.d.ts",
+                "key": 148,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.js",
+                "path": "dist/esm/parse.js",
+                "key": 149,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.d.ts",
+                "path": "dist/esm/regex.d.ts",
+                "key": 150,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.js",
+                "path": "dist/esm/regex.js",
+                "key": 151,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.d.ts",
+                "path": "dist/esm/rng.d.ts",
+                "key": 152,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.js",
+                "path": "dist/esm/rng.js",
+                "key": 153,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.d.ts",
+                "path": "dist/esm/sha1.d.ts",
+                "key": 154,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.js",
+                "path": "dist/esm/sha1.js",
+                "key": 155,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.d.ts",
+                "path": "dist/esm/stringify.d.ts",
+                "key": 156,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.js",
+                "path": "dist/esm/stringify.js",
+                "key": 157,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.d.ts",
+                "path": "dist/esm/types.d.ts",
+                "key": 158,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.js",
+                "path": "dist/esm/types.js",
+                "key": 159,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.d.ts",
+                "path": "dist/esm/uuid-bin.d.ts",
+                "key": 160,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.js",
+                "path": "dist/esm/uuid-bin.js",
+                "key": 161,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.d.ts",
+                "path": "dist/esm/v1.d.ts",
+                "key": 162,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.js",
+                "path": "dist/esm/v1.js",
+                "key": 163,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.d.ts",
+                "path": "dist/esm/v1ToV6.d.ts",
+                "key": 164,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.js",
+                "path": "dist/esm/v1ToV6.js",
+                "key": 165,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.d.ts",
+                "path": "dist/esm/v3.d.ts",
+                "key": 166,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.js",
+                "path": "dist/esm/v3.js",
+                "key": 167,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.d.ts",
+                "path": "dist/esm/v35.d.ts",
+                "key": 168,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.js",
+                "path": "dist/esm/v35.js",
+                "key": 169,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.d.ts",
+                "path": "dist/esm/v4.d.ts",
+                "key": 170,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.js",
+                "path": "dist/esm/v4.js",
+                "key": 171,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.d.ts",
+                "path": "dist/esm/v5.d.ts",
+                "key": 172,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.js",
+                "path": "dist/esm/v5.js",
+                "key": 173,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.d.ts",
+                "path": "dist/esm/v6.d.ts",
+                "key": 174,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.js",
+                "path": "dist/esm/v6.js",
+                "key": 175,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.d.ts",
+                "path": "dist/esm/v6ToV1.d.ts",
+                "key": 176,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.js",
+                "path": "dist/esm/v6ToV1.js",
+                "key": 177,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.d.ts",
+                "path": "dist/esm/v7.d.ts",
+                "key": 178,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.js",
+                "path": "dist/esm/v7.js",
+                "key": 179,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.d.ts",
+                "path": "dist/esm/validate.d.ts",
+                "key": 180,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.js",
+                "path": "dist/esm/validate.js",
+                "key": 181,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.d.ts",
+                "path": "dist/esm/version.d.ts",
+                "key": 182,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.js",
+                "path": "dist/esm/version.js",
+                "key": 183,
+                "fileType": "js",
+                "members": []
+              }
+            ]
+          },
+          {
+            "type": "folder",
+            "name": "esm-browser",
+            "path": "dist/esm-browser",
+            "folders": [],
+            "files": [
+              {
+                "type": "file",
+                "name": "index.d.ts",
+                "path": "dist/esm-browser/index.d.ts",
+                "key": 92,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "index.js",
+                "path": "dist/esm-browser/index.js",
+                "key": 93,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.d.ts",
+                "path": "dist/esm-browser/max.d.ts",
+                "key": 94,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "max.js",
+                "path": "dist/esm-browser/max.js",
+                "key": 95,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.d.ts",
+                "path": "dist/esm-browser/md5.d.ts",
+                "key": 96,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "md5.js",
+                "path": "dist/esm-browser/md5.js",
+                "key": 97,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.d.ts",
+                "path": "dist/esm-browser/native.d.ts",
+                "key": 98,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "native.js",
+                "path": "dist/esm-browser/native.js",
+                "key": 99,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.d.ts",
+                "path": "dist/esm-browser/nil.d.ts",
+                "key": 100,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "nil.js",
+                "path": "dist/esm-browser/nil.js",
+                "key": 101,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.d.ts",
+                "path": "dist/esm-browser/parse.d.ts",
+                "key": 102,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "parse.js",
+                "path": "dist/esm-browser/parse.js",
+                "key": 103,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.d.ts",
+                "path": "dist/esm-browser/regex.d.ts",
+                "key": 104,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "regex.js",
+                "path": "dist/esm-browser/regex.js",
+                "key": 105,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.d.ts",
+                "path": "dist/esm-browser/rng.d.ts",
+                "key": 106,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "rng.js",
+                "path": "dist/esm-browser/rng.js",
+                "key": 107,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.d.ts",
+                "path": "dist/esm-browser/sha1.d.ts",
+                "key": 108,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "sha1.js",
+                "path": "dist/esm-browser/sha1.js",
+                "key": 109,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.d.ts",
+                "path": "dist/esm-browser/stringify.d.ts",
+                "key": 110,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "stringify.js",
+                "path": "dist/esm-browser/stringify.js",
+                "key": 111,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.d.ts",
+                "path": "dist/esm-browser/types.d.ts",
+                "key": 112,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "types.js",
+                "path": "dist/esm-browser/types.js",
+                "key": 113,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.d.ts",
+                "path": "dist/esm-browser/uuid-bin.d.ts",
+                "key": 114,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "uuid-bin.js",
+                "path": "dist/esm-browser/uuid-bin.js",
+                "key": 115,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.d.ts",
+                "path": "dist/esm-browser/v1.d.ts",
+                "key": 116,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1.js",
+                "path": "dist/esm-browser/v1.js",
+                "key": 117,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.d.ts",
+                "path": "dist/esm-browser/v1ToV6.d.ts",
+                "key": 118,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v1ToV6.js",
+                "path": "dist/esm-browser/v1ToV6.js",
+                "key": 119,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.d.ts",
+                "path": "dist/esm-browser/v3.d.ts",
+                "key": 120,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v3.js",
+                "path": "dist/esm-browser/v3.js",
+                "key": 121,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.d.ts",
+                "path": "dist/esm-browser/v35.d.ts",
+                "key": 122,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v35.js",
+                "path": "dist/esm-browser/v35.js",
+                "key": 123,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.d.ts",
+                "path": "dist/esm-browser/v4.d.ts",
+                "key": 124,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v4.js",
+                "path": "dist/esm-browser/v4.js",
+                "key": 125,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.d.ts",
+                "path": "dist/esm-browser/v5.d.ts",
+                "key": 126,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v5.js",
+                "path": "dist/esm-browser/v5.js",
+                "key": 127,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.d.ts",
+                "path": "dist/esm-browser/v6.d.ts",
+                "key": 128,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6.js",
+                "path": "dist/esm-browser/v6.js",
+                "key": 129,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.d.ts",
+                "path": "dist/esm-browser/v6ToV1.d.ts",
+                "key": 130,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v6ToV1.js",
+                "path": "dist/esm-browser/v6ToV1.js",
+                "key": 131,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.d.ts",
+                "path": "dist/esm-browser/v7.d.ts",
+                "key": 132,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "v7.js",
+                "path": "dist/esm-browser/v7.js",
+                "key": 133,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.d.ts",
+                "path": "dist/esm-browser/validate.d.ts",
+                "key": 134,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "validate.js",
+                "path": "dist/esm-browser/validate.js",
+                "key": 135,
+                "fileType": "js",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.d.ts",
+                "path": "dist/esm-browser/version.d.ts",
+                "key": 136,
+                "fileType": "ts",
+                "members": []
+              },
+              {
+                "type": "file",
+                "name": "version.js",
+                "path": "dist/esm-browser/version.js",
+                "key": 137,
+                "fileType": "js",
+                "members": []
+              }
+            ]
+          }
+        ],
+        "files": []
+      }
+    ],
+    "files": []
+  },
+  "relations": [
+    {
+      "from": 0,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/max.js"
+    },
+    {
+      "from": 0,
+      "to": 9,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/nil.js"
+    },
+    {
+      "from": 0,
+      "to": 11,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/parse.js"
+    },
+    {
+      "from": 0,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 0,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 0,
+      "to": 25,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v1.js"
+    },
+    {
+      "from": 0,
+      "to": 27,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v1ToV6.js"
+    },
+    {
+      "from": 0,
+      "to": 29,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v3.js"
+    },
+    {
+      "from": 0,
+      "to": 33,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v4.js"
+    },
+    {
+      "from": 0,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v5.js"
+    },
+    {
+      "from": 0,
+      "to": 37,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v6.js"
+    },
+    {
+      "from": 0,
+      "to": 39,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v6ToV1.js"
+    },
+    {
+      "from": 0,
+      "to": 41,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/v7.js"
+    },
+    {
+      "from": 0,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/validate.js"
+    },
+    {
+      "from": 0,
+      "to": 45,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.d.ts",
+      "toPath": "dist/cjs-browser/version.js"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/max.js"
+    },
+    {
+      "from": 1,
+      "to": 9,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/nil.js"
+    },
+    {
+      "from": 1,
+      "to": 11,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/parse.js"
+    },
+    {
+      "from": 1,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 1,
+      "to": 25,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v1.js"
+    },
+    {
+      "from": 1,
+      "to": 27,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v1ToV6.js"
+    },
+    {
+      "from": 1,
+      "to": 29,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v3.js"
+    },
+    {
+      "from": 1,
+      "to": 33,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v4.js"
+    },
+    {
+      "from": 1,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v5.js"
+    },
+    {
+      "from": 1,
+      "to": 37,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v6.js"
+    },
+    {
+      "from": 1,
+      "to": 39,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v6ToV1.js"
+    },
+    {
+      "from": 1,
+      "to": 41,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/v7.js"
+    },
+    {
+      "from": 1,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/validate.js"
+    },
+    {
+      "from": 1,
+      "to": 45,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/index.js",
+      "toPath": "dist/cjs-browser/version.js"
+    },
+    {
+      "from": 11,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/parse.js",
+      "toPath": "dist/cjs-browser/validate.js"
+    },
+    {
+      "from": 19,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/stringify.js",
+      "toPath": "dist/cjs-browser/validate.js"
+    },
+    {
+      "from": 23,
+      "to": 25,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/uuid-bin.js",
+      "toPath": "dist/cjs-browser/v1.js"
+    },
+    {
+      "from": 23,
+      "to": 29,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/uuid-bin.js",
+      "toPath": "dist/cjs-browser/v3.js"
+    },
+    {
+      "from": 23,
+      "to": 33,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/uuid-bin.js",
+      "toPath": "dist/cjs-browser/v4.js"
+    },
+    {
+      "from": 23,
+      "to": 35,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/uuid-bin.js",
+      "toPath": "dist/cjs-browser/v5.js"
+    },
+    {
+      "from": 23,
+      "to": 37,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/uuid-bin.js",
+      "toPath": "dist/cjs-browser/v6.js"
+    },
+    {
+      "from": 23,
+      "to": 41,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/uuid-bin.js",
+      "toPath": "dist/cjs-browser/v7.js"
+    },
+    {
+      "from": 24,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v1.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 25,
+      "to": 15,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v1.js",
+      "toPath": "dist/cjs-browser/rng.js"
+    },
+    {
+      "from": 25,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v1.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 27,
+      "to": 11,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v1ToV6.js",
+      "toPath": "dist/cjs-browser/parse.js"
+    },
+    {
+      "from": 27,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v1ToV6.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 28,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v3.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 28,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v3.d.ts",
+      "toPath": "dist/cjs-browser/v35.js"
+    },
+    {
+      "from": 29,
+      "to": 5,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v3.js",
+      "toPath": "dist/cjs-browser/md5.js"
+    },
+    {
+      "from": 29,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v3.js",
+      "toPath": "dist/cjs-browser/v35.js"
+    },
+    {
+      "from": 30,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v35.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 31,
+      "to": 11,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v35.js",
+      "toPath": "dist/cjs-browser/parse.js"
+    },
+    {
+      "from": 31,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v35.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 32,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v4.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 33,
+      "to": 7,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v4.js",
+      "toPath": "dist/cjs-browser/native.js"
+    },
+    {
+      "from": 33,
+      "to": 15,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v4.js",
+      "toPath": "dist/cjs-browser/rng.js"
+    },
+    {
+      "from": 33,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v4.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 34,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v5.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 34,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v5.d.ts",
+      "toPath": "dist/cjs-browser/v35.js"
+    },
+    {
+      "from": 35,
+      "to": 17,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v5.js",
+      "toPath": "dist/cjs-browser/sha1.js"
+    },
+    {
+      "from": 35,
+      "to": 31,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v5.js",
+      "toPath": "dist/cjs-browser/v35.js"
+    },
+    {
+      "from": 36,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v6.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 37,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v6.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 37,
+      "to": 25,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v6.js",
+      "toPath": "dist/cjs-browser/v1.js"
+    },
+    {
+      "from": 37,
+      "to": 27,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v6.js",
+      "toPath": "dist/cjs-browser/v1ToV6.js"
+    },
+    {
+      "from": 39,
+      "to": 11,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v6ToV1.js",
+      "toPath": "dist/cjs-browser/parse.js"
+    },
+    {
+      "from": 39,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v6ToV1.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 40,
+      "to": 21,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v7.d.ts",
+      "toPath": "dist/cjs-browser/types.js"
+    },
+    {
+      "from": 41,
+      "to": 15,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v7.js",
+      "toPath": "dist/cjs-browser/rng.js"
+    },
+    {
+      "from": 41,
+      "to": 19,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/v7.js",
+      "toPath": "dist/cjs-browser/stringify.js"
+    },
+    {
+      "from": 43,
+      "to": 13,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/validate.js",
+      "toPath": "dist/cjs-browser/regex.js"
+    },
+    {
+      "from": 45,
+      "to": 43,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs-browser/version.js",
+      "toPath": "dist/cjs-browser/validate.js"
+    },
+    {
+      "from": 46,
+      "to": 49,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/max.js"
+    },
+    {
+      "from": 46,
+      "to": 55,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/nil.js"
+    },
+    {
+      "from": 46,
+      "to": 57,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/parse.js"
+    },
+    {
+      "from": 46,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 46,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 46,
+      "to": 71,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v1.js"
+    },
+    {
+      "from": 46,
+      "to": 73,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v1ToV6.js"
+    },
+    {
+      "from": 46,
+      "to": 75,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v3.js"
+    },
+    {
+      "from": 46,
+      "to": 79,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v4.js"
+    },
+    {
+      "from": 46,
+      "to": 81,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v5.js"
+    },
+    {
+      "from": 46,
+      "to": 83,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v6.js"
+    },
+    {
+      "from": 46,
+      "to": 85,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v6ToV1.js"
+    },
+    {
+      "from": 46,
+      "to": 87,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/v7.js"
+    },
+    {
+      "from": 46,
+      "to": 89,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/validate.js"
+    },
+    {
+      "from": 46,
+      "to": 91,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.d.ts",
+      "toPath": "dist/cjs/version.js"
+    },
+    {
+      "from": 47,
+      "to": 49,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/max.js"
+    },
+    {
+      "from": 47,
+      "to": 55,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/nil.js"
+    },
+    {
+      "from": 47,
+      "to": 57,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/parse.js"
+    },
+    {
+      "from": 47,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 47,
+      "to": 71,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v1.js"
+    },
+    {
+      "from": 47,
+      "to": 73,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v1ToV6.js"
+    },
+    {
+      "from": 47,
+      "to": 75,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v3.js"
+    },
+    {
+      "from": 47,
+      "to": 79,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v4.js"
+    },
+    {
+      "from": 47,
+      "to": 81,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v5.js"
+    },
+    {
+      "from": 47,
+      "to": 83,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v6.js"
+    },
+    {
+      "from": 47,
+      "to": 85,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v6ToV1.js"
+    },
+    {
+      "from": 47,
+      "to": 87,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/v7.js"
+    },
+    {
+      "from": 47,
+      "to": 89,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/validate.js"
+    },
+    {
+      "from": 47,
+      "to": 91,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/index.js",
+      "toPath": "dist/cjs/version.js"
+    },
+    {
+      "from": 57,
+      "to": 89,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/parse.js",
+      "toPath": "dist/cjs/validate.js"
+    },
+    {
+      "from": 65,
+      "to": 89,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/stringify.js",
+      "toPath": "dist/cjs/validate.js"
+    },
+    {
+      "from": 69,
+      "to": 71,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/uuid-bin.js",
+      "toPath": "dist/cjs/v1.js"
+    },
+    {
+      "from": 69,
+      "to": 75,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/uuid-bin.js",
+      "toPath": "dist/cjs/v3.js"
+    },
+    {
+      "from": 69,
+      "to": 79,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/uuid-bin.js",
+      "toPath": "dist/cjs/v4.js"
+    },
+    {
+      "from": 69,
+      "to": 81,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/uuid-bin.js",
+      "toPath": "dist/cjs/v5.js"
+    },
+    {
+      "from": 69,
+      "to": 83,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/uuid-bin.js",
+      "toPath": "dist/cjs/v6.js"
+    },
+    {
+      "from": 69,
+      "to": 87,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/uuid-bin.js",
+      "toPath": "dist/cjs/v7.js"
+    },
+    {
+      "from": 70,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v1.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 71,
+      "to": 61,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v1.js",
+      "toPath": "dist/cjs/rng.js"
+    },
+    {
+      "from": 71,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v1.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 73,
+      "to": 57,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v1ToV6.js",
+      "toPath": "dist/cjs/parse.js"
+    },
+    {
+      "from": 73,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v1ToV6.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 74,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v3.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 74,
+      "to": 77,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v3.d.ts",
+      "toPath": "dist/cjs/v35.js"
+    },
+    {
+      "from": 75,
+      "to": 51,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v3.js",
+      "toPath": "dist/cjs/md5.js"
+    },
+    {
+      "from": 75,
+      "to": 77,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v3.js",
+      "toPath": "dist/cjs/v35.js"
+    },
+    {
+      "from": 76,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v35.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 77,
+      "to": 57,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v35.js",
+      "toPath": "dist/cjs/parse.js"
+    },
+    {
+      "from": 77,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v35.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 78,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v4.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 79,
+      "to": 53,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v4.js",
+      "toPath": "dist/cjs/native.js"
+    },
+    {
+      "from": 79,
+      "to": 61,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v4.js",
+      "toPath": "dist/cjs/rng.js"
+    },
+    {
+      "from": 79,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v4.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 80,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v5.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 80,
+      "to": 77,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v5.d.ts",
+      "toPath": "dist/cjs/v35.js"
+    },
+    {
+      "from": 81,
+      "to": 63,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v5.js",
+      "toPath": "dist/cjs/sha1.js"
+    },
+    {
+      "from": 81,
+      "to": 77,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v5.js",
+      "toPath": "dist/cjs/v35.js"
+    },
+    {
+      "from": 82,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v6.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 83,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v6.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 83,
+      "to": 71,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v6.js",
+      "toPath": "dist/cjs/v1.js"
+    },
+    {
+      "from": 83,
+      "to": 73,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v6.js",
+      "toPath": "dist/cjs/v1ToV6.js"
+    },
+    {
+      "from": 85,
+      "to": 57,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v6ToV1.js",
+      "toPath": "dist/cjs/parse.js"
+    },
+    {
+      "from": 85,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v6ToV1.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 86,
+      "to": 67,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v7.d.ts",
+      "toPath": "dist/cjs/types.js"
+    },
+    {
+      "from": 87,
+      "to": 61,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v7.js",
+      "toPath": "dist/cjs/rng.js"
+    },
+    {
+      "from": 87,
+      "to": 65,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/v7.js",
+      "toPath": "dist/cjs/stringify.js"
+    },
+    {
+      "from": 89,
+      "to": 59,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/validate.js",
+      "toPath": "dist/cjs/regex.js"
+    },
+    {
+      "from": 91,
+      "to": 89,
+      "relationship": "jsImport",
+      "fromPath": "dist/cjs/version.js",
+      "toPath": "dist/cjs/validate.js"
+    },
+    {
+      "from": 92,
+      "to": 95,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/max.js"
+    },
+    {
+      "from": 92,
+      "to": 101,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/nil.js"
+    },
+    {
+      "from": 92,
+      "to": 103,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/parse.js"
+    },
+    {
+      "from": 92,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 92,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 92,
+      "to": 117,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v1.js"
+    },
+    {
+      "from": 92,
+      "to": 119,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v1ToV6.js"
+    },
+    {
+      "from": 92,
+      "to": 121,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v3.js"
+    },
+    {
+      "from": 92,
+      "to": 125,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v4.js"
+    },
+    {
+      "from": 92,
+      "to": 127,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v5.js"
+    },
+    {
+      "from": 92,
+      "to": 129,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v6.js"
+    },
+    {
+      "from": 92,
+      "to": 131,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v6ToV1.js"
+    },
+    {
+      "from": 92,
+      "to": 133,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/v7.js"
+    },
+    {
+      "from": 92,
+      "to": 135,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/validate.js"
+    },
+    {
+      "from": 92,
+      "to": 137,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.d.ts",
+      "toPath": "dist/esm-browser/version.js"
+    },
+    {
+      "from": 93,
+      "to": 95,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/max.js"
+    },
+    {
+      "from": 93,
+      "to": 101,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/nil.js"
+    },
+    {
+      "from": 93,
+      "to": 103,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/parse.js"
+    },
+    {
+      "from": 93,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 93,
+      "to": 117,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v1.js"
+    },
+    {
+      "from": 93,
+      "to": 119,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v1ToV6.js"
+    },
+    {
+      "from": 93,
+      "to": 121,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v3.js"
+    },
+    {
+      "from": 93,
+      "to": 125,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v4.js"
+    },
+    {
+      "from": 93,
+      "to": 127,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v5.js"
+    },
+    {
+      "from": 93,
+      "to": 129,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v6.js"
+    },
+    {
+      "from": 93,
+      "to": 131,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v6ToV1.js"
+    },
+    {
+      "from": 93,
+      "to": 133,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/v7.js"
+    },
+    {
+      "from": 93,
+      "to": 135,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/validate.js"
+    },
+    {
+      "from": 93,
+      "to": 137,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/index.js",
+      "toPath": "dist/esm-browser/version.js"
+    },
+    {
+      "from": 103,
+      "to": 135,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/parse.js",
+      "toPath": "dist/esm-browser/validate.js"
+    },
+    {
+      "from": 111,
+      "to": 135,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/stringify.js",
+      "toPath": "dist/esm-browser/validate.js"
+    },
+    {
+      "from": 115,
+      "to": 117,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/uuid-bin.js",
+      "toPath": "dist/esm-browser/v1.js"
+    },
+    {
+      "from": 115,
+      "to": 121,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/uuid-bin.js",
+      "toPath": "dist/esm-browser/v3.js"
+    },
+    {
+      "from": 115,
+      "to": 125,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/uuid-bin.js",
+      "toPath": "dist/esm-browser/v4.js"
+    },
+    {
+      "from": 115,
+      "to": 127,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/uuid-bin.js",
+      "toPath": "dist/esm-browser/v5.js"
+    },
+    {
+      "from": 115,
+      "to": 129,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/uuid-bin.js",
+      "toPath": "dist/esm-browser/v6.js"
+    },
+    {
+      "from": 115,
+      "to": 133,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/uuid-bin.js",
+      "toPath": "dist/esm-browser/v7.js"
+    },
+    {
+      "from": 116,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v1.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 117,
+      "to": 107,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v1.js",
+      "toPath": "dist/esm-browser/rng.js"
+    },
+    {
+      "from": 117,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v1.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 119,
+      "to": 103,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v1ToV6.js",
+      "toPath": "dist/esm-browser/parse.js"
+    },
+    {
+      "from": 119,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v1ToV6.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 120,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v3.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 120,
+      "to": 123,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v3.d.ts",
+      "toPath": "dist/esm-browser/v35.js"
+    },
+    {
+      "from": 121,
+      "to": 97,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v3.js",
+      "toPath": "dist/esm-browser/md5.js"
+    },
+    {
+      "from": 121,
+      "to": 123,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v3.js",
+      "toPath": "dist/esm-browser/v35.js"
+    },
+    {
+      "from": 122,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v35.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 123,
+      "to": 103,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v35.js",
+      "toPath": "dist/esm-browser/parse.js"
+    },
+    {
+      "from": 123,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v35.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 124,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v4.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 125,
+      "to": 99,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v4.js",
+      "toPath": "dist/esm-browser/native.js"
+    },
+    {
+      "from": 125,
+      "to": 107,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v4.js",
+      "toPath": "dist/esm-browser/rng.js"
+    },
+    {
+      "from": 125,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v4.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 126,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v5.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 126,
+      "to": 123,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v5.d.ts",
+      "toPath": "dist/esm-browser/v35.js"
+    },
+    {
+      "from": 127,
+      "to": 109,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v5.js",
+      "toPath": "dist/esm-browser/sha1.js"
+    },
+    {
+      "from": 127,
+      "to": 123,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v5.js",
+      "toPath": "dist/esm-browser/v35.js"
+    },
+    {
+      "from": 128,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v6.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 129,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v6.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 129,
+      "to": 117,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v6.js",
+      "toPath": "dist/esm-browser/v1.js"
+    },
+    {
+      "from": 129,
+      "to": 119,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v6.js",
+      "toPath": "dist/esm-browser/v1ToV6.js"
+    },
+    {
+      "from": 131,
+      "to": 103,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v6ToV1.js",
+      "toPath": "dist/esm-browser/parse.js"
+    },
+    {
+      "from": 131,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v6ToV1.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 132,
+      "to": 113,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v7.d.ts",
+      "toPath": "dist/esm-browser/types.js"
+    },
+    {
+      "from": 133,
+      "to": 107,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v7.js",
+      "toPath": "dist/esm-browser/rng.js"
+    },
+    {
+      "from": 133,
+      "to": 111,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/v7.js",
+      "toPath": "dist/esm-browser/stringify.js"
+    },
+    {
+      "from": 135,
+      "to": 105,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/validate.js",
+      "toPath": "dist/esm-browser/regex.js"
+    },
+    {
+      "from": 137,
+      "to": 135,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm-browser/version.js",
+      "toPath": "dist/esm-browser/validate.js"
+    },
+    {
+      "from": 138,
+      "to": 141,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/max.js"
+    },
+    {
+      "from": 138,
+      "to": 147,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/nil.js"
+    },
+    {
+      "from": 138,
+      "to": 149,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/parse.js"
+    },
+    {
+      "from": 138,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 138,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 138,
+      "to": 163,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v1.js"
+    },
+    {
+      "from": 138,
+      "to": 165,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v1ToV6.js"
+    },
+    {
+      "from": 138,
+      "to": 167,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v3.js"
+    },
+    {
+      "from": 138,
+      "to": 171,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v4.js"
+    },
+    {
+      "from": 138,
+      "to": 173,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v5.js"
+    },
+    {
+      "from": 138,
+      "to": 175,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v6.js"
+    },
+    {
+      "from": 138,
+      "to": 177,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v6ToV1.js"
+    },
+    {
+      "from": 138,
+      "to": 179,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/v7.js"
+    },
+    {
+      "from": 138,
+      "to": 181,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/validate.js"
+    },
+    {
+      "from": 138,
+      "to": 183,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.d.ts",
+      "toPath": "dist/esm/version.js"
+    },
+    {
+      "from": 139,
+      "to": 141,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/max.js"
+    },
+    {
+      "from": 139,
+      "to": 147,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/nil.js"
+    },
+    {
+      "from": 139,
+      "to": 149,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/parse.js"
+    },
+    {
+      "from": 139,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 139,
+      "to": 163,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v1.js"
+    },
+    {
+      "from": 139,
+      "to": 165,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v1ToV6.js"
+    },
+    {
+      "from": 139,
+      "to": 167,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v3.js"
+    },
+    {
+      "from": 139,
+      "to": 171,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v4.js"
+    },
+    {
+      "from": 139,
+      "to": 173,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v5.js"
+    },
+    {
+      "from": 139,
+      "to": 175,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v6.js"
+    },
+    {
+      "from": 139,
+      "to": 177,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v6ToV1.js"
+    },
+    {
+      "from": 139,
+      "to": 179,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/v7.js"
+    },
+    {
+      "from": 139,
+      "to": 181,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/validate.js"
+    },
+    {
+      "from": 139,
+      "to": 183,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/index.js",
+      "toPath": "dist/esm/version.js"
+    },
+    {
+      "from": 149,
+      "to": 181,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/parse.js",
+      "toPath": "dist/esm/validate.js"
+    },
+    {
+      "from": 157,
+      "to": 181,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/stringify.js",
+      "toPath": "dist/esm/validate.js"
+    },
+    {
+      "from": 161,
+      "to": 163,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/uuid-bin.js",
+      "toPath": "dist/esm/v1.js"
+    },
+    {
+      "from": 161,
+      "to": 167,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/uuid-bin.js",
+      "toPath": "dist/esm/v3.js"
+    },
+    {
+      "from": 161,
+      "to": 171,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/uuid-bin.js",
+      "toPath": "dist/esm/v4.js"
+    },
+    {
+      "from": 161,
+      "to": 173,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/uuid-bin.js",
+      "toPath": "dist/esm/v5.js"
+    },
+    {
+      "from": 161,
+      "to": 175,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/uuid-bin.js",
+      "toPath": "dist/esm/v6.js"
+    },
+    {
+      "from": 161,
+      "to": 179,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/uuid-bin.js",
+      "toPath": "dist/esm/v7.js"
+    },
+    {
+      "from": 162,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v1.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 163,
+      "to": 153,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v1.js",
+      "toPath": "dist/esm/rng.js"
+    },
+    {
+      "from": 163,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v1.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 165,
+      "to": 149,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v1ToV6.js",
+      "toPath": "dist/esm/parse.js"
+    },
+    {
+      "from": 165,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v1ToV6.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 166,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v3.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 166,
+      "to": 169,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v3.d.ts",
+      "toPath": "dist/esm/v35.js"
+    },
+    {
+      "from": 167,
+      "to": 143,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v3.js",
+      "toPath": "dist/esm/md5.js"
+    },
+    {
+      "from": 167,
+      "to": 169,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v3.js",
+      "toPath": "dist/esm/v35.js"
+    },
+    {
+      "from": 168,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v35.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 169,
+      "to": 149,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v35.js",
+      "toPath": "dist/esm/parse.js"
+    },
+    {
+      "from": 169,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v35.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 170,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v4.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 171,
+      "to": 145,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v4.js",
+      "toPath": "dist/esm/native.js"
+    },
+    {
+      "from": 171,
+      "to": 153,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v4.js",
+      "toPath": "dist/esm/rng.js"
+    },
+    {
+      "from": 171,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v4.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 172,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v5.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 172,
+      "to": 169,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v5.d.ts",
+      "toPath": "dist/esm/v35.js"
+    },
+    {
+      "from": 173,
+      "to": 155,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v5.js",
+      "toPath": "dist/esm/sha1.js"
+    },
+    {
+      "from": 173,
+      "to": 169,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v5.js",
+      "toPath": "dist/esm/v35.js"
+    },
+    {
+      "from": 174,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v6.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 175,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v6.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 175,
+      "to": 163,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v6.js",
+      "toPath": "dist/esm/v1.js"
+    },
+    {
+      "from": 175,
+      "to": 165,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v6.js",
+      "toPath": "dist/esm/v1ToV6.js"
+    },
+    {
+      "from": 177,
+      "to": 149,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v6ToV1.js",
+      "toPath": "dist/esm/parse.js"
+    },
+    {
+      "from": 177,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v6ToV1.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 178,
+      "to": 159,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v7.d.ts",
+      "toPath": "dist/esm/types.js"
+    },
+    {
+      "from": 179,
+      "to": 153,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v7.js",
+      "toPath": "dist/esm/rng.js"
+    },
+    {
+      "from": 179,
+      "to": 157,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/v7.js",
+      "toPath": "dist/esm/stringify.js"
+    },
+    {
+      "from": 181,
+      "to": 151,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/validate.js",
+      "toPath": "dist/esm/regex.js"
+    },
+    {
+      "from": 183,
+      "to": 181,
+      "relationship": "jsImport",
+      "fromPath": "dist/esm/version.js",
+      "toPath": "dist/esm/validate.js"
+    }
+  ]
+}

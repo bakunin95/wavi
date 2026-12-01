@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "src/browser.js",
+      "type": "js",
+      "path": "src/browser.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_0",
+      "properties": [],
+      "methods": [
+        "+useColors()",
+        "+formatArgs(args)",
+        "+save(namespaces)",
+        "+load()",
+        "+localstorage()"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "src/common.js",
+      "type": "js",
+      "path": "src/common.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": [
+        "+selectColor(namespace)",
+        "+debug()",
+        "+createDebug(namespace)",
+        "+extend(namespace, delimiter)",
+        "+enable(namespaces)",
+        "+matchesTemplate(search, template)",
+        "+disable()",
+        "+enabled(name)",
+        "+coerce(val)",
+        "+destroy()",
+        "+setup(env)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "src/index.js",
+      "type": "js",
+      "path": "src/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_2",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 3,
+      "name": "src/node.js",
+      "type": "js",
+      "path": "src/node.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_3",
+      "properties": [],
+      "methods": [
+        "+useColors()",
+        "+formatArgs(args)",
+        "+getDate()",
+        "+log()",
+        "+save(namespaces)",
+        "+load()",
+        "+init(debug)"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": 0,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e1",
+      "from": 2,
+      "to": 0,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e2",
+      "from": 2,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e3",
+      "from": 3,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    }
+  ]
+}

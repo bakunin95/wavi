@@ -1,0 +1,26 @@
+[
+  {
+    "from": 0,
+    "to": 1,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 2,
+    "to": 0,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 2,
+    "to": 3,
+    "relationship": "jsImport",
+    "cluster": true
+  },
+  {
+    "from": 3,
+    "to": 1,
+    "relationship": "jsImport",
+    "cluster": true
+  }
+]

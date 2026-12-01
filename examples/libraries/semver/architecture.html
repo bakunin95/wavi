@@ -1,0 +1,692 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>architecture.mmd</title><style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body><h1>architecture.mmd</h1><div class="diagram"><pre class="mermaid">classDiagram
+    class File_index_js[&quot;index.js&quot;] {
+      «JavaScript»
+    }
+
+    class File_preload_js[&quot;preload.js&quot;] {
+      «JavaScript»
+    }
+
+    namespace dir_bin {
+      class File_bin_semver_js[&quot;bin/semver.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_classes {
+      class Class_classes_comparator_js_1[&quot;Comparator&quot;] {
+        «CLASS»
+      }
+
+      class Class_classes_range_js_1[&quot;Range&quot;] {
+        «CLASS»
+      }
+
+      class Class_classes_semver_js_1[&quot;SemVer&quot;] {
+        «CLASS»
+      }
+
+      class File_classes_comparator_js[&quot;classes/comparator.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_classes_index_js[&quot;classes/index.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_classes_range_js[&quot;classes/range.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_classes_semver_js[&quot;classes/semver.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_functions {
+      class File_functions_clean_js[&quot;functions/clean.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_cmp_js[&quot;functions/cmp.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_coerce_js[&quot;functions/coerce.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_compare_build_js[&quot;functions/compare-build.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_compare_js[&quot;functions/compare.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_compare_loose_js[&quot;functions/compare-loose.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_diff_js[&quot;functions/diff.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_eq_js[&quot;functions/eq.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_gt_js[&quot;functions/gt.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_gte_js[&quot;functions/gte.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_inc_js[&quot;functions/inc.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_lt_js[&quot;functions/lt.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_lte_js[&quot;functions/lte.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_major_js[&quot;functions/major.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_minor_js[&quot;functions/minor.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_neq_js[&quot;functions/neq.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_parse_js[&quot;functions/parse.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_patch_js[&quot;functions/patch.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_prerelease_js[&quot;functions/prerelease.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_rcompare_js[&quot;functions/rcompare.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_rsort_js[&quot;functions/rsort.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_satisfies_js[&quot;functions/satisfies.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_sort_js[&quot;functions/sort.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_valid_js[&quot;functions/valid.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_internal {
+      class Class_internal_lrucache_js_1[&quot;LRUCache&quot;] {
+        «CLASS»
+      }
+
+      class File_internal_constants_js[&quot;internal/constants.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_debug_js[&quot;internal/debug.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_identifiers_js[&quot;internal/identifiers.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_lrucache_js[&quot;internal/lrucache.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_parse_options_js[&quot;internal/parse-options.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_re_js[&quot;internal/re.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_ranges {
+      class File_ranges_gtr_js[&quot;ranges/gtr.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_intersects_js[&quot;ranges/intersects.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_ltr_js[&quot;ranges/ltr.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_max_satisfying_js[&quot;ranges/max-satisfying.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_min_satisfying_js[&quot;ranges/min-satisfying.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_min_version_js[&quot;ranges/min-version.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_outside_js[&quot;ranges/outside.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_simplify_js[&quot;ranges/simplify.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_subset_js[&quot;ranges/subset.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_to_comparators_js[&quot;ranges/to-comparators.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_valid_js[&quot;ranges/valid.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    File_bin_semver_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_comparator_js *-- Class_classes_comparator_js_1 : composition
+    File_classes_comparator_js --&gt; File_classes_range_js : jsImport
+    File_classes_comparator_js --&gt; File_classes_semver_js : jsImport
+    File_classes_comparator_js --&gt; File_functions_cmp_js : jsImport
+    File_classes_comparator_js --&gt; File_internal_debug_js : jsImport
+    File_classes_comparator_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_comparator_js --&gt; File_internal_re_js : jsImport
+    File_classes_index_js --&gt; File_classes_comparator_js : jsImport
+    File_classes_index_js --&gt; File_classes_range_js : jsImport
+    File_classes_index_js --&gt; File_classes_semver_js : jsImport
+    File_classes_range_js *-- Class_classes_range_js_1 : composition
+    File_classes_range_js --&gt; File_classes_comparator_js : jsImport
+    File_classes_range_js --&gt; File_classes_semver_js : jsImport
+    File_classes_range_js --&gt; File_internal_constants_js : jsImport
+    File_classes_range_js --&gt; File_internal_debug_js : jsImport
+    File_classes_range_js --&gt; File_internal_lrucache_js : jsImport
+    File_classes_range_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_range_js --&gt; File_internal_re_js : jsImport
+    File_classes_semver_js *-- Class_classes_semver_js_1 : composition
+    File_classes_semver_js --&gt; File_internal_constants_js : jsImport
+    File_classes_semver_js --&gt; File_internal_debug_js : jsImport
+    File_classes_semver_js --&gt; File_internal_identifiers_js : jsImport
+    File_classes_semver_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_semver_js --&gt; File_internal_re_js : jsImport
+    File_functions_clean_js --&gt; File_functions_parse_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_eq_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_gt_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_gte_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_lt_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_lte_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_neq_js : jsImport
+    File_functions_coerce_js --&gt; File_classes_semver_js : jsImport
+    File_functions_coerce_js --&gt; File_functions_parse_js : jsImport
+    File_functions_coerce_js --&gt; File_internal_re_js : jsImport
+    File_functions_compare_build_js --&gt; File_classes_semver_js : jsImport
+    File_functions_compare_js --&gt; File_classes_semver_js : jsImport
+    File_functions_compare_loose_js --&gt; File_functions_compare_js : jsImport
+    File_functions_diff_js --&gt; File_functions_parse_js : jsImport
+    File_functions_eq_js --&gt; File_functions_compare_js : jsImport
+    File_functions_gt_js --&gt; File_functions_compare_js : jsImport
+    File_functions_gte_js --&gt; File_functions_compare_js : jsImport
+    File_functions_inc_js --&gt; File_classes_semver_js : jsImport
+    File_functions_lt_js --&gt; File_functions_compare_js : jsImport
+    File_functions_lte_js --&gt; File_functions_compare_js : jsImport
+    File_functions_major_js --&gt; File_classes_semver_js : jsImport
+    File_functions_minor_js --&gt; File_classes_semver_js : jsImport
+    File_functions_neq_js --&gt; File_functions_compare_js : jsImport
+    File_functions_parse_js --&gt; File_classes_semver_js : jsImport
+    File_functions_patch_js --&gt; File_classes_semver_js : jsImport
+    File_functions_prerelease_js --&gt; File_functions_parse_js : jsImport
+    File_functions_rcompare_js --&gt; File_functions_compare_js : jsImport
+    File_functions_rsort_js --&gt; File_functions_compare_build_js : jsImport
+    File_functions_satisfies_js --&gt; File_classes_range_js : jsImport
+    File_functions_sort_js --&gt; File_functions_compare_build_js : jsImport
+    File_functions_valid_js --&gt; File_functions_parse_js : jsImport
+    File_index_js --&gt; File_classes_comparator_js : jsImport
+    File_index_js --&gt; File_classes_range_js : jsImport
+    File_index_js --&gt; File_classes_semver_js : jsImport
+    File_index_js --&gt; File_functions_clean_js : jsImport
+    File_index_js --&gt; File_functions_cmp_js : jsImport
+    File_index_js --&gt; File_functions_coerce_js : jsImport
+    File_index_js --&gt; File_functions_compare_build_js : jsImport
+    File_index_js --&gt; File_functions_compare_js : jsImport
+    File_index_js --&gt; File_functions_compare_loose_js : jsImport
+    File_index_js --&gt; File_functions_diff_js : jsImport
+    File_index_js --&gt; File_functions_eq_js : jsImport
+    File_index_js --&gt; File_functions_gt_js : jsImport
+    File_index_js --&gt; File_functions_gte_js : jsImport
+    File_index_js --&gt; File_functions_inc_js : jsImport
+    File_index_js --&gt; File_functions_lt_js : jsImport
+    File_index_js --&gt; File_functions_lte_js : jsImport
+    File_index_js --&gt; File_functions_major_js : jsImport
+    File_index_js --&gt; File_functions_minor_js : jsImport
+    File_index_js --&gt; File_functions_neq_js : jsImport
+    File_index_js --&gt; File_functions_parse_js : jsImport
+    File_index_js --&gt; File_functions_patch_js : jsImport
+    File_index_js --&gt; File_functions_prerelease_js : jsImport
+    File_index_js --&gt; File_functions_rcompare_js : jsImport
+    File_index_js --&gt; File_functions_rsort_js : jsImport
+    File_index_js --&gt; File_functions_satisfies_js : jsImport
+    File_index_js --&gt; File_functions_sort_js : jsImport
+    File_index_js --&gt; File_functions_valid_js : jsImport
+    File_index_js --&gt; File_internal_constants_js : jsImport
+    File_index_js --&gt; File_internal_identifiers_js : jsImport
+    File_index_js --&gt; File_internal_re_js : jsImport
+    File_index_js --&gt; File_ranges_gtr_js : jsImport
+    File_index_js --&gt; File_ranges_intersects_js : jsImport
+    File_index_js --&gt; File_ranges_ltr_js : jsImport
+    File_index_js --&gt; File_ranges_max_satisfying_js : jsImport
+    File_index_js --&gt; File_ranges_min_satisfying_js : jsImport
+    File_index_js --&gt; File_ranges_min_version_js : jsImport
+    File_index_js --&gt; File_ranges_outside_js : jsImport
+    File_index_js --&gt; File_ranges_simplify_js : jsImport
+    File_index_js --&gt; File_ranges_subset_js : jsImport
+    File_index_js --&gt; File_ranges_to_comparators_js : jsImport
+    File_index_js --&gt; File_ranges_valid_js : jsImport
+    File_internal_lrucache_js *-- Class_internal_lrucache_js_1 : composition
+    File_internal_re_js --&gt; File_internal_constants_js : jsImport
+    File_internal_re_js --&gt; File_internal_debug_js : jsImport
+    File_preload_js --&gt; File_index_js : jsImport
+    File_ranges_gtr_js --&gt; File_ranges_outside_js : jsImport
+    File_ranges_intersects_js --&gt; File_classes_range_js : jsImport
+    File_ranges_ltr_js --&gt; File_ranges_outside_js : jsImport
+    File_ranges_max_satisfying_js --&gt; File_classes_range_js : jsImport
+    File_ranges_max_satisfying_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_min_satisfying_js --&gt; File_classes_range_js : jsImport
+    File_ranges_min_satisfying_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_min_version_js --&gt; File_classes_range_js : jsImport
+    File_ranges_min_version_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_min_version_js --&gt; File_functions_gt_js : jsImport
+    File_ranges_outside_js --&gt; File_classes_comparator_js : jsImport
+    File_ranges_outside_js --&gt; File_classes_range_js : jsImport
+    File_ranges_outside_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_gt_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_gte_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_lt_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_lte_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_satisfies_js : jsImport
+    File_ranges_simplify_js --&gt; File_functions_compare_js : jsImport
+    File_ranges_simplify_js --&gt; File_functions_satisfies_js : jsImport
+    File_ranges_subset_js --&gt; File_classes_comparator_js : jsImport
+    File_ranges_subset_js --&gt; File_classes_range_js : jsImport
+    File_ranges_subset_js --&gt; File_functions_compare_js : jsImport
+    File_ranges_subset_js --&gt; File_functions_satisfies_js : jsImport
+    File_ranges_to_comparators_js --&gt; File_classes_range_js : jsImport
+    File_ranges_valid_js --&gt; File_classes_range_js : jsImport</pre><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true, maxTextSize: 500000 });</script></div><h2>Mermaid source</h2><pre class="source">classDiagram
+    class File_index_js[&quot;index.js&quot;] {
+      «JavaScript»
+    }
+
+    class File_preload_js[&quot;preload.js&quot;] {
+      «JavaScript»
+    }
+
+    namespace dir_bin {
+      class File_bin_semver_js[&quot;bin/semver.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_classes {
+      class Class_classes_comparator_js_1[&quot;Comparator&quot;] {
+        «CLASS»
+      }
+
+      class Class_classes_range_js_1[&quot;Range&quot;] {
+        «CLASS»
+      }
+
+      class Class_classes_semver_js_1[&quot;SemVer&quot;] {
+        «CLASS»
+      }
+
+      class File_classes_comparator_js[&quot;classes/comparator.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_classes_index_js[&quot;classes/index.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_classes_range_js[&quot;classes/range.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_classes_semver_js[&quot;classes/semver.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_functions {
+      class File_functions_clean_js[&quot;functions/clean.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_cmp_js[&quot;functions/cmp.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_coerce_js[&quot;functions/coerce.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_compare_build_js[&quot;functions/compare-build.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_compare_js[&quot;functions/compare.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_compare_loose_js[&quot;functions/compare-loose.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_diff_js[&quot;functions/diff.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_eq_js[&quot;functions/eq.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_gt_js[&quot;functions/gt.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_gte_js[&quot;functions/gte.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_inc_js[&quot;functions/inc.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_lt_js[&quot;functions/lt.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_lte_js[&quot;functions/lte.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_major_js[&quot;functions/major.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_minor_js[&quot;functions/minor.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_neq_js[&quot;functions/neq.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_parse_js[&quot;functions/parse.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_patch_js[&quot;functions/patch.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_prerelease_js[&quot;functions/prerelease.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_rcompare_js[&quot;functions/rcompare.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_rsort_js[&quot;functions/rsort.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_satisfies_js[&quot;functions/satisfies.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_sort_js[&quot;functions/sort.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_functions_valid_js[&quot;functions/valid.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_internal {
+      class Class_internal_lrucache_js_1[&quot;LRUCache&quot;] {
+        «CLASS»
+      }
+
+      class File_internal_constants_js[&quot;internal/constants.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_debug_js[&quot;internal/debug.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_identifiers_js[&quot;internal/identifiers.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_lrucache_js[&quot;internal/lrucache.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_parse_options_js[&quot;internal/parse-options.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_internal_re_js[&quot;internal/re.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    namespace dir_ranges {
+      class File_ranges_gtr_js[&quot;ranges/gtr.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_intersects_js[&quot;ranges/intersects.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_ltr_js[&quot;ranges/ltr.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_max_satisfying_js[&quot;ranges/max-satisfying.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_min_satisfying_js[&quot;ranges/min-satisfying.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_min_version_js[&quot;ranges/min-version.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_outside_js[&quot;ranges/outside.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_simplify_js[&quot;ranges/simplify.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_subset_js[&quot;ranges/subset.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_to_comparators_js[&quot;ranges/to-comparators.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_ranges_valid_js[&quot;ranges/valid.js&quot;] {
+        «JavaScript»
+      }
+    }
+
+    File_bin_semver_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_comparator_js *-- Class_classes_comparator_js_1 : composition
+    File_classes_comparator_js --&gt; File_classes_range_js : jsImport
+    File_classes_comparator_js --&gt; File_classes_semver_js : jsImport
+    File_classes_comparator_js --&gt; File_functions_cmp_js : jsImport
+    File_classes_comparator_js --&gt; File_internal_debug_js : jsImport
+    File_classes_comparator_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_comparator_js --&gt; File_internal_re_js : jsImport
+    File_classes_index_js --&gt; File_classes_comparator_js : jsImport
+    File_classes_index_js --&gt; File_classes_range_js : jsImport
+    File_classes_index_js --&gt; File_classes_semver_js : jsImport
+    File_classes_range_js *-- Class_classes_range_js_1 : composition
+    File_classes_range_js --&gt; File_classes_comparator_js : jsImport
+    File_classes_range_js --&gt; File_classes_semver_js : jsImport
+    File_classes_range_js --&gt; File_internal_constants_js : jsImport
+    File_classes_range_js --&gt; File_internal_debug_js : jsImport
+    File_classes_range_js --&gt; File_internal_lrucache_js : jsImport
+    File_classes_range_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_range_js --&gt; File_internal_re_js : jsImport
+    File_classes_semver_js *-- Class_classes_semver_js_1 : composition
+    File_classes_semver_js --&gt; File_internal_constants_js : jsImport
+    File_classes_semver_js --&gt; File_internal_debug_js : jsImport
+    File_classes_semver_js --&gt; File_internal_identifiers_js : jsImport
+    File_classes_semver_js --&gt; File_internal_parse_options_js : jsImport
+    File_classes_semver_js --&gt; File_internal_re_js : jsImport
+    File_functions_clean_js --&gt; File_functions_parse_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_eq_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_gt_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_gte_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_lt_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_lte_js : jsImport
+    File_functions_cmp_js --&gt; File_functions_neq_js : jsImport
+    File_functions_coerce_js --&gt; File_classes_semver_js : jsImport
+    File_functions_coerce_js --&gt; File_functions_parse_js : jsImport
+    File_functions_coerce_js --&gt; File_internal_re_js : jsImport
+    File_functions_compare_build_js --&gt; File_classes_semver_js : jsImport
+    File_functions_compare_js --&gt; File_classes_semver_js : jsImport
+    File_functions_compare_loose_js --&gt; File_functions_compare_js : jsImport
+    File_functions_diff_js --&gt; File_functions_parse_js : jsImport
+    File_functions_eq_js --&gt; File_functions_compare_js : jsImport
+    File_functions_gt_js --&gt; File_functions_compare_js : jsImport
+    File_functions_gte_js --&gt; File_functions_compare_js : jsImport
+    File_functions_inc_js --&gt; File_classes_semver_js : jsImport
+    File_functions_lt_js --&gt; File_functions_compare_js : jsImport
+    File_functions_lte_js --&gt; File_functions_compare_js : jsImport
+    File_functions_major_js --&gt; File_classes_semver_js : jsImport
+    File_functions_minor_js --&gt; File_classes_semver_js : jsImport
+    File_functions_neq_js --&gt; File_functions_compare_js : jsImport
+    File_functions_parse_js --&gt; File_classes_semver_js : jsImport
+    File_functions_patch_js --&gt; File_classes_semver_js : jsImport
+    File_functions_prerelease_js --&gt; File_functions_parse_js : jsImport
+    File_functions_rcompare_js --&gt; File_functions_compare_js : jsImport
+    File_functions_rsort_js --&gt; File_functions_compare_build_js : jsImport
+    File_functions_satisfies_js --&gt; File_classes_range_js : jsImport
+    File_functions_sort_js --&gt; File_functions_compare_build_js : jsImport
+    File_functions_valid_js --&gt; File_functions_parse_js : jsImport
+    File_index_js --&gt; File_classes_comparator_js : jsImport
+    File_index_js --&gt; File_classes_range_js : jsImport
+    File_index_js --&gt; File_classes_semver_js : jsImport
+    File_index_js --&gt; File_functions_clean_js : jsImport
+    File_index_js --&gt; File_functions_cmp_js : jsImport
+    File_index_js --&gt; File_functions_coerce_js : jsImport
+    File_index_js --&gt; File_functions_compare_build_js : jsImport
+    File_index_js --&gt; File_functions_compare_js : jsImport
+    File_index_js --&gt; File_functions_compare_loose_js : jsImport
+    File_index_js --&gt; File_functions_diff_js : jsImport
+    File_index_js --&gt; File_functions_eq_js : jsImport
+    File_index_js --&gt; File_functions_gt_js : jsImport
+    File_index_js --&gt; File_functions_gte_js : jsImport
+    File_index_js --&gt; File_functions_inc_js : jsImport
+    File_index_js --&gt; File_functions_lt_js : jsImport
+    File_index_js --&gt; File_functions_lte_js : jsImport
+    File_index_js --&gt; File_functions_major_js : jsImport
+    File_index_js --&gt; File_functions_minor_js : jsImport
+    File_index_js --&gt; File_functions_neq_js : jsImport
+    File_index_js --&gt; File_functions_parse_js : jsImport
+    File_index_js --&gt; File_functions_patch_js : jsImport
+    File_index_js --&gt; File_functions_prerelease_js : jsImport
+    File_index_js --&gt; File_functions_rcompare_js : jsImport
+    File_index_js --&gt; File_functions_rsort_js : jsImport
+    File_index_js --&gt; File_functions_satisfies_js : jsImport
+    File_index_js --&gt; File_functions_sort_js : jsImport
+    File_index_js --&gt; File_functions_valid_js : jsImport
+    File_index_js --&gt; File_internal_constants_js : jsImport
+    File_index_js --&gt; File_internal_identifiers_js : jsImport
+    File_index_js --&gt; File_internal_re_js : jsImport
+    File_index_js --&gt; File_ranges_gtr_js : jsImport
+    File_index_js --&gt; File_ranges_intersects_js : jsImport
+    File_index_js --&gt; File_ranges_ltr_js : jsImport
+    File_index_js --&gt; File_ranges_max_satisfying_js : jsImport
+    File_index_js --&gt; File_ranges_min_satisfying_js : jsImport
+    File_index_js --&gt; File_ranges_min_version_js : jsImport
+    File_index_js --&gt; File_ranges_outside_js : jsImport
+    File_index_js --&gt; File_ranges_simplify_js : jsImport
+    File_index_js --&gt; File_ranges_subset_js : jsImport
+    File_index_js --&gt; File_ranges_to_comparators_js : jsImport
+    File_index_js --&gt; File_ranges_valid_js : jsImport
+    File_internal_lrucache_js *-- Class_internal_lrucache_js_1 : composition
+    File_internal_re_js --&gt; File_internal_constants_js : jsImport
+    File_internal_re_js --&gt; File_internal_debug_js : jsImport
+    File_preload_js --&gt; File_index_js : jsImport
+    File_ranges_gtr_js --&gt; File_ranges_outside_js : jsImport
+    File_ranges_intersects_js --&gt; File_classes_range_js : jsImport
+    File_ranges_ltr_js --&gt; File_ranges_outside_js : jsImport
+    File_ranges_max_satisfying_js --&gt; File_classes_range_js : jsImport
+    File_ranges_max_satisfying_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_min_satisfying_js --&gt; File_classes_range_js : jsImport
+    File_ranges_min_satisfying_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_min_version_js --&gt; File_classes_range_js : jsImport
+    File_ranges_min_version_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_min_version_js --&gt; File_functions_gt_js : jsImport
+    File_ranges_outside_js --&gt; File_classes_comparator_js : jsImport
+    File_ranges_outside_js --&gt; File_classes_range_js : jsImport
+    File_ranges_outside_js --&gt; File_classes_semver_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_gt_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_gte_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_lt_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_lte_js : jsImport
+    File_ranges_outside_js --&gt; File_functions_satisfies_js : jsImport
+    File_ranges_simplify_js --&gt; File_functions_compare_js : jsImport
+    File_ranges_simplify_js --&gt; File_functions_satisfies_js : jsImport
+    File_ranges_subset_js --&gt; File_classes_comparator_js : jsImport
+    File_ranges_subset_js --&gt; File_classes_range_js : jsImport
+    File_ranges_subset_js --&gt; File_functions_compare_js : jsImport
+    File_ranges_subset_js --&gt; File_functions_satisfies_js : jsImport
+    File_ranges_to_comparators_js --&gt; File_classes_range_js : jsImport
+    File_ranges_valid_js --&gt; File_classes_range_js : jsImport</pre></body></html>
