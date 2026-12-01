@@ -30,6 +30,18 @@ inputs:
     description: "If true, upload the diagram as a workflow artifact."
     required: false
     default: "false"
+  architecture:
+    description: "If true, also write the readable flowchart view (<output>-architecture.mmd, one node per file). Required when comment is true."
+    required: false
+    default: "false"
+  comment:
+    description: "If true, post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on pull_request events. Needs pull-requests: write permission."
+    required: false
+    default: "false"
+  token:
+    description: "Token used to post the PR comment. Defaults to the workflow's GITHUB_TOKEN; pass a PAT only for fork PRs, whose default token is read-only."
+    required: false
+    default: ""
 
 outputs:
   diagram:
@@ -69,11 +81,13 @@ runs:
         WAVI_PATH: ${{ inputs.path }}
         WAVI_OUTPUT: ${{ inputs.output }}
         WAVI_CHECK: ${{ inputs.check }}
+        WAVI_ARCHITECTURE: ${{ inputs.architecture }}
         WAVI_VERSION: ${{ inputs.wavi-version }}
         WAVI_ACTION_PATH: ${{ github.action_path }}
       run: |
         args=()
         if [ "$WAVI_CHECK" = "true" ]; then args+=(--check); fi
+        if [ "$WAVI_ARCHITECTURE" = "true" ]; then args+=(--architecture); fi
         if [ "$WAVI_VERSION" = "local" ]; then
           wavi_cmd=(node "$WAVI_ACTION_PATH/bin/wavi")
         else
@@ -81,6 +95,29 @@ runs:
         fi
         "${wavi_cmd[@]}" "$WAVI_PATH" "$WAVI_OUTPUT" "${args[@]}"
         echo "diagram=$WAVI_OUTPUT" >> "$GITHUB_OUTPUT"
+
+    - name: Comment architecture diagram on the pull request
+      if: inputs.comment == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token != '' && inputs.token || secrets.GITHUB_TOKEN }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        GITHUB_SHA: ${{ github.event.pull_request.head.sha }}
+        WAVI_OUTPUT: ${{ inputs.output }}
+        WAVI_ARCHITECTURE: ${{ inputs.architecture }}
+        WAVI_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        if [ "$WAVI_ARCHITECTURE" != "true" ]; then
+          echo "comment: true needs architecture: true — no architecture diagram was generated." >&2
+          exit 1
+        fi
+        arch="${WAVI_OUTPUT%.mmd}-architecture.mmd"
+        if [ ! -f "$arch" ]; then
+          echo "architecture diagram not found at $arch" >&2
+          exit 1
+        fi
+        node "$WAVI_ACTION_PATH/scripts/wavi-pr-comment.js" "$arch"
 
     - name: Add diagram to job summary
       if: inputs.summary == 'true'
