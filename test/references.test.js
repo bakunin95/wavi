@@ -48,6 +48,14 @@ describe("references that are not import statements", function () {
     assert.ok(analyse(root).indexOf("a.js -> b.js (jsImport)") !== -1);
   });
 
+  it("reads CommonJS files with a top-level return and a shebang", function () {
+    var root = makeSite({
+      "site/a.js": "#!/usr/bin/env node\nvar b = require('./b');\nif (!b) { return; }\nmodule.exports = b;",
+      "site/b.js": "module.exports = 1;"
+    });
+    assert.ok(analyse(root).indexOf("a.js -> b.js (jsImport)") !== -1);
+  });
+
   it("follows named re-exports in barrel files", function () {
     var root = makeSite({
       "site/index.js": "export { default as after } from './after.js';",

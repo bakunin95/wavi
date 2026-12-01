@@ -108,7 +108,6 @@ function findEntryPaths(folder) {
   var entries = new Set();
 
   targets.forEach(function (t) {
-    if (!/\.(c|m)?[jt]sx?$/.test(t)) return;
     var abs = path.resolve(root, t);
     var rel = toRelative(folderAbs, abs);
     if (rel) entries.add(rel);

@@ -35,6 +35,15 @@ describe("entryPoints.findEntryPaths", function () {
     assert.deepStrictEqual(entryPoints.findEntryPaths(path.join(root, "src")), ["cli.js", "main.js"]);
   });
 
+  it("accepts a bin script without a file extension", function () {
+    var root = makePackage({
+      "package.json": JSON.stringify({ bin: "bin/cli" }),
+      "bin/cli": "#!/usr/bin/env node\nvar x = require('../src/tool');\nif (!x) return;",
+      "src/tool.js": "module.exports = 1;"
+    });
+    assert.deepStrictEqual(entryPoints.findEntryPaths(path.join(root, "src")), ["tool.js"]);
+  });
+
   it("returns nothing when no package.json owns the folder", function () {
     var root = makePackage({ "lib/a.js": "" });
     var found = entryPoints.findEntryPaths(path.join(root, "lib"));
