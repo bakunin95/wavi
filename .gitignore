@@ -9,3 +9,4 @@ heroku
 dist
 out
 docs/WAVI_NEXT.md
+.wavi/model.json
