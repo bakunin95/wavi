@@ -96,7 +96,41 @@ The repository includes an example in `es5/example`:
 npm run example
 ```
 
-![Example](es5/example/graph.jpg?raw=true "Example")
+This runs WAVI on `es5/example/website_example` and writes the results to `es5/example/result/`. The committed output is there to read: [es5/example/result/example.mmd](es5/example/result/example.mmd) is the diagram, and `data.json` holds the same model as a tree. The start of the diagram looks like this:
+
+```mermaid
+classDiagram
+    class Class_a_html_1["body"] {
+      «BODY»
+    }
+
+    class Class_a_html_2["head"] {
+      «HEAD»
+    }
+
+    class Class_a_html_3["html"] {
+      «HTML»
+    }
+```
+
+## Plugins
+
+Parsers for additional file types can be added with a plugin. List the plugin modules in `plugins` in `wavi.config.json`:
+
+```json
+{
+  "extensions": ["js", "html", "css", "vue"],
+  "plugins": ["./tools/vue-plugin.js"]
+}
+```
+
+Relative paths are resolved from the config file's folder. Package names (for example `wavi-plugin-vue`) are loaded as normal Node modules. A plugin exports:
+
+- `name`: the parser name
+- `extensions`: the file extensions it handles (these must also be listed in `extensions`)
+- `parse(entry)`: a function that is called for each matching file. `entry` is the file's class entry, whose `name` is the normalized file path.
+
+If a plugin cannot be loaded, WAVI prints a warning and continues without it.
 
 ## Contributing
 
