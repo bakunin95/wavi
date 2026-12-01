@@ -4,20 +4,22 @@ WAVI emits a Mermaid `classDiagram` from the internal model, and — with `--arc
 
 ## Architecture view (`--architecture`)
 
-`<name>-architecture.mmd` is a `flowchart TD`: one node per file, members hidden, files grouped in a `subgraph` per top-level folder (root files stay outside any subgraph). Each node is subtitled with its capability summary ("Shows a dialog (1)") or its file type, coloured by type (JS blue, TS indigo, HTML amber, CSS green), and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch.
+`<name>-architecture.mmd` is a `flowchart TD`: one node per file, members hidden, files grouped in nested `subgraph`s by folder (a folder with subfolders nests them, so no single box holds dozens of files; root files stay outside any subgraph). A node is subtitled only when the file has a concrete behaviour to show ("dialog alert — This is bar.js", "navigation b.html — internal page"); files with no behaviour carry just their path, because repeating "JavaScript" under every node only adds noise and the extension already says the type. Nodes are coloured by top-level folder group, with a soft palette (pale fills, darker strokes and text) assigned deterministically by folder name, and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch. A `%%{init}` directive sets wider node and rank spacing, and a header comment states the file and edge counts.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 24, "rankSpacing": 48, "htmlLabels": true}}}%%
+%% WAVI architecture — 8 files, 11 file-to-file edges. One node per file; every edge is a real reference in the code.
 flowchart TD
-    File_a_html["a.html<br/>Navigates the page (2)."]
+    File_a_html["a.html<br/>navigation b.html — internal page"]
 
     subgraph group_js["js"]
-    File_js_s_js["js/s.js<br/>Shows a dialog (1)."]
+    File_js_s_js["js/s.js<br/>dialog alert — This is bar.js"]
     end
 
     File_a_html -->|links to| File_b_html
     File_a_html -->|loads script| File_js_s1_js
     click File_a_html "https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/a.html"
-    class File_a_html archHtml
+    class File_a_html archRoot
 ```
 
 Edges are the file-to-file relations, labelled in plain English:

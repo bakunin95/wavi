@@ -69,6 +69,35 @@ describe("architecture view", function () {
     assert.strictEqual(view.createArchitectureDiagram([], [], {}), "");
   });
 
+  it("nests subfolders, uses soft group colours, and subtitles behaviour not object counts", function () {
+    var classes = [
+      fileClass(0, "lib/util.js", "js"),
+      fileClass(1, "lib/recommendationEngine/scoring.js", "js", [
+        { kind: "network", name: "GET /api/score" }
+      ]),
+      fileClass(2, "parsers/javascript/capabilities.js", "js")
+    ];
+    var relations = [
+      { from: 0, to: 1, relationship: "jsImport" },
+      { from: 1, to: 2, relationship: "jsImport" }
+    ];
+    var text = view.createArchitectureDiagram(classes, relations, {});
+    // Nested: recommendationEngine sits inside the lib subgraph, not beside it.
+    assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
+    assert.ok(text.indexOf('subgraph group_lib_recommendationEngine["recommendationEngine"]') !== -1, text);
+    assert.ok(text.indexOf('subgraph group_parsers_javascript["javascript"]') !== -1, text);
+    // Soft group colours, one classDef per top-level folder, no saturated type classes.
+    assert.ok(text.indexOf("classDef archGroup0 fill:#e8eefc") !== -1, text);
+    assert.ok(text.indexOf("archJs") === -1, text);
+    // Subtitle is the concrete behaviour, and the header states the file/edge counts.
+    // A file with no behaviour gets no subtitle: no repeated "JavaScript" under every node.
+    assert.ok(text.indexOf("GET /api/score") !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js"]') !== -1, text);
+    assert.ok(text.indexOf("Defines objects") === -1, text);
+    assert.ok(text.indexOf("%% WAVI architecture — 3 files, 2 file-to-file edges.") !== -1, text);
+    assert.ok(text.indexOf('%%{init: {"flowchart"') !== -1, text);
+  });
+
   it("labels every known relationship in plain English", function () {
     assert.strictEqual(view.edgeLabel("jsImport"), "imports");
     assert.strictEqual(view.edgeLabel("renders"), "renders");
