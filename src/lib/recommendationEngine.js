@@ -35,7 +35,8 @@ function buildIndexes(nodes, edges) {
     outgoingJsImport[node.id] = 0;
   });
   edges.forEach(function (e) {
-    if (e.relationship === "jsImport") {
+    // A <script src> in HTML is a reference to a JS file just like an import.
+    if (e.relationship === "jsImport" || e.relationship === "htmlToJs") {
       incomingJsImport[e.to] = (incomingJsImport[e.to] || 0) + 1;
       outgoingJsImport[e.from] = (outgoingJsImport[e.from] || 0) + 1;
       jsImportEdges.push({ from: e.from, to: e.to });

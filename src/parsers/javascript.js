@@ -46,17 +46,25 @@ function analyze(pathStr, ast) {
         addImportRelation(node.source.value);
       }
     },
+    ImportExpression(node) {
+      // Dynamic import("x")
+      if (node.source && node.source.type === "Literal" && typeof node.source.value === "string") {
+        addImportRelation(node.source.value);
+      }
+    },
     CallExpression(node) {
-      if (
-        node.callee &&
-        node.callee.type === "Identifier" &&
-        node.callee.name === "require" &&
-        node.arguments &&
-        node.arguments.length === 1 &&
-        node.arguments[0].type === "Literal" &&
-        typeof node.arguments[0].value === "string"
-      ) {
+      if (!node.callee || node.callee.type !== "Identifier" || !node.arguments || node.arguments.length === 0) return;
+      var name = node.callee.name;
+      // CommonJS require("x")
+      if (name === "require" && node.arguments.length === 1 && node.arguments[0].type === "Literal" && typeof node.arguments[0].value === "string") {
         addImportRelation(node.arguments[0].value);
+        return;
+      }
+      // AMD define(["a", "b"], fn) and require(["a"], fn)
+      if ((name === "define" || name === "require") && node.arguments[0].type === "ArrayExpression") {
+        node.arguments[0].elements.forEach(function (el) {
+          if (el && el.type === "Literal" && typeof el.value === "string") addImportRelation(el.value);
+        });
       }
     },
     ClassDeclaration(node) {
