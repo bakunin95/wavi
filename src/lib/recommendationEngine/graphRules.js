@@ -40,6 +40,8 @@ function runGraphRules(ctx) {
     if (!isFileNode(node)) return;
     if (incomingJsImport[node.id] !== 0) return;
     if (isEntry(node, entryBasenames, entryPaths)) return;
+    // Declaration files are read by TypeScript users through "types", not imported by code.
+    if (/\.d\.[cm]?ts$/i.test(node.path || node.name || "")) return;
     addFinding("dead-code", "Dead Code", "high", nodeItem(node, "No incoming imports and not an entry point. Remove if truly dead or document its purpose."));
   });
 
@@ -178,6 +180,7 @@ function runGraphRules(ctx) {
     if (!isFileNode(node)) return;
     if ((outgoingJsImport[node.id] || 0) !== 0) return;
     if (isEntry(node, entryBasenames, entryPaths)) return;
+    if (/\.d\.[cm]?ts$/i.test(node.path || node.name || "")) return;
     addFinding("isolated-module", "Isolated Module (No Dependencies)", "info", nodeItem(node, "Zero outgoing imports and not entry. Evaluate if needed or extract as library."));
   });
 

@@ -24,4 +24,17 @@ describe("recommendations on import cycles", function () {
     assert.strictEqual(result.status, 0, result.stderr || result.stdout);
     assert.ok(fs.existsSync(path.join(root, "out", "recommendation.md")));
   });
+
+  it("does not report declaration files as dead code", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-dts-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(site);
+    fs.writeFileSync(path.join(site, "index.js"), "module.exports = 1;");
+    fs.writeFileSync(path.join(site, "types.d.ts"), "export declare const x: number;");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg"], { encoding: "utf8", timeout: 30000 });
+    assert.strictEqual(result.status, 0, result.stderr || result.stdout);
+    var rec = fs.readFileSync(path.join(root, "out", "recommendation.md"), "utf8");
+    assert.ok(rec.indexOf("types.d.ts") === -1, rec);
+  });
 });
