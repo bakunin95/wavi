@@ -1,5 +1,5 @@
 "use strict";
-// --architecture: one node per file, grouped by folder, plain-English edges, no members.
+// --architecture: one node per file, grouped by folder, plain-English edges, each node listing the file's functions.
 var assert = require("assert");
 var cp = require("child_process");
 var fs = require("fs");
@@ -9,8 +9,13 @@ var path = require("path");
 var view = require("../src/lib/architectureView");
 var BIN = path.resolve(__dirname, "..", "bin", "wavi");
 
-function fileClass(key, file, type, caps) {
-  return { key: key, is_global: true, file: file, name: file, type: type, capabilities: caps || [] };
+function fileClass(key, file, type, caps, members) {
+  var cls = { key: key, is_global: true, file: file, name: file, type: type, capabilities: caps || [] };
+  if (members) {
+    cls.methods = members.methods || [];
+    cls.properties = members.properties || [];
+  }
+  return cls;
 }
 
 function model() {
@@ -50,7 +55,7 @@ describe("architecture view", function () {
     assert.ok(text.indexOf("File_index_js -->|loads stylesheet| File_style_css") !== -1, text);
   });
 
-  it("hides members, composition and self-edges, and de-duplicates lifted edges", function () {
+  it("does not draw member classes as separate nodes, and de-duplicates lifted edges", function () {
     var m = model();
     var text = view.createArchitectureDiagram(m.classes, m.relations, {});
     assert.ok(text.indexOf("Foo") === -1, text);
@@ -98,6 +103,30 @@ describe("architecture view", function () {
     assert.ok(text.indexOf('%%{init: {"flowchart"') !== -1, text);
   });
 
+  it("lists the file's functions in the node body, including its composed classes'", function () {
+    var classes = [
+      fileClass(0, "lib/util.js", "js", [], { methods: ["+read(path)", "+write(path)"], properties: ["+cacheDir"] }),
+      // A member inside lib/util.js: its functions are listed on the file's node, not drawn as a node.
+      { key: 1, is_global: false, file: "lib/util.js", name: "Store", type: "object", capabilities: [], methods: ["+run()", "+stop()"], properties: ["+size"] },
+      fileClass(2, "index.js", "js", [], { methods: [], properties: ["+version"] }),
+      fileClass(3, "lib/empty.js", "js", [{ kind: "network", name: "GET /api/score" }]),
+      fileClass(4, "style.css", "css")
+    ];
+    var relations = [
+      { from: 2, to: 0, relationship: "jsImport" },
+      { from: 0, to: 3, relationship: "jsImport" }
+    ];
+    var text = view.createArchitectureDiagram(classes, relations, {});
+    // The file's own functions first, then its composed class's functions; no cap, no "+N more".
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>read(path)<br/>write(path)<br/>run()<br/>stop()"]') !== -1, text);
+    // A file with no functions shows its properties; the member class itself is never a node.
+    assert.ok(text.indexOf('File_index_js["index.js<br/>version"]') !== -1, text);
+    assert.ok(text.indexOf("Store") === -1, text);
+    // With neither, the behaviour is the body, and then the file type.
+    assert.ok(text.indexOf('File_lib_empty_js["lib/empty.js<br/>network GET /api/score"]') !== -1, text);
+    assert.ok(text.indexOf('File_style_css["style.css<br/>CSS"]') !== -1, text);
+  });
+
   it("labels every known relationship in plain English", function () {
     assert.strictEqual(view.edgeLabel("jsImport"), "imports");
     assert.strictEqual(view.edgeLabel("renders"), "renders");
@@ -137,7 +166,8 @@ describe("architecture view", function () {
     assert.ok(text.indexOf("flowchart LR") !== -1, text);
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
-    assert.ok(text.indexOf("helper()") === -1, text);
+    // The file's functions are listed on its node, not hidden.
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>helper()"]') !== -1, text);
   });
 
   it("--check --architecture passes when up to date and fails after a code change", function () {

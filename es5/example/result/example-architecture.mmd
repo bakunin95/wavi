@@ -1,5 +1,5 @@
 %%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "htmlLabels": true}}}%%
-%% WAVI architecture — 8 files, 11 file-to-file edges. One node per file; every edge is a real reference in the code.
+%% WAVI architecture — 8 files, 11 file-to-file edges. One node per file, each node listing the file's functions; every edge is a real reference in the code.
 flowchart LR
 
     classDef archGroup0 fill:#e8eefc,stroke:#3b5bdb,stroke-width:1.5px,color:#1e3a8a
@@ -8,16 +8,16 @@ flowchart LR
 
     File_a_html["a.html<br/>navigation b.html — internal page"]
     File_b_html["b.html<br/>navigation c.html — internal page"]
-    File_c_html["c.html<br/>HTML"]
+    File_c_html["c.html<br/>link : link = css/a.css"]
     subgraph group_css["css"]
-        File_css_a_css["css/a.css<br/>CSS"]
-        File_css_main_css["css/main.css<br/>CSS"]
+        File_css_a_css["css/a.css<br/>font-size = 12px"]
+        File_css_main_css["css/main.css<br/>background-color = #ccc"]
     end
 
     subgraph group_js["js"]
-        File_js_s_js["js/s.js<br/>dialog alert — This is bar.js"]
+        File_js_s_js["js/s.js<br/>barFunc()<br/>barFuncB()"]
         File_js_s1_js["js/s1.js<br/>JavaScript"]
-        File_js_sClass_js["js/sClass.js<br/>dialog alert — This is foo.js"]
+        File_js_sClass_js["js/sClass.js<br/>fooFuncA()<br/>fooFuncB()"]
     end
 
     File_a_html -->|links to| File_b_html
@@ -31,14 +31,14 @@ flowchart LR
     File_c_html -->|loads script| File_js_sClass_js
     File_c_html -->|loads script| File_js_s_js
     File_css_main_css -->|styles| File_b_html
-    click File_a_html "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/a.html"
-    click File_b_html "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/b.html"
-    click File_c_html "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/c.html"
-    click File_css_a_css "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/css/a.css"
-    click File_css_main_css "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/css/main.css"
-    click File_js_s_js "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/js/s.js"
-    click File_js_s1_js "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/js/s1.js"
-    click File_js_sClass_js "https://github.com/bakunin95/wavi/blob/feature/architecture-view-v2/es5/example/website_example/js/sClass.js"
+    click File_a_html "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/a.html"
+    click File_b_html "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/b.html"
+    click File_c_html "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/c.html"
+    click File_css_a_css "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/css/a.css"
+    click File_css_main_css "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/css/main.css"
+    click File_js_s_js "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/js/s.js"
+    click File_js_s1_js "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/js/s1.js"
+    click File_js_sClass_js "https://github.com/bakunin95/wavi/blob/fix/show-functions-in-diagrams/es5/example/website_example/js/sClass.js"
     class File_a_html archRoot
     class File_b_html archRoot
     class File_c_html archRoot

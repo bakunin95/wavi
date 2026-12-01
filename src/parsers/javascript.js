@@ -116,6 +116,78 @@ function addObjectClass(name, expression, pathStr, fileInfo, fileClassId) {
   });
 }
 
+/** Members of a class body: methods with their parameters, fields with their type. */
+function addClassMembers(classId, body) {
+  if (!Array.isArray(body)) return;
+  body.forEach(function (member) {
+    if (member.type === "MethodDefinition" && member.key && member.value) {
+      const name = keyNameOf(member.key);
+      if (name) {
+        const params = parsersHelper.getParams(member.value.params || []);
+        db.addMethod(classId, {
+          name: name,
+          value: params,
+          type: typeNameOf(member.value.returnType),
+          visibility: visibilityOf(member.accessibility)
+        });
+      }
+    } else if (member.type === "PropertyDefinition" && member.key) {
+      const name = keyNameOf(member.key);
+      if (name) {
+        db.addProperty(classId, {
+          name: name,
+          value: "",
+          type: typeNameOf(member.typeAnnotation),
+          visibility: visibilityOf(member.accessibility)
+        });
+      }
+    }
+  });
+}
+
+/** `module.exports` or `exports` as an assignment target. */
+function isExportsTarget(node) {
+  if (!node) return false;
+  if (node.type === "Identifier") return node.name === "exports";
+  if (node.type !== "MemberExpression" || !node.object || !node.property) return false;
+  if (node.object.type !== "Identifier" || node.object.name !== "module") return false;
+  return (node.property.type === "Identifier" && node.property.name === "exports") ||
+    (node.property.type === "Literal" && node.property.value === "exports");
+}
+
+/** True when the file class already lists a method with this name. Methods are stored as strings like "+name(params)". */
+function hasMethod(fileClassId, name) {
+  var cls = db.getClass(fileClassId);
+  if (!cls || !cls.methods) return false;
+  return cls.methods.some(function (m) {
+    var s = String(m);
+    var stripped = (s.charAt(0) === "+" || s.charAt(0) === "-" || s.charAt(0) === "#") ? s.slice(1) : s;
+    return stripped === name || stripped.indexOf(name + "(") === 0;
+  });
+}
+
+/** One exported member on the file class: a function becomes a method, anything else a property. */
+function addExportMember(fileClassId, name, value) {
+  // A re-export of a function defined in the same file (module.exports = { foo },
+  // where function foo() is already a method) must not add a duplicate "+foo" property.
+  if (!name || hasMethod(fileClassId, name)) return;
+  if (value && (value.type === "FunctionExpression" || value.type === "ArrowFunctionExpression")) {
+    db.addMethod(fileClassId, {
+      name: name,
+      value: parsersHelper.getParams(value.params || []),
+      type: "",
+      visibility: "+"
+    });
+  } else {
+    db.addProperty(fileClassId, {
+      name: name,
+      value: value && value.type === "Literal" ? String(value.value) : "",
+      type: "",
+      visibility: "+"
+    });
+  }
+}
+
 function analyze(pathStr, ast) {
   const identifiedFiles = db.getIdentifiedFiles() || [];
   const normalizedPath = utils.normalizePathForMatch(pathStr);
@@ -225,33 +297,7 @@ function analyze(pathStr, ast) {
         to: classId,
         relationship: "composition"
       });
-      const body = node.body && node.body.body;
-      if (Array.isArray(body)) {
-        body.forEach(function (member) {
-          if (member.type === "MethodDefinition" && member.key && member.value) {
-            const name = keyNameOf(member.key);
-            if (name) {
-              const params = parsersHelper.getParams(member.value.params || []);
-              db.addMethod(classId, {
-                name: name,
-                value: params,
-                type: typeNameOf(member.value.returnType),
-                visibility: visibilityOf(member.accessibility)
-              });
-            }
-          } else if (member.type === "PropertyDefinition" && member.key) {
-            const name = keyNameOf(member.key);
-            if (name) {
-              db.addProperty(classId, {
-                name: name,
-                value: "",
-                type: typeNameOf(member.typeAnnotation),
-                visibility: visibilityOf(member.accessibility)
-              });
-            }
-          }
-        });
-      }
+      addClassMembers(classId, node.body && node.body.body);
     },
     FunctionDeclaration(node) {
       if (!node.id || !node.id.name) return;
@@ -301,6 +347,65 @@ function analyze(pathStr, ast) {
         visibility: "+"
       });
     });
+  });
+
+  // What the file exports is what the file is: `module.exports = function Viz()`,
+  // `module.exports = { analyze, version }`, `exports.get = ...`. None of these
+  // were ever recorded, so a file whose whole content is its exports rendered an
+  // empty class body — the functions existed in the code and never reached the diagram.
+  // Only top-level assignments count; assignments inside functions are locals, not members.
+  ast.body.forEach(function (stmt) {
+    if (stmt.type !== "ExpressionStatement" || !stmt.expression) return;
+    var assign = stmt.expression;
+    if (assign.type !== "AssignmentExpression" || assign.operator !== "=") return;
+    var target = assign.left;
+    var value = assign.right;
+    if (isExportsTarget(target)) {
+      if (isRequireCall(value)) return; // module.exports = require("./x") is an import, not state.
+      if (value.type === "FunctionExpression" || value.type === "ArrowFunctionExpression") {
+        var fnName = value.id && value.id.name ? value.id.name : "exports";
+        if (!hasMethod(fileClassId, fnName)) {
+          db.addMethod(fileClassId, {
+            name: fnName,
+            value: parsersHelper.getParams(value.params || []),
+            type: "",
+            visibility: "+"
+          });
+        }
+        return;
+      }
+      if (value.type === "ObjectExpression") {
+        (value.properties || []).forEach(function (prop) {
+          if (!prop || prop.type !== "Property") return;
+          addExportMember(fileClassId, keyNameOf(prop.key), prop.value);
+        });
+        return;
+      }
+      if (value.type === "ClassExpression") {
+        var className = value.id && value.id.name ? value.id.name : "exports";
+        var classId = db.addClass({
+          name: className,
+          fill: "lavender",
+          type: "class",
+          file: pathStr,
+          cluster: fileInfo.cluster
+        });
+        db.addRelations({ from: fileClassId, to: classId, relationship: "composition" });
+        addClassMembers(classId, value.body && value.body.body);
+        return;
+      }
+      if (value.type === "Identifier") {
+        if (!hasMethod(fileClassId, value.name)) {
+          db.addProperty(fileClassId, { name: value.name, value: "", type: "", visibility: "+" });
+        }
+        return;
+      }
+      return; // A bare literal (module.exports = 1) names nothing to show.
+    }
+    // exports.foo = ... / module.exports.foo = ...
+    if (target.type === "MemberExpression" && isExportsTarget(target.object) && target.property) {
+      addExportMember(fileClassId, keyNameOf(target.property), value);
+    }
   });
 
   // Behavioural facts: dialogs, network calls, events, storage, routes, components, hooks, exports.

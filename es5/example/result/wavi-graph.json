@@ -1,7 +1,9 @@
 {
+  "schemaVersion": 1,
   "nodes": [
     {
-      "id": 0,
+      "id": "file:a.html",
+      "key": 0,
       "name": "a.html",
       "type": "html",
       "path": "a.html",
@@ -64,7 +66,8 @@
       "summary": "Navigates the page (2)."
     },
     {
-      "id": 1,
+      "id": "file:b.html",
+      "key": 1,
       "name": "b.html",
       "type": "html",
       "path": "b.html",
@@ -122,7 +125,8 @@
       "summary": "Navigates the page (1)."
     },
     {
-      "id": 2,
+      "id": "file:c.html",
+      "key": 2,
       "name": "c.html",
       "type": "html",
       "path": "c.html",
@@ -176,7 +180,8 @@
       "summary": ""
     },
     {
-      "id": 3,
+      "id": "file:css/a.css",
+      "key": 3,
       "name": "css/a.css",
       "type": "css",
       "path": "css/a.css",
@@ -198,7 +203,8 @@
       "summary": ""
     },
     {
-      "id": 4,
+      "id": "file:css/main.css",
+      "key": 4,
       "name": "css/main.css",
       "type": "css",
       "path": "css/main.css",
@@ -225,7 +231,8 @@
       "summary": ""
     },
     {
-      "id": 5,
+      "id": "file:js/s.js",
+      "key": 5,
       "name": "js/s.js",
       "type": "js",
       "path": "js/s.js",
@@ -255,7 +262,8 @@
       "summary": "Shows a dialog (1)."
     },
     {
-      "id": 6,
+      "id": "file:js/s1.js",
+      "key": 6,
       "name": "js/s1.js",
       "type": "js",
       "path": "js/s1.js",
@@ -273,7 +281,8 @@
       "summary": ""
     },
     {
-      "id": 7,
+      "id": "file:js/sClass.js",
+      "key": 7,
       "name": "js/sClass.js",
       "type": "js",
       "path": "js/sClass.js",
@@ -305,7 +314,8 @@
       "summary": "Shows a dialog (1); defines objects (1)."
     },
     {
-      "id": 8,
+      "id": "file:css/a.css#css:p",
+      "key": 8,
       "name": "p",
       "type": "css",
       "file": "css/a.css",
@@ -321,7 +331,8 @@
       "summary": ""
     },
     {
-      "id": 9,
+      "id": "file:css/main.css#css:body",
+      "key": 9,
       "name": "body",
       "type": "css",
       "file": "css/main.css",
@@ -337,7 +348,8 @@
       "summary": ""
     },
     {
-      "id": 10,
+      "id": "file:js/sClass.js#object:fooClass",
+      "key": 10,
       "name": "fooClass",
       "type": "object",
       "file": "js/sClass.js",
@@ -359,113 +371,113 @@
   ],
   "edges": [
     {
-      "id": "e0",
-      "from": 0,
-      "to": 1,
+      "id": "file:a.html>file:b.html:navigatesTo",
+      "from": "file:a.html",
+      "to": "file:b.html",
       "relationship": "navigatesTo",
       "label": "navigatesTo",
       "cluster": true
     },
     {
-      "id": "e1",
-      "from": 0,
-      "to": 2,
+      "id": "file:a.html>file:c.html:navigatesTo",
+      "from": "file:a.html",
+      "to": "file:c.html",
       "relationship": "navigatesTo",
       "label": "navigatesTo",
       "cluster": true
     },
     {
-      "id": "e2",
-      "from": 0,
-      "to": 3,
+      "id": "file:a.html>file:css/a.css:htmlToCss",
+      "from": "file:a.html",
+      "to": "file:css/a.css",
       "relationship": "htmlToCss",
       "label": "htmlToCss",
       "cluster": true
     },
     {
-      "id": "e3",
-      "from": 0,
-      "to": 6,
+      "id": "file:a.html>file:js/s1.js:htmlToJs",
+      "from": "file:a.html",
+      "to": "file:js/s1.js",
       "relationship": "htmlToJs",
       "label": "htmlToJs",
       "cluster": true
     },
     {
-      "id": "e4",
-      "from": 1,
-      "to": 2,
+      "id": "file:b.html>file:c.html:navigatesTo",
+      "from": "file:b.html",
+      "to": "file:c.html",
       "relationship": "navigatesTo",
       "label": "navigatesTo",
       "cluster": true
     },
     {
-      "id": "e5",
-      "from": 1,
-      "to": 4,
+      "id": "file:b.html>file:css/main.css:htmlToCss",
+      "from": "file:b.html",
+      "to": "file:css/main.css",
       "relationship": "htmlToCss",
       "label": "htmlToCss",
       "cluster": true
     },
     {
-      "id": "e6",
-      "from": 1,
-      "to": 5,
+      "id": "file:b.html>file:js/s.js:htmlToJs",
+      "from": "file:b.html",
+      "to": "file:js/s.js",
       "relationship": "htmlToJs",
       "label": "htmlToJs",
       "cluster": true
     },
     {
-      "id": "e7",
-      "from": 2,
-      "to": 3,
+      "id": "file:c.html>file:css/a.css:htmlToCss",
+      "from": "file:c.html",
+      "to": "file:css/a.css",
       "relationship": "htmlToCss",
       "label": "htmlToCss",
       "cluster": true
     },
     {
-      "id": "e8",
-      "from": 2,
-      "to": 5,
+      "id": "file:c.html>file:js/s.js:htmlToJs",
+      "from": "file:c.html",
+      "to": "file:js/s.js",
       "relationship": "htmlToJs",
       "label": "htmlToJs",
       "cluster": true
     },
     {
-      "id": "e9",
-      "from": 2,
-      "to": 7,
+      "id": "file:c.html>file:js/sClass.js:htmlToJs",
+      "from": "file:c.html",
+      "to": "file:js/sClass.js",
       "relationship": "htmlToJs",
       "label": "htmlToJs",
       "cluster": true
     },
     {
-      "id": "e10",
-      "from": 3,
-      "to": 8,
+      "id": "file:css/a.css>file:css/a.css#css:p:composition",
+      "from": "file:css/a.css",
+      "to": "file:css/a.css#css:p",
       "relationship": "composition",
       "label": "composition",
       "cluster": false
     },
     {
-      "id": "e11",
-      "from": 4,
-      "to": 1,
+      "id": "file:css/main.css>file:b.html:styles",
+      "from": "file:css/main.css",
+      "to": "file:b.html",
       "relationship": "styles",
       "label": "styles",
       "cluster": true
     },
     {
-      "id": "e12",
-      "from": 4,
-      "to": 9,
+      "id": "file:css/main.css>file:css/main.css#css:body:composition",
+      "from": "file:css/main.css",
+      "to": "file:css/main.css#css:body",
       "relationship": "composition",
       "label": "composition",
       "cluster": false
     },
     {
-      "id": "e13",
-      "from": 7,
-      "to": 10,
+      "id": "file:js/sClass.js>file:js/sClass.js#object:fooClass:composition",
+      "from": "file:js/sClass.js",
+      "to": "file:js/sClass.js#object:fooClass",
       "relationship": "composition",
       "label": "composition",
       "cluster": false
