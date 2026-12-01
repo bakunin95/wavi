@@ -21,6 +21,7 @@ app.use(express.json());
 var ARTIFACT_NAMES = [
   "wavi.mmd",
   "wavi.svg",
+  "wavi.html",
   "data.json",
   "relations.json",
   "wavi-graph.json",
@@ -102,6 +103,8 @@ app.post("/api/analyze", function (req, res) {
         "--no-cache",
         "--json",
         "--recommendations",
+        "--html",
+        "--no-svg",
         "--extensions",
         "js,ts,tsx,jsx,html,css"
       ],
@@ -132,7 +135,9 @@ app.post("/api/analyze", function (req, res) {
     writeRecommendations: true,
     useCache: true,
     progress: false,
-    extensions: ["js", "ts", "tsx", "jsx", "html", "css"]
+    extensions: ["js", "ts", "tsx", "jsx", "html", "css"],
+    writeHtml: true,
+    writeSvg: false
   };
   wavi
     .analyze(options, validation.resolved, websiteTarget)
@@ -164,6 +169,8 @@ app.get("/api/artifacts/:name", function (req, res) {
         ? "text/markdown"
         : name.endsWith(".svg")
           ? "image/svg+xml"
+          : name.endsWith(".html")
+            ? "text/html"
           : name.endsWith(".mmd")
             ? "text/plain"
             : "application/octet-stream";
