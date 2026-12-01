@@ -21,7 +21,7 @@ function identifyFiles(fileList, cfg, extensionTypeMap, model) {
       var type = info.type;
       var color = info.fill;
       var normalizedName = utils.normalizePathForMatch(item);
-      var id = model.addClass({ name: normalizedName, fill: color, type: type, cluster: "cluster_" + ids, is_global: true });
+      var id = model.addClass({ name: normalizedName, displayName: item, fill: color, type: type, cluster: "cluster_" + ids, is_global: true });
       newList.push({ name: normalizedName, id: id, cluster: "cluster_" + ids });
       ids += 1;
     });

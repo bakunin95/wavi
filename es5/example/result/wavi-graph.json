@@ -98,9 +98,9 @@
     },
     {
       "id": 7,
-      "name": "js/sclass.js",
+      "name": "js/sClass.js",
       "type": "js",
-      "path": "js/sclass.js",
+      "path": "js/sClass.js",
       "isGlobal": true,
       "fill": "lightyellow",
       "cluster": "cluster_7",

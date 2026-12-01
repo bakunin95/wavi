@@ -86,8 +86,8 @@
           },
           {
             "type": "file",
-            "name": "sclass.js",
-            "path": "js/sclass.js",
+            "name": "sClass.js",
+            "path": "js/sClass.js",
             "key": 7,
             "fileType": "js",
             "members": []
@@ -278,7 +278,7 @@
       "to": 7,
       "relationship": "htmlToJs",
       "fromPath": "c.html",
-      "toPath": "js/sclass.js"
+      "toPath": "js/sClass.js"
     },
     {
       "from": 2,

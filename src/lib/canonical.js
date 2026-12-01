@@ -37,7 +37,8 @@ function contentKey(cls) {
 function canonicalize(classes, relations, rootFolder) {
   var entries = classes.map(function (cls) {
     var copy = Object.assign({}, cls, {
-      name: relativize(cls.name, rootFolder),
+      // displayName keeps the file's real casing; name is lower-cased on Windows for matching.
+      name: relativize(cls.displayName || cls.name, rootFolder),
       file: relativize(cls.file, rootFolder)
     });
     return { cls: copy, oldKey: String(cls.key), sort: contentKey(copy) };

@@ -87,19 +87,19 @@ classDiagram
       «JavaScript»
     }
 
+    class File_js_sClass_js["js/sClass.js"] {
+      «JavaScript»
+      +c
+      +d
+      +fooClass
+    }
+
     class File_js_s_js["js/s.js"] {
       «JavaScript»
       +a
       +b
       +barFunc()
       +barFuncB()
-    }
-
-    class File_js_sclass_js["js/sclass.js"] {
-      «JavaScript»
-      +c
-      +d
-      +fooClass
     }
 
     File_a_html *-- Class_a_html_1 : composition
@@ -116,8 +116,8 @@ classDiagram
     File_c_html *-- Class_c_html_2 : composition
     File_c_html *-- Class_c_html_3 : composition
     File_c_html --> File_css_a_css : htmlToCss
+    File_c_html --> File_js_sClass_js : htmlToJs
     File_c_html --> File_js_s_js : htmlToJs
-    File_c_html --> File_js_sclass_js : htmlToJs
     File_css_a_css *-- Class_css_a_css_1 : composition
     File_css_main_css *-- Class_css_main_css_1 : composition
     File_css_main_css *-- Class_css_main_css_2 : composition
