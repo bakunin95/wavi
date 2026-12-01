@@ -34,7 +34,7 @@
   ],
   "dependencies": {
     "async": "^2.1.4",
-    "cheerio": "^0.22.0",
+    "cheerio": "^1.2.0",
     "css": "^2.2.1",
     "express": "^4.21.0",
     "mkdirp": "^0.5.1",
