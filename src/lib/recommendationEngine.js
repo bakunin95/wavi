@@ -187,7 +187,9 @@ function runRules(indexes, options) {
       for (var i = 0; i < neighbors.length; i++) {
         var v = neighbors[i];
         var d = depth[u] + 1;
-        if (depth[v] === -1 || depth[v] < d) {
+        // First visit wins (breadth-first): each file gets its distance from the nearest entry. Relaxing to the
+        // longest path would never end on an import cycle.
+        if (depth[v] === -1) {
           depth[v] = d;
           if (d > maxDepth) maxDepth = d;
           queue.push(v);
