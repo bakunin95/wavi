@@ -6,6 +6,7 @@ var _ = require("underscore")._;
 var utils = require("../utils/utils");
 var graph = require("./graph");
 var tree = require("./tree");
+var canonical = require("./canonical");
 var recommendationEngine = require("./recommendationEngine");
 
 /**
@@ -44,34 +45,15 @@ function renderMmdToSvg(mermaidPath, svgPath) {
 }
 
 /**
- * Mermaid labels and ids are made from file names. Strip the analysed folder so the
- * diagram is the same on every machine (a CI runner and a laptop produce identical text).
- * data.json keeps absolute names.
- */
-function relativeToRoot(classes, rootFolder) {
-  if (!rootFolder) return classes;
-  var root = String(rootFolder).replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase() + "/";
-  function strip(value) {
-    if (typeof value !== "string" || value.toLowerCase().indexOf(root) !== 0) return value;
-    return value.slice(root.length);
-  }
-  return classes.map(function (cls) {
-    var changed = strip(cls.name) !== cls.name || strip(cls.file) !== cls.file;
-    if (!changed) return cls;
-    return Object.assign({}, cls, { name: strip(cls.name), file: strip(cls.file) });
-  });
-}
-
-/**
  * Write data.json (the class tree), relations.json, wavi-graph.json, .mmd, .svg and recommendation.md.
- * @param {Object} options - writeJson, writeJsonIndex, writeRecommendations (requires writeJsonIndex)
+ * Every file is written from the canonical model (see canonical.js): relative paths, stable keys and order.
+ * @param {Object} options - writeJson, writeJsonIndex, writeRecommendations (requires writeJsonIndex), rootFolder
  * @param {string} websiteTarget - Output path (file or dir); .mmd is written next to it
- * @param {Array} classes - From db.getClasses() (flat view, used for Mermaid and the graph index)
+ * @param {Array} classes - From db.getClasses()
  * @param {Array} relations - From db.getRelations()
- * @param {{ root: Object, relations: Array }} [treeData] - From db.getTree(); built from classes if omitted
  * @returns {Promise<void>}
  */
-function write(options, websiteTarget, classes, relations, treeData) {
+function write(options, websiteTarget, classes, relations) {
   var writeJson = options.writeJson === true;
   var writeJsonIndex = options.writeJsonIndex === true;
   var outDir = path.dirname(websiteTarget);
@@ -79,12 +61,16 @@ function write(options, websiteTarget, classes, relations, treeData) {
   try {
     if (outDir) fs.mkdirSync(outDir, { recursive: true });
   } catch (e) {}
-  var mermaidText = graph.createMermaid(options, relativeToRoot(classes, options.rootFolder), relations);
+
+  var canon = canonical.canonicalize(classes, relations, options.rootFolder);
+  classes = canon.classes;
+  relations = canon.relations;
+  var mermaidText = graph.createMermaid(options, classes, relations);
 
   var promises = [];
 
   if (writeJson) {
-    var payload = treeData || tree.buildTree(classes, relations, options.rootFolder);
+    var payload = tree.buildTree(classes, relations, options.rootFolder);
     promises.push(
       utils.writefile(path.join(outDir, "data.json"))(JSON.stringify(payload, null, 2)),
       utils.writefile(path.join(outDir, "relations.json"))(JSON.stringify(relations, null, 2))

@@ -18,7 +18,7 @@
             "fileType": "css",
             "members": [
               {
-                "key": 11,
+                "key": 17,
                 "name": "p",
                 "type": "css",
                 "properties": [
@@ -36,14 +36,14 @@
             "fileType": "css",
             "members": [
               {
-                "key": 17,
+                "key": 18,
                 "name": "bar",
                 "type": "css",
                 "properties": [],
                 "methods": []
               },
               {
-                "key": 15,
+                "key": 19,
                 "name": "body",
                 "type": "css",
                 "properties": [
@@ -52,7 +52,7 @@
                 "methods": []
               },
               {
-                "key": 16,
+                "key": 20,
                 "name": "foo",
                 "type": "css",
                 "properties": [],
@@ -104,7 +104,7 @@
         "fileType": "html",
         "members": [
           {
-            "key": 10,
+            "key": 8,
             "name": "body",
             "type": "body",
             "properties": [],
@@ -118,7 +118,7 @@
             "methods": []
           },
           {
-            "key": 8,
+            "key": 10,
             "name": "html",
             "type": "html",
             "properties": [],
@@ -134,21 +134,21 @@
         "fileType": "html",
         "members": [
           {
-            "key": 20,
+            "key": 11,
             "name": "body",
             "type": "body",
             "properties": [],
             "methods": []
           },
           {
-            "key": 19,
+            "key": 12,
             "name": "head",
             "type": "head",
             "properties": [],
             "methods": []
           },
           {
-            "key": 18,
+            "key": 13,
             "name": "html",
             "type": "html",
             "properties": [],
@@ -171,14 +171,14 @@
             "methods": []
           },
           {
-            "key": 13,
+            "key": 15,
             "name": "head",
             "type": "head",
             "properties": [],
             "methods": []
           },
           {
-            "key": 12,
+            "key": 16,
             "name": "html",
             "type": "html",
             "properties": [],
@@ -189,6 +189,20 @@
     ]
   },
   "relations": [
+    {
+      "from": 0,
+      "to": 3,
+      "relationship": "htmlToCss",
+      "fromPath": "a.html",
+      "toPath": "css/a.css"
+    },
+    {
+      "from": 0,
+      "to": 6,
+      "relationship": "htmlToJs",
+      "fromPath": "a.html",
+      "toPath": "js/s1.js"
+    },
     {
       "from": 0,
       "to": 8,
@@ -205,45 +219,45 @@
     },
     {
       "from": 0,
-      "to": 3,
-      "relationship": "htmlToCss",
-      "fromPath": "a.html",
-      "toPath": "css/a.css"
-    },
-    {
-      "from": 0,
       "to": 10,
       "relationship": "composition",
       "fromPath": "a.html",
       "toPath": "a.html"
     },
     {
-      "from": 0,
-      "to": 6,
-      "relationship": "htmlToJs",
-      "fromPath": "a.html",
-      "toPath": "js/s1.js"
+      "from": 1,
+      "to": 4,
+      "relationship": "htmlToCss",
+      "fromPath": "b.html",
+      "toPath": "css/main.css"
     },
     {
-      "from": 3,
+      "from": 1,
+      "to": 5,
+      "relationship": "htmlToJs",
+      "fromPath": "b.html",
+      "toPath": "js/s.js"
+    },
+    {
+      "from": 1,
       "to": 11,
       "relationship": "composition",
-      "fromPath": "css/a.css",
-      "toPath": "css/a.css"
+      "fromPath": "b.html",
+      "toPath": "b.html"
     },
     {
-      "from": 2,
+      "from": 1,
       "to": 12,
       "relationship": "composition",
-      "fromPath": "c.html",
-      "toPath": "c.html"
+      "fromPath": "b.html",
+      "toPath": "b.html"
     },
     {
-      "from": 2,
+      "from": 1,
       "to": 13,
       "relationship": "composition",
-      "fromPath": "c.html",
-      "toPath": "c.html"
+      "fromPath": "b.html",
+      "toPath": "b.html"
     },
     {
       "from": 2,
@@ -251,13 +265,6 @@
       "relationship": "htmlToCss",
       "fromPath": "c.html",
       "toPath": "css/a.css"
-    },
-    {
-      "from": 2,
-      "to": 14,
-      "relationship": "composition",
-      "fromPath": "c.html",
-      "toPath": "c.html"
     },
     {
       "from": 2,
@@ -274,60 +281,53 @@
       "toPath": "js/sclass.js"
     },
     {
-      "from": 4,
+      "from": 2,
+      "to": 14,
+      "relationship": "composition",
+      "fromPath": "c.html",
+      "toPath": "c.html"
+    },
+    {
+      "from": 2,
       "to": 15,
       "relationship": "composition",
-      "fromPath": "css/main.css",
-      "toPath": "css/main.css"
+      "fromPath": "c.html",
+      "toPath": "c.html"
     },
     {
-      "from": 4,
+      "from": 2,
       "to": 16,
       "relationship": "composition",
+      "fromPath": "c.html",
+      "toPath": "c.html"
+    },
+    {
+      "from": 3,
+      "to": 17,
+      "relationship": "composition",
+      "fromPath": "css/a.css",
+      "toPath": "css/a.css"
+    },
+    {
+      "from": 4,
+      "to": 18,
+      "relationship": "composition",
       "fromPath": "css/main.css",
       "toPath": "css/main.css"
     },
     {
       "from": 4,
-      "to": 17,
+      "to": 19,
       "relationship": "composition",
       "fromPath": "css/main.css",
       "toPath": "css/main.css"
     },
     {
-      "from": 1,
-      "to": 18,
-      "relationship": "composition",
-      "fromPath": "b.html",
-      "toPath": "b.html"
-    },
-    {
-      "from": 1,
-      "to": 19,
-      "relationship": "composition",
-      "fromPath": "b.html",
-      "toPath": "b.html"
-    },
-    {
-      "from": 1,
-      "to": 4,
-      "relationship": "htmlToCss",
-      "fromPath": "b.html",
-      "toPath": "css/main.css"
-    },
-    {
-      "from": 1,
+      "from": 4,
       "to": 20,
       "relationship": "composition",
-      "fromPath": "b.html",
-      "toPath": "b.html"
-    },
-    {
-      "from": 1,
-      "to": 5,
-      "relationship": "htmlToJs",
-      "fromPath": "b.html",
-      "toPath": "js/s.js"
+      "fromPath": "css/main.css",
+      "toPath": "css/main.css"
     }
   ]
 }

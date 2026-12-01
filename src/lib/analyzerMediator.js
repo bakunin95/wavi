@@ -91,7 +91,7 @@ async function analyze(options, websiteFolder, websiteTarget) {
 
   var classes = db.getClasses();
   var relations = db.getRelations();
-  await outputWriter.write(options, websiteTarget, classes, relations, db.getTree());
+  await outputWriter.write(options, websiteTarget, classes, relations);
 
   var propertiesCount = 0;
   var methodsCount = 0;
