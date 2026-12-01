@@ -32,11 +32,17 @@ function renderMmdToSvg(mermaidPath, svgPath) {
   if (fs.existsSync(configPath)) {
     args.push("-c", configPath);
   }
+  // timeout: mmdc can leave Chrome attached to the output pipe after writing the SVG, which would block forever.
   var result = spawnSync(mmdcBin, args, {
     stdio: "pipe",
     encoding: "utf8",
-    shell: process.platform === "win32"
+    shell: process.platform === "win32",
+    timeout: 120000
   });
+  if (result.error && result.error.code === "ETIMEDOUT" && fs.existsSync(svgPath)) {
+    console.log("SVG written to " + svgPath + " (mermaid-cli did not exit in time and was stopped)");
+    return;
+  }
   if (result.status === 0) {
     console.log("SVG written to " + svgPath);
   } else {
