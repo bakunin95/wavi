@@ -64,6 +64,9 @@ describe("Mermaid view", function () {
     assert.ok(routerMmd.indexOf('["index.js"]') !== -1, "neighbour missing:\n" + routerMmd);
     assert.ok(rootMmd.indexOf('["index.js"]') !== -1, rootMmd);
     assert.ok(rootMmd.indexOf("route.js") !== -1, "neighbour missing:\n" + rootMmd);
+    var index = fs.readFileSync(path.join(dir, "index.md"), "utf8");
+    assert.ok(index.indexOf("[lib__router.mmd](lib__router.mmd)") !== -1, index);
+    assert.ok(fs.existsSync(path.join(dir, "lib__router.mmd")));
   });
 
   it("--detail draws properties and methods", function () {
