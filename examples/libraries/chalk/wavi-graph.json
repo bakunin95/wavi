@@ -1,0 +1,232 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "source/index.d.ts",
+      "type": "ts",
+      "path": "source/index.d.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_0",
+      "properties": [
+        "+Chalk",
+        "+chalk",
+        "+supportsColor",
+        "+chalkStderr",
+        "+supportsColorStderr",
+        "+modifiers",
+        "+foregroundColors",
+        "+backgroundColors",
+        "+colors"
+      ],
+      "methods": []
+    },
+    {
+      "id": 1,
+      "name": "source/index.js",
+      "type": "js",
+      "path": "source/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_1",
+      "properties": [
+        "+GENERATOR",
+        "+STYLER",
+        "+ISEMPTY",
+        "+levelMapping",
+        "+styles",
+        "+applyOptions",
+        "+chalkFactory",
+        "+getModelAnsi",
+        "+usedModels",
+        "+proto",
+        "+createStyler",
+        "+createBuilder",
+        "+applyStyle",
+        "+chalk",
+        "+chalkStderr"
+      ],
+      "methods": [
+        "+createChalk(options)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "source/utilities.js",
+      "type": "js",
+      "path": "source/utilities.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_2",
+      "properties": [],
+      "methods": [
+        "+stringReplaceAll(string, substring, replacer)",
+        "+stringEncaseCRLFWithFirstIndex(string, prefix, postfix, index)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "source/vendor/ansi-styles/index.d.ts",
+      "type": "ts",
+      "path": "source/vendor/ansi-styles/index.d.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_3",
+      "properties": [
+        "+modifierNames",
+        "+foregroundColorNames",
+        "+backgroundColorNames",
+        "+colorNames",
+        "+ansiStyles"
+      ],
+      "methods": []
+    },
+    {
+      "id": 4,
+      "name": "source/vendor/ansi-styles/index.js",
+      "type": "js",
+      "path": "source/vendor/ansi-styles/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_4",
+      "properties": [
+        "+ANSIBACKGROUNDOFFSET",
+        "+wrapAnsi16",
+        "+wrapAnsi256",
+        "+wrapAnsi16m",
+        "+styles",
+        "+modifierNames",
+        "+foregroundColorNames",
+        "+backgroundColorNames",
+        "+colorNames",
+        "+ansiStyles"
+      ],
+      "methods": [
+        "+assembleStyles()"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "source/vendor/supports-color/browser.d.ts",
+      "type": "ts",
+      "path": "source/vendor/supports-color/browser.d.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_5",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 6,
+      "name": "source/vendor/supports-color/browser.js",
+      "type": "js",
+      "path": "source/vendor/supports-color/browser.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_6",
+      "properties": [
+        "+level",
+        "+colorSupport",
+        "+supportsColor"
+      ],
+      "methods": []
+    },
+    {
+      "id": 7,
+      "name": "source/vendor/supports-color/index.d.ts",
+      "type": "ts",
+      "path": "source/vendor/supports-color/index.d.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_7",
+      "properties": [
+        "+supportsColor"
+      ],
+      "methods": []
+    },
+    {
+      "id": 8,
+      "name": "source/vendor/supports-color/index.js",
+      "type": "js",
+      "path": "source/vendor/supports-color/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_8",
+      "properties": [
+        "+flagForceColor",
+        "+supportsColor"
+      ],
+      "methods": [
+        "+hasFlag(flag)",
+        "+envForceColor()",
+        "+translateLevel(level)",
+        "+supportsColor(haveStream)",
+        "+createSupportsColor(stream)"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Chalk",
+      "type": "class",
+      "file": "source/index.js",
+      "path": "source/index.js",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": [
+        "+constructor(options)"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": 0,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e1",
+      "from": 0,
+      "to": 8,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e2",
+      "from": 1,
+      "to": 2,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e3",
+      "from": 1,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e4",
+      "from": 1,
+      "to": 9,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e5",
+      "from": 5,
+      "to": 8,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    }
+  ]
+}

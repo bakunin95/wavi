@@ -1,167 +1,155 @@
-require("babel-polyfill");
-var Viz = require('./viz.js');
-var utils = require('../utils/utils');
-var _ = require('underscore')._;
+// Leaf module: no outgoing imports; provides Mermaid/DOT formatting for the output writer.
+var _ = require("underscore")._;
 
+function normalizeId(prefix, value) {
+  var base = String(value || "")
+    .replace(/[^a-zA-Z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  if (!base) base = "anonymous";
+  return prefix + base;
+}
 
-var fs = require("fs");
+function getStereotype(type) {
+  if (!type) return "";
+  var t = String(type).toLowerCase();
+  if (t === "html") return "HTML";
+  if (t === "css") return "CSS";
+  if (t === "js" || t === "jsx") return "JavaScript";
+  if (t === "ts" || t === "tsx") return "TypeScript";
+  if (t === "json") return "JSON";
+  if (t === "function") return "JS_SCOPE";
+  return t.toUpperCase();
+}
 
+function sanitizeMermaidLine(s) {
+  if (typeof s !== "string") return String(s);
+  return s.replace(/[\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+}
 
+function compareStrings(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/** Folder (relative to the analysed root) that holds a class's file, or "" for the root. */
+function folderOf(cls) {
+  var file = String(cls.file || cls.name || "").replace(/\\/g, "/");
+  var idx = file.lastIndexOf("/");
+  return idx > 0 ? file.slice(0, idx) : "";
+}
+
+/** Mermaid namespace names must be plain words, so the folder path is flattened. */
+function namespaceName(folder) {
+  return "dir_" + folder.replace(/[^A-Za-z0-9]+/g, "_");
+}
+
+/**
+ * Format all class blocks for Mermaid. Mutates cls._mermaidId. Returns { lines, byId }.
+ *
+ * Output depends only on the content of each class, never on its numeric key or on parse order.
+ * Blocks are sorted by content and non-file ids get an index within their base name, so the same
+ * code always produces the same text. That keeps committed diagrams stable and diff-friendly.
+ */
+function formatClassBlocks(classes, detail) {
+  var byId = {};
+  classes.forEach(function (cls) {
+    byId[cls.key] = cls;
+  });
+
+  var entries = classes.map(function (cls) {
+    var isFileLevel = cls.is_global === true;
+    var prefix = isFileLevel ? "File_" : "Class_";
+    var displayName = (isFileLevel && cls.name) ? cls.name : (cls.name || ("class_" + cls.key));
+    var aliasSource = (cls.file || cls.name || ("class_" + cls.key));
+
+    var body = [];
+    var stereotype = getStereotype(cls.type);
+    if (stereotype) body.push("«" + stereotype + "»");
+    // Properties and methods are drawn by default; the short view (--no-detail) shows files and classes only.
+    if (detail) {
+      _.unique(cls.properties || []).forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
+      _.unique(cls.methods || []).forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
+    }
+
+    var safeLabel = displayName.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\]/g, "\\]");
+    return {
+      cls: cls,
+      isFileLevel: isFileLevel,
+      base: normalizeId(prefix, aliasSource),
+      label: safeLabel,
+      body: body,
+      sortKey: normalizeId(prefix, aliasSource) + "\u0000" + displayName + "\u0000" + body.join("\n")
+    };
+  });
+
+  entries.sort(function (a, b) { return compareStrings(a.sortKey, b.sortKey); });
+
+  // Group by the folder of each class's file. Files at the analysed root stay outside any namespace.
+  var counts = {};
+  var rootLines = [];
+  var folders = {};
+  entries.forEach(function (e) {
+    var alias = e.base;
+    if (!e.isFileLevel) {
+      counts[e.base] = (counts[e.base] || 0) + 1;
+      alias = e.base + "_" + counts[e.base];
+    }
+    e.cls._mermaidId = alias;
+
+    var target = rootLines;
+    var indent = "    ";
+    var folder = folderOf(e.cls);
+    if (folder) {
+      if (!folders[folder]) folders[folder] = [];
+      target = folders[folder];
+      indent = "      ";
+    }
+    target.push(indent + "class " + alias + '["' + e.label + '"] {');
+    e.body.forEach(function (b) { target.push(indent + "  " + b); });
+    target.push(indent + "}");
+    target.push("");
+  });
+
+  var lines = rootLines.slice();
+  Object.keys(folders).sort(compareStrings).forEach(function (folder) {
+    lines.push("    namespace " + namespaceName(folder) + " {");
+    folders[folder].forEach(function (l) { lines.push(l); });
+    if (lines[lines.length - 1] === "") lines.pop();
+    lines.push("    }");
+    lines.push("");
+  });
+
+  return { lines: lines, byId: byId };
+}
+
+/**
+ * Format relation edges for Mermaid, sorted so the output does not depend on discovery order.
+ * byId must have _mermaidId set on classes.
+ */
+function formatRelationLines(relations, byId) {
+  var lines = [];
+  relations.forEach(function (rel) {
+    var fromCls = byId[rel.from];
+    var toCls = byId[rel.to];
+    if (!fromCls || !toCls) return;
+    var fromId = fromCls._mermaidId || normalizeId("Class_", rel.from);
+    var toId = toCls._mermaidId || normalizeId("Class_", rel.to);
+    var arrow = rel.relationship === "composition" ? "*--" : "-->";
+    var label = rel.relationship ? rel.relationship : "relation";
+    lines.push("    " + fromId + " " + arrow + " " + toId + " : " + label);
+  });
+  return lines.sort(compareStrings);
+}
 
 module.exports = {
-
-        createDot: function (options, classes, relations) {
-
-                let graph_settings = "";
-                if (options.EXPERIMENTAL === true) {
-                        graph_settings = "layout=fdp";
-                }
-                else {
-                        //
-                        graph_settings = "compound=true;\n splines=true;\n labeljust=left; rankdir=TB;\n  overlap=false; \n ranksep=0.1;  nodesep=0.1";
-                }
-
-                var USE_RANKING = false;
-                let dotResult = [];
-
-                //
-                let txt = "digraph G {\n "+graph_settings+"  \n ";
-                let cluster = 0;
-                let current_cluster = "";
-
-                var sortedClasses = _.sortBy(classes, 'cluster');
-
-                _.each(sortedClasses, function (classe) {
-
-                        if (current_cluster !== classe.cluster) {
-                                if (current_cluster !== "") {
-                                        txt += "\n } \n";
-                                }
-                                current_cluster = classe.cluster;
-                                txt += 'subgraph ' + classe.cluster + ' {\n  style="filled"; color=black;fillcolor=lightgray;fontsize=30;  label = "' + classe.name + '"; \n color=lightgrey; \n node[shape=record,style=filled,fillcolor=gray95] \n';
-
-                                //shape="folder";
-
-                                cluster++;
-                        }
-
-                        let methods = [];
-
-
-                        _.each(classe.methods, function (method) {
-                                methods.push(method + "\\l");
-                        });
-
-                        methods = _.unique(methods).sort();
-
-                        let properties = [];
-                        _.each(classe.properties, function (property) {
-                                properties.push(property + "\\l");
-                        });
-
-                        properties = _.unique(properties).sort();
-
-
-                        if (classe.type === "css") {
-
-                        }
-
-
-                        else if (classe.is_global === true) {
-                                classe.type = "Global";
-                                classe.name = "";
-                        }
-
-
-
-                        let title = "";
-                        if (!_.isUndefined(classe.type)) {
-                                title = " \«" + classe.type.toUpperCase() + "»\\n "
-                        }
-                        title += classe.name;
-
-
-                        let propsep = "";
-                        if (properties.length > 0) {
-                                propsep = '|';
-                        }
-
-                        let methodsep = "";
-                        if (methods.length > 0) {
-                                methodsep = '|';
-                        }
-
-
-                        txt += classe.key + '[label = "{' + title + propsep + properties.join("") + methodsep + methods.join("") + '}", fillcolor=' + classe.fill + ']\n ';
-                });
-
-                //*************************************** */
-
-                if (USE_RANKING) {
-                        let rank = []
-
-
-                        let total_clusters = cluster;
-                        //
-                        let count = 0;
-                        let rk = "";
-                        for (index = 0; index < total_clusters; ++index) {
-                                count++;
-                                rk += index + " ";
-                                if (count === 3) {
-                                        count = 0;
-                                        rank.push("{rank=same " + rk + "}");
-                                        rk = "";
-                                }
-
-
-                        }
-                        if (rk != "") {
-                                rank.push("{rank=same " + rk + "}");
-                        }
-
-                        let ranking = rank.join(" -> ") + "[style=invis]";
-
-
-                        txt += ranking;
-                }
-
-                //************************************************************* */
-                txt += "\n}\n"
-                _.each(relations, function (relation) {
-
-
-                        let arrowstyle = "";
-
-                        if (relation.relationship === "composition") {
-                                arrowstyle = "arrowtail=diamond dir=back";
-                        }
-
-                        if (relation.cluster === true) {
-                                txt += relation.from + "->" + relation.to + " [ " + arrowstyle + "ltail=cluster_" + relation.from + "," + "lhead=cluster_" + relation.to + "] \n";
-                        }
-                        else {
-                                txt += relation.from + "->" + relation.to + " [" + arrowstyle + "]   \n";
-                        }
-
-                });
-                txt += "}";
-
-                //utils.append('test.dot', txt);
-
-                return txt;
-
-        },
-        generateGraph: function (dotResult) {
-
-                try {
-                        return Viz(dotResult, "svg");
-
-                } catch (e) {
-                        console.log(e)
-                        return;
-                }
-
-        }
-
-}
+  normalizeId: normalizeId,
+  getStereotype: getStereotype,
+  sanitizeMermaidLine: sanitizeMermaidLine,
+  folderOf: folderOf,
+  createMermaid: function (options, classes, relations) {
+    // Members are drawn unless the caller asks for the short view (detail: false).
+    var classResult = formatClassBlocks(classes, !(options && options.detail === false));
+    var relationLines = formatRelationLines(relations, classResult.byId);
+    var allLines = ["classDiagram"].concat(classResult.lines).concat(relationLines);
+    return allLines.join("\n");
+  }
+};

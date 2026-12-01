@@ -1,0 +1,146 @@
+{
+  "d:/Git/wavi/test/config.test.js": {
+    "hash": "e6e0cc65932d2b2320c36dbbe9544351455be77b205471444dfbbed096c81859",
+    "lastModified": 1773321586902.1616
+  },
+  "d:/Git/wavi/src/index.js": {
+    "hash": "d9b967020e2966fc7251bb070798f3ce5c78fe6cceeb02317be9c0c1c8c48a6d",
+    "lastModified": 1773350947493.1426
+  },
+  "d:/Git/wavi/es5/lib/database.js": {
+    "hash": "79c3919bba25746d18af7ae272e50e965d8c72da7854cc1a5c99b26c5b04a7b3",
+    "lastModified": 1773288671908.558
+  },
+  "d:/Git/wavi/es5/lib/viz.js": {
+    "hash": "d7e17473f4ba1f09e6353f620b18e0640a8b1f2916b4621f61e2703e0ef25249",
+    "lastModified": 1773288671919.1516
+  },
+  "d:/Git/wavi/es5/utils/parsersHelper.js": {
+    "hash": "ce73d57638d7bcb07de167a48fbcd3b732b7038a10d3147a06f8d144872ff3ce",
+    "lastModified": 1773288671922.1572
+  },
+  "d:/Git/wavi/es5/utils/scan.js": {
+    "hash": "fb5a9d54b7ccc4d5a5015f6a78d6449ad38b13e0d230d21256835da48e11cd4d",
+    "lastModified": 1773288671923.1577
+  },
+  "d:/Git/wavi/es5/parsers/css.js": {
+    "hash": "232d6ad0bebd5b8ffb33b05b5e5441ee0f3b4a173b9adac15fe796decb7b079d",
+    "lastModified": 1773288671920.159
+  },
+  "d:/Git/wavi/es5/parsers/html.js": {
+    "hash": "cba49c15d586627b0c57293448344d77846692aa7d9c2edbc35657e1f9fb5141",
+    "lastModified": 1773288671920.159
+  },
+  "d:/Git/wavi/es5/parsers/javascript.js": {
+    "hash": "66a798b74fc42902c9fde1d85c00deac3ca9c7e6c2c8d8658b159d888f88bc61",
+    "lastModified": 1773288671921.1577
+  },
+  "d:/Git/wavi/src/parsers/css.js": {
+    "hash": "7805a9f4fdb19540da01f84069af0bab1166fd2cdcb3cdad657a1140410351dd",
+    "lastModified": 1773346360320.824
+  },
+  "d:/Git/wavi/src/parsers/html.js": {
+    "hash": "381651d291edeb6098a248ade99643a50cd6adb524fafb241b6d96978cb6d587",
+    "lastModified": 1773346299966.7356
+  },
+  "d:/Git/wavi/src/parsers/javascript_babel.js": {
+    "hash": "440ce47db85ae39ecd241180e3dd7e47db499c55a2cee1f3b2c476122ad35267",
+    "lastModified": 1773332466358.7234
+  },
+  "d:/Git/wavi/src/parsers/javascript.js": {
+    "hash": "bda896ff5466df9526b5901d0c15f6f22226b86ef8362bc6988b21f861a39cf0",
+    "lastModified": 1773346400838.4023
+  },
+  "d:/Git/wavi/src/parsers/registry.js": {
+    "hash": "35b79f14b3ab4039339c8d56cb3724833fbcf1d9fb363f12e85f8b745aeef78b",
+    "lastModified": 1773334635208.9768
+  },
+  "d:/Git/wavi/src/lib/cache.js": {
+    "hash": "06ea8131ba4b699ba0e03c0f57ffd7bf63fc1312ebc99eca9adf1ede48072da9",
+    "lastModified": 1773321100358.3726
+  },
+  "d:/Git/wavi/src/lib/config.js": {
+    "hash": "b233cdd2d0f131b412bc7a22a37fcca0274aa649047a6a7e2c950b6a21f362c7",
+    "lastModified": 1773321100359.3726
+  },
+  "d:/Git/wavi/src/lib/cycles.js": {
+    "hash": "b19d4d5687aced1339f1c9abb591ed26651ec24cb00b60be66d8c47221af0490",
+    "lastModified": 1773321608690.8179
+  },
+  "d:/Git/wavi/src/lib/database.js": {
+    "hash": "c67b027a463d33d827bfd3de74c2c9d46e9548a6403c284dc9b0139d8afb4044",
+    "lastModified": 1773321565781.3862
+  },
+  "d:/Git/wavi/src/lib/graph.js": {
+    "hash": "079543e16120b2857f9cf59f9bccf1efbf2645ac58e12fcfd9b5b819f924aea8",
+    "lastModified": 1773330078802.2876
+  },
+  "d:/Git/wavi/src/lib/viz.js": {
+    "hash": "ff1c4b0e2ee5b856f516b7d64ea88210f487ff1ce28f7e8eb79523b49e414f54",
+    "lastModified": 1773323299336.4116
+  },
+  "d:/Git/wavi/src/lib/store.js": {
+    "hash": "c682594df0ad3cee96e8e25f0d7dbadce2c35cc0b3356bedabba89aa764397c0",
+    "lastModified": 1773321548447.0732
+  },
+  "d:/Git/wavi/src/utils/scan.js": {
+    "hash": "b75275bca75cad37101d35edc13453f501b78030ade4a351f7665854d172c228",
+    "lastModified": 1773321100358.3726
+  },
+  "d:/Git/wavi/src/utils/parsersHelper.js": {
+    "hash": "f126956e550d51d8bdffc8e25da852caab0f360d5ea0caef159876c5f5356b52",
+    "lastModified": 1773288671926.1658
+  },
+  "d:/Git/wavi/src/utils/utils.js": {
+    "hash": "bfc95f53b240141d831729415da181663f994de60b34bf31561b31f7e0f79a9e",
+    "lastModified": 1773334533488.0664
+  },
+  "d:/Git/wavi/es5/parsers/javascript/assignmentExpression.js": {
+    "hash": "fc30f9a26189437e5f02e636c7dccb2d529675c21a3d15c348d7ba0ce6181b6c",
+    "lastModified": 1773288671922.1572
+  },
+  "d:/Git/wavi/es5/parsers/javascript/initStatement.js": {
+    "hash": "ee3ea6265f53a9c5394af51da8d3f5e46497783a178495a349ca8dcbfab6ae55",
+    "lastModified": 1773288671922.1572
+  },
+  "d:/Git/wavi/es5/example/website_example/a.html": {
+    "hash": "1424a48ee16f0cf5e3bc6779f5978250434944081fa2d42073725c93d107bb75",
+    "lastModified": 1773288671906.559
+  },
+  "d:/Git/wavi/es5/example/website_example/b.html": {
+    "hash": "8dcd5347c28e046e4c91c6004fc892a2f65d79d75acc3902db5c12ee90159f3c",
+    "lastModified": 1773288671907.5588
+  },
+  "d:/Git/wavi/es5/example/website_example/c.html": {
+    "hash": "1a0ecf61845d15e3237807865d03be09c246cb85a5e0db3fc8fc0b508916b7ea",
+    "lastModified": 1773288671907.5588
+  },
+  "d:/Git/wavi/src/parsers/javascript/assignmentExpression.js": {
+    "hash": "127f50998a71f12af4e21590e5f6dad71da2e1879f8f58f4393cfbf27e063692",
+    "lastModified": 1773288671925.165
+  },
+  "d:/Git/wavi/src/parsers/javascript/initStatement.js": {
+    "hash": "e1a0ea5aaf1511a6bc5ede6a2a10d160e440555160ec1792024a00e0b33ba0ac",
+    "lastModified": 1773288671925.165
+  },
+  "d:/Git/wavi/es5/example/website_example/css/a.css": {
+    "hash": "887d121ee92146f60d7ec55abe6fac2be6d7bb947ea1b031fbb9cc3e0f2d236a",
+    "lastModified": 1773288671907.5588
+  },
+  "d:/Git/wavi/es5/example/website_example/css/main.css": {
+    "hash": "b7f91afa9c3525edc36fc0c7418ce206b1f48a9e127c41cc029cfa2936cc3b5e",
+    "lastModified": 1773288671907.5588
+  },
+  "d:/Git/wavi/es5/example/website_example/js/s.js": {
+    "hash": "0d9289d872f40843444a825cf29754450d6a64145659fea104ce96a49c226f0a",
+    "lastModified": 1773288671908.558
+  },
+  "d:/Git/wavi/es5/example/website_example/js/s1.js": {
+    "hash": "55932950d1832a910042d1d3c457fc87c34b932749bf3ed821b76cceef9c60a7",
+    "lastModified": 1773288671908.558
+  },
+  "d:/Git/wavi/es5/example/website_example/js/sClass.js": {
+    "hash": "aa2615164cc74fdf8bb7f482813bece8ab872628eaaff63daa3ed8470d9a146d",
+    "lastModified": 1773288671908.558
+  }
+}

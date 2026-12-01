@@ -1,0 +1,138 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [],
+    "files": [
+      {
+        "type": "file",
+        "name": "app.js",
+        "path": "app.js",
+        "key": 0,
+        "fileType": "js",
+        "members": []
+      },
+      {
+        "type": "file",
+        "name": "index.html",
+        "path": "index.html",
+        "key": 1,
+        "fileType": "html",
+        "members": [
+          {
+            "key": 3,
+            "name": "body",
+            "type": "body",
+            "properties": [],
+            "methods": []
+          },
+          {
+            "key": 4,
+            "name": "head",
+            "type": "head",
+            "properties": [],
+            "methods": []
+          },
+          {
+            "key": 5,
+            "name": "html",
+            "type": "html",
+            "properties": [],
+            "methods": []
+          },
+          {
+            "key": 6,
+            "name": "login",
+            "type": "form",
+            "properties": [],
+            "methods": []
+          },
+          {
+            "key": 7,
+            "name": "nav",
+            "type": "nav",
+            "properties": [],
+            "methods": []
+          }
+        ]
+      },
+      {
+        "type": "file",
+        "name": "style.css",
+        "path": "style.css",
+        "key": 2,
+        "fileType": "css",
+        "members": [
+          {
+            "key": 8,
+            "name": "body",
+            "type": "css",
+            "properties": [
+              "+margin = 0"
+            ],
+            "methods": []
+          }
+        ]
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": 1,
+      "to": 0,
+      "relationship": "htmlToJs",
+      "fromPath": "index.html",
+      "toPath": "app.js"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "relationship": "htmlToCss",
+      "fromPath": "index.html",
+      "toPath": "style.css"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "relationship": "composition",
+      "fromPath": "index.html",
+      "toPath": "index.html"
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "relationship": "composition",
+      "fromPath": "index.html",
+      "toPath": "index.html"
+    },
+    {
+      "from": 1,
+      "to": 5,
+      "relationship": "composition",
+      "fromPath": "index.html",
+      "toPath": "index.html"
+    },
+    {
+      "from": 1,
+      "to": 6,
+      "relationship": "composition",
+      "fromPath": "index.html",
+      "toPath": "index.html"
+    },
+    {
+      "from": 1,
+      "to": 7,
+      "relationship": "composition",
+      "fromPath": "index.html",
+      "toPath": "index.html"
+    },
+    {
+      "from": 2,
+      "to": 8,
+      "relationship": "composition",
+      "fromPath": "style.css",
+      "toPath": "style.css"
+    }
+  ]
+}

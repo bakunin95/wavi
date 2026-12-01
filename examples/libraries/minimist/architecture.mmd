@@ -1,0 +1,82 @@
+classDiagram
+    class File_index_js["index.js"] {
+      «JavaScript»
+      +hasKey(obj, keys)
+      +isNumber(x)
+      +isConstructorOrProto(obj, key)
+      +aliasIsBoolean(key)
+      +argDefined(key, arg)
+      +setKey(obj, keys, value)
+      +setArg(key, val, arg)
+    }
+
+    namespace dir_example {
+      class File_example_parse_js["example/parse.js"] {
+        «JavaScript»
+        +argv
+      }
+    }
+
+    namespace dir_test {
+      class File_test_all_bool_js["test/all_bool.js"] {
+        «JavaScript»
+      }
+
+      class File_test_bool_js["test/bool.js"] {
+        «JavaScript»
+      }
+
+      class File_test_dash_js["test/dash.js"] {
+        «JavaScript»
+      }
+
+      class File_test_default_bool_js["test/default_bool.js"] {
+        «JavaScript»
+      }
+
+      class File_test_dotted_js["test/dotted.js"] {
+        «JavaScript»
+      }
+
+      class File_test_kv_short_js["test/kv_short.js"] {
+        «JavaScript»
+      }
+
+      class File_test_long_js["test/long.js"] {
+        «JavaScript»
+      }
+
+      class File_test_num_js["test/num.js"] {
+        «JavaScript»
+      }
+
+      class File_test_parse_js["test/parse.js"] {
+        «JavaScript»
+      }
+
+      class File_test_parse_modified_js["test/parse_modified.js"] {
+        «JavaScript»
+      }
+
+      class File_test_proto_js["test/proto.js"] {
+        «JavaScript»
+        +fnToBeTested()
+      }
+
+      class File_test_short_js["test/short.js"] {
+        «JavaScript»
+      }
+
+      class File_test_stop_early_js["test/stop_early.js"] {
+        «JavaScript»
+      }
+
+      class File_test_unknown_js["test/unknown.js"] {
+        «JavaScript»
+        +unknownFn(arg)
+      }
+
+      class File_test_whitespace_js["test/whitespace.js"] {
+        «JavaScript»
+      }
+    }

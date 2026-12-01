@@ -1,0 +1,5 @@
+{
+  "extensions": ["js", "html", "css"],
+  "excludeDirs": ["node_modules", "dist", "vendor", ".git"],
+  "includeNodeModules": false
+}

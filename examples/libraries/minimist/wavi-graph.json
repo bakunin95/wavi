@@ -1,0 +1,210 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "example/parse.js",
+      "type": "js",
+      "path": "example/parse.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_0",
+      "properties": [
+        "+argv"
+      ],
+      "methods": []
+    },
+    {
+      "id": 1,
+      "name": "index.js",
+      "type": "js",
+      "path": "index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": [
+        "+hasKey(obj, keys)",
+        "+isNumber(x)",
+        "+isConstructorOrProto(obj, key)",
+        "+aliasIsBoolean(key)",
+        "+argDefined(key, arg)",
+        "+setKey(obj, keys, value)",
+        "+setArg(key, val, arg)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "test/all_bool.js",
+      "type": "js",
+      "path": "test/all_bool.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_2",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 3,
+      "name": "test/bool.js",
+      "type": "js",
+      "path": "test/bool.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_3",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 4,
+      "name": "test/dash.js",
+      "type": "js",
+      "path": "test/dash.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_4",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 5,
+      "name": "test/default_bool.js",
+      "type": "js",
+      "path": "test/default_bool.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_5",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 6,
+      "name": "test/dotted.js",
+      "type": "js",
+      "path": "test/dotted.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_6",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 7,
+      "name": "test/kv_short.js",
+      "type": "js",
+      "path": "test/kv_short.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_7",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 8,
+      "name": "test/long.js",
+      "type": "js",
+      "path": "test/long.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_8",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 9,
+      "name": "test/num.js",
+      "type": "js",
+      "path": "test/num.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_9",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 10,
+      "name": "test/parse.js",
+      "type": "js",
+      "path": "test/parse.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_10",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 11,
+      "name": "test/parse_modified.js",
+      "type": "js",
+      "path": "test/parse_modified.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_11",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 12,
+      "name": "test/proto.js",
+      "type": "js",
+      "path": "test/proto.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_12",
+      "properties": [],
+      "methods": [
+        "+fnToBeTested()"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "test/short.js",
+      "type": "js",
+      "path": "test/short.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_13",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 14,
+      "name": "test/stop_early.js",
+      "type": "js",
+      "path": "test/stop_early.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_14",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 15,
+      "name": "test/unknown.js",
+      "type": "js",
+      "path": "test/unknown.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_15",
+      "properties": [],
+      "methods": [
+        "+unknownFn(arg)",
+        "+unknownFn(arg)",
+        "+unknownFn(arg)",
+        "+unknownFn(arg)",
+        "+unknownFn(arg)"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "test/whitespace.js",
+      "type": "js",
+      "path": "test/whitespace.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_16",
+      "properties": [],
+      "methods": []
+    }
+  ],
+  "edges": []
+}

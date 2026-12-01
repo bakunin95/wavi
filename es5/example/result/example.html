@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>example.mmd</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2933;background:#f5f6f8}header{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;background:#fff;border-bottom:1px solid #e4e7eb}header h1{font-size:15px;font-weight:600;margin:0}.tools button{font:inherit;font-size:14px;min-width:34px;height:30px;margin-left:6px;border:1px solid #cbd2d9;background:#fff;border-radius:6px;cursor:pointer}.tools button:hover{background:#f0f4f8}#vp{position:absolute;top:48px;left:0;right:0;bottom:0;overflow:hidden;cursor:grab;user-select:none}#vp.drag{cursor:grabbing}#stage{position:absolute;left:0;top:0;transform-origin:0 0}#stage svg{max-width:none!important;background:#fff}</style></head><body><header><h1>example</h1><div class="tools"><button id="zout" title="Zoom out">&minus;</button><button id="zin" title="Zoom in">+</button><button id="fit" title="Fit to window">Fit</button></div></header><div id="vp"><div id="stage"><pre class="mermaid">classDiagram
+    class Class_a_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_a_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_a_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_b_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_b_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_b_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class Class_c_html_1[&quot;body&quot;] {
+      «BODY»
+    }
+
+    class Class_c_html_2[&quot;head&quot;] {
+      «HEAD»
+    }
+
+    class Class_c_html_3[&quot;html&quot;] {
+      «HTML»
+    }
+
+    class File_a_html[&quot;a.html&quot;] {
+      «HTML»
+      +link : link = cssa.css
+      +link : a = b.html
+      +link : a = c.html
+      +script : script = jss1.js
+    }
+
+    class File_b_html[&quot;b.html&quot;] {
+      «HTML»
+      +link : link = cssmain.css
+      +link : a = c.html
+      +script : script = jss.js
+    }
+
+    class File_c_html[&quot;c.html&quot;] {
+      «HTML»
+      +link : link = cssa.css
+      +script : script = jss.js
+      +script : script = jssClass.js
+    }
+
+    namespace dir_css {
+      class Class_css_a_css_1[&quot;p&quot;] {
+        «CSS»
+        +font-size = 12px
+      }
+
+      class Class_css_main_css_1[&quot;bar&quot;] {
+        «CSS»
+      }
+
+      class Class_css_main_css_2[&quot;body&quot;] {
+        «CSS»
+        +background-color = ccc
+      }
+
+      class Class_css_main_css_3[&quot;foo&quot;] {
+        «CSS»
+      }
+
+      class File_css_a_css[&quot;css/a.css&quot;] {
+        «CSS»
+      }
+
+      class File_css_main_css[&quot;css/main.css&quot;] {
+        «CSS»
+      }
+    }
+
+    namespace dir_js {
+      class File_js_s1_js[&quot;js/s1.js&quot;] {
+        «JavaScript»
+      }
+
+      class File_js_sClass_js[&quot;js/sClass.js&quot;] {
+        «JavaScript»
+        +c
+        +d
+        +fooClass
+      }
+
+      class File_js_s_js[&quot;js/s.js&quot;] {
+        «JavaScript»
+        +a
+        +b
+        +barFunc()
+        +barFuncB()
+      }
+    }
+
+    File_a_html *-- Class_a_html_1 : composition
+    File_a_html *-- Class_a_html_2 : composition
+    File_a_html *-- Class_a_html_3 : composition
+    File_a_html --&gt; File_css_a_css : htmlToCss
+    File_a_html --&gt; File_js_s1_js : htmlToJs
+    File_b_html *-- Class_b_html_1 : composition
+    File_b_html *-- Class_b_html_2 : composition
+    File_b_html *-- Class_b_html_3 : composition
+    File_b_html --&gt; File_css_main_css : htmlToCss
+    File_b_html --&gt; File_js_s_js : htmlToJs
+    File_c_html *-- Class_c_html_1 : composition
+    File_c_html *-- Class_c_html_2 : composition
+    File_c_html *-- Class_c_html_3 : composition
+    File_c_html --&gt; File_css_a_css : htmlToCss
+    File_c_html --&gt; File_js_sClass_js : htmlToJs
+    File_c_html --&gt; File_js_s_js : htmlToJs
+    File_css_a_css *-- Class_css_a_css_1 : composition
+    File_css_main_css *-- Class_css_main_css_1 : composition
+    File_css_main_css *-- Class_css_main_css_2 : composition
+    File_css_main_css *-- Class_css_main_css_3 : composition</pre></div></div><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: false, maxTextSize: 500000, look: "neo", theme: "base",   themeVariables: { fontFamily: "system-ui, Segoe UI, sans-serif", fontSize: "14px", primaryColor: "#eef3ff",    primaryBorderColor: "#5b7bd5", primaryTextColor: "#1f2933", lineColor: "#7b8794", tertiaryColor: "#f5f7fa" } });await mermaid.run({ querySelector: ".mermaid" });const vp = document.getElementById("vp"), stage = document.getElementById("stage");let s = 1, x = 0, y = 0;function apply() { stage.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; }function size() { const svg = stage.querySelector("svg"); const vb = svg.viewBox.baseVal; return { w: vb.width, h: vb.height, el: svg }; }function fit() { const d = size(); d.el.style.width = d.w + "px"; d.el.style.height = d.h + "px";  s = Math.min(vp.clientWidth / d.w, vp.clientHeight / d.h, 1) * 0.98;  x = (vp.clientWidth - d.w * s) / 2; y = (vp.clientHeight - d.h * s) / 2; apply(); }function zoomAt(px, py, f) { x = px - (px - x) * f; y = py - (py - y) * f; s *= f; apply(); }function zoomCenter(f) { zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, f); }vp.addEventListener("wheel", function (e) { e.preventDefault(); const r = vp.getBoundingClientRect();  zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });let drag = null;vp.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY }; vp.classList.add("drag"); vp.setPointerCapture(e.pointerId); });vp.addEventListener("pointermove", function (e) { if (!drag) return; x += e.clientX - drag.x; y += e.clientY - drag.y;  drag = { x: e.clientX, y: e.clientY }; apply(); });vp.addEventListener("pointerup", function () { drag = null; vp.classList.remove("drag"); });vp.addEventListener("dblclick", fit);document.getElementById("zin").onclick = function () { zoomCenter(1.25); };document.getElementById("zout").onclick = function () { zoomCenter(1 / 1.25); };document.getElementById("fit").onclick = fit;window.addEventListener("resize", fit);fit();</script></body></html>

@@ -1,0 +1,195 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "async/index.browser.js",
+      "type": "js",
+      "path": "async/index.browser.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_0",
+      "properties": [
+        "+random",
+        "+customAlphabet",
+        "+nanoid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 1,
+      "name": "async/index.d.ts",
+      "type": "ts",
+      "path": "async/index.d.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 2,
+      "name": "async/index.js",
+      "type": "js",
+      "path": "async/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_2",
+      "properties": [
+        "+random",
+        "+customAlphabet",
+        "+nanoid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 3,
+      "name": "async/index.native.js",
+      "type": "js",
+      "path": "async/index.native.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_3",
+      "properties": [
+        "+random",
+        "+customAlphabet",
+        "+nanoid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 4,
+      "name": "index.browser.js",
+      "type": "js",
+      "path": "index.browser.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_4",
+      "properties": [
+        "+random",
+        "+customRandom",
+        "+customAlphabet",
+        "+nanoid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 5,
+      "name": "index.d.ts",
+      "type": "ts",
+      "path": "index.d.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_5",
+      "properties": [
+        "+urlAlphabet"
+      ],
+      "methods": []
+    },
+    {
+      "id": 6,
+      "name": "index.js",
+      "type": "js",
+      "path": "index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_6",
+      "properties": [
+        "+POOLSIZEMULTIPLIER",
+        "+pool",
+        "+poolOffset",
+        "+fillPool",
+        "+random",
+        "+customRandom",
+        "+customAlphabet",
+        "+nanoid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 7,
+      "name": "nanoid.js",
+      "type": "js",
+      "path": "nanoid.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_7",
+      "properties": [
+        "+nanoid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 8,
+      "name": "non-secure/index.d.ts",
+      "type": "ts",
+      "path": "non-secure/index.d.ts",
+      "isGlobal": true,
+      "fill": "lightblue",
+      "cluster": "cluster_8",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 9,
+      "name": "non-secure/index.js",
+      "type": "js",
+      "path": "non-secure/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_9",
+      "properties": [
+        "+urlAlphabet",
+        "+customAlphabet",
+        "+nanoid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 10,
+      "name": "url-alphabet/index.js",
+      "type": "js",
+      "path": "url-alphabet/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_10",
+      "properties": [
+        "+urlAlphabet"
+      ],
+      "methods": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": 2,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e1",
+      "from": 3,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e2",
+      "from": 4,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e3",
+      "from": 6,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    }
+  ]
+}

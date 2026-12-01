@@ -1,0 +1,11 @@
+/* TypeScript example styles */
+
+.app-container {
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.app-title {
+  font-size: 1.25rem;
+  color: #333;
+}

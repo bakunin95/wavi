@@ -1,130 +1,179 @@
-
 var utils = require("../utils/utils");
-var cheerio = require('cheerio');
-var _ = require('underscore')._;
+var cheerio = require("cheerio");
+var _ = require("underscore")._;
 var db = require("../lib/database");
+var scriptLinkResolver = require("./html/scriptLinkResolver");
 
-let instance = null;
-
-class Html {
-        constructor() {
-                if (!instance) {
-                        instance = this;
-                }
-
-                return instance;
-        }
-
-
-        find_html_elements(result) {
-                return new Promise(
-                        function (resolve, reject) {
-                                let parent = result[0];
-                                let $ = result[1];
-
-
-                                _.each($.root(), function (elem) {
-                                        instance.recursive_element($, elem, null, parent);
-                                });
-
-                                resolve();
-
-                        });
-        }
-        recursive_element($, elem, parent, parent_file) {
-
-                let tag = $(elem).get(0).tagName;
-                let value;
-                let name = "";
-                let type = tag;
-                let current = parent_file.key;
-                if (parent !== null) {
-                        current = parent.key;
-                }
-
-                if (tag === "script") {
-                        if ($(elem).attr("src") !== undefined) {
-                                let correctedPath = utils.correctPathSync($(elem).attr("src"), parent_file.name, ".js");
-                                let candidate = _.findWhere(db.getIdentifiedFiles(), { name: correctedPath });
-                                if (candidate !== undefined) {
-                                        db.addRelations({ from: parent_file.key, to: candidate.id, relationship: "", cluster: true });
-                                }
-                        }
-                }
-
-
-                if (tag === "link") {
-                        if ($(elem).attr("href") !== undefined) {
-                                let correctedPath = utils.correctPathSync($(elem).attr("href"), parent_file.name);
-
-                                let candidate = _.findWhere(db.getIdentifiedFiles(), { name: correctedPath });
-                                if (candidate !== undefined) {
-                                        db.addRelations({ from: parent_file.key, to: candidate.id, relationship: "", cluster: true });
-                                }
-                        }
-                }
-
-                if ($(elem).children().length === 0) {
-                        name = tag;
-
-                        if ($(elem).attr("id") !== undefined) {
-                                name = $(elem).attr("id");
-                        }
-
-                        if (_.contains(['link', 'a', 'ddd'], tag)) {
-                                value = $(elem).attr("href")
-                        }
-
-                        if (tag === "script") {
-                                value = $(elem).attr("src")
-                        }
-
-                        if (tag === "a") {
-                                name = "link"
-                        }
-
-                        db.addProperty(current, { name: name, value: value, type: type, visibility: "+" });
-                }
-                else {
-                        let classId = db.addClass({ name: name, fill: "pink", type: type, file: parent_file.name, cluster: parent_file.cluster });
-                        db.addRelations({ from: current, to: classId, relationship: "composition" });
-                        current = classId;
-                        parent = db.getClass(classId);
-                }
-
-                if ($(elem).children().length > 0) {
-                        _.each($(elem).children(), function (child) {
-                                instance.recursive_element($, child, parent, parent_file);
-                        });
-
-                }
-
-        }
-        operation_html(file) {
-                return new Promise(
-                        function (resolve, reject) {
-                                Promise.resolve(file)
-                                        .then(utils.read_node)
-                                        .then(instance.parse_dom)
-                                        .then(instance.find_html_elements)
-                                        .catch(error => { console.log("err", error); })
-                                        .then(function () {
-                                                resolve();
-                                        });
-
-                        });
-        }
-        parse_dom(result) {
-                return new Promise(
-                        function (resolve, reject) {
-                                let node = result[0];
-                                let data = result[1];
-                                let $ = cheerio.load(data);
-                                resolve([node, $]);
-
-                        });
-        }
-
+function safeParseDom(node, data) {
+  try {
+    return cheerio.load(data);
+  } catch (e) {
+    db.addWarning(
+      "HTML parse error in " +
+        (node && node.name ? node.name : "unknown file")
+    );
+    return cheerio.load("");
+  }
 }
 
-module.exports = new Html();
+async function walkDom($, parentFile) {
+  const roots = $.root().children().toArray();
+  for (const elem of roots) {
+    await visitNode($, elem, null, parentFile);
+  }
+}
+
+async function visitNode($, elem, parentNode, parentFile) {
+  const tagNode = $(elem).get(0);
+  if (!tagNode || !tagNode.tagName) return;
+
+  const tag = tagNode.tagName;
+  let currentKey = parentFile.key;
+  let currentNode = parentNode;
+
+  if (tag === "script") {
+    const src = $(elem).attr("src");
+    if (src) {
+      scriptLinkResolver.addResource(src, parentFile, ".js", "htmlToJs", db, utils);
+    } else {
+      const scriptName = $(elem).attr("id") || "inline script";
+      const classId = db.addClass({
+        name: scriptName,
+        fill: "khaki",
+        type: "inline script",
+        file: parentFile.name,
+        cluster: parentFile.cluster
+      });
+      db.addRelations({
+        from: currentKey,
+        to: classId,
+        relationship: "composition"
+      });
+      currentKey = classId;
+      currentNode = db.getClass(classId);
+    }
+  }
+
+  if (tag === "link") {
+    const href = $(elem).attr("href");
+    if (href) {
+      scriptLinkResolver.addResource(href, parentFile, undefined, "htmlToCss", db, utils);
+    }
+  }
+
+  if (tag === "style" && $(elem).children().length === 0) {
+    const styleName = $(elem).attr("id") || "inline style";
+    const classId = db.addClass({
+      name: styleName,
+      fill: "palegreen",
+      type: "inline style",
+      file: parentFile.name,
+      cluster: parentFile.cluster
+    });
+    db.addRelations({
+      from: currentKey,
+      to: classId,
+      relationship: "composition"
+    });
+    currentKey = classId;
+    currentNode = db.getClass(classId);
+  }
+
+  if (tag === "template") {
+    const templateName = $(elem).attr("id") || "template";
+    const classId = db.addClass({
+      name: templateName,
+      fill: "pink",
+      type: "template",
+      file: parentFile.name,
+      cluster: parentFile.cluster
+    });
+    db.addRelations({
+      from: currentKey,
+      to: classId,
+      relationship: "composition"
+    });
+    currentKey = classId;
+    currentNode = db.getClass(classId);
+  }
+
+  const hasChildren = $(elem).children().length > 0;
+  if (!hasChildren && tag !== "style" && tag !== "template") {
+    let name = tag;
+    const idAttr = $(elem).attr("id");
+    const classAttr = $(elem).attr("class");
+    if (idAttr) {
+      name = tag + "#" + idAttr;
+      if (classAttr) {
+        name += "." + classAttr.split(/\s+/).join(".");
+      }
+    } else if (classAttr) {
+      name = tag + "." + classAttr.split(/\s+/).join(".");
+    }
+
+    let type = tag;
+    if (tag && tag.indexOf("-") !== -1) {
+      type = "custom-element";
+    }
+
+    let value;
+    if (_.contains(["link", "a"], tag)) {
+      value = $(elem).attr("href");
+    }
+    if (tag === "script") {
+      value = $(elem).attr("src");
+    }
+    if (tag === "a") {
+      name = "link";
+    }
+
+    db.addProperty(currentKey, {
+      name: name,
+      value: value,
+      type: type,
+      visibility: "+"
+    });
+  } else if (hasChildren && tag !== "script" && tag !== "style" && tag !== "template") {
+    const displayName =
+      $(elem).attr("id") ||
+      $(elem).attr("class") ||
+      tag ||
+      "root";
+    const classId = db.addClass({
+      name: displayName,
+      fill: "pink",
+      type: tag,
+      file: parentFile.name,
+      cluster: parentFile.cluster
+    });
+    db.addRelations({
+      from: currentKey,
+      to: classId,
+      relationship: "composition"
+    });
+    currentKey = classId;
+    currentNode = db.getClass(classId);
+  }
+
+  const children = $(elem).children().toArray();
+  for (const child of children) {
+    await visitNode($, child, currentNode, parentFile);
+  }
+}
+
+async function parse(fileClass) {
+  try {
+    const [node, data] = await utils.read_node(fileClass);
+    const $ = safeParseDom(node, data);
+    await walkDom($, node);
+  } catch (err) {
+    db.addWarning(
+      "HTML parse error in " +
+        (fileClass && fileClass.name ? fileClass.name : "unknown file") +
+        ": " +
+        (err && err.message ? err.message : String(err))
+    );
+  }
+}
+
+module.exports = { parse: parse };

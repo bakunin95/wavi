@@ -2,10 +2,15 @@
   "name": "wavi",
   "version": "2.1.2",
   "description": "Generate a class diagram for node.js web application inspired by the Web Application Extension (WAE) for UML. Document your application with wavi.",
-  "main": "index.js",
+  "main": "src/index.js",
   "url": "https://github.com/bakunin95/wavi",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "mocha",
+    "example": "node bin/wavi es5/example/website_example es5/example/result/example.mmd --no-cache --json --json-index",
+    "example:ts": "node bin/wavi examples/typescript_example examples/typescript_example/result/wavi.mmd --no-cache --json --json-index --recommendations",
+    "dashboard": "node dashboard/server.js",
+    "dashboard:app": "electron dashboard/electron-main.js",
+    "g": "node bin/wavi-g-local.js"
   },
   "repository": {
     "type": "git",
@@ -14,44 +19,31 @@
   "author": {
     "name": "bakunin95"
   },
-  "email": "jugle66@hotmail.com",
   "licenses": [
     {
       "type": "MIT"
     }
   ],
   "dependencies": {
-    "acorn": "^7.1.1",
-    "acorn-umd": "^0.4.0",
     "async": "^2.1.4",
-    "babel-runtime": "^6.20.0",
-    "babel-polyfill": "^6.20.0",
     "cheerio": "^0.22.0",
-    "co": "^4.6.0",
     "css": "^2.2.1",
-    "escope": "^3.6.0",
-    "esrecurse": "^4.1.0",
-    "estraverse": "^4.2.0",
-    "fs": "0.0.2",
+    "express": "^4.21.0",
     "mkdirp": "^0.5.1",
-    "path": "^0.12.7",
+    "oxc-parser": "^0.161.0",
     "underscore": "^1.8.3"
   },
+  "optionalDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.12.0",
+    "electron": "^33.4.11"
+  },
   "devDependencies": {
-    "babel-cli": "^6.18.0",
-    "babel-core": "^6.21.0",
-    "babel-loader": "^6.2.10",
-    "babel-plugin-transform-runtime": "^6.15.0",
-    
-    "babel-preset-es2015": "^6.18.0",
-    "babel-preset-es2016": "^6.16.0",
-    "babel-preset-stage-0": "^6.16.0",
-    "babel-preset-stage-2": "^6.5.0"
+    "mocha": "^10.0.0"
   },
   "bin": {
     "wavi": "bin/wavi"
   },
-  "script":
-{ "transpile" : "babel --source-maps --out-dir=es5 src" }
-  
+  "engines": {
+    "node": ">=18"
+  }
 }

@@ -1,0 +1,169 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [
+      {
+        "type": "folder",
+        "name": "source",
+        "path": "source",
+        "folders": [
+          {
+            "type": "folder",
+            "name": "vendor",
+            "path": "source/vendor",
+            "folders": [
+              {
+                "type": "folder",
+                "name": "ansi-styles",
+                "path": "source/vendor/ansi-styles",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "source/vendor/ansi-styles/index.d.ts",
+                    "key": 3,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "source/vendor/ansi-styles/index.js",
+                    "key": 4,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              },
+              {
+                "type": "folder",
+                "name": "supports-color",
+                "path": "source/vendor/supports-color",
+                "folders": [],
+                "files": [
+                  {
+                    "type": "file",
+                    "name": "browser.d.ts",
+                    "path": "source/vendor/supports-color/browser.d.ts",
+                    "key": 5,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "browser.js",
+                    "path": "source/vendor/supports-color/browser.js",
+                    "key": 6,
+                    "fileType": "js",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.d.ts",
+                    "path": "source/vendor/supports-color/index.d.ts",
+                    "key": 7,
+                    "fileType": "ts",
+                    "members": []
+                  },
+                  {
+                    "type": "file",
+                    "name": "index.js",
+                    "path": "source/vendor/supports-color/index.js",
+                    "key": 8,
+                    "fileType": "js",
+                    "members": []
+                  }
+                ]
+              }
+            ],
+            "files": []
+          }
+        ],
+        "files": [
+          {
+            "type": "file",
+            "name": "index.d.ts",
+            "path": "source/index.d.ts",
+            "key": 0,
+            "fileType": "ts",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.js",
+            "path": "source/index.js",
+            "key": 1,
+            "fileType": "js",
+            "members": [
+              {
+                "key": 9,
+                "name": "Chalk",
+                "type": "class",
+                "properties": [],
+                "methods": [
+                  "+constructor(options)"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "utilities.js",
+            "path": "source/utilities.js",
+            "key": 2,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "files": []
+  },
+  "relations": [
+    {
+      "from": 0,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "source/index.d.ts",
+      "toPath": "source/vendor/ansi-styles/index.js"
+    },
+    {
+      "from": 0,
+      "to": 8,
+      "relationship": "jsImport",
+      "fromPath": "source/index.d.ts",
+      "toPath": "source/vendor/supports-color/index.js"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "relationship": "jsImport",
+      "fromPath": "source/index.js",
+      "toPath": "source/utilities.js"
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "relationship": "jsImport",
+      "fromPath": "source/index.js",
+      "toPath": "source/vendor/ansi-styles/index.js"
+    },
+    {
+      "from": 1,
+      "to": 9,
+      "relationship": "composition",
+      "fromPath": "source/index.js",
+      "toPath": "source/index.js"
+    },
+    {
+      "from": 5,
+      "to": 8,
+      "relationship": "jsImport",
+      "fromPath": "source/vendor/supports-color/browser.d.ts",
+      "toPath": "source/vendor/supports-color/index.js"
+    }
+  ]
+}

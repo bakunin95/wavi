@@ -1,0 +1,80 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [
+      {
+        "type": "folder",
+        "name": "src",
+        "path": "src",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "browser.js",
+            "path": "src/browser.js",
+            "key": 0,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "common.js",
+            "path": "src/common.js",
+            "key": 1,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "index.js",
+            "path": "src/index.js",
+            "key": 2,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "node.js",
+            "path": "src/node.js",
+            "key": 3,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "files": []
+  },
+  "relations": [
+    {
+      "from": 0,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "src/browser.js",
+      "toPath": "src/common.js"
+    },
+    {
+      "from": 2,
+      "to": 0,
+      "relationship": "jsImport",
+      "fromPath": "src/index.js",
+      "toPath": "src/browser.js"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "relationship": "jsImport",
+      "fromPath": "src/index.js",
+      "toPath": "src/node.js"
+    },
+    {
+      "from": 3,
+      "to": 1,
+      "relationship": "jsImport",
+      "fromPath": "src/node.js",
+      "toPath": "src/common.js"
+    }
+  ]
+}

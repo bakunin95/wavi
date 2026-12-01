@@ -1,3 +1,4 @@
+// Leaf module: no outgoing imports; provides parser AST helpers and counter for utils.
 var _ = require('underscore')._,
         path = require('path');
 var async = require("async");

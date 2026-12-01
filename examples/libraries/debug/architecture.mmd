@@ -1,0 +1,46 @@
+classDiagram
+    namespace dir_src {
+      class File_src_browser_js["src/browser.js"] {
+        «JavaScript»
+        +useColors()
+        +formatArgs(args)
+        +save(namespaces)
+        +load()
+        +localstorage()
+      }
+
+      class File_src_common_js["src/common.js"] {
+        «JavaScript»
+        +selectColor(namespace)
+        +debug()
+        +createDebug(namespace)
+        +extend(namespace, delimiter)
+        +enable(namespaces)
+        +matchesTemplate(search, template)
+        +disable()
+        +enabled(name)
+        +coerce(val)
+        +destroy()
+        +setup(env)
+      }
+
+      class File_src_index_js["src/index.js"] {
+        «JavaScript»
+      }
+
+      class File_src_node_js["src/node.js"] {
+        «JavaScript»
+        +useColors()
+        +formatArgs(args)
+        +getDate()
+        +log()
+        +save(namespaces)
+        +load()
+        +init(debug)
+      }
+    }
+
+    File_src_browser_js --> File_src_common_js : jsImport
+    File_src_index_js --> File_src_browser_js : jsImport
+    File_src_index_js --> File_src_node_js : jsImport
+    File_src_node_js --> File_src_common_js : jsImport

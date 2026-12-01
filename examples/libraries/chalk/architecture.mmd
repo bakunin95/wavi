@@ -1,0 +1,108 @@
+classDiagram
+    namespace dir_source {
+      class Class_source_index_js_1["Chalk"] {
+        «CLASS»
+        +constructor(options)
+      }
+
+      class File_source_index_d_ts["source/index.d.ts"] {
+        «TypeScript»
+        +Chalk
+        +chalk
+        +supportsColor
+        +chalkStderr
+        +supportsColorStderr
+        +modifiers
+        +foregroundColors
+        +backgroundColors
+        +colors
+      }
+
+      class File_source_index_js["source/index.js"] {
+        «JavaScript»
+        +GENERATOR
+        +STYLER
+        +ISEMPTY
+        +levelMapping
+        +styles
+        +applyOptions
+        +chalkFactory
+        +getModelAnsi
+        +usedModels
+        +proto
+        +createStyler
+        +createBuilder
+        +applyStyle
+        +chalk
+        +chalkStderr
+        +createChalk(options)
+      }
+
+      class File_source_utilities_js["source/utilities.js"] {
+        «JavaScript»
+        +stringReplaceAll(string, substring, replacer)
+        +stringEncaseCRLFWithFirstIndex(string, prefix, postfix, index)
+      }
+    }
+
+    namespace dir_source_vendor_ansi_styles {
+      class File_source_vendor_ansi_styles_index_d_ts["source/vendor/ansi-styles/index.d.ts"] {
+        «TypeScript»
+        +modifierNames
+        +foregroundColorNames
+        +backgroundColorNames
+        +colorNames
+        +ansiStyles
+      }
+
+      class File_source_vendor_ansi_styles_index_js["source/vendor/ansi-styles/index.js"] {
+        «JavaScript»
+        +ANSIBACKGROUNDOFFSET
+        +wrapAnsi16
+        +wrapAnsi256
+        +wrapAnsi16m
+        +styles
+        +modifierNames
+        +foregroundColorNames
+        +backgroundColorNames
+        +colorNames
+        +ansiStyles
+        +assembleStyles()
+      }
+    }
+
+    namespace dir_source_vendor_supports_color {
+      class File_source_vendor_supports_color_browser_d_ts["source/vendor/supports-color/browser.d.ts"] {
+        «TypeScript»
+      }
+
+      class File_source_vendor_supports_color_browser_js["source/vendor/supports-color/browser.js"] {
+        «JavaScript»
+        +level
+        +colorSupport
+        +supportsColor
+      }
+
+      class File_source_vendor_supports_color_index_d_ts["source/vendor/supports-color/index.d.ts"] {
+        «TypeScript»
+        +supportsColor
+      }
+
+      class File_source_vendor_supports_color_index_js["source/vendor/supports-color/index.js"] {
+        «JavaScript»
+        +flagForceColor
+        +supportsColor
+        +hasFlag(flag)
+        +envForceColor()
+        +translateLevel(level)
+        +supportsColor(haveStream)
+        +createSupportsColor(stream)
+      }
+    }
+
+    File_source_index_d_ts --> File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_index_d_ts --> File_source_vendor_supports_color_index_js : jsImport
+    File_source_index_js *-- Class_source_index_js_1 : composition
+    File_source_index_js --> File_source_utilities_js : jsImport
+    File_source_index_js --> File_source_vendor_ansi_styles_index_js : jsImport
+    File_source_vendor_supports_color_browser_d_ts --> File_source_vendor_supports_color_index_js : jsImport

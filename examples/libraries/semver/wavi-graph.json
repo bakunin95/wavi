@@ -1,0 +1,1765 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "bin/semver.js",
+      "type": "js",
+      "path": "bin/semver.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_0",
+      "properties": [
+        "+argv",
+        "+versions",
+        "+range",
+        "+inc",
+        "+loose",
+        "+includePrerelease",
+        "+coerce",
+        "+rtl",
+        "+identifier",
+        "+identifierBase",
+        "+reverse",
+        "+options",
+        "+main",
+        "+failInc",
+        "+fail",
+        "+help"
+      ],
+      "methods": []
+    },
+    {
+      "id": 1,
+      "name": "classes/comparator.js",
+      "type": "js",
+      "path": "classes/comparator.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_1",
+      "properties": [
+        "+ANY"
+      ],
+      "methods": []
+    },
+    {
+      "id": 2,
+      "name": "classes/index.js",
+      "type": "js",
+      "path": "classes/index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_2",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 3,
+      "name": "classes/range.js",
+      "type": "js",
+      "path": "classes/range.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_3",
+      "properties": [
+        "+SPACECHARACTERS",
+        "+cache",
+        "+isNullSet",
+        "+isAny",
+        "+isSatisfiable",
+        "+parseComparator",
+        "+isX",
+        "+replaceTildes",
+        "+replaceTilde",
+        "+replaceCarets",
+        "+replaceCaret",
+        "+replaceXRanges",
+        "+replaceXRange",
+        "+replaceStars",
+        "+replaceGTE0",
+        "+hyphenReplace",
+        "+testSet"
+      ],
+      "methods": []
+    },
+    {
+      "id": 4,
+      "name": "classes/semver.js",
+      "type": "js",
+      "path": "classes/semver.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_4",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 5,
+      "name": "functions/clean.js",
+      "type": "js",
+      "path": "functions/clean.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_5",
+      "properties": [
+        "+clean"
+      ],
+      "methods": []
+    },
+    {
+      "id": 6,
+      "name": "functions/cmp.js",
+      "type": "js",
+      "path": "functions/cmp.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_6",
+      "properties": [
+        "+cmp"
+      ],
+      "methods": []
+    },
+    {
+      "id": 7,
+      "name": "functions/coerce.js",
+      "type": "js",
+      "path": "functions/coerce.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_7",
+      "properties": [
+        "+coerce"
+      ],
+      "methods": []
+    },
+    {
+      "id": 8,
+      "name": "functions/compare-build.js",
+      "type": "js",
+      "path": "functions/compare-build.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_8",
+      "properties": [
+        "+compareBuild"
+      ],
+      "methods": []
+    },
+    {
+      "id": 9,
+      "name": "functions/compare-loose.js",
+      "type": "js",
+      "path": "functions/compare-loose.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_9",
+      "properties": [
+        "+compareLoose"
+      ],
+      "methods": []
+    },
+    {
+      "id": 10,
+      "name": "functions/compare.js",
+      "type": "js",
+      "path": "functions/compare.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_10",
+      "properties": [
+        "+compare"
+      ],
+      "methods": []
+    },
+    {
+      "id": 11,
+      "name": "functions/diff.js",
+      "type": "js",
+      "path": "functions/diff.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_11",
+      "properties": [
+        "+diff"
+      ],
+      "methods": []
+    },
+    {
+      "id": 12,
+      "name": "functions/eq.js",
+      "type": "js",
+      "path": "functions/eq.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_12",
+      "properties": [
+        "+eq"
+      ],
+      "methods": []
+    },
+    {
+      "id": 13,
+      "name": "functions/gt.js",
+      "type": "js",
+      "path": "functions/gt.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_13",
+      "properties": [
+        "+gt"
+      ],
+      "methods": []
+    },
+    {
+      "id": 14,
+      "name": "functions/gte.js",
+      "type": "js",
+      "path": "functions/gte.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_14",
+      "properties": [
+        "+gte"
+      ],
+      "methods": []
+    },
+    {
+      "id": 15,
+      "name": "functions/inc.js",
+      "type": "js",
+      "path": "functions/inc.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_15",
+      "properties": [
+        "+inc"
+      ],
+      "methods": []
+    },
+    {
+      "id": 16,
+      "name": "functions/lt.js",
+      "type": "js",
+      "path": "functions/lt.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_16",
+      "properties": [
+        "+lt"
+      ],
+      "methods": []
+    },
+    {
+      "id": 17,
+      "name": "functions/lte.js",
+      "type": "js",
+      "path": "functions/lte.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_17",
+      "properties": [
+        "+lte"
+      ],
+      "methods": []
+    },
+    {
+      "id": 18,
+      "name": "functions/major.js",
+      "type": "js",
+      "path": "functions/major.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_18",
+      "properties": [
+        "+major"
+      ],
+      "methods": []
+    },
+    {
+      "id": 19,
+      "name": "functions/minor.js",
+      "type": "js",
+      "path": "functions/minor.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_19",
+      "properties": [
+        "+minor"
+      ],
+      "methods": []
+    },
+    {
+      "id": 20,
+      "name": "functions/neq.js",
+      "type": "js",
+      "path": "functions/neq.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_20",
+      "properties": [
+        "+neq"
+      ],
+      "methods": []
+    },
+    {
+      "id": 21,
+      "name": "functions/parse.js",
+      "type": "js",
+      "path": "functions/parse.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_21",
+      "properties": [
+        "+parse"
+      ],
+      "methods": []
+    },
+    {
+      "id": 22,
+      "name": "functions/patch.js",
+      "type": "js",
+      "path": "functions/patch.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_22",
+      "properties": [
+        "+patch"
+      ],
+      "methods": []
+    },
+    {
+      "id": 23,
+      "name": "functions/prerelease.js",
+      "type": "js",
+      "path": "functions/prerelease.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_23",
+      "properties": [
+        "+prerelease"
+      ],
+      "methods": []
+    },
+    {
+      "id": 24,
+      "name": "functions/rcompare.js",
+      "type": "js",
+      "path": "functions/rcompare.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_24",
+      "properties": [
+        "+rcompare"
+      ],
+      "methods": []
+    },
+    {
+      "id": 25,
+      "name": "functions/rsort.js",
+      "type": "js",
+      "path": "functions/rsort.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_25",
+      "properties": [
+        "+rsort"
+      ],
+      "methods": []
+    },
+    {
+      "id": 26,
+      "name": "functions/satisfies.js",
+      "type": "js",
+      "path": "functions/satisfies.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_26",
+      "properties": [
+        "+satisfies"
+      ],
+      "methods": []
+    },
+    {
+      "id": 27,
+      "name": "functions/sort.js",
+      "type": "js",
+      "path": "functions/sort.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_27",
+      "properties": [
+        "+sort"
+      ],
+      "methods": []
+    },
+    {
+      "id": 28,
+      "name": "functions/valid.js",
+      "type": "js",
+      "path": "functions/valid.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_28",
+      "properties": [
+        "+valid"
+      ],
+      "methods": []
+    },
+    {
+      "id": 29,
+      "name": "index.js",
+      "type": "js",
+      "path": "index.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_29",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 30,
+      "name": "internal/constants.js",
+      "type": "js",
+      "path": "internal/constants.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_30",
+      "properties": [
+        "+SEMVERSPECVERSION",
+        "+MAXLENGTH",
+        "+MAXSAFEINTEGER",
+        "+MAXSAFECOMPONENTLENGTH",
+        "+MAXSAFEBUILDLENGTH",
+        "+RELEASETYPES"
+      ],
+      "methods": []
+    },
+    {
+      "id": 31,
+      "name": "internal/debug.js",
+      "type": "js",
+      "path": "internal/debug.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_31",
+      "properties": [
+        "+debug"
+      ],
+      "methods": []
+    },
+    {
+      "id": 32,
+      "name": "internal/identifiers.js",
+      "type": "js",
+      "path": "internal/identifiers.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_32",
+      "properties": [
+        "+numeric",
+        "+compareIdentifiers",
+        "+rcompareIdentifiers"
+      ],
+      "methods": []
+    },
+    {
+      "id": 33,
+      "name": "internal/lrucache.js",
+      "type": "js",
+      "path": "internal/lrucache.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_33",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 34,
+      "name": "internal/parse-options.js",
+      "type": "js",
+      "path": "internal/parse-options.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_34",
+      "properties": [
+        "+looseOption",
+        "+emptyOpts",
+        "+parseOptions"
+      ],
+      "methods": []
+    },
+    {
+      "id": 35,
+      "name": "internal/re.js",
+      "type": "js",
+      "path": "internal/re.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_35",
+      "properties": [
+        "+re",
+        "+safeRe",
+        "+src",
+        "+safeSrc",
+        "+t",
+        "+R",
+        "+LETTERDASHNUMBER",
+        "+safeRegexReplacements",
+        "+makeSafeRegex",
+        "+createToken"
+      ],
+      "methods": []
+    },
+    {
+      "id": 36,
+      "name": "preload.js",
+      "type": "js",
+      "path": "preload.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_36",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 37,
+      "name": "ranges/gtr.js",
+      "type": "js",
+      "path": "ranges/gtr.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_37",
+      "properties": [
+        "+gtr"
+      ],
+      "methods": []
+    },
+    {
+      "id": 38,
+      "name": "ranges/intersects.js",
+      "type": "js",
+      "path": "ranges/intersects.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_38",
+      "properties": [
+        "+intersects"
+      ],
+      "methods": []
+    },
+    {
+      "id": 39,
+      "name": "ranges/ltr.js",
+      "type": "js",
+      "path": "ranges/ltr.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_39",
+      "properties": [
+        "+ltr"
+      ],
+      "methods": []
+    },
+    {
+      "id": 40,
+      "name": "ranges/max-satisfying.js",
+      "type": "js",
+      "path": "ranges/max-satisfying.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_40",
+      "properties": [
+        "+maxSatisfying"
+      ],
+      "methods": []
+    },
+    {
+      "id": 41,
+      "name": "ranges/min-satisfying.js",
+      "type": "js",
+      "path": "ranges/min-satisfying.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_41",
+      "properties": [
+        "+minSatisfying"
+      ],
+      "methods": []
+    },
+    {
+      "id": 42,
+      "name": "ranges/min-version.js",
+      "type": "js",
+      "path": "ranges/min-version.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_42",
+      "properties": [
+        "+minVersion"
+      ],
+      "methods": []
+    },
+    {
+      "id": 43,
+      "name": "ranges/outside.js",
+      "type": "js",
+      "path": "ranges/outside.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_43",
+      "properties": [
+        "+outside"
+      ],
+      "methods": []
+    },
+    {
+      "id": 44,
+      "name": "ranges/simplify.js",
+      "type": "js",
+      "path": "ranges/simplify.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_44",
+      "properties": [],
+      "methods": []
+    },
+    {
+      "id": 45,
+      "name": "ranges/subset.js",
+      "type": "js",
+      "path": "ranges/subset.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_45",
+      "properties": [
+        "+subset",
+        "+minimumVersionWithPreRelease",
+        "+minimumVersion",
+        "+simpleSubset",
+        "+higherGT",
+        "+lowerLT"
+      ],
+      "methods": []
+    },
+    {
+      "id": 46,
+      "name": "ranges/to-comparators.js",
+      "type": "js",
+      "path": "ranges/to-comparators.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_46",
+      "properties": [
+        "+toComparators"
+      ],
+      "methods": []
+    },
+    {
+      "id": 47,
+      "name": "ranges/valid.js",
+      "type": "js",
+      "path": "ranges/valid.js",
+      "isGlobal": true,
+      "fill": "lightyellow",
+      "cluster": "cluster_47",
+      "properties": [
+        "+validRange"
+      ],
+      "methods": []
+    },
+    {
+      "id": 48,
+      "name": "Comparator",
+      "type": "class",
+      "file": "classes/comparator.js",
+      "path": "classes/comparator.js",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_1",
+      "properties": [],
+      "methods": [
+        "+ANY()",
+        "+constructor(comp, options)",
+        "+parse(comp)",
+        "+toString()",
+        "+test(version)",
+        "+intersects(comp, options)"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Range",
+      "type": "class",
+      "file": "classes/range.js",
+      "path": "classes/range.js",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_3",
+      "properties": [],
+      "methods": [
+        "+constructor(range, options)",
+        "+range()",
+        "+format()",
+        "+toString()",
+        "+parseRange(range)",
+        "+intersects(range, options)",
+        "+test(version)"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "SemVer",
+      "type": "class",
+      "file": "classes/semver.js",
+      "path": "classes/semver.js",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_4",
+      "properties": [],
+      "methods": [
+        "+constructor(version, options)",
+        "+format()",
+        "+toString()",
+        "+compare(other)",
+        "+compareMain(other)",
+        "+comparePre(other)",
+        "+compareBuild(other)",
+        "+inc(release, identifier, identifie...)"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "LRUCache",
+      "type": "class",
+      "file": "internal/lrucache.js",
+      "path": "internal/lrucache.js",
+      "isGlobal": false,
+      "fill": "lavender",
+      "cluster": "cluster_33",
+      "properties": [],
+      "methods": [
+        "+constructor()",
+        "+get(key)",
+        "+delete(key)",
+        "+set(key, value)"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": 0,
+      "to": 34,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e1",
+      "from": 1,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e2",
+      "from": 1,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e3",
+      "from": 1,
+      "to": 6,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e4",
+      "from": 1,
+      "to": 31,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e5",
+      "from": 1,
+      "to": 34,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e6",
+      "from": 1,
+      "to": 35,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e7",
+      "from": 1,
+      "to": 48,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e8",
+      "from": 2,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e9",
+      "from": 2,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e10",
+      "from": 2,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e11",
+      "from": 3,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e12",
+      "from": 3,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e13",
+      "from": 3,
+      "to": 30,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e14",
+      "from": 3,
+      "to": 31,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e15",
+      "from": 3,
+      "to": 33,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e16",
+      "from": 3,
+      "to": 34,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e17",
+      "from": 3,
+      "to": 35,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e18",
+      "from": 3,
+      "to": 49,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e19",
+      "from": 4,
+      "to": 30,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e20",
+      "from": 4,
+      "to": 31,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e21",
+      "from": 4,
+      "to": 32,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e22",
+      "from": 4,
+      "to": 34,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e23",
+      "from": 4,
+      "to": 35,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e24",
+      "from": 4,
+      "to": 50,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e25",
+      "from": 5,
+      "to": 21,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e26",
+      "from": 6,
+      "to": 12,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e27",
+      "from": 6,
+      "to": 13,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e28",
+      "from": 6,
+      "to": 14,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e29",
+      "from": 6,
+      "to": 16,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e30",
+      "from": 6,
+      "to": 17,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e31",
+      "from": 6,
+      "to": 20,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e32",
+      "from": 7,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e33",
+      "from": 7,
+      "to": 21,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e34",
+      "from": 7,
+      "to": 35,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e35",
+      "from": 8,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e36",
+      "from": 9,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e37",
+      "from": 10,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e38",
+      "from": 11,
+      "to": 21,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e39",
+      "from": 12,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e40",
+      "from": 13,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e41",
+      "from": 14,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e42",
+      "from": 15,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e43",
+      "from": 16,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e44",
+      "from": 17,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e45",
+      "from": 18,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e46",
+      "from": 19,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e47",
+      "from": 20,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e48",
+      "from": 21,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e49",
+      "from": 22,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e50",
+      "from": 23,
+      "to": 21,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e51",
+      "from": 24,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e52",
+      "from": 25,
+      "to": 8,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e53",
+      "from": 26,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e54",
+      "from": 27,
+      "to": 8,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e55",
+      "from": 28,
+      "to": 21,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e56",
+      "from": 29,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e57",
+      "from": 29,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e58",
+      "from": 29,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e59",
+      "from": 29,
+      "to": 5,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e60",
+      "from": 29,
+      "to": 6,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e61",
+      "from": 29,
+      "to": 7,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e62",
+      "from": 29,
+      "to": 8,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e63",
+      "from": 29,
+      "to": 9,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e64",
+      "from": 29,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e65",
+      "from": 29,
+      "to": 11,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e66",
+      "from": 29,
+      "to": 12,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e67",
+      "from": 29,
+      "to": 13,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e68",
+      "from": 29,
+      "to": 14,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e69",
+      "from": 29,
+      "to": 15,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e70",
+      "from": 29,
+      "to": 16,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e71",
+      "from": 29,
+      "to": 17,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e72",
+      "from": 29,
+      "to": 18,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e73",
+      "from": 29,
+      "to": 19,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e74",
+      "from": 29,
+      "to": 20,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e75",
+      "from": 29,
+      "to": 21,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e76",
+      "from": 29,
+      "to": 22,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e77",
+      "from": 29,
+      "to": 23,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e78",
+      "from": 29,
+      "to": 24,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e79",
+      "from": 29,
+      "to": 25,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e80",
+      "from": 29,
+      "to": 26,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e81",
+      "from": 29,
+      "to": 27,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e82",
+      "from": 29,
+      "to": 28,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e83",
+      "from": 29,
+      "to": 30,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e84",
+      "from": 29,
+      "to": 32,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e85",
+      "from": 29,
+      "to": 35,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e86",
+      "from": 29,
+      "to": 37,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e87",
+      "from": 29,
+      "to": 38,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e88",
+      "from": 29,
+      "to": 39,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e89",
+      "from": 29,
+      "to": 40,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e90",
+      "from": 29,
+      "to": 41,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e91",
+      "from": 29,
+      "to": 42,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e92",
+      "from": 29,
+      "to": 43,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e93",
+      "from": 29,
+      "to": 44,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e94",
+      "from": 29,
+      "to": 45,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e95",
+      "from": 29,
+      "to": 46,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e96",
+      "from": 29,
+      "to": 47,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e97",
+      "from": 33,
+      "to": 51,
+      "relationship": "composition",
+      "label": "composition",
+      "cluster": false
+    },
+    {
+      "id": "e98",
+      "from": 35,
+      "to": 30,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e99",
+      "from": 35,
+      "to": 31,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e100",
+      "from": 36,
+      "to": 29,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e101",
+      "from": 37,
+      "to": 43,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e102",
+      "from": 38,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e103",
+      "from": 39,
+      "to": 43,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e104",
+      "from": 40,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e105",
+      "from": 40,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e106",
+      "from": 41,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e107",
+      "from": 41,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e108",
+      "from": 42,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e109",
+      "from": 42,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e110",
+      "from": 42,
+      "to": 13,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e111",
+      "from": 43,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e112",
+      "from": 43,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e113",
+      "from": 43,
+      "to": 4,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e114",
+      "from": 43,
+      "to": 13,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e115",
+      "from": 43,
+      "to": 14,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e116",
+      "from": 43,
+      "to": 16,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e117",
+      "from": 43,
+      "to": 17,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e118",
+      "from": 43,
+      "to": 26,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e119",
+      "from": 44,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e120",
+      "from": 44,
+      "to": 26,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e121",
+      "from": 45,
+      "to": 1,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e122",
+      "from": 45,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e123",
+      "from": 45,
+      "to": 10,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e124",
+      "from": 45,
+      "to": 26,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e125",
+      "from": 46,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    },
+    {
+      "id": "e126",
+      "from": 47,
+      "to": 3,
+      "relationship": "jsImport",
+      "label": "jsImport",
+      "cluster": true
+    }
+  ]
+}

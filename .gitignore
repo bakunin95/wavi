@@ -7,3 +7,8 @@ app/bower_components
 heroku
 /views
 dist
+out
+docs/WAVI_NEXT.md
+**/.wavi/model.json
+
+examples/typescript_example/result/

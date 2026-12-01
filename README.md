@@ -1,77 +1,163 @@
-# WAVI Web Application Viewer 2 (Node.js)
+# WAVI: architecture documentation for web codebases
 
-Generate a svg class diagram for your node.js web application.
+WAVI reads a Node.js web application (JavaScript, TypeScript, JSX/TSX, HTML, CSS) and writes a Mermaid class diagram: the files, how they reference each other, and what each file contains. The diagram is plain text, so it lives in your repository next to the code and is reviewed like any other change.
 
-WAVI is intended for developers who wish to document their web application or as a reverse engineering tool to recover 
-the structure of a web application.
+WAVI reads static code. It does not run your application.
 
-Web applications pose unique challenges when it comes to understanding and maintaining their heterogeneous structures, which often involve complex interactions between elements from different languages. Accurate and up-to-date documentation is rarely available and this calls for the proposal of reverse engineering approaches for the recovery and representation of such structures. The proposed package presents our ongoing work on Web Application Viewer (WAVI), a tool able to reverse engineer a web application's structure.
+Use it in two ways:
 
+- **Generate** a diagram locally with the CLI.
+- **Enforce** it in CI with `--check` (or the GitHub Action in [docs/ci.md](docs/ci.md)): the build fails when the committed diagram no longer matches the code.
 
 ## Installation
 
-Install WAVI package using npm.
+Requires Node.js 18 or newer.
 
-    $ npm install wavi -g
-
-
-In Ubuntu, add sudo:
-
-    $ sudo npm install wavi -g
-
-## Usage in your terminal (CLI): 
-
-The first argument is the path to the website to be analyzed and the second argument is the path where the svg graph will be generated.
-
-wavi path/to/website path/to/resultfile/graph.svg
-
-Example:
-
-```
-wavi website/example result/example.svg
-
+```bash
+npm install -g wavi
 ```
 
-## In Ubuntu: 
+## Quick start
 
-Make sure you add /usr/local/bin to your environment variable PATH or use absolute path to wavi.
-If you use nodejs instead of node you will get this error:
+```bash
+# write docs/architecture.mmd, plus data.json, relations.json, wavi-graph.json and recommendation.md next to it
+wavi src docs/architecture.mmd
 
+# exit with code 1 if docs/architecture.mmd no longer matches the code (writes nothing)
+wavi src docs/architecture.mmd --check
 ```
-"node\r": No such file or directory
+
+Commit `docs/architecture.mmd`. Then add the GitHub Action from [docs/ci.md](docs/ci.md) so CI runs the same `--check`.
+
+## Command line
+
+```bash
+wavi <folder> [output] [options]
 ```
 
-You can run wavi this way using nodejs keyword and you can also use the absolute path to wavi:
+- `<folder>` is the root of the code to analyze.
+- `[output]` is the diagram path. If it has no extension it is treated as a folder and `wavi.mmd` is written inside it. The diagram is always written as `.mmd`; an `.svg` path is accepted and the matching `.mmd` is written next to it.
 
-    $ nodejs /usr/local/bin/wavi /path/to/website graph.svg
+### Options
 
+- `--output`, `-o <path>`: output path (overrides the positional argument)
+- `--config <path>`: path to `wavi.config.json` (default: `wavi.config.json` in the analyzed folder, then in the current folder)
+- `--extensions <list>`: comma-separated extensions to scan, e.g. `--extensions=js,ts,html,css` (default: `js,ts,tsx,jsx,html,css`)
+- `--check`: do not write the diagram; exit with code 1 if the committed `.mmd` differs from the generated one
+- `--json`: write `data.json` and `relations.json` (written by default; there is no flag to turn it off)
+- `--json-index`: write `wavi-graph.json`, a compact nodes/edges file (written by default)
+- `--recommendations`: write `recommendation.md` with static suggestions; needs `--json-index` (written by default)
+- `--detail`: draw every property and method in the `.mmd`. The default view shows files and classes as boxes, which keeps large codebases readable. A committed `.mmd` made with `--detail` must be checked with `--detail` too.
+- `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
+- `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
+- `--no-cache`: ignore the file cache and parse every file
+- `--progress`: show parsing progress
+- `-g`, `--dashboard`: start the desktop dashboard (requires Electron); add `--web` to run only the web server
+- `--help`, `-h`: show help
 
-## Example:
+`--dot` and `--mermaid` are accepted for compatibility and do nothing.
 
-![Example](/es5/example/graph.jpg?raw=true "Example")
+## Output
 
+For `wavi src docs/architecture.mmd`:
 
-[More at the wavi blog](https://blogwavi.wordpress.com/)
+- `architecture.mmd`: the Mermaid `classDiagram`. This is the file to commit and to check in CI.
+- `data.json`: the model as a tree: `{ root, relations }`, where `root` holds `folders`, `files` and `members`.
+- `relations.json`: the relations as a flat list of edges.
+- `wavi-graph.json`: nodes and edges for other tools.
+- `recommendation.md`: static suggestions about the code.
 
+If mermaid-cli is installed (`npm install @mermaid-js/mermaid-cli`), an `.svg` is rendered from the `.mmd` as well.
 
-## Contributions
+Paths in the diagram are relative to the analyzed folder, so the same code produces the same diagram on every machine.
 
-This is a pproject to help developers generate quality class diagram. WAVI is in development and all contributions are welcomed.
-For more info on the project contact me at jugle66@hotmail.com
+## Configuration file
 
+Add a `wavi.config.json` to your project root, or pass one with `--config`:
+
+```json
+{
+  "extensions": ["js", "ts", "tsx", "html", "css"],
+  "excludeDirs": ["node_modules", "dist", "vendor"],
+  "includeNodeModules": false
+}
+```
+
+- **extensions**: file extensions to scan (default: `["js", "ts", "tsx", "html", "css"]`). `--extensions` overrides this.
+- **excludeDirs**: directory names to skip (default: `["node_modules"]`)
+- **includeNodeModules**: if `true`, do not skip `node_modules` (default: `false`)
+
+## Cache
+
+WAVI keeps a content-hash cache in `.wavi/` inside the analyzed folder. Unchanged files are not parsed again, and when nothing has changed the previous result is reused. Add `**/.wavi/model.json` to your `.gitignore`; `.wavi/cache.json` can be committed if you want CI to start warm. Use `--no-cache` to force a full run.
+
+## Examples
+
+The repository includes an example in `es5/example`:
+
+```bash
+npm run example
+```
+
+This runs WAVI on `es5/example/website_example` and writes the results to `es5/example/result/`. The committed output is there to read: [es5/example/result/example.mmd](es5/example/result/example.mmd) is the diagram, and `data.json` holds the same model as a tree. The start of the diagram looks like this:
+
+```mermaid
+classDiagram
+    class Class_a_html_1["body"] {
+      «BODY»
+    }
+
+    class Class_a_html_2["head"] {
+      «HEAD»
+    }
+
+    class Class_a_html_3["html"] {
+      «HTML»
+    }
+```
+
+## Plugins
+
+Parsers for additional file types can be added with a plugin. List the plugin modules in `plugins` in `wavi.config.json`:
+
+```json
+{
+  "extensions": ["js", "html", "css", "vue"],
+  "plugins": ["./tools/vue-plugin.js"]
+}
+```
+
+Relative paths are resolved from the config file's folder. Package names (for example `wavi-plugin-vue`) are loaded as normal Node modules. A plugin exports:
+
+- `name`: the parser name
+- `extensions`: the file extensions it handles (these must also be listed in `extensions`)
+- `parse(entry, api)`: called for each matching file. `entry` is the file's class entry (`name` is the normalized file path, `key` its id). `api` has:
+  - `addClass(cls)`: adds a class and returns its key. A class needs `name`, `fill`, `type`, `cluster`, `is_global`, `properties` and `methods`.
+  - `addRelation({ from, to, relationship })`: adds an edge between two keys.
+  - `getClass(key)` and `getClasses()`: read the model.
+
+If a plugin cannot be loaded, WAVI prints a warning and continues without it.
+
+## Contributing
+
+Issues and pull requests are welcome. Run the tests with `npm test`.
+
+**Code style:** file names and exported functions use camelCase; legacy class names use PascalCase until refactored.
 
 ## License
 
-The MIT License (MIT)
-Copyright (c) 2014 Bakunin95
+MIT License. Copyright (c) 2014 Bakunin95. See the license text below.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
+
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE

@@ -1,0 +1,164 @@
+{
+  "root": {
+    "type": "folder",
+    "name": "",
+    "path": "",
+    "folders": [
+      {
+        "type": "folder",
+        "name": "example",
+        "path": "example",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "parse.js",
+            "path": "example/parse.js",
+            "key": 0,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "test",
+        "path": "test",
+        "folders": [],
+        "files": [
+          {
+            "type": "file",
+            "name": "all_bool.js",
+            "path": "test/all_bool.js",
+            "key": 2,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "bool.js",
+            "path": "test/bool.js",
+            "key": 3,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "dash.js",
+            "path": "test/dash.js",
+            "key": 4,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "default_bool.js",
+            "path": "test/default_bool.js",
+            "key": 5,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "dotted.js",
+            "path": "test/dotted.js",
+            "key": 6,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "kv_short.js",
+            "path": "test/kv_short.js",
+            "key": 7,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "long.js",
+            "path": "test/long.js",
+            "key": 8,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "num.js",
+            "path": "test/num.js",
+            "key": 9,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "parse.js",
+            "path": "test/parse.js",
+            "key": 10,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "parse_modified.js",
+            "path": "test/parse_modified.js",
+            "key": 11,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "proto.js",
+            "path": "test/proto.js",
+            "key": 12,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "short.js",
+            "path": "test/short.js",
+            "key": 13,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "stop_early.js",
+            "path": "test/stop_early.js",
+            "key": 14,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "unknown.js",
+            "path": "test/unknown.js",
+            "key": 15,
+            "fileType": "js",
+            "members": []
+          },
+          {
+            "type": "file",
+            "name": "whitespace.js",
+            "path": "test/whitespace.js",
+            "key": 16,
+            "fileType": "js",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "type": "file",
+        "name": "index.js",
+        "path": "index.js",
+        "key": 1,
+        "fileType": "js",
+        "members": []
+      }
+    ]
+  },
+  "relations": []
+}

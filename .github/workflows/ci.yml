@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install (no optional Electron / Chrome)
+        run: npm ci --omit=optional
+      - name: Unit and integration tests
+        run: npm test
+
+  diagram-up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Committed example diagram matches the code
+        uses: ./
+        with:
+          path: es5/example/website_example
+          output: es5/example/result/example.mmd
+          check: "true"
+          wavi-version: local
