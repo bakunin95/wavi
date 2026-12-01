@@ -10,6 +10,7 @@ classDiagram
 
       class File_dist_cjs_max_d_ts["dist/cjs/max.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_max_js["dist/cjs/max.js"] {
@@ -22,10 +23,12 @@ classDiagram
 
       class File_dist_cjs_md5_js["dist/cjs/md5.js"] {
         «JavaScript»
+        +md5(bytes)
       }
 
       class File_dist_cjs_native_d_ts["dist/cjs/native.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_native_js["dist/cjs/native.js"] {
@@ -34,6 +37,7 @@ classDiagram
 
       class File_dist_cjs_nil_d_ts["dist/cjs/nil.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_nil_js["dist/cjs/nil.js"] {
@@ -46,10 +50,12 @@ classDiagram
 
       class File_dist_cjs_parse_js["dist/cjs/parse.js"] {
         «JavaScript»
+        +parse(uuid)
       }
 
       class File_dist_cjs_regex_d_ts["dist/cjs/regex.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_regex_js["dist/cjs/regex.js"] {
@@ -62,6 +68,9 @@ classDiagram
 
       class File_dist_cjs_rng_js["dist/cjs/rng.js"] {
         «JavaScript»
+        +rnds8Pool
+        +poolPtr
+        +rng()
       }
 
       class File_dist_cjs_sha1_d_ts["dist/cjs/sha1.d.ts"] {
@@ -70,6 +79,7 @@ classDiagram
 
       class File_dist_cjs_sha1_js["dist/cjs/sha1.js"] {
         «JavaScript»
+        +sha1(bytes)
       }
 
       class File_dist_cjs_stringify_d_ts["dist/cjs/stringify.d.ts"] {
@@ -78,6 +88,9 @@ classDiagram
 
       class File_dist_cjs_stringify_js["dist/cjs/stringify.js"] {
         «JavaScript»
+        +byteToHex
+        +unsafeStringify(arr)
+        +stringify(arr)
       }
 
       class File_dist_cjs_types_d_ts["dist/cjs/types.d.ts"] {
@@ -94,6 +107,9 @@ classDiagram
 
       class File_dist_cjs_uuid_bin_js["dist/cjs/uuid-bin.js"] {
         «JavaScript»
+        +args
+        +version
+        +usage()
       }
 
       class File_dist_cjs_v1ToV6_d_ts["dist/cjs/v1ToV6.d.ts"] {
@@ -102,6 +118,8 @@ classDiagram
 
       class File_dist_cjs_v1ToV6_js["dist/cjs/v1ToV6.js"] {
         «JavaScript»
+        +v1ToV6(uuid)
+        +v1ToV6(v1Bytes)
       }
 
       class File_dist_cjs_v1_d_ts["dist/cjs/v1.d.ts"] {
@@ -110,14 +128,22 @@ classDiagram
 
       class File_dist_cjs_v1_js["dist/cjs/v1.js"] {
         «JavaScript»
+        +state
+        +v1(options, buf, offset)
+        +updateV1State(state, now, rnds)
+        +v1Bytes(rnds, msecs, nsecs, clockseq, ...)
       }
 
       class File_dist_cjs_v35_d_ts["dist/cjs/v35.d.ts"] {
         «TypeScript»
+        +DNS
+        +URL
       }
 
       class File_dist_cjs_v35_js["dist/cjs/v35.js"] {
         «JavaScript»
+        +stringToBytes(str)
+        +v35(version, hash, value, namespac...)
       }
 
       class File_dist_cjs_v3_d_ts["dist/cjs/v3.d.ts"] {
@@ -126,6 +152,7 @@ classDiagram
 
       class File_dist_cjs_v3_js["dist/cjs/v3.js"] {
         «JavaScript»
+        +v3(value, namespace, buf, offset)
       }
 
       class File_dist_cjs_v4_d_ts["dist/cjs/v4.d.ts"] {
@@ -134,6 +161,7 @@ classDiagram
 
       class File_dist_cjs_v4_js["dist/cjs/v4.js"] {
         «JavaScript»
+        +v4(options, buf, offset)
       }
 
       class File_dist_cjs_v5_d_ts["dist/cjs/v5.d.ts"] {
@@ -142,6 +170,7 @@ classDiagram
 
       class File_dist_cjs_v5_js["dist/cjs/v5.js"] {
         «JavaScript»
+        +v5(value, namespace, buf, offset)
       }
 
       class File_dist_cjs_v6ToV1_d_ts["dist/cjs/v6ToV1.d.ts"] {
@@ -150,6 +179,8 @@ classDiagram
 
       class File_dist_cjs_v6ToV1_js["dist/cjs/v6ToV1.js"] {
         «JavaScript»
+        +v6ToV1(uuid)
+        +v6ToV1(v6Bytes)
       }
 
       class File_dist_cjs_v6_d_ts["dist/cjs/v6.d.ts"] {
@@ -158,6 +189,7 @@ classDiagram
 
       class File_dist_cjs_v6_js["dist/cjs/v6.js"] {
         «JavaScript»
+        +v6(options, buf, offset)
       }
 
       class File_dist_cjs_v7_d_ts["dist/cjs/v7.d.ts"] {
@@ -166,6 +198,10 @@ classDiagram
 
       class File_dist_cjs_v7_js["dist/cjs/v7.js"] {
         «JavaScript»
+        +state
+        +v7(options, buf, offset)
+        +updateV7State(state, now, rnds)
+        +v7Bytes(rnds, msecs, seq, buf)
       }
 
       class File_dist_cjs_validate_d_ts["dist/cjs/validate.d.ts"] {
@@ -174,6 +210,7 @@ classDiagram
 
       class File_dist_cjs_validate_js["dist/cjs/validate.js"] {
         «JavaScript»
+        +validate(uuid)
       }
 
       class File_dist_cjs_version_d_ts["dist/cjs/version.d.ts"] {
@@ -182,6 +219,7 @@ classDiagram
 
       class File_dist_cjs_version_js["dist/cjs/version.js"] {
         «JavaScript»
+        +version(uuid)
       }
     }
 
@@ -196,6 +234,7 @@ classDiagram
 
       class File_dist_cjs_browser_max_d_ts["dist/cjs-browser/max.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_browser_max_js["dist/cjs-browser/max.js"] {
@@ -208,18 +247,33 @@ classDiagram
 
       class File_dist_cjs_browser_md5_js["dist/cjs-browser/md5.js"] {
         «JavaScript»
+        +md5(bytes)
+        +uint32ToUint8(input)
+        +getOutputLength(inputLength8)
+        +wordsToMd5(x, len)
+        +uint8ToUint32(input)
+        +safeAdd(x, y)
+        +bitRotateLeft(num, cnt)
+        +md5cmn(q, a, b, x, s, t)
+        +md5ff(a, b, c, d, x, s, t)
+        +md5gg(a, b, c, d, x, s, t)
+        +md5hh(a, b, c, d, x, s, t)
+        +md5ii(a, b, c, d, x, s, t)
       }
 
       class File_dist_cjs_browser_native_d_ts["dist/cjs-browser/native.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_browser_native_js["dist/cjs-browser/native.js"] {
         «JavaScript»
+        +randomUUID
       }
 
       class File_dist_cjs_browser_nil_d_ts["dist/cjs-browser/nil.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_browser_nil_js["dist/cjs-browser/nil.js"] {
@@ -232,10 +286,12 @@ classDiagram
 
       class File_dist_cjs_browser_parse_js["dist/cjs-browser/parse.js"] {
         «JavaScript»
+        +parse(uuid)
       }
 
       class File_dist_cjs_browser_regex_d_ts["dist/cjs-browser/regex.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_cjs_browser_regex_js["dist/cjs-browser/regex.js"] {
@@ -248,6 +304,9 @@ classDiagram
 
       class File_dist_cjs_browser_rng_js["dist/cjs-browser/rng.js"] {
         «JavaScript»
+        +getRandomValues
+        +rnds8
+        +rng()
       }
 
       class File_dist_cjs_browser_sha1_d_ts["dist/cjs-browser/sha1.d.ts"] {
@@ -256,6 +315,9 @@ classDiagram
 
       class File_dist_cjs_browser_sha1_js["dist/cjs-browser/sha1.js"] {
         «JavaScript»
+        +f(s, x, y, z)
+        +ROTL(x, n)
+        +sha1(bytes)
       }
 
       class File_dist_cjs_browser_stringify_d_ts["dist/cjs-browser/stringify.d.ts"] {
@@ -264,6 +326,9 @@ classDiagram
 
       class File_dist_cjs_browser_stringify_js["dist/cjs-browser/stringify.js"] {
         «JavaScript»
+        +byteToHex
+        +unsafeStringify(arr)
+        +stringify(arr)
       }
 
       class File_dist_cjs_browser_types_d_ts["dist/cjs-browser/types.d.ts"] {
@@ -280,6 +345,9 @@ classDiagram
 
       class File_dist_cjs_browser_uuid_bin_js["dist/cjs-browser/uuid-bin.js"] {
         «JavaScript»
+        +args
+        +version
+        +usage()
       }
 
       class File_dist_cjs_browser_v1ToV6_d_ts["dist/cjs-browser/v1ToV6.d.ts"] {
@@ -288,6 +356,8 @@ classDiagram
 
       class File_dist_cjs_browser_v1ToV6_js["dist/cjs-browser/v1ToV6.js"] {
         «JavaScript»
+        +v1ToV6(uuid)
+        +v1ToV6(v1Bytes)
       }
 
       class File_dist_cjs_browser_v1_d_ts["dist/cjs-browser/v1.d.ts"] {
@@ -296,14 +366,22 @@ classDiagram
 
       class File_dist_cjs_browser_v1_js["dist/cjs-browser/v1.js"] {
         «JavaScript»
+        +state
+        +v1(options, buf, offset)
+        +updateV1State(state, now, rnds)
+        +v1Bytes(rnds, msecs, nsecs, clockseq, ...)
       }
 
       class File_dist_cjs_browser_v35_d_ts["dist/cjs-browser/v35.d.ts"] {
         «TypeScript»
+        +DNS
+        +URL
       }
 
       class File_dist_cjs_browser_v35_js["dist/cjs-browser/v35.js"] {
         «JavaScript»
+        +stringToBytes(str)
+        +v35(version, hash, value, namespac...)
       }
 
       class File_dist_cjs_browser_v3_d_ts["dist/cjs-browser/v3.d.ts"] {
@@ -312,6 +390,7 @@ classDiagram
 
       class File_dist_cjs_browser_v3_js["dist/cjs-browser/v3.js"] {
         «JavaScript»
+        +v3(value, namespace, buf, offset)
       }
 
       class File_dist_cjs_browser_v4_d_ts["dist/cjs-browser/v4.d.ts"] {
@@ -320,6 +399,7 @@ classDiagram
 
       class File_dist_cjs_browser_v4_js["dist/cjs-browser/v4.js"] {
         «JavaScript»
+        +v4(options, buf, offset)
       }
 
       class File_dist_cjs_browser_v5_d_ts["dist/cjs-browser/v5.d.ts"] {
@@ -328,6 +408,7 @@ classDiagram
 
       class File_dist_cjs_browser_v5_js["dist/cjs-browser/v5.js"] {
         «JavaScript»
+        +v5(value, namespace, buf, offset)
       }
 
       class File_dist_cjs_browser_v6ToV1_d_ts["dist/cjs-browser/v6ToV1.d.ts"] {
@@ -336,6 +417,8 @@ classDiagram
 
       class File_dist_cjs_browser_v6ToV1_js["dist/cjs-browser/v6ToV1.js"] {
         «JavaScript»
+        +v6ToV1(uuid)
+        +v6ToV1(v6Bytes)
       }
 
       class File_dist_cjs_browser_v6_d_ts["dist/cjs-browser/v6.d.ts"] {
@@ -344,6 +427,7 @@ classDiagram
 
       class File_dist_cjs_browser_v6_js["dist/cjs-browser/v6.js"] {
         «JavaScript»
+        +v6(options, buf, offset)
       }
 
       class File_dist_cjs_browser_v7_d_ts["dist/cjs-browser/v7.d.ts"] {
@@ -352,6 +436,10 @@ classDiagram
 
       class File_dist_cjs_browser_v7_js["dist/cjs-browser/v7.js"] {
         «JavaScript»
+        +state
+        +v7(options, buf, offset)
+        +updateV7State(state, now, rnds)
+        +v7Bytes(rnds, msecs, seq, buf)
       }
 
       class File_dist_cjs_browser_validate_d_ts["dist/cjs-browser/validate.d.ts"] {
@@ -360,6 +448,7 @@ classDiagram
 
       class File_dist_cjs_browser_validate_js["dist/cjs-browser/validate.js"] {
         «JavaScript»
+        +validate(uuid)
       }
 
       class File_dist_cjs_browser_version_d_ts["dist/cjs-browser/version.d.ts"] {
@@ -368,6 +457,7 @@ classDiagram
 
       class File_dist_cjs_browser_version_js["dist/cjs-browser/version.js"] {
         «JavaScript»
+        +version(uuid)
       }
     }
 
@@ -382,6 +472,7 @@ classDiagram
 
       class File_dist_esm_max_d_ts["dist/esm/max.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_max_js["dist/esm/max.js"] {
@@ -394,10 +485,12 @@ classDiagram
 
       class File_dist_esm_md5_js["dist/esm/md5.js"] {
         «JavaScript»
+        +md5(bytes)
       }
 
       class File_dist_esm_native_d_ts["dist/esm/native.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_native_js["dist/esm/native.js"] {
@@ -406,6 +499,7 @@ classDiagram
 
       class File_dist_esm_nil_d_ts["dist/esm/nil.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_nil_js["dist/esm/nil.js"] {
@@ -418,10 +512,12 @@ classDiagram
 
       class File_dist_esm_parse_js["dist/esm/parse.js"] {
         «JavaScript»
+        +parse(uuid)
       }
 
       class File_dist_esm_regex_d_ts["dist/esm/regex.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_regex_js["dist/esm/regex.js"] {
@@ -434,6 +530,9 @@ classDiagram
 
       class File_dist_esm_rng_js["dist/esm/rng.js"] {
         «JavaScript»
+        +rnds8Pool
+        +poolPtr
+        +rng()
       }
 
       class File_dist_esm_sha1_d_ts["dist/esm/sha1.d.ts"] {
@@ -442,6 +541,7 @@ classDiagram
 
       class File_dist_esm_sha1_js["dist/esm/sha1.js"] {
         «JavaScript»
+        +sha1(bytes)
       }
 
       class File_dist_esm_stringify_d_ts["dist/esm/stringify.d.ts"] {
@@ -450,6 +550,9 @@ classDiagram
 
       class File_dist_esm_stringify_js["dist/esm/stringify.js"] {
         «JavaScript»
+        +byteToHex
+        +unsafeStringify(arr)
+        +stringify(arr)
       }
 
       class File_dist_esm_types_d_ts["dist/esm/types.d.ts"] {
@@ -466,6 +569,9 @@ classDiagram
 
       class File_dist_esm_uuid_bin_js["dist/esm/uuid-bin.js"] {
         «JavaScript»
+        +args
+        +version
+        +usage()
       }
 
       class File_dist_esm_v1ToV6_d_ts["dist/esm/v1ToV6.d.ts"] {
@@ -474,6 +580,8 @@ classDiagram
 
       class File_dist_esm_v1ToV6_js["dist/esm/v1ToV6.js"] {
         «JavaScript»
+        +v1ToV6(uuid)
+        +v1ToV6(v1Bytes)
       }
 
       class File_dist_esm_v1_d_ts["dist/esm/v1.d.ts"] {
@@ -482,14 +590,24 @@ classDiagram
 
       class File_dist_esm_v1_js["dist/esm/v1.js"] {
         «JavaScript»
+        +state
+        +v1(options, buf, offset)
+        +updateV1State(state, now, rnds)
+        +v1Bytes(rnds, msecs, nsecs, clockseq, ...)
       }
 
       class File_dist_esm_v35_d_ts["dist/esm/v35.d.ts"] {
         «TypeScript»
+        +DNS
+        +URL
       }
 
       class File_dist_esm_v35_js["dist/esm/v35.js"] {
         «JavaScript»
+        +DNS
+        +URL
+        +stringToBytes(str)
+        +v35(version, hash, value, namespac...)
       }
 
       class File_dist_esm_v3_d_ts["dist/esm/v3.d.ts"] {
@@ -498,6 +616,7 @@ classDiagram
 
       class File_dist_esm_v3_js["dist/esm/v3.js"] {
         «JavaScript»
+        +v3(value, namespace, buf, offset)
       }
 
       class File_dist_esm_v4_d_ts["dist/esm/v4.d.ts"] {
@@ -506,6 +625,7 @@ classDiagram
 
       class File_dist_esm_v4_js["dist/esm/v4.js"] {
         «JavaScript»
+        +v4(options, buf, offset)
       }
 
       class File_dist_esm_v5_d_ts["dist/esm/v5.d.ts"] {
@@ -514,6 +634,7 @@ classDiagram
 
       class File_dist_esm_v5_js["dist/esm/v5.js"] {
         «JavaScript»
+        +v5(value, namespace, buf, offset)
       }
 
       class File_dist_esm_v6ToV1_d_ts["dist/esm/v6ToV1.d.ts"] {
@@ -522,6 +643,8 @@ classDiagram
 
       class File_dist_esm_v6ToV1_js["dist/esm/v6ToV1.js"] {
         «JavaScript»
+        +v6ToV1(uuid)
+        +v6ToV1(v6Bytes)
       }
 
       class File_dist_esm_v6_d_ts["dist/esm/v6.d.ts"] {
@@ -530,6 +653,7 @@ classDiagram
 
       class File_dist_esm_v6_js["dist/esm/v6.js"] {
         «JavaScript»
+        +v6(options, buf, offset)
       }
 
       class File_dist_esm_v7_d_ts["dist/esm/v7.d.ts"] {
@@ -538,6 +662,10 @@ classDiagram
 
       class File_dist_esm_v7_js["dist/esm/v7.js"] {
         «JavaScript»
+        +state
+        +v7(options, buf, offset)
+        +updateV7State(state, now, rnds)
+        +v7Bytes(rnds, msecs, seq, buf)
       }
 
       class File_dist_esm_validate_d_ts["dist/esm/validate.d.ts"] {
@@ -546,6 +674,7 @@ classDiagram
 
       class File_dist_esm_validate_js["dist/esm/validate.js"] {
         «JavaScript»
+        +validate(uuid)
       }
 
       class File_dist_esm_version_d_ts["dist/esm/version.d.ts"] {
@@ -554,6 +683,7 @@ classDiagram
 
       class File_dist_esm_version_js["dist/esm/version.js"] {
         «JavaScript»
+        +version(uuid)
       }
     }
 
@@ -568,6 +698,7 @@ classDiagram
 
       class File_dist_esm_browser_max_d_ts["dist/esm-browser/max.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_browser_max_js["dist/esm-browser/max.js"] {
@@ -580,18 +711,33 @@ classDiagram
 
       class File_dist_esm_browser_md5_js["dist/esm-browser/md5.js"] {
         «JavaScript»
+        +md5(bytes)
+        +uint32ToUint8(input)
+        +getOutputLength(inputLength8)
+        +wordsToMd5(x, len)
+        +uint8ToUint32(input)
+        +safeAdd(x, y)
+        +bitRotateLeft(num, cnt)
+        +md5cmn(q, a, b, x, s, t)
+        +md5ff(a, b, c, d, x, s, t)
+        +md5gg(a, b, c, d, x, s, t)
+        +md5hh(a, b, c, d, x, s, t)
+        +md5ii(a, b, c, d, x, s, t)
       }
 
       class File_dist_esm_browser_native_d_ts["dist/esm-browser/native.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_browser_native_js["dist/esm-browser/native.js"] {
         «JavaScript»
+        +randomUUID
       }
 
       class File_dist_esm_browser_nil_d_ts["dist/esm-browser/nil.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_browser_nil_js["dist/esm-browser/nil.js"] {
@@ -604,10 +750,12 @@ classDiagram
 
       class File_dist_esm_browser_parse_js["dist/esm-browser/parse.js"] {
         «JavaScript»
+        +parse(uuid)
       }
 
       class File_dist_esm_browser_regex_d_ts["dist/esm-browser/regex.d.ts"] {
         «TypeScript»
+        +default
       }
 
       class File_dist_esm_browser_regex_js["dist/esm-browser/regex.js"] {
@@ -620,6 +768,9 @@ classDiagram
 
       class File_dist_esm_browser_rng_js["dist/esm-browser/rng.js"] {
         «JavaScript»
+        +getRandomValues
+        +rnds8
+        +rng()
       }
 
       class File_dist_esm_browser_sha1_d_ts["dist/esm-browser/sha1.d.ts"] {
@@ -628,6 +779,9 @@ classDiagram
 
       class File_dist_esm_browser_sha1_js["dist/esm-browser/sha1.js"] {
         «JavaScript»
+        +f(s, x, y, z)
+        +ROTL(x, n)
+        +sha1(bytes)
       }
 
       class File_dist_esm_browser_stringify_d_ts["dist/esm-browser/stringify.d.ts"] {
@@ -636,6 +790,9 @@ classDiagram
 
       class File_dist_esm_browser_stringify_js["dist/esm-browser/stringify.js"] {
         «JavaScript»
+        +byteToHex
+        +unsafeStringify(arr)
+        +stringify(arr)
       }
 
       class File_dist_esm_browser_types_d_ts["dist/esm-browser/types.d.ts"] {
@@ -652,6 +809,9 @@ classDiagram
 
       class File_dist_esm_browser_uuid_bin_js["dist/esm-browser/uuid-bin.js"] {
         «JavaScript»
+        +args
+        +version
+        +usage()
       }
 
       class File_dist_esm_browser_v1ToV6_d_ts["dist/esm-browser/v1ToV6.d.ts"] {
@@ -660,6 +820,8 @@ classDiagram
 
       class File_dist_esm_browser_v1ToV6_js["dist/esm-browser/v1ToV6.js"] {
         «JavaScript»
+        +v1ToV6(uuid)
+        +v1ToV6(v1Bytes)
       }
 
       class File_dist_esm_browser_v1_d_ts["dist/esm-browser/v1.d.ts"] {
@@ -668,14 +830,24 @@ classDiagram
 
       class File_dist_esm_browser_v1_js["dist/esm-browser/v1.js"] {
         «JavaScript»
+        +state
+        +v1(options, buf, offset)
+        +updateV1State(state, now, rnds)
+        +v1Bytes(rnds, msecs, nsecs, clockseq, ...)
       }
 
       class File_dist_esm_browser_v35_d_ts["dist/esm-browser/v35.d.ts"] {
         «TypeScript»
+        +DNS
+        +URL
       }
 
       class File_dist_esm_browser_v35_js["dist/esm-browser/v35.js"] {
         «JavaScript»
+        +DNS
+        +URL
+        +stringToBytes(str)
+        +v35(version, hash, value, namespac...)
       }
 
       class File_dist_esm_browser_v3_d_ts["dist/esm-browser/v3.d.ts"] {
@@ -684,6 +856,7 @@ classDiagram
 
       class File_dist_esm_browser_v3_js["dist/esm-browser/v3.js"] {
         «JavaScript»
+        +v3(value, namespace, buf, offset)
       }
 
       class File_dist_esm_browser_v4_d_ts["dist/esm-browser/v4.d.ts"] {
@@ -692,6 +865,7 @@ classDiagram
 
       class File_dist_esm_browser_v4_js["dist/esm-browser/v4.js"] {
         «JavaScript»
+        +v4(options, buf, offset)
       }
 
       class File_dist_esm_browser_v5_d_ts["dist/esm-browser/v5.d.ts"] {
@@ -700,6 +874,7 @@ classDiagram
 
       class File_dist_esm_browser_v5_js["dist/esm-browser/v5.js"] {
         «JavaScript»
+        +v5(value, namespace, buf, offset)
       }
 
       class File_dist_esm_browser_v6ToV1_d_ts["dist/esm-browser/v6ToV1.d.ts"] {
@@ -708,6 +883,8 @@ classDiagram
 
       class File_dist_esm_browser_v6ToV1_js["dist/esm-browser/v6ToV1.js"] {
         «JavaScript»
+        +v6ToV1(uuid)
+        +v6ToV1(v6Bytes)
       }
 
       class File_dist_esm_browser_v6_d_ts["dist/esm-browser/v6.d.ts"] {
@@ -716,6 +893,7 @@ classDiagram
 
       class File_dist_esm_browser_v6_js["dist/esm-browser/v6.js"] {
         «JavaScript»
+        +v6(options, buf, offset)
       }
 
       class File_dist_esm_browser_v7_d_ts["dist/esm-browser/v7.d.ts"] {
@@ -724,6 +902,10 @@ classDiagram
 
       class File_dist_esm_browser_v7_js["dist/esm-browser/v7.js"] {
         «JavaScript»
+        +state
+        +v7(options, buf, offset)
+        +updateV7State(state, now, rnds)
+        +v7Bytes(rnds, msecs, seq, buf)
       }
 
       class File_dist_esm_browser_validate_d_ts["dist/esm-browser/validate.d.ts"] {
@@ -732,6 +914,7 @@ classDiagram
 
       class File_dist_esm_browser_validate_js["dist/esm-browser/validate.js"] {
         «JavaScript»
+        +validate(uuid)
       }
 
       class File_dist_esm_browser_version_d_ts["dist/esm-browser/version.d.ts"] {
@@ -740,6 +923,7 @@ classDiagram
 
       class File_dist_esm_browser_version_js["dist/esm-browser/version.js"] {
         «JavaScript»
+        +version(uuid)
       }
     }
 

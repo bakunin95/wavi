@@ -2,10 +2,51 @@
 <html><head><meta charset="utf-8"><title>architecture.mmd</title><style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body><h1>architecture.mmd</h1><div class="diagram"><pre class="mermaid">classDiagram
     class Class_index_d_ts_1[&quot;Dayjs&quot;] {
       «CLASS»
+      +constructor(config)
+      +clone()
+      +isValid()
+      +year()
+      +year(value)
+      +month()
+      +month(value)
+      +date()
+      +date(value)
+      +day()
+      +day(value)
+      +hour()
+      +hour(value)
+      +minute()
+      +minute(value)
+      +second()
+      +second(value)
+      +millisecond()
+      +millisecond(value)
+      +set(unit, value)
+      +get(unit)
+      +add(value, unit)
+      +subtract(value, unit)
+      +startOf(unit)
+      +endOf(unit)
+      +format(template)
+      +diff(date, unit, float)
+      +valueOf()
+      +unix()
+      +daysInMonth()
+      +toDate()
+      +toJSON()
+      +toISOString()
+      +toString()
+      +utcOffset()
+      +isBefore(date, unit)
+      +isSame(date, unit)
+      +isAfter(date, unit)
+      +locale()
+      +locale(preset, object)
     }
 
     class File_dayjs_min_js[&quot;dayjs.min.js&quot;] {
       «JavaScript»
+      +M(t)
     }
 
     class File_index_d_ts[&quot;index.d.ts&quot;] {
@@ -15,10 +56,73 @@
     namespace dir_esm {
       class Class_esm_index_d_ts_1[&quot;Dayjs&quot;] {
         «CLASS»
+        +constructor(config)
+        +clone()
+        +isValid()
+        +year()
+        +year(value)
+        +month()
+        +month(value)
+        +date()
+        +date(value)
+        +day()
+        +day(value)
+        +hour()
+        +hour(value)
+        +minute()
+        +minute(value)
+        +second()
+        +second(value)
+        +millisecond()
+        +millisecond(value)
+        +set(unit, value)
+        +get(unit)
+        +add(value, unit)
+        +subtract(value, unit)
+        +startOf(unit)
+        +endOf(unit)
+        +format(template)
+        +diff(date, unit, float)
+        +valueOf()
+        +unix()
+        +daysInMonth()
+        +toDate()
+        +toJSON()
+        +toISOString()
+        +toString()
+        +utcOffset()
+        +isBefore(date, unit)
+        +isSame(date, unit)
+        +isAfter(date, unit)
+        +locale()
+        +locale(preset, object)
       }
 
       class File_esm_constant_js[&quot;esm/constant.js&quot;] {
         «JavaScript»
+        +SECONDSAMINUTE
+        +SECONDSAHOUR
+        +SECONDSADAY
+        +SECONDSAWEEK
+        +MILLISECONDSASECOND
+        +MILLISECONDSAMINUTE
+        +MILLISECONDSAHOUR
+        +MILLISECONDSADAY
+        +MILLISECONDSAWEEK
+        +MS
+        +S
+        +MIN
+        +H
+        +D
+        +W
+        +M
+        +Q
+        +Y
+        +DATE
+        +FORMATDEFAULT
+        +INVALIDDATESTRING
+        +REGEXPARSE
+        +REGEXFORMAT
       }
 
       class File_esm_index_d_ts[&quot;esm/index.d.ts&quot;] {
@@ -27,156 +131,243 @@
 
       class File_esm_index_js[&quot;esm/index.js&quot;] {
         «JavaScript»
+        +L
+        +Ls
+        +ISDAYJS
+        +isDayjs
+        +parseLocale
+        +dayjs
+        +wrapper
+        +Utils
+        +parseDate
+        +Dayjs
+        +proto
+        +Dayjs(cfg)
       }
 
       class File_esm_utils_js[&quot;esm/utils.js&quot;] {
         «JavaScript»
+        +padStart
+        +padZoneStr
+        +monthDiff
+        +absFloor
+        +prettyUnit
+        +isUndefined
       }
     }
 
     namespace dir_esm_locale {
       class File_esm_locale_af_js[&quot;esm/locale/af.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_am_js[&quot;esm/locale/am.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_dz_js[&quot;esm/locale/ar-dz.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_iq_js[&quot;esm/locale/ar-iq.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_js[&quot;esm/locale/ar.js&quot;] {
         «JavaScript»
+        +months
+        +symbolMap
+        +numberMap
+        +fromArabNumeralsRegex
+        +fromArabComaRegex
+        +toArabNumeralsRegex
+        +toArabComaRegex
+        +locale
       }
 
       class File_esm_locale_ar_kw_js[&quot;esm/locale/ar-kw.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_ly_js[&quot;esm/locale/ar-ly.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_ma_js[&quot;esm/locale/ar-ma.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_sa_js[&quot;esm/locale/ar-sa.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_tn_js[&quot;esm/locale/ar-tn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_az_js[&quot;esm/locale/az.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_be_js[&quot;esm/locale/be.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +monthShortFormat
+        +monthShortStandalone
+        +MONTHSINFORMAT
+        +months
+        +monthsShort
+        +locale
+        +plural(word, num)
+        +relativeTimeWithPlural(number, withoutSuffix, key)
       }
 
       class File_esm_locale_bg_js[&quot;esm/locale/bg.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_bi_js[&quot;esm/locale/bi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_bm_js[&quot;esm/locale/bm.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_bn_bd_js[&quot;esm/locale/bn-bd.js&quot;] {
         «JavaScript»
+        +symbolMap
+        +numberMap
+        +locale
       }
 
       class File_esm_locale_bn_js[&quot;esm/locale/bn.js&quot;] {
         «JavaScript»
+        +symbolMap
+        +numberMap
+        +locale
       }
 
       class File_esm_locale_bo_js[&quot;esm/locale/bo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_br_js[&quot;esm/locale/br.js&quot;] {
         «JavaScript»
+        +locale
+        +lastNumber(number)
+        +softMutation(text)
+        +mutation(text, number)
+        +relativeTimeWithMutation(number, withoutSuffix, key)
+        +specialMutationForYears(number)
       }
 
       class File_esm_locale_bs_js[&quot;esm/locale/bs.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ca_js[&quot;esm/locale/ca.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_cs_js[&quot;esm/locale/cs.js&quot;] {
         «JavaScript»
+        +locale
+        +plural(n)
+        +translate(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_cv_js[&quot;esm/locale/cv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_cy_js[&quot;esm/locale/cy.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_da_js[&quot;esm/locale/da.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_de_at_js[&quot;esm/locale/de-at.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_de_ch_js[&quot;esm/locale/de-ch.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_de_js[&quot;esm/locale/de.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_dv_js[&quot;esm/locale/dv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_el_js[&quot;esm/locale/el.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_au_js[&quot;esm/locale/en-au.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_ca_js[&quot;esm/locale/en-ca.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_gb_js[&quot;esm/locale/en-gb.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_ie_js[&quot;esm/locale/en-ie.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_il_js[&quot;esm/locale/en-il.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_in_js[&quot;esm/locale/en-in.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_js[&quot;esm/locale/en.js&quot;] {
@@ -185,122 +376,160 @@
 
       class File_esm_locale_en_nz_js[&quot;esm/locale/en-nz.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_sg_js[&quot;esm/locale/en-sg.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_tt_js[&quot;esm/locale/en-tt.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_eo_js[&quot;esm/locale/eo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_do_js[&quot;esm/locale/es-do.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_js[&quot;esm/locale/es.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_mx_js[&quot;esm/locale/es-mx.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_pr_js[&quot;esm/locale/es-pr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_us_js[&quot;esm/locale/es-us.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_et_js[&quot;esm/locale/et.js&quot;] {
         «JavaScript»
+        +locale
+        +relativeTimeWithTense(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_eu_js[&quot;esm/locale/eu.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fa_js[&quot;esm/locale/fa.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fi_js[&quot;esm/locale/fi.js&quot;] {
         «JavaScript»
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_fo_js[&quot;esm/locale/fo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fr_ca_js[&quot;esm/locale/fr-ca.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fr_ch_js[&quot;esm/locale/fr-ch.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fr_js[&quot;esm/locale/fr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fy_js[&quot;esm/locale/fy.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ga_js[&quot;esm/locale/ga.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gd_js[&quot;esm/locale/gd.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gl_js[&quot;esm/locale/gl.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gom_latn_js[&quot;esm/locale/gom-latn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gu_js[&quot;esm/locale/gu.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_he_js[&quot;esm/locale/he.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_hi_js[&quot;esm/locale/hi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_hr_js[&quot;esm/locale/hr.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
       }
 
       class File_esm_locale_ht_js[&quot;esm/locale/ht.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_hu_js[&quot;esm/locale/hu.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_hy_am_js[&quot;esm/locale/hy-am.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_id_js[&quot;esm/locale/id.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_index_d_ts[&quot;esm/locale/index.d.ts&quot;] {
@@ -309,246 +538,339 @@
 
       class File_esm_locale_is_js[&quot;esm/locale/is.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +resolveTemplate(key, number, isFuture, without...)
+        +relativeTimeFormatter(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_it_ch_js[&quot;esm/locale/it-ch.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_it_js[&quot;esm/locale/it.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ja_js[&quot;esm/locale/ja.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_jv_js[&quot;esm/locale/jv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ka_js[&quot;esm/locale/ka.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_kk_js[&quot;esm/locale/kk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_km_js[&quot;esm/locale/km.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_kn_js[&quot;esm/locale/kn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ko_js[&quot;esm/locale/ko.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ku_js[&quot;esm/locale/ku.js&quot;] {
         «JavaScript»
+        +englishToArabicNumbersMap
+        +arabicToEnglishNumbersMap
+        +months
+        +locale
       }
 
       class File_esm_locale_ky_js[&quot;esm/locale/ky.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_lb_js[&quot;esm/locale/lb.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_lo_js[&quot;esm/locale/lo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_lt_js[&quot;esm/locale/lt.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
       }
 
       class File_esm_locale_lv_js[&quot;esm/locale/lv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_me_js[&quot;esm/locale/me.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mi_js[&quot;esm/locale/mi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mk_js[&quot;esm/locale/mk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ml_js[&quot;esm/locale/ml.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mn_js[&quot;esm/locale/mn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mr_js[&quot;esm/locale/mr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ms_js[&quot;esm/locale/ms.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ms_my_js[&quot;esm/locale/ms-my.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mt_js[&quot;esm/locale/mt.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_my_js[&quot;esm/locale/my.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nb_js[&quot;esm/locale/nb.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ne_js[&quot;esm/locale/ne.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nl_be_js[&quot;esm/locale/nl-be.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nl_js[&quot;esm/locale/nl.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nn_js[&quot;esm/locale/nn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_oc_lnc_js[&quot;esm/locale/oc-lnc.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_pa_in_js[&quot;esm/locale/pa-in.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_pl_js[&quot;esm/locale/pl.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
+        +plural(n)
+        +translate(number, withoutSuffix, key)
       }
 
       class File_esm_locale_pt_br_js[&quot;esm/locale/pt-br.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_pt_js[&quot;esm/locale/pt.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_rn_js[&quot;esm/locale/rn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ro_js[&quot;esm/locale/ro.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ru_js[&quot;esm/locale/ru.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +monthShortFormat
+        +monthShortStandalone
+        +MONTHSINFORMAT
+        +months
+        +monthsShort
+        +locale
+        +plural(word, num)
+        +relativeTimeWithPlural(number, withoutSuffix, key)
       }
 
       class File_esm_locale_rw_js[&quot;esm/locale/rw.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sd_js[&quot;esm/locale/sd.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_se_js[&quot;esm/locale/se.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_si_js[&quot;esm/locale/si.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sk_js[&quot;esm/locale/sk.js&quot;] {
         «JavaScript»
+        +locale
+        +plural(n)
+        +translate(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_sl_js[&quot;esm/locale/sl.js&quot;] {
         «JavaScript»
+        +locale
+        +dual(n)
+        +threeFour(n)
+        +translate(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_sq_js[&quot;esm/locale/sq.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sr_cyrl_js[&quot;esm/locale/sr-cyrl.js&quot;] {
         «JavaScript»
+        +translator
+        +locale
       }
 
       class File_esm_locale_sr_js[&quot;esm/locale/sr.js&quot;] {
         «JavaScript»
+        +translator
+        +locale
       }
 
       class File_esm_locale_ss_js[&quot;esm/locale/ss.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sv_fi_js[&quot;esm/locale/sv-fi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sv_js[&quot;esm/locale/sv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sw_js[&quot;esm/locale/sw.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ta_js[&quot;esm/locale/ta.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_te_js[&quot;esm/locale/te.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tet_js[&quot;esm/locale/tet.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tg_js[&quot;esm/locale/tg.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_th_js[&quot;esm/locale/th.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tk_js[&quot;esm/locale/tk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tl_ph_js[&quot;esm/locale/tl-ph.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tlh_js[&quot;esm/locale/tlh.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tr_js[&quot;esm/locale/tr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_types_d_ts[&quot;esm/locale/types.d.ts&quot;] {
@@ -557,68 +879,90 @@
 
       class File_esm_locale_tzl_js[&quot;esm/locale/tzl.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tzm_js[&quot;esm/locale/tzm.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tzm_latn_js[&quot;esm/locale/tzm-latn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ug_cn_js[&quot;esm/locale/ug-cn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_uk_js[&quot;esm/locale/uk.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
+        +plural(word, num)
+        +relativeTimeWithPlural(number, withoutSuffix, key)
       }
 
       class File_esm_locale_ur_js[&quot;esm/locale/ur.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_uz_js[&quot;esm/locale/uz.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_uz_latn_js[&quot;esm/locale/uz-latn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_vi_js[&quot;esm/locale/vi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_x_pseudo_js[&quot;esm/locale/x-pseudo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_yo_js[&quot;esm/locale/yo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_cn_js[&quot;esm/locale/zh-cn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_hk_js[&quot;esm/locale/zh-hk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_js[&quot;esm/locale/zh.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_tw_js[&quot;esm/locale/zh-tw.js&quot;] {
         «JavaScript»
+        +locale
       }
     }
 
     namespace dir_esm_plugin_advancedFormat {
       class File_esm_plugin_advancedFormat_index_d_ts[&quot;esm/plugin/advancedFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_advancedFormat_index_js[&quot;esm/plugin/advancedFormat/index.js&quot;] {
@@ -629,6 +973,7 @@
     namespace dir_esm_plugin_arraySupport {
       class File_esm_plugin_arraySupport_index_d_ts[&quot;esm/plugin/arraySupport/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_arraySupport_index_js[&quot;esm/plugin/arraySupport/index.js&quot;] {
@@ -639,6 +984,7 @@
     namespace dir_esm_plugin_badMutable {
       class File_esm_plugin_badMutable_index_d_ts[&quot;esm/plugin/badMutable/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_badMutable_index_js[&quot;esm/plugin/badMutable/index.js&quot;] {
@@ -649,16 +995,19 @@
     namespace dir_esm_plugin_bigIntSupport {
       class File_esm_plugin_bigIntSupport_index_d_ts[&quot;esm/plugin/bigIntSupport/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_bigIntSupport_index_js[&quot;esm/plugin/bigIntSupport/index.js&quot;] {
         «JavaScript»
+        +isBigInt
       }
     }
 
     namespace dir_esm_plugin_buddhistEra {
       class File_esm_plugin_buddhistEra_index_d_ts[&quot;esm/plugin/buddhistEra/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_buddhistEra_index_js[&quot;esm/plugin/buddhistEra/index.js&quot;] {
@@ -669,6 +1018,7 @@
     namespace dir_esm_plugin_calendar {
       class File_esm_plugin_calendar_index_d_ts[&quot;esm/plugin/calendar/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_calendar_index_js[&quot;esm/plugin/calendar/index.js&quot;] {
@@ -679,16 +1029,38 @@
     namespace dir_esm_plugin_customParseFormat {
       class File_esm_plugin_customParseFormat_index_d_ts[&quot;esm/plugin/customParseFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_customParseFormat_index_js[&quot;esm/plugin/customParseFormat/index.js&quot;] {
         «JavaScript»
+        +formattingTokens
+        +match1
+        +match2
+        +match3
+        +match4
+        +match1to2
+        +matchSigned
+        +matchOffset
+        +matchWord
+        +locale
+        +parseTwoDigitYear
+        +addInput
+        +zoneExpressions
+        +getLocalePart
+        +meridiemMatch
+        +expressions
+        +parseFormattedInput
+        +offsetFromString(string)
+        +correctHours(time)
+        +makeParser(format)
       }
     }
 
     namespace dir_esm_plugin_dayOfYear {
       class File_esm_plugin_dayOfYear_index_d_ts[&quot;esm/plugin/dayOfYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_dayOfYear_index_js[&quot;esm/plugin/dayOfYear/index.js&quot;] {
@@ -699,6 +1071,7 @@
     namespace dir_esm_plugin_devHelper {
       class File_esm_plugin_devHelper_index_d_ts[&quot;esm/plugin/devHelper/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_devHelper_index_js[&quot;esm/plugin/devHelper/index.js&quot;] {
@@ -709,16 +1082,34 @@
     namespace dir_esm_plugin_duration {
       class File_esm_plugin_duration_index_d_ts[&quot;esm/plugin/duration/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_duration_index_js[&quot;esm/plugin/duration/index.js&quot;] {
         «JavaScript»
+        +MILLISECONDSAYEAR
+        +MILLISECONDSAMONTH
+        +durationRegex
+        +unitToMS
+        +isDuration
+        +d
+        +u
+        +wrapper
+        +prettyUnit
+        +isNegative
+        +roundNumber
+        +absolute
+        +getNumberUnitFormat
+        +Duration
+        +manipulateDuration
+        +Duration(input, unit, locale)
       }
     }
 
     namespace dir_esm_plugin_isBetween {
       class File_esm_plugin_isBetween_index_d_ts[&quot;esm/plugin/isBetween/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isBetween_index_js[&quot;esm/plugin/isBetween/index.js&quot;] {
@@ -729,6 +1120,7 @@
     namespace dir_esm_plugin_isLeapYear {
       class File_esm_plugin_isLeapYear_index_d_ts[&quot;esm/plugin/isLeapYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isLeapYear_index_js[&quot;esm/plugin/isLeapYear/index.js&quot;] {
@@ -739,6 +1131,7 @@
     namespace dir_esm_plugin_isMoment {
       class File_esm_plugin_isMoment_index_d_ts[&quot;esm/plugin/isMoment/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isMoment_index_js[&quot;esm/plugin/isMoment/index.js&quot;] {
@@ -749,6 +1142,7 @@
     namespace dir_esm_plugin_isSameOrAfter {
       class File_esm_plugin_isSameOrAfter_index_d_ts[&quot;esm/plugin/isSameOrAfter/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isSameOrAfter_index_js[&quot;esm/plugin/isSameOrAfter/index.js&quot;] {
@@ -759,6 +1153,7 @@
     namespace dir_esm_plugin_isSameOrBefore {
       class File_esm_plugin_isSameOrBefore_index_d_ts[&quot;esm/plugin/isSameOrBefore/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isSameOrBefore_index_js[&quot;esm/plugin/isSameOrBefore/index.js&quot;] {
@@ -769,6 +1164,7 @@
     namespace dir_esm_plugin_isToday {
       class File_esm_plugin_isToday_index_d_ts[&quot;esm/plugin/isToday/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isToday_index_js[&quot;esm/plugin/isToday/index.js&quot;] {
@@ -779,6 +1175,7 @@
     namespace dir_esm_plugin_isTomorrow {
       class File_esm_plugin_isTomorrow_index_d_ts[&quot;esm/plugin/isTomorrow/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isTomorrow_index_js[&quot;esm/plugin/isTomorrow/index.js&quot;] {
@@ -789,6 +1186,7 @@
     namespace dir_esm_plugin_isYesterday {
       class File_esm_plugin_isYesterday_index_d_ts[&quot;esm/plugin/isYesterday/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isYesterday_index_js[&quot;esm/plugin/isYesterday/index.js&quot;] {
@@ -799,16 +1197,19 @@
     namespace dir_esm_plugin_isoWeek {
       class File_esm_plugin_isoWeek_index_d_ts[&quot;esm/plugin/isoWeek/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isoWeek_index_js[&quot;esm/plugin/isoWeek/index.js&quot;] {
         «JavaScript»
+        +isoWeekPrettyUnit
       }
     }
 
     namespace dir_esm_plugin_isoWeeksInYear {
       class File_esm_plugin_isoWeeksInYear_index_d_ts[&quot;esm/plugin/isoWeeksInYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isoWeeksInYear_index_js[&quot;esm/plugin/isoWeeksInYear/index.js&quot;] {
@@ -819,6 +1220,7 @@
     namespace dir_esm_plugin_localeData {
       class File_esm_plugin_localeData_index_d_ts[&quot;esm/plugin/localeData/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_localeData_index_js[&quot;esm/plugin/localeData/index.js&quot;] {
@@ -829,6 +1231,7 @@
     namespace dir_esm_plugin_localizedFormat {
       class File_esm_plugin_localizedFormat_index_d_ts[&quot;esm/plugin/localizedFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_localizedFormat_index_js[&quot;esm/plugin/localizedFormat/index.js&quot;] {
@@ -837,12 +1240,16 @@
 
       class File_esm_plugin_localizedFormat_utils_js[&quot;esm/plugin/localizedFormat/utils.js&quot;] {
         «JavaScript»
+        +t
+        +englishFormats
+        +u
       }
     }
 
     namespace dir_esm_plugin_minMax {
       class File_esm_plugin_minMax_index_d_ts[&quot;esm/plugin/minMax/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_minMax_index_js[&quot;esm/plugin/minMax/index.js&quot;] {
@@ -853,6 +1260,7 @@
     namespace dir_esm_plugin_negativeYear {
       class File_esm_plugin_negativeYear_index_d_ts[&quot;esm/plugin/negativeYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_negativeYear_index_js[&quot;esm/plugin/negativeYear/index.js&quot;] {
@@ -863,6 +1271,7 @@
     namespace dir_esm_plugin_objectSupport {
       class File_esm_plugin_objectSupport_index_d_ts[&quot;esm/plugin/objectSupport/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_objectSupport_index_js[&quot;esm/plugin/objectSupport/index.js&quot;] {
@@ -873,6 +1282,7 @@
     namespace dir_esm_plugin_pluralGetSet {
       class File_esm_plugin_pluralGetSet_index_d_ts[&quot;esm/plugin/pluralGetSet/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_pluralGetSet_index_js[&quot;esm/plugin/pluralGetSet/index.js&quot;] {
@@ -883,6 +1293,7 @@
     namespace dir_esm_plugin_preParsePostFormat {
       class File_esm_plugin_preParsePostFormat_index_d_ts[&quot;esm/plugin/preParsePostFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_preParsePostFormat_index_js[&quot;esm/plugin/preParsePostFormat/index.js&quot;] {
@@ -893,6 +1304,7 @@
     namespace dir_esm_plugin_quarterOfYear {
       class File_esm_plugin_quarterOfYear_index_d_ts[&quot;esm/plugin/quarterOfYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_quarterOfYear_index_js[&quot;esm/plugin/quarterOfYear/index.js&quot;] {
@@ -903,26 +1315,33 @@
     namespace dir_esm_plugin_relativeTime {
       class File_esm_plugin_relativeTime_index_d_ts[&quot;esm/plugin/relativeTime/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_relativeTime_index_js[&quot;esm/plugin/relativeTime/index.js&quot;] {
         «JavaScript»
+        +fromTo(input, withoutSuffix, instance...)
       }
     }
 
     namespace dir_esm_plugin_timezone {
       class File_esm_plugin_timezone_index_d_ts[&quot;esm/plugin/timezone/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_timezone_index_js[&quot;esm/plugin/timezone/index.js&quot;] {
         «JavaScript»
+        +typeToPos
+        +dtfCache
+        +getDateTimeFormat
       }
     }
 
     namespace dir_esm_plugin_toArray {
       class File_esm_plugin_toArray_index_d_ts[&quot;esm/plugin/toArray/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_toArray_index_js[&quot;esm/plugin/toArray/index.js&quot;] {
@@ -933,6 +1352,7 @@
     namespace dir_esm_plugin_toObject {
       class File_esm_plugin_toObject_index_d_ts[&quot;esm/plugin/toObject/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_toObject_index_js[&quot;esm/plugin/toObject/index.js&quot;] {
@@ -943,26 +1363,33 @@
     namespace dir_esm_plugin_updateLocale {
       class File_esm_plugin_updateLocale_index_d_ts[&quot;esm/plugin/updateLocale/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_updateLocale_index_js[&quot;esm/plugin/updateLocale/index.js&quot;] {
         «JavaScript»
+        +extends()
       }
     }
 
     namespace dir_esm_plugin_utc {
       class File_esm_plugin_utc_index_d_ts[&quot;esm/plugin/utc/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_utc_index_js[&quot;esm/plugin/utc/index.js&quot;] {
         «JavaScript»
+        +REGEXVALIDOFFSETFORMAT
+        +REGEXOFFSETHOURSMINUTESFORMAT
+        +offsetFromString(value)
       }
     }
 
     namespace dir_esm_plugin_weekOfYear {
       class File_esm_plugin_weekOfYear_index_d_ts[&quot;esm/plugin/weekOfYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_weekOfYear_index_js[&quot;esm/plugin/weekOfYear/index.js&quot;] {
@@ -973,6 +1400,7 @@
     namespace dir_esm_plugin_weekYear {
       class File_esm_plugin_weekYear_index_d_ts[&quot;esm/plugin/weekYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_weekYear_index_js[&quot;esm/plugin/weekYear/index.js&quot;] {
@@ -983,6 +1411,7 @@
     namespace dir_esm_plugin_weekday {
       class File_esm_plugin_weekday_index_d_ts[&quot;esm/plugin/weekday/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_weekday_index_js[&quot;esm/plugin/weekday/index.js&quot;] {
@@ -993,146 +1422,190 @@
     namespace dir_locale {
       class File_locale_af_js[&quot;locale/af.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_am_js[&quot;locale/am.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ar_dz_js[&quot;locale/ar-dz.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_iq_js[&quot;locale/ar-iq.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ar_js[&quot;locale/ar.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ar_kw_js[&quot;locale/ar-kw.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_ly_js[&quot;locale/ar-ly.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_ma_js[&quot;locale/ar-ma.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ar_sa_js[&quot;locale/ar-sa.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_tn_js[&quot;locale/ar-tn.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_az_js[&quot;locale/az.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_be_js[&quot;locale/be.js&quot;] {
         «JavaScript»
+        +t()
+        +d(, t, e)
       }
 
       class File_locale_bg_js[&quot;locale/bg.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_bi_js[&quot;locale/bi.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_bm_js[&quot;locale/bm.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_bn_bd_js[&quot;locale/bn-bd.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_bn_js[&quot;locale/bn.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_bo_js[&quot;locale/bo.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_br_js[&quot;locale/br.js&quot;] {
         «JavaScript»
+        +n(e)
+        +r(e)
+        +t(e, n, u)
       }
 
       class File_locale_bs_js[&quot;locale/bs.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ca_js[&quot;locale/ca.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_cs_js[&quot;locale/cs.js&quot;] {
         «JavaScript»
+        +n(e)
+        +s(e)
+        +r(e, n, t, r)
       }
 
       class File_locale_cv_js[&quot;locale/cv.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_cy_js[&quot;locale/cy.js&quot;] {
         «JavaScript»
+        +e(d)
       }
 
       class File_locale_da_js[&quot;locale/da.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_de_at_js[&quot;locale/de-at.js&quot;] {
         «JavaScript»
+        +n(e)
+        +a(e, n, t)
       }
 
       class File_locale_de_ch_js[&quot;locale/de-ch.js&quot;] {
         «JavaScript»
+        +n(e)
+        +i(e, n, t)
       }
 
       class File_locale_de_js[&quot;locale/de.js&quot;] {
         «JavaScript»
+        +n(e)
+        +i(e, n, t)
       }
 
       class File_locale_dv_js[&quot;locale/dv.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_el_js[&quot;locale/el.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_en_au_js[&quot;locale/en-au.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_ca_js[&quot;locale/en-ca.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_gb_js[&quot;locale/en-gb.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_ie_js[&quot;locale/en-ie.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_il_js[&quot;locale/en-il.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_in_js[&quot;locale/en-in.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_js[&quot;locale/en.js&quot;] {
@@ -1141,122 +1614,155 @@
 
       class File_locale_en_nz_js[&quot;locale/en-nz.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_sg_js[&quot;locale/en-sg.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_tt_js[&quot;locale/en-tt.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_eo_js[&quot;locale/eo.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_do_js[&quot;locale/es-do.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_js[&quot;locale/es.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_mx_js[&quot;locale/es-mx.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_pr_js[&quot;locale/es-pr.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_us_js[&quot;locale/es-us.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_et_js[&quot;locale/et.js&quot;] {
         «JavaScript»
+        +a(e)
+        +u(e, a, t, u)
       }
 
       class File_locale_eu_js[&quot;locale/eu.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_fa_js[&quot;locale/fa.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_fi_js[&quot;locale/fi.js&quot;] {
         «JavaScript»
+        +e(u)
+        +n(u, e, t, n)
       }
 
       class File_locale_fo_js[&quot;locale/fo.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_fr_ca_js[&quot;locale/fr-ca.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_fr_ch_js[&quot;locale/fr-ch.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_fr_js[&quot;locale/fr.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_fy_js[&quot;locale/fy.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_ga_js[&quot;locale/ga.js&quot;] {
         «JavaScript»
+        +i(a)
       }
 
       class File_locale_gd_js[&quot;locale/gd.js&quot;] {
         «JavaScript»
+        +i(a)
       }
 
       class File_locale_gl_js[&quot;locale/gl.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_gom_latn_js[&quot;locale/gom-latn.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_gu_js[&quot;locale/gu.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_he_js[&quot;locale/he.js&quot;] {
         «JavaScript»
+        +M(Y)
+        +(Y, M, d)
       }
 
       class File_locale_hi_js[&quot;locale/hi.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_hr_js[&quot;locale/hr.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_ht_js[&quot;locale/ht.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_hu_js[&quot;locale/hu.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_hy_am_js[&quot;locale/hy-am.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_id_js[&quot;locale/id.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_index_d_ts[&quot;locale/index.d.ts&quot;] {
@@ -1265,246 +1771,316 @@
 
       class File_locale_is_js[&quot;locale/is.js&quot;] {
         «JavaScript»
+        +r(u)
+        +t(u, r, n, t)
       }
 
       class File_locale_it_ch_js[&quot;locale/it-ch.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_it_js[&quot;locale/it.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_ja_js[&quot;locale/ja.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_jv_js[&quot;locale/jv.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_ka_js[&quot;locale/ka.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_kk_js[&quot;locale/kk.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_km_js[&quot;locale/km.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_kn_js[&quot;locale/kn.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ko_js[&quot;locale/ko.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ku_js[&quot;locale/ku.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_ky_js[&quot;locale/ky.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_lb_js[&quot;locale/lb.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_lo_js[&quot;locale/lo.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_lt_js[&quot;locale/lt.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_lv_js[&quot;locale/lv.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_me_js[&quot;locale/me.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_mi_js[&quot;locale/mi.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_mk_js[&quot;locale/mk.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ml_js[&quot;locale/ml.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_mn_js[&quot;locale/mn.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_mr_js[&quot;locale/mr.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ms_js[&quot;locale/ms.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_ms_my_js[&quot;locale/ms-my.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_mt_js[&quot;locale/mt.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_my_js[&quot;locale/my.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_nb_js[&quot;locale/nb.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ne_js[&quot;locale/ne.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_nl_be_js[&quot;locale/nl-be.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_nl_js[&quot;locale/nl.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_nn_js[&quot;locale/nn.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_oc_lnc_js[&quot;locale/oc-lnc.js&quot;] {
         «JavaScript»
+        +d(e)
       }
 
       class File_locale_pa_in_js[&quot;locale/pa-in.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_pl_js[&quot;locale/pl.js&quot;] {
         «JavaScript»
+        +t(e)
+        +a(e)
+        +n(e, t, i)
       }
 
       class File_locale_pt_br_js[&quot;locale/pt-br.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_pt_js[&quot;locale/pt.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_rn_js[&quot;locale/rn.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_ro_js[&quot;locale/ro.js&quot;] {
         «JavaScript»
+        +i(e)
       }
 
       class File_locale_ru_js[&quot;locale/ru.js&quot;] {
         «JavaScript»
+        +t()
+        +d(, t, e)
       }
 
       class File_locale_rw_js[&quot;locale/rw.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_sd_js[&quot;locale/sd.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_se_js[&quot;locale/se.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_si_js[&quot;locale/si.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_sk_js[&quot;locale/sk.js&quot;] {
         «JavaScript»
+        +t(e)
+        +r(e)
+        +o(e, t, n, o)
       }
 
       class File_locale_sl_js[&quot;locale/sl.js&quot;] {
         «JavaScript»
+        +n(e)
+        +r(e)
+        +a(e)
+        +s(e, n, t, s)
       }
 
       class File_locale_sq_js[&quot;locale/sq.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sr_cyrl_js[&quot;locale/sr-cyrl.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sr_js[&quot;locale/sr.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ss_js[&quot;locale/ss.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_sv_fi_js[&quot;locale/sv-fi.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sv_js[&quot;locale/sv.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sw_js[&quot;locale/sw.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_ta_js[&quot;locale/ta.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_te_js[&quot;locale/te.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_tet_js[&quot;locale/tet.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_tg_js[&quot;locale/tg.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_th_js[&quot;locale/th.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_tk_js[&quot;locale/tk.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_tl_ph_js[&quot;locale/tl-ph.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_tlh_js[&quot;locale/tlh.js&quot;] {
         «JavaScript»
+        +j(a)
       }
 
       class File_locale_tr_js[&quot;locale/tr.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_types_d_ts[&quot;locale/types.d.ts&quot;] {
@@ -1513,68 +2089,85 @@
 
       class File_locale_tzl_js[&quot;locale/tzl.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_tzm_js[&quot;locale/tzm.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_tzm_latn_js[&quot;locale/tzm-latn.js&quot;] {
         «JavaScript»
+        +s(a)
       }
 
       class File_locale_ug_cn_js[&quot;locale/ug-cn.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_uk_js[&quot;locale/uk.js&quot;] {
         «JavaScript»
+        +e()
+        +d(, e, t)
       }
 
       class File_locale_ur_js[&quot;locale/ur.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_uz_js[&quot;locale/uz.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_uz_latn_js[&quot;locale/uz-latn.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_vi_js[&quot;locale/vi.js&quot;] {
         «JavaScript»
+        +n(t)
       }
 
       class File_locale_x_pseudo_js[&quot;locale/x-pseudo.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_yo_js[&quot;locale/yo.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_zh_cn_js[&quot;locale/zh-cn.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_zh_hk_js[&quot;locale/zh-hk.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_zh_js[&quot;locale/zh.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_zh_tw_js[&quot;locale/zh-tw.js&quot;] {
         «JavaScript»
+        +e()
       }
     }
 
     namespace dir_plugin {
       class File_plugin_advancedFormat_d_ts[&quot;plugin/advancedFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_advancedFormat_js[&quot;plugin/advancedFormat.js&quot;] {
@@ -1583,6 +2176,7 @@
 
       class File_plugin_arraySupport_d_ts[&quot;plugin/arraySupport.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_arraySupport_js[&quot;plugin/arraySupport.js&quot;] {
@@ -1591,6 +2185,7 @@
 
       class File_plugin_badMutable_d_ts[&quot;plugin/badMutable.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_badMutable_js[&quot;plugin/badMutable.js&quot;] {
@@ -1599,6 +2194,7 @@
 
       class File_plugin_bigIntSupport_d_ts[&quot;plugin/bigIntSupport.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_bigIntSupport_js[&quot;plugin/bigIntSupport.js&quot;] {
@@ -1607,6 +2203,7 @@
 
       class File_plugin_buddhistEra_d_ts[&quot;plugin/buddhistEra.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_buddhistEra_js[&quot;plugin/buddhistEra.js&quot;] {
@@ -1615,6 +2212,7 @@
 
       class File_plugin_calendar_d_ts[&quot;plugin/calendar.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_calendar_js[&quot;plugin/calendar.js&quot;] {
@@ -1623,14 +2221,17 @@
 
       class File_plugin_customParseFormat_d_ts[&quot;plugin/customParseFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_customParseFormat_js[&quot;plugin/customParseFormat.js&quot;] {
         «JavaScript»
+        +l(n)
       }
 
       class File_plugin_dayOfYear_d_ts[&quot;plugin/dayOfYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_dayOfYear_js[&quot;plugin/dayOfYear.js&quot;] {
@@ -1639,6 +2240,7 @@
 
       class File_plugin_devHelper_d_ts[&quot;plugin/devHelper.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_devHelper_js[&quot;plugin/devHelper.js&quot;] {
@@ -1647,14 +2249,17 @@
 
       class File_plugin_duration_d_ts[&quot;plugin/duration.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_duration_js[&quot;plugin/duration.js&quot;] {
         «JavaScript»
+        +l(t, s, n)
       }
 
       class File_plugin_isBetween_d_ts[&quot;plugin/isBetween.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isBetween_js[&quot;plugin/isBetween.js&quot;] {
@@ -1663,6 +2268,7 @@
 
       class File_plugin_isLeapYear_d_ts[&quot;plugin/isLeapYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isLeapYear_js[&quot;plugin/isLeapYear.js&quot;] {
@@ -1671,6 +2277,7 @@
 
       class File_plugin_isMoment_d_ts[&quot;plugin/isMoment.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isMoment_js[&quot;plugin/isMoment.js&quot;] {
@@ -1679,6 +2286,7 @@
 
       class File_plugin_isSameOrAfter_d_ts[&quot;plugin/isSameOrAfter.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isSameOrAfter_js[&quot;plugin/isSameOrAfter.js&quot;] {
@@ -1687,6 +2295,7 @@
 
       class File_plugin_isSameOrBefore_d_ts[&quot;plugin/isSameOrBefore.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isSameOrBefore_js[&quot;plugin/isSameOrBefore.js&quot;] {
@@ -1695,6 +2304,7 @@
 
       class File_plugin_isToday_d_ts[&quot;plugin/isToday.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isToday_js[&quot;plugin/isToday.js&quot;] {
@@ -1703,6 +2313,7 @@
 
       class File_plugin_isTomorrow_d_ts[&quot;plugin/isTomorrow.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isTomorrow_js[&quot;plugin/isTomorrow.js&quot;] {
@@ -1711,6 +2322,7 @@
 
       class File_plugin_isYesterday_d_ts[&quot;plugin/isYesterday.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isYesterday_js[&quot;plugin/isYesterday.js&quot;] {
@@ -1719,6 +2331,7 @@
 
       class File_plugin_isoWeek_d_ts[&quot;plugin/isoWeek.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isoWeek_js[&quot;plugin/isoWeek.js&quot;] {
@@ -1727,6 +2340,7 @@
 
       class File_plugin_isoWeeksInYear_d_ts[&quot;plugin/isoWeeksInYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isoWeeksInYear_js[&quot;plugin/isoWeeksInYear.js&quot;] {
@@ -1735,6 +2349,7 @@
 
       class File_plugin_localeData_d_ts[&quot;plugin/localeData.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_localeData_js[&quot;plugin/localeData.js&quot;] {
@@ -1743,6 +2358,7 @@
 
       class File_plugin_localizedFormat_d_ts[&quot;plugin/localizedFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_localizedFormat_js[&quot;plugin/localizedFormat.js&quot;] {
@@ -1751,6 +2367,7 @@
 
       class File_plugin_minMax_d_ts[&quot;plugin/minMax.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_minMax_js[&quot;plugin/minMax.js&quot;] {
@@ -1759,6 +2376,7 @@
 
       class File_plugin_negativeYear_d_ts[&quot;plugin/negativeYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_negativeYear_js[&quot;plugin/negativeYear.js&quot;] {
@@ -1767,6 +2385,7 @@
 
       class File_plugin_objectSupport_d_ts[&quot;plugin/objectSupport.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_objectSupport_js[&quot;plugin/objectSupport.js&quot;] {
@@ -1775,6 +2394,7 @@
 
       class File_plugin_pluralGetSet_d_ts[&quot;plugin/pluralGetSet.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_pluralGetSet_js[&quot;plugin/pluralGetSet.js&quot;] {
@@ -1783,6 +2403,7 @@
 
       class File_plugin_preParsePostFormat_d_ts[&quot;plugin/preParsePostFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_preParsePostFormat_js[&quot;plugin/preParsePostFormat.js&quot;] {
@@ -1791,6 +2412,7 @@
 
       class File_plugin_quarterOfYear_d_ts[&quot;plugin/quarterOfYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_quarterOfYear_js[&quot;plugin/quarterOfYear.js&quot;] {
@@ -1799,14 +2421,17 @@
 
       class File_plugin_relativeTime_d_ts[&quot;plugin/relativeTime.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_relativeTime_js[&quot;plugin/relativeTime.js&quot;] {
         «JavaScript»
+        +i(r, e, t, o)
       }
 
       class File_plugin_timezone_d_ts[&quot;plugin/timezone.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_timezone_js[&quot;plugin/timezone.js&quot;] {
@@ -1815,6 +2440,7 @@
 
       class File_plugin_toArray_d_ts[&quot;plugin/toArray.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_toArray_js[&quot;plugin/toArray.js&quot;] {
@@ -1823,6 +2449,7 @@
 
       class File_plugin_toObject_d_ts[&quot;plugin/toObject.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_toObject_js[&quot;plugin/toObject.js&quot;] {
@@ -1831,14 +2458,17 @@
 
       class File_plugin_updateLocale_d_ts[&quot;plugin/updateLocale.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_updateLocale_js[&quot;plugin/updateLocale.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_plugin_utc_d_ts[&quot;plugin/utc.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_utc_js[&quot;plugin/utc.js&quot;] {
@@ -1847,6 +2477,7 @@
 
       class File_plugin_weekOfYear_d_ts[&quot;plugin/weekOfYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_weekOfYear_js[&quot;plugin/weekOfYear.js&quot;] {
@@ -1855,6 +2486,7 @@
 
       class File_plugin_weekYear_d_ts[&quot;plugin/weekYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_weekYear_js[&quot;plugin/weekYear.js&quot;] {
@@ -1863,6 +2495,7 @@
 
       class File_plugin_weekday_d_ts[&quot;plugin/weekday.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_weekday_js[&quot;plugin/weekday.js&quot;] {
@@ -2033,10 +2666,51 @@
     File_index_d_ts *-- Class_index_d_ts_1 : composition</pre><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({ startOnLoad: true, maxTextSize: 500000 });</script></div><details><summary>Mermaid source</summary><pre class="source">classDiagram
     class Class_index_d_ts_1[&quot;Dayjs&quot;] {
       «CLASS»
+      +constructor(config)
+      +clone()
+      +isValid()
+      +year()
+      +year(value)
+      +month()
+      +month(value)
+      +date()
+      +date(value)
+      +day()
+      +day(value)
+      +hour()
+      +hour(value)
+      +minute()
+      +minute(value)
+      +second()
+      +second(value)
+      +millisecond()
+      +millisecond(value)
+      +set(unit, value)
+      +get(unit)
+      +add(value, unit)
+      +subtract(value, unit)
+      +startOf(unit)
+      +endOf(unit)
+      +format(template)
+      +diff(date, unit, float)
+      +valueOf()
+      +unix()
+      +daysInMonth()
+      +toDate()
+      +toJSON()
+      +toISOString()
+      +toString()
+      +utcOffset()
+      +isBefore(date, unit)
+      +isSame(date, unit)
+      +isAfter(date, unit)
+      +locale()
+      +locale(preset, object)
     }
 
     class File_dayjs_min_js[&quot;dayjs.min.js&quot;] {
       «JavaScript»
+      +M(t)
     }
 
     class File_index_d_ts[&quot;index.d.ts&quot;] {
@@ -2046,10 +2720,73 @@
     namespace dir_esm {
       class Class_esm_index_d_ts_1[&quot;Dayjs&quot;] {
         «CLASS»
+        +constructor(config)
+        +clone()
+        +isValid()
+        +year()
+        +year(value)
+        +month()
+        +month(value)
+        +date()
+        +date(value)
+        +day()
+        +day(value)
+        +hour()
+        +hour(value)
+        +minute()
+        +minute(value)
+        +second()
+        +second(value)
+        +millisecond()
+        +millisecond(value)
+        +set(unit, value)
+        +get(unit)
+        +add(value, unit)
+        +subtract(value, unit)
+        +startOf(unit)
+        +endOf(unit)
+        +format(template)
+        +diff(date, unit, float)
+        +valueOf()
+        +unix()
+        +daysInMonth()
+        +toDate()
+        +toJSON()
+        +toISOString()
+        +toString()
+        +utcOffset()
+        +isBefore(date, unit)
+        +isSame(date, unit)
+        +isAfter(date, unit)
+        +locale()
+        +locale(preset, object)
       }
 
       class File_esm_constant_js[&quot;esm/constant.js&quot;] {
         «JavaScript»
+        +SECONDSAMINUTE
+        +SECONDSAHOUR
+        +SECONDSADAY
+        +SECONDSAWEEK
+        +MILLISECONDSASECOND
+        +MILLISECONDSAMINUTE
+        +MILLISECONDSAHOUR
+        +MILLISECONDSADAY
+        +MILLISECONDSAWEEK
+        +MS
+        +S
+        +MIN
+        +H
+        +D
+        +W
+        +M
+        +Q
+        +Y
+        +DATE
+        +FORMATDEFAULT
+        +INVALIDDATESTRING
+        +REGEXPARSE
+        +REGEXFORMAT
       }
 
       class File_esm_index_d_ts[&quot;esm/index.d.ts&quot;] {
@@ -2058,156 +2795,243 @@
 
       class File_esm_index_js[&quot;esm/index.js&quot;] {
         «JavaScript»
+        +L
+        +Ls
+        +ISDAYJS
+        +isDayjs
+        +parseLocale
+        +dayjs
+        +wrapper
+        +Utils
+        +parseDate
+        +Dayjs
+        +proto
+        +Dayjs(cfg)
       }
 
       class File_esm_utils_js[&quot;esm/utils.js&quot;] {
         «JavaScript»
+        +padStart
+        +padZoneStr
+        +monthDiff
+        +absFloor
+        +prettyUnit
+        +isUndefined
       }
     }
 
     namespace dir_esm_locale {
       class File_esm_locale_af_js[&quot;esm/locale/af.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_am_js[&quot;esm/locale/am.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_dz_js[&quot;esm/locale/ar-dz.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_iq_js[&quot;esm/locale/ar-iq.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_js[&quot;esm/locale/ar.js&quot;] {
         «JavaScript»
+        +months
+        +symbolMap
+        +numberMap
+        +fromArabNumeralsRegex
+        +fromArabComaRegex
+        +toArabNumeralsRegex
+        +toArabComaRegex
+        +locale
       }
 
       class File_esm_locale_ar_kw_js[&quot;esm/locale/ar-kw.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_ly_js[&quot;esm/locale/ar-ly.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_ma_js[&quot;esm/locale/ar-ma.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_sa_js[&quot;esm/locale/ar-sa.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ar_tn_js[&quot;esm/locale/ar-tn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_az_js[&quot;esm/locale/az.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_be_js[&quot;esm/locale/be.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +monthShortFormat
+        +monthShortStandalone
+        +MONTHSINFORMAT
+        +months
+        +monthsShort
+        +locale
+        +plural(word, num)
+        +relativeTimeWithPlural(number, withoutSuffix, key)
       }
 
       class File_esm_locale_bg_js[&quot;esm/locale/bg.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_bi_js[&quot;esm/locale/bi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_bm_js[&quot;esm/locale/bm.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_bn_bd_js[&quot;esm/locale/bn-bd.js&quot;] {
         «JavaScript»
+        +symbolMap
+        +numberMap
+        +locale
       }
 
       class File_esm_locale_bn_js[&quot;esm/locale/bn.js&quot;] {
         «JavaScript»
+        +symbolMap
+        +numberMap
+        +locale
       }
 
       class File_esm_locale_bo_js[&quot;esm/locale/bo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_br_js[&quot;esm/locale/br.js&quot;] {
         «JavaScript»
+        +locale
+        +lastNumber(number)
+        +softMutation(text)
+        +mutation(text, number)
+        +relativeTimeWithMutation(number, withoutSuffix, key)
+        +specialMutationForYears(number)
       }
 
       class File_esm_locale_bs_js[&quot;esm/locale/bs.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ca_js[&quot;esm/locale/ca.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_cs_js[&quot;esm/locale/cs.js&quot;] {
         «JavaScript»
+        +locale
+        +plural(n)
+        +translate(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_cv_js[&quot;esm/locale/cv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_cy_js[&quot;esm/locale/cy.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_da_js[&quot;esm/locale/da.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_de_at_js[&quot;esm/locale/de-at.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_de_ch_js[&quot;esm/locale/de-ch.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_de_js[&quot;esm/locale/de.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_dv_js[&quot;esm/locale/dv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_el_js[&quot;esm/locale/el.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_au_js[&quot;esm/locale/en-au.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_ca_js[&quot;esm/locale/en-ca.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_gb_js[&quot;esm/locale/en-gb.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_ie_js[&quot;esm/locale/en-ie.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_il_js[&quot;esm/locale/en-il.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_in_js[&quot;esm/locale/en-in.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_js[&quot;esm/locale/en.js&quot;] {
@@ -2216,122 +3040,160 @@
 
       class File_esm_locale_en_nz_js[&quot;esm/locale/en-nz.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_sg_js[&quot;esm/locale/en-sg.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_en_tt_js[&quot;esm/locale/en-tt.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_eo_js[&quot;esm/locale/eo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_do_js[&quot;esm/locale/es-do.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_js[&quot;esm/locale/es.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_mx_js[&quot;esm/locale/es-mx.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_pr_js[&quot;esm/locale/es-pr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_es_us_js[&quot;esm/locale/es-us.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_et_js[&quot;esm/locale/et.js&quot;] {
         «JavaScript»
+        +locale
+        +relativeTimeWithTense(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_eu_js[&quot;esm/locale/eu.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fa_js[&quot;esm/locale/fa.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fi_js[&quot;esm/locale/fi.js&quot;] {
         «JavaScript»
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_fo_js[&quot;esm/locale/fo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fr_ca_js[&quot;esm/locale/fr-ca.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fr_ch_js[&quot;esm/locale/fr-ch.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fr_js[&quot;esm/locale/fr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_fy_js[&quot;esm/locale/fy.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ga_js[&quot;esm/locale/ga.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gd_js[&quot;esm/locale/gd.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gl_js[&quot;esm/locale/gl.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gom_latn_js[&quot;esm/locale/gom-latn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_gu_js[&quot;esm/locale/gu.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_he_js[&quot;esm/locale/he.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +relativeTimeFormatter(number, withoutSuffix, key)
       }
 
       class File_esm_locale_hi_js[&quot;esm/locale/hi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_hr_js[&quot;esm/locale/hr.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
       }
 
       class File_esm_locale_ht_js[&quot;esm/locale/ht.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_hu_js[&quot;esm/locale/hu.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_hy_am_js[&quot;esm/locale/hy-am.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_id_js[&quot;esm/locale/id.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_index_d_ts[&quot;esm/locale/index.d.ts&quot;] {
@@ -2340,246 +3202,339 @@
 
       class File_esm_locale_is_js[&quot;esm/locale/is.js&quot;] {
         «JavaScript»
+        +texts
+        +locale
+        +resolveTemplate(key, number, isFuture, without...)
+        +relativeTimeFormatter(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_it_ch_js[&quot;esm/locale/it-ch.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_it_js[&quot;esm/locale/it.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ja_js[&quot;esm/locale/ja.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_jv_js[&quot;esm/locale/jv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ka_js[&quot;esm/locale/ka.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_kk_js[&quot;esm/locale/kk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_km_js[&quot;esm/locale/km.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_kn_js[&quot;esm/locale/kn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ko_js[&quot;esm/locale/ko.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ku_js[&quot;esm/locale/ku.js&quot;] {
         «JavaScript»
+        +englishToArabicNumbersMap
+        +arabicToEnglishNumbersMap
+        +months
+        +locale
       }
 
       class File_esm_locale_ky_js[&quot;esm/locale/ky.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_lb_js[&quot;esm/locale/lb.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_lo_js[&quot;esm/locale/lo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_lt_js[&quot;esm/locale/lt.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
       }
 
       class File_esm_locale_lv_js[&quot;esm/locale/lv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_me_js[&quot;esm/locale/me.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mi_js[&quot;esm/locale/mi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mk_js[&quot;esm/locale/mk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ml_js[&quot;esm/locale/ml.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mn_js[&quot;esm/locale/mn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mr_js[&quot;esm/locale/mr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ms_js[&quot;esm/locale/ms.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ms_my_js[&quot;esm/locale/ms-my.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_mt_js[&quot;esm/locale/mt.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_my_js[&quot;esm/locale/my.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nb_js[&quot;esm/locale/nb.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ne_js[&quot;esm/locale/ne.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nl_be_js[&quot;esm/locale/nl-be.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nl_js[&quot;esm/locale/nl.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_nn_js[&quot;esm/locale/nn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_oc_lnc_js[&quot;esm/locale/oc-lnc.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_pa_in_js[&quot;esm/locale/pa-in.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_pl_js[&quot;esm/locale/pl.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
+        +plural(n)
+        +translate(number, withoutSuffix, key)
       }
 
       class File_esm_locale_pt_br_js[&quot;esm/locale/pt-br.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_pt_js[&quot;esm/locale/pt.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_rn_js[&quot;esm/locale/rn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ro_js[&quot;esm/locale/ro.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ru_js[&quot;esm/locale/ru.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +monthShortFormat
+        +monthShortStandalone
+        +MONTHSINFORMAT
+        +months
+        +monthsShort
+        +locale
+        +plural(word, num)
+        +relativeTimeWithPlural(number, withoutSuffix, key)
       }
 
       class File_esm_locale_rw_js[&quot;esm/locale/rw.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sd_js[&quot;esm/locale/sd.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_se_js[&quot;esm/locale/se.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_si_js[&quot;esm/locale/si.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sk_js[&quot;esm/locale/sk.js&quot;] {
         «JavaScript»
+        +locale
+        +plural(n)
+        +translate(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_sl_js[&quot;esm/locale/sl.js&quot;] {
         «JavaScript»
+        +locale
+        +dual(n)
+        +threeFour(n)
+        +translate(number, withoutSuffix, key, is...)
       }
 
       class File_esm_locale_sq_js[&quot;esm/locale/sq.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sr_cyrl_js[&quot;esm/locale/sr-cyrl.js&quot;] {
         «JavaScript»
+        +translator
+        +locale
       }
 
       class File_esm_locale_sr_js[&quot;esm/locale/sr.js&quot;] {
         «JavaScript»
+        +translator
+        +locale
       }
 
       class File_esm_locale_ss_js[&quot;esm/locale/ss.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sv_fi_js[&quot;esm/locale/sv-fi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sv_js[&quot;esm/locale/sv.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_sw_js[&quot;esm/locale/sw.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ta_js[&quot;esm/locale/ta.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_te_js[&quot;esm/locale/te.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tet_js[&quot;esm/locale/tet.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tg_js[&quot;esm/locale/tg.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_th_js[&quot;esm/locale/th.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tk_js[&quot;esm/locale/tk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tl_ph_js[&quot;esm/locale/tl-ph.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tlh_js[&quot;esm/locale/tlh.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tr_js[&quot;esm/locale/tr.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_types_d_ts[&quot;esm/locale/types.d.ts&quot;] {
@@ -2588,68 +3543,90 @@
 
       class File_esm_locale_tzl_js[&quot;esm/locale/tzl.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tzm_js[&quot;esm/locale/tzm.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_tzm_latn_js[&quot;esm/locale/tzm-latn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_ug_cn_js[&quot;esm/locale/ug-cn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_uk_js[&quot;esm/locale/uk.js&quot;] {
         «JavaScript»
+        +monthFormat
+        +monthStandalone
+        +MONTHSINFORMAT
+        +months
+        +locale
+        +plural(word, num)
+        +relativeTimeWithPlural(number, withoutSuffix, key)
       }
 
       class File_esm_locale_ur_js[&quot;esm/locale/ur.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_uz_js[&quot;esm/locale/uz.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_uz_latn_js[&quot;esm/locale/uz-latn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_vi_js[&quot;esm/locale/vi.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_x_pseudo_js[&quot;esm/locale/x-pseudo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_yo_js[&quot;esm/locale/yo.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_cn_js[&quot;esm/locale/zh-cn.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_hk_js[&quot;esm/locale/zh-hk.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_js[&quot;esm/locale/zh.js&quot;] {
         «JavaScript»
+        +locale
       }
 
       class File_esm_locale_zh_tw_js[&quot;esm/locale/zh-tw.js&quot;] {
         «JavaScript»
+        +locale
       }
     }
 
     namespace dir_esm_plugin_advancedFormat {
       class File_esm_plugin_advancedFormat_index_d_ts[&quot;esm/plugin/advancedFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_advancedFormat_index_js[&quot;esm/plugin/advancedFormat/index.js&quot;] {
@@ -2660,6 +3637,7 @@
     namespace dir_esm_plugin_arraySupport {
       class File_esm_plugin_arraySupport_index_d_ts[&quot;esm/plugin/arraySupport/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_arraySupport_index_js[&quot;esm/plugin/arraySupport/index.js&quot;] {
@@ -2670,6 +3648,7 @@
     namespace dir_esm_plugin_badMutable {
       class File_esm_plugin_badMutable_index_d_ts[&quot;esm/plugin/badMutable/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_badMutable_index_js[&quot;esm/plugin/badMutable/index.js&quot;] {
@@ -2680,16 +3659,19 @@
     namespace dir_esm_plugin_bigIntSupport {
       class File_esm_plugin_bigIntSupport_index_d_ts[&quot;esm/plugin/bigIntSupport/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_bigIntSupport_index_js[&quot;esm/plugin/bigIntSupport/index.js&quot;] {
         «JavaScript»
+        +isBigInt
       }
     }
 
     namespace dir_esm_plugin_buddhistEra {
       class File_esm_plugin_buddhistEra_index_d_ts[&quot;esm/plugin/buddhistEra/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_buddhistEra_index_js[&quot;esm/plugin/buddhistEra/index.js&quot;] {
@@ -2700,6 +3682,7 @@
     namespace dir_esm_plugin_calendar {
       class File_esm_plugin_calendar_index_d_ts[&quot;esm/plugin/calendar/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_calendar_index_js[&quot;esm/plugin/calendar/index.js&quot;] {
@@ -2710,16 +3693,38 @@
     namespace dir_esm_plugin_customParseFormat {
       class File_esm_plugin_customParseFormat_index_d_ts[&quot;esm/plugin/customParseFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_customParseFormat_index_js[&quot;esm/plugin/customParseFormat/index.js&quot;] {
         «JavaScript»
+        +formattingTokens
+        +match1
+        +match2
+        +match3
+        +match4
+        +match1to2
+        +matchSigned
+        +matchOffset
+        +matchWord
+        +locale
+        +parseTwoDigitYear
+        +addInput
+        +zoneExpressions
+        +getLocalePart
+        +meridiemMatch
+        +expressions
+        +parseFormattedInput
+        +offsetFromString(string)
+        +correctHours(time)
+        +makeParser(format)
       }
     }
 
     namespace dir_esm_plugin_dayOfYear {
       class File_esm_plugin_dayOfYear_index_d_ts[&quot;esm/plugin/dayOfYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_dayOfYear_index_js[&quot;esm/plugin/dayOfYear/index.js&quot;] {
@@ -2730,6 +3735,7 @@
     namespace dir_esm_plugin_devHelper {
       class File_esm_plugin_devHelper_index_d_ts[&quot;esm/plugin/devHelper/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_devHelper_index_js[&quot;esm/plugin/devHelper/index.js&quot;] {
@@ -2740,16 +3746,34 @@
     namespace dir_esm_plugin_duration {
       class File_esm_plugin_duration_index_d_ts[&quot;esm/plugin/duration/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_duration_index_js[&quot;esm/plugin/duration/index.js&quot;] {
         «JavaScript»
+        +MILLISECONDSAYEAR
+        +MILLISECONDSAMONTH
+        +durationRegex
+        +unitToMS
+        +isDuration
+        +d
+        +u
+        +wrapper
+        +prettyUnit
+        +isNegative
+        +roundNumber
+        +absolute
+        +getNumberUnitFormat
+        +Duration
+        +manipulateDuration
+        +Duration(input, unit, locale)
       }
     }
 
     namespace dir_esm_plugin_isBetween {
       class File_esm_plugin_isBetween_index_d_ts[&quot;esm/plugin/isBetween/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isBetween_index_js[&quot;esm/plugin/isBetween/index.js&quot;] {
@@ -2760,6 +3784,7 @@
     namespace dir_esm_plugin_isLeapYear {
       class File_esm_plugin_isLeapYear_index_d_ts[&quot;esm/plugin/isLeapYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isLeapYear_index_js[&quot;esm/plugin/isLeapYear/index.js&quot;] {
@@ -2770,6 +3795,7 @@
     namespace dir_esm_plugin_isMoment {
       class File_esm_plugin_isMoment_index_d_ts[&quot;esm/plugin/isMoment/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isMoment_index_js[&quot;esm/plugin/isMoment/index.js&quot;] {
@@ -2780,6 +3806,7 @@
     namespace dir_esm_plugin_isSameOrAfter {
       class File_esm_plugin_isSameOrAfter_index_d_ts[&quot;esm/plugin/isSameOrAfter/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isSameOrAfter_index_js[&quot;esm/plugin/isSameOrAfter/index.js&quot;] {
@@ -2790,6 +3817,7 @@
     namespace dir_esm_plugin_isSameOrBefore {
       class File_esm_plugin_isSameOrBefore_index_d_ts[&quot;esm/plugin/isSameOrBefore/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isSameOrBefore_index_js[&quot;esm/plugin/isSameOrBefore/index.js&quot;] {
@@ -2800,6 +3828,7 @@
     namespace dir_esm_plugin_isToday {
       class File_esm_plugin_isToday_index_d_ts[&quot;esm/plugin/isToday/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isToday_index_js[&quot;esm/plugin/isToday/index.js&quot;] {
@@ -2810,6 +3839,7 @@
     namespace dir_esm_plugin_isTomorrow {
       class File_esm_plugin_isTomorrow_index_d_ts[&quot;esm/plugin/isTomorrow/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isTomorrow_index_js[&quot;esm/plugin/isTomorrow/index.js&quot;] {
@@ -2820,6 +3850,7 @@
     namespace dir_esm_plugin_isYesterday {
       class File_esm_plugin_isYesterday_index_d_ts[&quot;esm/plugin/isYesterday/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isYesterday_index_js[&quot;esm/plugin/isYesterday/index.js&quot;] {
@@ -2830,16 +3861,19 @@
     namespace dir_esm_plugin_isoWeek {
       class File_esm_plugin_isoWeek_index_d_ts[&quot;esm/plugin/isoWeek/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isoWeek_index_js[&quot;esm/plugin/isoWeek/index.js&quot;] {
         «JavaScript»
+        +isoWeekPrettyUnit
       }
     }
 
     namespace dir_esm_plugin_isoWeeksInYear {
       class File_esm_plugin_isoWeeksInYear_index_d_ts[&quot;esm/plugin/isoWeeksInYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_isoWeeksInYear_index_js[&quot;esm/plugin/isoWeeksInYear/index.js&quot;] {
@@ -2850,6 +3884,7 @@
     namespace dir_esm_plugin_localeData {
       class File_esm_plugin_localeData_index_d_ts[&quot;esm/plugin/localeData/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_localeData_index_js[&quot;esm/plugin/localeData/index.js&quot;] {
@@ -2860,6 +3895,7 @@
     namespace dir_esm_plugin_localizedFormat {
       class File_esm_plugin_localizedFormat_index_d_ts[&quot;esm/plugin/localizedFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_localizedFormat_index_js[&quot;esm/plugin/localizedFormat/index.js&quot;] {
@@ -2868,12 +3904,16 @@
 
       class File_esm_plugin_localizedFormat_utils_js[&quot;esm/plugin/localizedFormat/utils.js&quot;] {
         «JavaScript»
+        +t
+        +englishFormats
+        +u
       }
     }
 
     namespace dir_esm_plugin_minMax {
       class File_esm_plugin_minMax_index_d_ts[&quot;esm/plugin/minMax/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_minMax_index_js[&quot;esm/plugin/minMax/index.js&quot;] {
@@ -2884,6 +3924,7 @@
     namespace dir_esm_plugin_negativeYear {
       class File_esm_plugin_negativeYear_index_d_ts[&quot;esm/plugin/negativeYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_negativeYear_index_js[&quot;esm/plugin/negativeYear/index.js&quot;] {
@@ -2894,6 +3935,7 @@
     namespace dir_esm_plugin_objectSupport {
       class File_esm_plugin_objectSupport_index_d_ts[&quot;esm/plugin/objectSupport/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_objectSupport_index_js[&quot;esm/plugin/objectSupport/index.js&quot;] {
@@ -2904,6 +3946,7 @@
     namespace dir_esm_plugin_pluralGetSet {
       class File_esm_plugin_pluralGetSet_index_d_ts[&quot;esm/plugin/pluralGetSet/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_pluralGetSet_index_js[&quot;esm/plugin/pluralGetSet/index.js&quot;] {
@@ -2914,6 +3957,7 @@
     namespace dir_esm_plugin_preParsePostFormat {
       class File_esm_plugin_preParsePostFormat_index_d_ts[&quot;esm/plugin/preParsePostFormat/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_preParsePostFormat_index_js[&quot;esm/plugin/preParsePostFormat/index.js&quot;] {
@@ -2924,6 +3968,7 @@
     namespace dir_esm_plugin_quarterOfYear {
       class File_esm_plugin_quarterOfYear_index_d_ts[&quot;esm/plugin/quarterOfYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_quarterOfYear_index_js[&quot;esm/plugin/quarterOfYear/index.js&quot;] {
@@ -2934,26 +3979,33 @@
     namespace dir_esm_plugin_relativeTime {
       class File_esm_plugin_relativeTime_index_d_ts[&quot;esm/plugin/relativeTime/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_relativeTime_index_js[&quot;esm/plugin/relativeTime/index.js&quot;] {
         «JavaScript»
+        +fromTo(input, withoutSuffix, instance...)
       }
     }
 
     namespace dir_esm_plugin_timezone {
       class File_esm_plugin_timezone_index_d_ts[&quot;esm/plugin/timezone/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_timezone_index_js[&quot;esm/plugin/timezone/index.js&quot;] {
         «JavaScript»
+        +typeToPos
+        +dtfCache
+        +getDateTimeFormat
       }
     }
 
     namespace dir_esm_plugin_toArray {
       class File_esm_plugin_toArray_index_d_ts[&quot;esm/plugin/toArray/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_toArray_index_js[&quot;esm/plugin/toArray/index.js&quot;] {
@@ -2964,6 +4016,7 @@
     namespace dir_esm_plugin_toObject {
       class File_esm_plugin_toObject_index_d_ts[&quot;esm/plugin/toObject/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_toObject_index_js[&quot;esm/plugin/toObject/index.js&quot;] {
@@ -2974,26 +4027,33 @@
     namespace dir_esm_plugin_updateLocale {
       class File_esm_plugin_updateLocale_index_d_ts[&quot;esm/plugin/updateLocale/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_updateLocale_index_js[&quot;esm/plugin/updateLocale/index.js&quot;] {
         «JavaScript»
+        +extends()
       }
     }
 
     namespace dir_esm_plugin_utc {
       class File_esm_plugin_utc_index_d_ts[&quot;esm/plugin/utc/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_utc_index_js[&quot;esm/plugin/utc/index.js&quot;] {
         «JavaScript»
+        +REGEXVALIDOFFSETFORMAT
+        +REGEXOFFSETHOURSMINUTESFORMAT
+        +offsetFromString(value)
       }
     }
 
     namespace dir_esm_plugin_weekOfYear {
       class File_esm_plugin_weekOfYear_index_d_ts[&quot;esm/plugin/weekOfYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_weekOfYear_index_js[&quot;esm/plugin/weekOfYear/index.js&quot;] {
@@ -3004,6 +4064,7 @@
     namespace dir_esm_plugin_weekYear {
       class File_esm_plugin_weekYear_index_d_ts[&quot;esm/plugin/weekYear/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_weekYear_index_js[&quot;esm/plugin/weekYear/index.js&quot;] {
@@ -3014,6 +4075,7 @@
     namespace dir_esm_plugin_weekday {
       class File_esm_plugin_weekday_index_d_ts[&quot;esm/plugin/weekday/index.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_esm_plugin_weekday_index_js[&quot;esm/plugin/weekday/index.js&quot;] {
@@ -3024,146 +4086,190 @@
     namespace dir_locale {
       class File_locale_af_js[&quot;locale/af.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_am_js[&quot;locale/am.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ar_dz_js[&quot;locale/ar-dz.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_iq_js[&quot;locale/ar-iq.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ar_js[&quot;locale/ar.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ar_kw_js[&quot;locale/ar-kw.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_ly_js[&quot;locale/ar-ly.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_ma_js[&quot;locale/ar-ma.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ar_sa_js[&quot;locale/ar-sa.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ar_tn_js[&quot;locale/ar-tn.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_az_js[&quot;locale/az.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_be_js[&quot;locale/be.js&quot;] {
         «JavaScript»
+        +t()
+        +d(, t, e)
       }
 
       class File_locale_bg_js[&quot;locale/bg.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_bi_js[&quot;locale/bi.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_bm_js[&quot;locale/bm.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_bn_bd_js[&quot;locale/bn-bd.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_bn_js[&quot;locale/bn.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_bo_js[&quot;locale/bo.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_br_js[&quot;locale/br.js&quot;] {
         «JavaScript»
+        +n(e)
+        +r(e)
+        +t(e, n, u)
       }
 
       class File_locale_bs_js[&quot;locale/bs.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ca_js[&quot;locale/ca.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_cs_js[&quot;locale/cs.js&quot;] {
         «JavaScript»
+        +n(e)
+        +s(e)
+        +r(e, n, t, r)
       }
 
       class File_locale_cv_js[&quot;locale/cv.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_cy_js[&quot;locale/cy.js&quot;] {
         «JavaScript»
+        +e(d)
       }
 
       class File_locale_da_js[&quot;locale/da.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_de_at_js[&quot;locale/de-at.js&quot;] {
         «JavaScript»
+        +n(e)
+        +a(e, n, t)
       }
 
       class File_locale_de_ch_js[&quot;locale/de-ch.js&quot;] {
         «JavaScript»
+        +n(e)
+        +i(e, n, t)
       }
 
       class File_locale_de_js[&quot;locale/de.js&quot;] {
         «JavaScript»
+        +n(e)
+        +i(e, n, t)
       }
 
       class File_locale_dv_js[&quot;locale/dv.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_el_js[&quot;locale/el.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_en_au_js[&quot;locale/en-au.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_ca_js[&quot;locale/en-ca.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_gb_js[&quot;locale/en-gb.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_ie_js[&quot;locale/en-ie.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_il_js[&quot;locale/en-il.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_in_js[&quot;locale/en-in.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_js[&quot;locale/en.js&quot;] {
@@ -3172,122 +4278,155 @@
 
       class File_locale_en_nz_js[&quot;locale/en-nz.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_sg_js[&quot;locale/en-sg.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_en_tt_js[&quot;locale/en-tt.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_eo_js[&quot;locale/eo.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_do_js[&quot;locale/es-do.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_js[&quot;locale/es.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_mx_js[&quot;locale/es-mx.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_pr_js[&quot;locale/es-pr.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_es_us_js[&quot;locale/es-us.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_et_js[&quot;locale/et.js&quot;] {
         «JavaScript»
+        +a(e)
+        +u(e, a, t, u)
       }
 
       class File_locale_eu_js[&quot;locale/eu.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_fa_js[&quot;locale/fa.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_fi_js[&quot;locale/fi.js&quot;] {
         «JavaScript»
+        +e(u)
+        +n(u, e, t, n)
       }
 
       class File_locale_fo_js[&quot;locale/fo.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_fr_ca_js[&quot;locale/fr-ca.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_fr_ch_js[&quot;locale/fr-ch.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_fr_js[&quot;locale/fr.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_fy_js[&quot;locale/fy.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_ga_js[&quot;locale/ga.js&quot;] {
         «JavaScript»
+        +i(a)
       }
 
       class File_locale_gd_js[&quot;locale/gd.js&quot;] {
         «JavaScript»
+        +i(a)
       }
 
       class File_locale_gl_js[&quot;locale/gl.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_gom_latn_js[&quot;locale/gom-latn.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_gu_js[&quot;locale/gu.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_he_js[&quot;locale/he.js&quot;] {
         «JavaScript»
+        +M(Y)
+        +(Y, M, d)
       }
 
       class File_locale_hi_js[&quot;locale/hi.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_hr_js[&quot;locale/hr.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_ht_js[&quot;locale/ht.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_hu_js[&quot;locale/hu.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_hy_am_js[&quot;locale/hy-am.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_id_js[&quot;locale/id.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_index_d_ts[&quot;locale/index.d.ts&quot;] {
@@ -3296,246 +4435,316 @@
 
       class File_locale_is_js[&quot;locale/is.js&quot;] {
         «JavaScript»
+        +r(u)
+        +t(u, r, n, t)
       }
 
       class File_locale_it_ch_js[&quot;locale/it-ch.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_it_js[&quot;locale/it.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_ja_js[&quot;locale/ja.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_jv_js[&quot;locale/jv.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_ka_js[&quot;locale/ka.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_kk_js[&quot;locale/kk.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_km_js[&quot;locale/km.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_kn_js[&quot;locale/kn.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ko_js[&quot;locale/ko.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ku_js[&quot;locale/ku.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_ky_js[&quot;locale/ky.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_lb_js[&quot;locale/lb.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_lo_js[&quot;locale/lo.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_lt_js[&quot;locale/lt.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_lv_js[&quot;locale/lv.js&quot;] {
         «JavaScript»
+        +s(e)
       }
 
       class File_locale_me_js[&quot;locale/me.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_mi_js[&quot;locale/mi.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_mk_js[&quot;locale/mk.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_ml_js[&quot;locale/ml.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_mn_js[&quot;locale/mn.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_mr_js[&quot;locale/mr.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_ms_js[&quot;locale/ms.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_ms_my_js[&quot;locale/ms-my.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_mt_js[&quot;locale/mt.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_my_js[&quot;locale/my.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_nb_js[&quot;locale/nb.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ne_js[&quot;locale/ne.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_nl_be_js[&quot;locale/nl-be.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_nl_js[&quot;locale/nl.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_nn_js[&quot;locale/nn.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_oc_lnc_js[&quot;locale/oc-lnc.js&quot;] {
         «JavaScript»
+        +d(e)
       }
 
       class File_locale_pa_in_js[&quot;locale/pa-in.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_pl_js[&quot;locale/pl.js&quot;] {
         «JavaScript»
+        +t(e)
+        +a(e)
+        +n(e, t, i)
       }
 
       class File_locale_pt_br_js[&quot;locale/pt-br.js&quot;] {
         «JavaScript»
+        +o(e)
       }
 
       class File_locale_pt_js[&quot;locale/pt.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_rn_js[&quot;locale/rn.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_ro_js[&quot;locale/ro.js&quot;] {
         «JavaScript»
+        +i(e)
       }
 
       class File_locale_ru_js[&quot;locale/ru.js&quot;] {
         «JavaScript»
+        +t()
+        +d(, t, e)
       }
 
       class File_locale_rw_js[&quot;locale/rw.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_sd_js[&quot;locale/sd.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_se_js[&quot;locale/se.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_si_js[&quot;locale/si.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_sk_js[&quot;locale/sk.js&quot;] {
         «JavaScript»
+        +t(e)
+        +r(e)
+        +o(e, t, n, o)
       }
 
       class File_locale_sl_js[&quot;locale/sl.js&quot;] {
         «JavaScript»
+        +n(e)
+        +r(e)
+        +a(e)
+        +s(e, n, t, s)
       }
 
       class File_locale_sq_js[&quot;locale/sq.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sr_cyrl_js[&quot;locale/sr-cyrl.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sr_js[&quot;locale/sr.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_ss_js[&quot;locale/ss.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_sv_fi_js[&quot;locale/sv-fi.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sv_js[&quot;locale/sv.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_sw_js[&quot;locale/sw.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_ta_js[&quot;locale/ta.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_te_js[&quot;locale/te.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_tet_js[&quot;locale/tet.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_tg_js[&quot;locale/tg.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_th_js[&quot;locale/th.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_tk_js[&quot;locale/tk.js&quot;] {
         «JavaScript»
+        +n(e)
       }
 
       class File_locale_tl_ph_js[&quot;locale/tl-ph.js&quot;] {
         «JavaScript»
+        +a(e)
       }
 
       class File_locale_tlh_js[&quot;locale/tlh.js&quot;] {
         «JavaScript»
+        +j(a)
       }
 
       class File_locale_tr_js[&quot;locale/tr.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_types_d_ts[&quot;locale/types.d.ts&quot;] {
@@ -3544,68 +4753,85 @@
 
       class File_locale_tzl_js[&quot;locale/tzl.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_tzm_js[&quot;locale/tzm.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_tzm_latn_js[&quot;locale/tzm-latn.js&quot;] {
         «JavaScript»
+        +s(a)
       }
 
       class File_locale_ug_cn_js[&quot;locale/ug-cn.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_uk_js[&quot;locale/uk.js&quot;] {
         «JavaScript»
+        +e()
+        +d(, e, t)
       }
 
       class File_locale_ur_js[&quot;locale/ur.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_uz_js[&quot;locale/uz.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_uz_latn_js[&quot;locale/uz-latn.js&quot;] {
         «JavaScript»
+        +e(a)
       }
 
       class File_locale_vi_js[&quot;locale/vi.js&quot;] {
         «JavaScript»
+        +n(t)
       }
 
       class File_locale_x_pseudo_js[&quot;locale/x-pseudo.js&quot;] {
         «JavaScript»
+        +t(e)
       }
 
       class File_locale_yo_js[&quot;locale/yo.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_zh_cn_js[&quot;locale/zh-cn.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_zh_hk_js[&quot;locale/zh-hk.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_locale_zh_js[&quot;locale/zh.js&quot;] {
         «JavaScript»
+        +(e)
       }
 
       class File_locale_zh_tw_js[&quot;locale/zh-tw.js&quot;] {
         «JavaScript»
+        +e()
       }
     }
 
     namespace dir_plugin {
       class File_plugin_advancedFormat_d_ts[&quot;plugin/advancedFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_advancedFormat_js[&quot;plugin/advancedFormat.js&quot;] {
@@ -3614,6 +4840,7 @@
 
       class File_plugin_arraySupport_d_ts[&quot;plugin/arraySupport.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_arraySupport_js[&quot;plugin/arraySupport.js&quot;] {
@@ -3622,6 +4849,7 @@
 
       class File_plugin_badMutable_d_ts[&quot;plugin/badMutable.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_badMutable_js[&quot;plugin/badMutable.js&quot;] {
@@ -3630,6 +4858,7 @@
 
       class File_plugin_bigIntSupport_d_ts[&quot;plugin/bigIntSupport.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_bigIntSupport_js[&quot;plugin/bigIntSupport.js&quot;] {
@@ -3638,6 +4867,7 @@
 
       class File_plugin_buddhistEra_d_ts[&quot;plugin/buddhistEra.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_buddhistEra_js[&quot;plugin/buddhistEra.js&quot;] {
@@ -3646,6 +4876,7 @@
 
       class File_plugin_calendar_d_ts[&quot;plugin/calendar.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_calendar_js[&quot;plugin/calendar.js&quot;] {
@@ -3654,14 +4885,17 @@
 
       class File_plugin_customParseFormat_d_ts[&quot;plugin/customParseFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_customParseFormat_js[&quot;plugin/customParseFormat.js&quot;] {
         «JavaScript»
+        +l(n)
       }
 
       class File_plugin_dayOfYear_d_ts[&quot;plugin/dayOfYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_dayOfYear_js[&quot;plugin/dayOfYear.js&quot;] {
@@ -3670,6 +4904,7 @@
 
       class File_plugin_devHelper_d_ts[&quot;plugin/devHelper.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_devHelper_js[&quot;plugin/devHelper.js&quot;] {
@@ -3678,14 +4913,17 @@
 
       class File_plugin_duration_d_ts[&quot;plugin/duration.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_duration_js[&quot;plugin/duration.js&quot;] {
         «JavaScript»
+        +l(t, s, n)
       }
 
       class File_plugin_isBetween_d_ts[&quot;plugin/isBetween.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isBetween_js[&quot;plugin/isBetween.js&quot;] {
@@ -3694,6 +4932,7 @@
 
       class File_plugin_isLeapYear_d_ts[&quot;plugin/isLeapYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isLeapYear_js[&quot;plugin/isLeapYear.js&quot;] {
@@ -3702,6 +4941,7 @@
 
       class File_plugin_isMoment_d_ts[&quot;plugin/isMoment.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isMoment_js[&quot;plugin/isMoment.js&quot;] {
@@ -3710,6 +4950,7 @@
 
       class File_plugin_isSameOrAfter_d_ts[&quot;plugin/isSameOrAfter.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isSameOrAfter_js[&quot;plugin/isSameOrAfter.js&quot;] {
@@ -3718,6 +4959,7 @@
 
       class File_plugin_isSameOrBefore_d_ts[&quot;plugin/isSameOrBefore.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isSameOrBefore_js[&quot;plugin/isSameOrBefore.js&quot;] {
@@ -3726,6 +4968,7 @@
 
       class File_plugin_isToday_d_ts[&quot;plugin/isToday.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isToday_js[&quot;plugin/isToday.js&quot;] {
@@ -3734,6 +4977,7 @@
 
       class File_plugin_isTomorrow_d_ts[&quot;plugin/isTomorrow.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isTomorrow_js[&quot;plugin/isTomorrow.js&quot;] {
@@ -3742,6 +4986,7 @@
 
       class File_plugin_isYesterday_d_ts[&quot;plugin/isYesterday.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isYesterday_js[&quot;plugin/isYesterday.js&quot;] {
@@ -3750,6 +4995,7 @@
 
       class File_plugin_isoWeek_d_ts[&quot;plugin/isoWeek.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isoWeek_js[&quot;plugin/isoWeek.js&quot;] {
@@ -3758,6 +5004,7 @@
 
       class File_plugin_isoWeeksInYear_d_ts[&quot;plugin/isoWeeksInYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_isoWeeksInYear_js[&quot;plugin/isoWeeksInYear.js&quot;] {
@@ -3766,6 +5013,7 @@
 
       class File_plugin_localeData_d_ts[&quot;plugin/localeData.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_localeData_js[&quot;plugin/localeData.js&quot;] {
@@ -3774,6 +5022,7 @@
 
       class File_plugin_localizedFormat_d_ts[&quot;plugin/localizedFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_localizedFormat_js[&quot;plugin/localizedFormat.js&quot;] {
@@ -3782,6 +5031,7 @@
 
       class File_plugin_minMax_d_ts[&quot;plugin/minMax.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_minMax_js[&quot;plugin/minMax.js&quot;] {
@@ -3790,6 +5040,7 @@
 
       class File_plugin_negativeYear_d_ts[&quot;plugin/negativeYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_negativeYear_js[&quot;plugin/negativeYear.js&quot;] {
@@ -3798,6 +5049,7 @@
 
       class File_plugin_objectSupport_d_ts[&quot;plugin/objectSupport.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_objectSupport_js[&quot;plugin/objectSupport.js&quot;] {
@@ -3806,6 +5058,7 @@
 
       class File_plugin_pluralGetSet_d_ts[&quot;plugin/pluralGetSet.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_pluralGetSet_js[&quot;plugin/pluralGetSet.js&quot;] {
@@ -3814,6 +5067,7 @@
 
       class File_plugin_preParsePostFormat_d_ts[&quot;plugin/preParsePostFormat.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_preParsePostFormat_js[&quot;plugin/preParsePostFormat.js&quot;] {
@@ -3822,6 +5076,7 @@
 
       class File_plugin_quarterOfYear_d_ts[&quot;plugin/quarterOfYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_quarterOfYear_js[&quot;plugin/quarterOfYear.js&quot;] {
@@ -3830,14 +5085,17 @@
 
       class File_plugin_relativeTime_d_ts[&quot;plugin/relativeTime.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_relativeTime_js[&quot;plugin/relativeTime.js&quot;] {
         «JavaScript»
+        +i(r, e, t, o)
       }
 
       class File_plugin_timezone_d_ts[&quot;plugin/timezone.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_timezone_js[&quot;plugin/timezone.js&quot;] {
@@ -3846,6 +5104,7 @@
 
       class File_plugin_toArray_d_ts[&quot;plugin/toArray.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_toArray_js[&quot;plugin/toArray.js&quot;] {
@@ -3854,6 +5113,7 @@
 
       class File_plugin_toObject_d_ts[&quot;plugin/toObject.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_toObject_js[&quot;plugin/toObject.js&quot;] {
@@ -3862,14 +5122,17 @@
 
       class File_plugin_updateLocale_d_ts[&quot;plugin/updateLocale.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_updateLocale_js[&quot;plugin/updateLocale.js&quot;] {
         «JavaScript»
+        +e()
       }
 
       class File_plugin_utc_d_ts[&quot;plugin/utc.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_utc_js[&quot;plugin/utc.js&quot;] {
@@ -3878,6 +5141,7 @@
 
       class File_plugin_weekOfYear_d_ts[&quot;plugin/weekOfYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_weekOfYear_js[&quot;plugin/weekOfYear.js&quot;] {
@@ -3886,6 +5150,7 @@
 
       class File_plugin_weekYear_d_ts[&quot;plugin/weekYear.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_weekYear_js[&quot;plugin/weekYear.js&quot;] {
@@ -3894,6 +5159,7 @@
 
       class File_plugin_weekday_d_ts[&quot;plugin/weekday.d.ts&quot;] {
         «TypeScript»
+        +plugin
       }
 
       class File_plugin_weekday_js[&quot;plugin/weekday.js&quot;] {

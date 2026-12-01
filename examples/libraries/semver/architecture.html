@@ -11,24 +11,62 @@
     namespace dir_bin {
       class File_bin_semver_js[&quot;bin/semver.js&quot;] {
         «JavaScript»
+        +argv
+        +versions
+        +range
+        +inc
+        +loose
+        +includePrerelease
+        +coerce
+        +rtl
+        +identifier
+        +identifierBase
+        +reverse
+        +options
+        +main
+        +failInc
+        +fail
+        +help
       }
     }
 
     namespace dir_classes {
       class Class_classes_comparator_js_1[&quot;Comparator&quot;] {
         «CLASS»
+        +ANY()
+        +constructor(comp, options)
+        +parse(comp)
+        +toString()
+        +test(version)
+        +intersects(comp, options)
       }
 
       class Class_classes_range_js_1[&quot;Range&quot;] {
         «CLASS»
+        +constructor(range, options)
+        +range()
+        +format()
+        +toString()
+        +parseRange(range)
+        +intersects(range, options)
+        +test(version)
       }
 
       class Class_classes_semver_js_1[&quot;SemVer&quot;] {
         «CLASS»
+        +constructor(version, options)
+        +format()
+        +toString()
+        +compare(other)
+        +compareMain(other)
+        +comparePre(other)
+        +compareBuild(other)
+        +inc(release, identifier, identifie...)
       }
 
       class File_classes_comparator_js[&quot;classes/comparator.js&quot;] {
         «JavaScript»
+        +ANY
       }
 
       class File_classes_index_js[&quot;classes/index.js&quot;] {
@@ -37,6 +75,23 @@
 
       class File_classes_range_js[&quot;classes/range.js&quot;] {
         «JavaScript»
+        +SPACECHARACTERS
+        +cache
+        +isNullSet
+        +isAny
+        +isSatisfiable
+        +parseComparator
+        +isX
+        +replaceTildes
+        +replaceTilde
+        +replaceCarets
+        +replaceCaret
+        +replaceXRanges
+        +replaceXRange
+        +replaceStars
+        +replaceGTE0
+        +hyphenReplace
+        +testSet
       }
 
       class File_classes_semver_js[&quot;classes/semver.js&quot;] {
@@ -47,116 +102,154 @@
     namespace dir_functions {
       class File_functions_clean_js[&quot;functions/clean.js&quot;] {
         «JavaScript»
+        +clean
       }
 
       class File_functions_cmp_js[&quot;functions/cmp.js&quot;] {
         «JavaScript»
+        +cmp
       }
 
       class File_functions_coerce_js[&quot;functions/coerce.js&quot;] {
         «JavaScript»
+        +coerce
       }
 
       class File_functions_compare_build_js[&quot;functions/compare-build.js&quot;] {
         «JavaScript»
+        +compareBuild
       }
 
       class File_functions_compare_js[&quot;functions/compare.js&quot;] {
         «JavaScript»
+        +compare
       }
 
       class File_functions_compare_loose_js[&quot;functions/compare-loose.js&quot;] {
         «JavaScript»
+        +compareLoose
       }
 
       class File_functions_diff_js[&quot;functions/diff.js&quot;] {
         «JavaScript»
+        +diff
       }
 
       class File_functions_eq_js[&quot;functions/eq.js&quot;] {
         «JavaScript»
+        +eq
       }
 
       class File_functions_gt_js[&quot;functions/gt.js&quot;] {
         «JavaScript»
+        +gt
       }
 
       class File_functions_gte_js[&quot;functions/gte.js&quot;] {
         «JavaScript»
+        +gte
       }
 
       class File_functions_inc_js[&quot;functions/inc.js&quot;] {
         «JavaScript»
+        +inc
       }
 
       class File_functions_lt_js[&quot;functions/lt.js&quot;] {
         «JavaScript»
+        +lt
       }
 
       class File_functions_lte_js[&quot;functions/lte.js&quot;] {
         «JavaScript»
+        +lte
       }
 
       class File_functions_major_js[&quot;functions/major.js&quot;] {
         «JavaScript»
+        +major
       }
 
       class File_functions_minor_js[&quot;functions/minor.js&quot;] {
         «JavaScript»
+        +minor
       }
 
       class File_functions_neq_js[&quot;functions/neq.js&quot;] {
         «JavaScript»
+        +neq
       }
 
       class File_functions_parse_js[&quot;functions/parse.js&quot;] {
         «JavaScript»
+        +parse
       }
 
       class File_functions_patch_js[&quot;functions/patch.js&quot;] {
         «JavaScript»
+        +patch
       }
 
       class File_functions_prerelease_js[&quot;functions/prerelease.js&quot;] {
         «JavaScript»
+        +prerelease
       }
 
       class File_functions_rcompare_js[&quot;functions/rcompare.js&quot;] {
         «JavaScript»
+        +rcompare
       }
 
       class File_functions_rsort_js[&quot;functions/rsort.js&quot;] {
         «JavaScript»
+        +rsort
       }
 
       class File_functions_satisfies_js[&quot;functions/satisfies.js&quot;] {
         «JavaScript»
+        +satisfies
       }
 
       class File_functions_sort_js[&quot;functions/sort.js&quot;] {
         «JavaScript»
+        +sort
       }
 
       class File_functions_valid_js[&quot;functions/valid.js&quot;] {
         «JavaScript»
+        +valid
       }
     }
 
     namespace dir_internal {
       class Class_internal_lrucache_js_1[&quot;LRUCache&quot;] {
         «CLASS»
+        +constructor()
+        +get(key)
+        +delete(key)
+        +set(key, value)
       }
 
       class File_internal_constants_js[&quot;internal/constants.js&quot;] {
         «JavaScript»
+        +SEMVERSPECVERSION
+        +MAXLENGTH
+        +MAXSAFEINTEGER
+        +MAXSAFECOMPONENTLENGTH
+        +MAXSAFEBUILDLENGTH
+        +RELEASETYPES
       }
 
       class File_internal_debug_js[&quot;internal/debug.js&quot;] {
         «JavaScript»
+        +debug
       }
 
       class File_internal_identifiers_js[&quot;internal/identifiers.js&quot;] {
         «JavaScript»
+        +numeric
+        +compareIdentifiers
+        +rcompareIdentifiers
       }
 
       class File_internal_lrucache_js[&quot;internal/lrucache.js&quot;] {
@@ -165,40 +258,60 @@
 
       class File_internal_parse_options_js[&quot;internal/parse-options.js&quot;] {
         «JavaScript»
+        +looseOption
+        +emptyOpts
+        +parseOptions
       }
 
       class File_internal_re_js[&quot;internal/re.js&quot;] {
         «JavaScript»
+        +re
+        +safeRe
+        +src
+        +safeSrc
+        +t
+        +R
+        +LETTERDASHNUMBER
+        +safeRegexReplacements
+        +makeSafeRegex
+        +createToken
       }
     }
 
     namespace dir_ranges {
       class File_ranges_gtr_js[&quot;ranges/gtr.js&quot;] {
         «JavaScript»
+        +gtr
       }
 
       class File_ranges_intersects_js[&quot;ranges/intersects.js&quot;] {
         «JavaScript»
+        +intersects
       }
 
       class File_ranges_ltr_js[&quot;ranges/ltr.js&quot;] {
         «JavaScript»
+        +ltr
       }
 
       class File_ranges_max_satisfying_js[&quot;ranges/max-satisfying.js&quot;] {
         «JavaScript»
+        +maxSatisfying
       }
 
       class File_ranges_min_satisfying_js[&quot;ranges/min-satisfying.js&quot;] {
         «JavaScript»
+        +minSatisfying
       }
 
       class File_ranges_min_version_js[&quot;ranges/min-version.js&quot;] {
         «JavaScript»
+        +minVersion
       }
 
       class File_ranges_outside_js[&quot;ranges/outside.js&quot;] {
         «JavaScript»
+        +outside
       }
 
       class File_ranges_simplify_js[&quot;ranges/simplify.js&quot;] {
@@ -207,14 +320,22 @@
 
       class File_ranges_subset_js[&quot;ranges/subset.js&quot;] {
         «JavaScript»
+        +subset
+        +minimumVersionWithPreRelease
+        +minimumVersion
+        +simpleSubset
+        +higherGT
+        +lowerLT
       }
 
       class File_ranges_to_comparators_js[&quot;ranges/to-comparators.js&quot;] {
         «JavaScript»
+        +toComparators
       }
 
       class File_ranges_valid_js[&quot;ranges/valid.js&quot;] {
         «JavaScript»
+        +validRange
       }
     }
 
@@ -356,24 +477,62 @@
     namespace dir_bin {
       class File_bin_semver_js[&quot;bin/semver.js&quot;] {
         «JavaScript»
+        +argv
+        +versions
+        +range
+        +inc
+        +loose
+        +includePrerelease
+        +coerce
+        +rtl
+        +identifier
+        +identifierBase
+        +reverse
+        +options
+        +main
+        +failInc
+        +fail
+        +help
       }
     }
 
     namespace dir_classes {
       class Class_classes_comparator_js_1[&quot;Comparator&quot;] {
         «CLASS»
+        +ANY()
+        +constructor(comp, options)
+        +parse(comp)
+        +toString()
+        +test(version)
+        +intersects(comp, options)
       }
 
       class Class_classes_range_js_1[&quot;Range&quot;] {
         «CLASS»
+        +constructor(range, options)
+        +range()
+        +format()
+        +toString()
+        +parseRange(range)
+        +intersects(range, options)
+        +test(version)
       }
 
       class Class_classes_semver_js_1[&quot;SemVer&quot;] {
         «CLASS»
+        +constructor(version, options)
+        +format()
+        +toString()
+        +compare(other)
+        +compareMain(other)
+        +comparePre(other)
+        +compareBuild(other)
+        +inc(release, identifier, identifie...)
       }
 
       class File_classes_comparator_js[&quot;classes/comparator.js&quot;] {
         «JavaScript»
+        +ANY
       }
 
       class File_classes_index_js[&quot;classes/index.js&quot;] {
@@ -382,6 +541,23 @@
 
       class File_classes_range_js[&quot;classes/range.js&quot;] {
         «JavaScript»
+        +SPACECHARACTERS
+        +cache
+        +isNullSet
+        +isAny
+        +isSatisfiable
+        +parseComparator
+        +isX
+        +replaceTildes
+        +replaceTilde
+        +replaceCarets
+        +replaceCaret
+        +replaceXRanges
+        +replaceXRange
+        +replaceStars
+        +replaceGTE0
+        +hyphenReplace
+        +testSet
       }
 
       class File_classes_semver_js[&quot;classes/semver.js&quot;] {
@@ -392,116 +568,154 @@
     namespace dir_functions {
       class File_functions_clean_js[&quot;functions/clean.js&quot;] {
         «JavaScript»
+        +clean
       }
 
       class File_functions_cmp_js[&quot;functions/cmp.js&quot;] {
         «JavaScript»
+        +cmp
       }
 
       class File_functions_coerce_js[&quot;functions/coerce.js&quot;] {
         «JavaScript»
+        +coerce
       }
 
       class File_functions_compare_build_js[&quot;functions/compare-build.js&quot;] {
         «JavaScript»
+        +compareBuild
       }
 
       class File_functions_compare_js[&quot;functions/compare.js&quot;] {
         «JavaScript»
+        +compare
       }
 
       class File_functions_compare_loose_js[&quot;functions/compare-loose.js&quot;] {
         «JavaScript»
+        +compareLoose
       }
 
       class File_functions_diff_js[&quot;functions/diff.js&quot;] {
         «JavaScript»
+        +diff
       }
 
       class File_functions_eq_js[&quot;functions/eq.js&quot;] {
         «JavaScript»
+        +eq
       }
 
       class File_functions_gt_js[&quot;functions/gt.js&quot;] {
         «JavaScript»
+        +gt
       }
 
       class File_functions_gte_js[&quot;functions/gte.js&quot;] {
         «JavaScript»
+        +gte
       }
 
       class File_functions_inc_js[&quot;functions/inc.js&quot;] {
         «JavaScript»
+        +inc
       }
 
       class File_functions_lt_js[&quot;functions/lt.js&quot;] {
         «JavaScript»
+        +lt
       }
 
       class File_functions_lte_js[&quot;functions/lte.js&quot;] {
         «JavaScript»
+        +lte
       }
 
       class File_functions_major_js[&quot;functions/major.js&quot;] {
         «JavaScript»
+        +major
       }
 
       class File_functions_minor_js[&quot;functions/minor.js&quot;] {
         «JavaScript»
+        +minor
       }
 
       class File_functions_neq_js[&quot;functions/neq.js&quot;] {
         «JavaScript»
+        +neq
       }
 
       class File_functions_parse_js[&quot;functions/parse.js&quot;] {
         «JavaScript»
+        +parse
       }
 
       class File_functions_patch_js[&quot;functions/patch.js&quot;] {
         «JavaScript»
+        +patch
       }
 
       class File_functions_prerelease_js[&quot;functions/prerelease.js&quot;] {
         «JavaScript»
+        +prerelease
       }
 
       class File_functions_rcompare_js[&quot;functions/rcompare.js&quot;] {
         «JavaScript»
+        +rcompare
       }
 
       class File_functions_rsort_js[&quot;functions/rsort.js&quot;] {
         «JavaScript»
+        +rsort
       }
 
       class File_functions_satisfies_js[&quot;functions/satisfies.js&quot;] {
         «JavaScript»
+        +satisfies
       }
 
       class File_functions_sort_js[&quot;functions/sort.js&quot;] {
         «JavaScript»
+        +sort
       }
 
       class File_functions_valid_js[&quot;functions/valid.js&quot;] {
         «JavaScript»
+        +valid
       }
     }
 
     namespace dir_internal {
       class Class_internal_lrucache_js_1[&quot;LRUCache&quot;] {
         «CLASS»
+        +constructor()
+        +get(key)
+        +delete(key)
+        +set(key, value)
       }
 
       class File_internal_constants_js[&quot;internal/constants.js&quot;] {
         «JavaScript»
+        +SEMVERSPECVERSION
+        +MAXLENGTH
+        +MAXSAFEINTEGER
+        +MAXSAFECOMPONENTLENGTH
+        +MAXSAFEBUILDLENGTH
+        +RELEASETYPES
       }
 
       class File_internal_debug_js[&quot;internal/debug.js&quot;] {
         «JavaScript»
+        +debug
       }
 
       class File_internal_identifiers_js[&quot;internal/identifiers.js&quot;] {
         «JavaScript»
+        +numeric
+        +compareIdentifiers
+        +rcompareIdentifiers
       }
 
       class File_internal_lrucache_js[&quot;internal/lrucache.js&quot;] {
@@ -510,40 +724,60 @@
 
       class File_internal_parse_options_js[&quot;internal/parse-options.js&quot;] {
         «JavaScript»
+        +looseOption
+        +emptyOpts
+        +parseOptions
       }
 
       class File_internal_re_js[&quot;internal/re.js&quot;] {
         «JavaScript»
+        +re
+        +safeRe
+        +src
+        +safeSrc
+        +t
+        +R
+        +LETTERDASHNUMBER
+        +safeRegexReplacements
+        +makeSafeRegex
+        +createToken
       }
     }
 
     namespace dir_ranges {
       class File_ranges_gtr_js[&quot;ranges/gtr.js&quot;] {
         «JavaScript»
+        +gtr
       }
 
       class File_ranges_intersects_js[&quot;ranges/intersects.js&quot;] {
         «JavaScript»
+        +intersects
       }
 
       class File_ranges_ltr_js[&quot;ranges/ltr.js&quot;] {
         «JavaScript»
+        +ltr
       }
 
       class File_ranges_max_satisfying_js[&quot;ranges/max-satisfying.js&quot;] {
         «JavaScript»
+        +maxSatisfying
       }
 
       class File_ranges_min_satisfying_js[&quot;ranges/min-satisfying.js&quot;] {
         «JavaScript»
+        +minSatisfying
       }
 
       class File_ranges_min_version_js[&quot;ranges/min-version.js&quot;] {
         «JavaScript»
+        +minVersion
       }
 
       class File_ranges_outside_js[&quot;ranges/outside.js&quot;] {
         «JavaScript»
+        +outside
       }
 
       class File_ranges_simplify_js[&quot;ranges/simplify.js&quot;] {
@@ -552,14 +786,22 @@
 
       class File_ranges_subset_js[&quot;ranges/subset.js&quot;] {
         «JavaScript»
+        +subset
+        +minimumVersionWithPreRelease
+        +minimumVersion
+        +simpleSubset
+        +higherGT
+        +lowerLT
       }
 
       class File_ranges_to_comparators_js[&quot;ranges/to-comparators.js&quot;] {
         «JavaScript»
+        +toComparators
       }
 
       class File_ranges_valid_js[&quot;ranges/valid.js&quot;] {
         «JavaScript»
+        +validRange
       }
     }
 

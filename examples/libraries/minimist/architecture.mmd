@@ -1,11 +1,19 @@
 classDiagram
     class File_index_js["index.js"] {
       «JavaScript»
+      +hasKey(obj, keys)
+      +isNumber(x)
+      +isConstructorOrProto(obj, key)
+      +aliasIsBoolean(key)
+      +argDefined(key, arg)
+      +setKey(obj, keys, value)
+      +setArg(key, val, arg)
     }
 
     namespace dir_example {
       class File_example_parse_js["example/parse.js"] {
         «JavaScript»
+        +argv
       }
     }
 
@@ -52,6 +60,7 @@ classDiagram
 
       class File_test_proto_js["test/proto.js"] {
         «JavaScript»
+        +fnToBeTested()
       }
 
       class File_test_short_js["test/short.js"] {
@@ -64,6 +73,7 @@ classDiagram
 
       class File_test_unknown_js["test/unknown.js"] {
         «JavaScript»
+        +unknownFn(arg)
       }
 
       class File_test_whitespace_js["test/whitespace.js"] {

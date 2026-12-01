@@ -38,19 +38,30 @@
 
     class File_a_html[&quot;a.html&quot;] {
       «HTML»
+      +link : link = cssa.css
+      +link : a = b.html
+      +link : a = c.html
+      +script : script = jss1.js
     }
 
     class File_b_html[&quot;b.html&quot;] {
       «HTML»
+      +link : link = cssmain.css
+      +link : a = c.html
+      +script : script = jss.js
     }
 
     class File_c_html[&quot;c.html&quot;] {
       «HTML»
+      +link : link = cssa.css
+      +script : script = jss.js
+      +script : script = jssClass.js
     }
 
     namespace dir_css {
       class Class_css_a_css_1[&quot;p&quot;] {
         «CSS»
+        +font-size = 12px
       }
 
       class Class_css_main_css_1[&quot;bar&quot;] {
@@ -59,6 +70,7 @@
 
       class Class_css_main_css_2[&quot;body&quot;] {
         «CSS»
+        +background-color = ccc
       }
 
       class Class_css_main_css_3[&quot;foo&quot;] {
@@ -81,10 +93,17 @@
 
       class File_js_sClass_js[&quot;js/sClass.js&quot;] {
         «JavaScript»
+        +c
+        +d
+        +fooClass
       }
 
       class File_js_s_js[&quot;js/s.js&quot;] {
         «JavaScript»
+        +a
+        +b
+        +barFunc()
+        +barFuncB()
       }
     }
 
@@ -146,19 +165,30 @@
 
     class File_a_html[&quot;a.html&quot;] {
       «HTML»
+      +link : link = cssa.css
+      +link : a = b.html
+      +link : a = c.html
+      +script : script = jss1.js
     }
 
     class File_b_html[&quot;b.html&quot;] {
       «HTML»
+      +link : link = cssmain.css
+      +link : a = c.html
+      +script : script = jss.js
     }
 
     class File_c_html[&quot;c.html&quot;] {
       «HTML»
+      +link : link = cssa.css
+      +script : script = jss.js
+      +script : script = jssClass.js
     }
 
     namespace dir_css {
       class Class_css_a_css_1[&quot;p&quot;] {
         «CSS»
+        +font-size = 12px
       }
 
       class Class_css_main_css_1[&quot;bar&quot;] {
@@ -167,6 +197,7 @@
 
       class Class_css_main_css_2[&quot;body&quot;] {
         «CSS»
+        +background-color = ccc
       }
 
       class Class_css_main_css_3[&quot;foo&quot;] {
@@ -189,10 +220,17 @@
 
       class File_js_sClass_js[&quot;js/sClass.js&quot;] {
         «JavaScript»
+        +c
+        +d
+        +fooClass
       }
 
       class File_js_s_js[&quot;js/s.js&quot;] {
         «JavaScript»
+        +a
+        +b
+        +barFunc()
+        +barFuncB()
       }
     }
 

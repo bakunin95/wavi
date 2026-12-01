@@ -37,19 +37,30 @@ classDiagram
 
     class File_a_html["a.html"] {
       «HTML»
+      +link : link = cssa.css
+      +link : a = b.html
+      +link : a = c.html
+      +script : script = jss1.js
     }
 
     class File_b_html["b.html"] {
       «HTML»
+      +link : link = cssmain.css
+      +link : a = c.html
+      +script : script = jss.js
     }
 
     class File_c_html["c.html"] {
       «HTML»
+      +link : link = cssa.css
+      +script : script = jss.js
+      +script : script = jssClass.js
     }
 
     namespace dir_css {
       class Class_css_a_css_1["p"] {
         «CSS»
+        +font-size = 12px
       }
 
       class Class_css_main_css_1["bar"] {
@@ -58,6 +69,7 @@ classDiagram
 
       class Class_css_main_css_2["body"] {
         «CSS»
+        +background-color = ccc
       }
 
       class Class_css_main_css_3["foo"] {
@@ -80,10 +92,17 @@ classDiagram
 
       class File_js_sClass_js["js/sClass.js"] {
         «JavaScript»
+        +c
+        +d
+        +fooClass
       }
 
       class File_js_s_js["js/s.js"] {
         «JavaScript»
+        +a
+        +b
+        +barFunc()
+        +barFuncB()
       }
     }
 
