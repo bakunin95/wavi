@@ -4,36 +4,12 @@ var _ = require("underscore")._;
 var db = require("../lib/database");
 var parsersHelper = require("../utils/parsersHelper");
 var importExtractor = require("./javascript/importExtractor");
-var acorn = require("acorn");
-var acornWalk = require("acorn-walk");
+var parseJs = require("../lib/parseJs");
+var astWalk = require("../lib/astWalk");
 
-function isTypeScript(filePath) {
-  var ext = path.extname(filePath || "").toLowerCase();
-  return ext === ".ts" || ext === ".tsx";
-}
-
-function stripTypeScript(code, filePath) {
+function safeParse(pathStr, code, filePath) {
   try {
-    var sucrase = require("sucrase");
-    var ext = path.extname(filePath || "").toLowerCase();
-    var transforms = ext === ".tsx" ? ["typescript", "jsx"] : ["typescript"];
-    var out = sucrase.transform(code, {
-      transforms: transforms,
-      enableLegacyTypeScriptModuleInterop: true
-    });
-    return out.code;
-  } catch (e) {
-    return null;
-  }
-}
-
-function safeParse(pathStr, code) {
-  try {
-    return acorn.parse(code, {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      locations: false
-    });
+    return parseJs.parseProgram(code, filePath);
   } catch (e) {
     db.addWarning(
       "JS parse error in " +
@@ -53,7 +29,7 @@ function analyze(pathStr, ast) {
   const fileClassId = fileInfo.id;
   const addImportRelation = importExtractor.createImportAdder(identifiedFiles, pathStr, fileClassId, db, utils);
 
-  acornWalk.simple(ast, {
+  astWalk.simple(ast, {
     ImportDeclaration(node) {
       if (node.source && typeof node.source.value === "string") {
         addImportRelation(node.source.value);
@@ -138,15 +114,7 @@ function analyze(pathStr, ast) {
 async function parse(filePath) {
   try {
     const [pathStr, code] = await utils.read(filePath);
-    let codeToParse = code;
-    if (isTypeScript(filePath)) {
-      codeToParse = stripTypeScript(code, filePath);
-      if (!codeToParse) {
-        db.addWarning("TypeScript strip failed in " + filePath + ", skipping.");
-        return;
-      }
-    }
-    const ast = safeParse(pathStr, codeToParse);
+    const ast = safeParse(pathStr, code, filePath);
     if (!ast) return;
     analyze(pathStr, ast);
   } catch (err) {

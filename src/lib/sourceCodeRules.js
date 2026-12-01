@@ -2,22 +2,18 @@
 // Leaf module: no outgoing imports; provides source-code rules (empty catch, etc.) for the recommendation engine.
 var fs = require("fs");
 var path = require("path");
-var acorn = require("acorn");
-var acornWalk = require("acorn-walk");
+var parseJs = require("./parseJs");
+var astWalk = require("./astWalk");
 
 var DEFAULT_SWITCH_CASE_LIMIT = 10;
 var DEFAULT_NESTING_DEPTH_LIMIT = 4;
 
 /**
- * Parse JS code with same options as wavi's JS parser. Returns AST or null on error.
+ * Parse source with the same parser as wavi's JS parser, with line/column locations. Returns AST or null on error.
  */
 function parseCode(code, filePath) {
   try {
-    return acorn.parse(code, {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      locations: true
-    });
+    return parseJs.parseProgram(code, filePath, { locations: true });
   } catch (e) {
     return null;
   }
@@ -29,7 +25,7 @@ function parseCode(code, filePath) {
 function bodyRethrows(body, paramName) {
   if (!body || !body.body || !body.body.length) return false;
   var rethrows = false;
-  acornWalk.simple(body, {
+  astWalk.simple(body, {
     ThrowStatement: function (node) {
       if (node.argument && node.argument.type === "Identifier" && node.argument.name === paramName) {
         rethrows = true;
@@ -61,7 +57,7 @@ function analyzeFile(filePath, code, options) {
   }
 
   // SC-1 / 13: Empty catch block
-  acornWalk.simple(ast, {
+  astWalk.simple(ast, {
     CatchClause: function (node) {
       var body = node.body;
       if (!body || !body.body) return;
@@ -72,7 +68,7 @@ function analyzeFile(filePath, code, options) {
   });
 
   // SC-20: Catching generic exception (catch (e) without rethrow)
-  acornWalk.simple(ast, {
+  astWalk.simple(ast, {
     CatchClause: function (node) {
       var body = node.body;
       if (!body || body.body.length === 0) return;
@@ -88,7 +84,7 @@ function analyzeFile(filePath, code, options) {
   });
 
   // SC-18: Switch statements too large
-  acornWalk.simple(ast, {
+  astWalk.simple(ast, {
     SwitchStatement: function (node) {
       var cases = node.cases ? node.cases.length : 0;
       if (cases > switchCaseLimit) {
@@ -100,7 +96,7 @@ function analyzeFile(filePath, code, options) {
   // SC-17: Nested control flow too deep (count control-flow ancestors per node)
   var maxNesting = 0;
   var controlTypes = { IfStatement: 1, ForStatement: 1, WhileStatement: 1, ForInStatement: 1, ForOfStatement: 1, TryStatement: 1, SwitchStatement: 1 };
-  acornWalk.ancestor(ast, {
+  astWalk.ancestor(ast, {
     IfStatement: countDepth,
     ForStatement: countDepth,
     WhileStatement: countDepth,

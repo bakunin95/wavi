@@ -25,14 +25,12 @@
     }
   ],
   "dependencies": {
-    "acorn": "^8.14.0",
-    "acorn-walk": "^8.3.3",
     "async": "^2.1.4",
     "cheerio": "^0.22.0",
     "css": "^2.2.1",
     "express": "^4.21.0",
     "mkdirp": "^0.5.1",
-    "sucrase": "^3.35.1",
+    "oxc-parser": "^0.161.0",
     "underscore": "^1.8.3"
   },
   "optionalDependencies": {
