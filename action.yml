@@ -1,0 +1,91 @@
+name: "wavi"
+description: "Document a web codebase as a Mermaid diagram, and fail CI when the committed diagram is out of date."
+author: "bakunin95"
+branding:
+  icon: "git-branch"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Folder to document (relative to the repository root)."
+    required: false
+    default: "."
+  output:
+    description: "Diagram file to write, or to compare against when check is true."
+    required: false
+    default: "docs/architecture.mmd"
+  check:
+    description: "If true, do not write the diagram. Fail if the committed file differs from the code."
+    required: false
+    default: "false"
+  wavi-version:
+    description: "npm version of wavi to install, or 'local' to use the wavi copy in this action's repository."
+    required: false
+    default: "latest"
+  summary:
+    description: "If true, render the diagram in the job summary."
+    required: false
+    default: "true"
+  upload-artifact:
+    description: "If true, upload the diagram as a workflow artifact."
+    required: false
+    default: "false"
+
+outputs:
+  diagram:
+    description: "Path of the diagram file that was written or checked."
+    value: ${{ steps.wavi.outputs.diagram }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Install wavi
+      shell: bash
+      env:
+        WAVI_VERSION: ${{ inputs.wavi-version }}
+        WAVI_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        # --omit=optional skips Electron and mermaid-cli, which CI does not need for .mmd output.
+        if [ "$WAVI_VERSION" = "local" ]; then
+          npm install -g --omit=optional "$WAVI_ACTION_PATH"
+        else
+          npm install -g --omit=optional "wavi@$WAVI_VERSION"
+        fi
+
+    - name: Run wavi
+      id: wavi
+      shell: bash
+      env:
+        WAVI_PATH: ${{ inputs.path }}
+        WAVI_OUTPUT: ${{ inputs.output }}
+        WAVI_CHECK: ${{ inputs.check }}
+      run: |
+        args=()
+        if [ "$WAVI_CHECK" = "true" ]; then args+=(--check); fi
+        wavi "$WAVI_PATH" "$WAVI_OUTPUT" "${args[@]}"
+        echo "diagram=$WAVI_OUTPUT" >> "$GITHUB_OUTPUT"
+
+    - name: Add diagram to job summary
+      if: inputs.summary == 'true'
+      shell: bash
+      env:
+        WAVI_OUTPUT: ${{ inputs.output }}
+      run: |
+        mmd="$WAVI_OUTPUT"
+        case "$mmd" in *.svg) mmd="${mmd%.svg}.mmd" ;; esac
+        if [ -f "$mmd" ]; then
+          { echo "### wavi diagram"; echo '```mermaid'; cat "$mmd"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+    - name: Upload diagram
+      if: inputs.upload-artifact == 'true' && inputs.check != 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: wavi-diagram
+        path: ${{ inputs.output }}
+        if-no-files-found: warn
