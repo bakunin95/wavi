@@ -75,6 +75,10 @@ function write(options, websiteTarget, classes, relations, treeData) {
   var writeJson = options.writeJson === true;
   var writeJsonIndex = options.writeJsonIndex === true;
   var outDir = path.dirname(websiteTarget);
+  // Create the output folder before anything is written into it (a fresh repo has no docs/ yet).
+  try {
+    if (outDir) fs.mkdirSync(outDir, { recursive: true });
+  } catch (e) {}
   var mermaidText = graph.createMermaid(options, relativeToRoot(classes, options.rootFolder), relations);
 
   var promises = [];
@@ -120,10 +124,6 @@ function write(options, websiteTarget, classes, relations, treeData) {
     );
     console.log("Graph index JSON written to " + path.join(outDir, "wavi-graph.json"));
   }
-
-  try {
-    if (outDir) fs.mkdirSync(outDir, { recursive: true });
-  } catch (e) {}
 
   var baseName = path.basename(websiteTarget);
   if (!baseName || baseName === "." || baseName === "..") baseName = "graph.svg";
