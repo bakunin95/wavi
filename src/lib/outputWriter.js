@@ -72,7 +72,8 @@ function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
   // The page draws the Mermaid text itself, so it works without a rendered SVG or a local Chrome.
   var diagram = '<pre class="mermaid">' + escapeHtml(mermaidText) + "</pre>" +
     '<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
-    'mermaid.initialize({ startOnLoad: true });</script>';
+    // maxTextSize: Mermaid's default (50,000 characters) rejects large architectures; mermaid-config.json uses the same limit.
+    'mermaid.initialize({ startOnLoad: true, maxTextSize: 500000 });</script>';
   var page = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>" + escapeHtml(mermaidName) + "</title>" +
     "<style>body{font-family:sans-serif;margin:24px}.diagram{overflow:auto;border:1px solid #ddd;padding:8px}.diagram svg{max-width:none!important}" +
     "pre.source{background:#f6f8fa;padding:12px;overflow:auto}</style></head><body>" +
