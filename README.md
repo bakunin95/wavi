@@ -58,6 +58,7 @@ wavi website/example result/example.svg
 - `--dot` — Write a `.dot` file (Graphviz) next to the output SVG
 - `--mermaid` — Write a Mermaid `.mmd` diagram next to the output SVG
 - `--json-index` — Write a compact `wavi-graph.json` (nodes/edges) next to the output SVG
+- `--no-tree` — Do not write `tree.json`. By default it is written: folders → files → members, with relations as edges
 - `--check` — Do not write the diagram; exit 1 if the committed `.mmd` differs from the code (for CI)
 - `--no-cache` — Disable file hash cache (re-parse all files)
 - `--progress` — Show parsing progress
