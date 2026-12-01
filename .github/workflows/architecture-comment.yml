@@ -1,0 +1,32 @@
+# Dogfood: on every pull request, post the architecture diagram of the PR's
+# own code as a comment, and update that same comment on every push.
+# The diagram in a PR description goes stale the moment the code changes;
+# this one cannot, because CI regenerates it from the PR's head on every push.
+name: Architecture diagram comment
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: architecture-comment-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          path: src
+          output: /tmp/wavi-architecture.mmd
+          architecture: "true"
+          comment: "true"
+          token: ${{ secrets.GITHUB_TOKEN }}
+          summary: "false"
+          wavi-version: local
