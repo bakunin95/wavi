@@ -478,8 +478,12 @@ function createArchitectureDiagram(classes, relations, options) {
     // aligns the text left and <hr/> draws a real rule between the sections —
     // title, what it is, functions, properties. Before, the label was plain
     // centred text with no separators, so the sections ran together into one
-    // blob. A renderer that strips the style attribute (GitHub sanitises it)
-    // still keeps the <hr/> rules; only the alignment falls back to centred.
+    // blob. The rule is styled explicitly (2px slate): the browser-default
+    // <hr/> renders as a 1px hairline that is nearly invisible on the pale
+    // node fill, in mermaid.live as well as mmdc — and a first styled attempt
+    // with `border:0` killed the rule entirely, so it is `border-top` alone.
+    // A renderer that strips the style attribute (GitHub sanitises it) still
+    // keeps the <hr/> tag; only the alignment and the rule weight fall back.
     var content = nodeContent(node, membersByFile, detail);
     var groups = [[content.file]];
     if (content.identity) groups[0].push(content.identity);
@@ -491,7 +495,7 @@ function createArchitectureDiagram(classes, relations, options) {
     });
     var label = groups.map(function (group) {
       return group.map(escapeLabel).join("<br/>");
-    }).join("<hr/>");
+    }).join("<hr style='border-top:2px solid #94a3b8'/>");
     label = "<div style='text-align:left'>" + label + "</div>";
     var shape = ROLE_SHAPES[nodeRole(node)] || { open: '["', close: '"]' };
     return indent + node.id + shape.open + label + shape.close;

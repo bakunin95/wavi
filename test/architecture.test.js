@@ -133,8 +133,8 @@ describe("architecture view", function () {
     // One left-aligned div per node, a real rule between title, functions and properties.
     assert.ok(text.indexOf("<div style='text-align:left'>lib/shop.js<br/>") !== -1, text);
     var label = text.slice(text.indexOf("File_lib_shop_js"));
-    assert.ok(label.indexOf("<hr/>functions:<br/>list(req, res)") !== -1, label);
-    assert.ok(label.indexOf("<hr/>properties:<br/>router") !== -1, label);
+    assert.ok(label.indexOf("<hr style='border-top:2px solid #94a3b8'/>functions:<br/>list(req, res)") !== -1, label);
+    assert.ok(label.indexOf("<hr style='border-top:2px solid #94a3b8'/>properties:<br/>router") !== -1, label);
     assert.ok(label.indexOf("functions:") < label.indexOf("properties:"), label);
     // Quotes become the Mermaid entity — the backslash form broke parsing of
     // overview labels (express/examples failed on CSS font values).
@@ -213,9 +213,9 @@ describe("architecture view", function () {
     var text = view.createArchitectureDiagram(classes, relations, {});
     // Title, then what the file is, then labelled sections: the file's own
     // functions first, then its composed class's functions, then properties.
-    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript<hr/>functions:<br/>read(path)<br/>write(path)<br/>run()<br/>stop()<hr/>properties:<br/>cacheDir<br/>size</div>"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript<hr style=\'border-top:2px solid #94a3b8\'/>functions:<br/>read(path)<br/>write(path)<br/>run()<br/>stop()<hr style=\'border-top:2px solid #94a3b8\'/>properties:<br/>cacheDir<br/>size</div>"]') !== -1, text);
     // A file with no functions still shows its type line, then its properties; the member class itself is never a node.
-    assert.ok(text.indexOf('File_index_js["<div style=\'text-align:left\'>index.js<br/>JavaScript<hr/>properties:<br/>version</div>"]') !== -1, text);
+    assert.ok(text.indexOf('File_index_js["<div style=\'text-align:left\'>index.js<br/>JavaScript<hr style=\'border-top:2px solid #94a3b8\'/>properties:<br/>version</div>"]') !== -1, text);
     assert.ok(text.indexOf("Store") === -1, text);
     // With neither, the behaviour is the second line, and then the file type.
     assert.ok(text.indexOf('File_lib_empty_js["<div style=\'text-align:left\'>lib/empty.js<br/>network GET /api/score</div>"]') !== -1, text);
@@ -232,7 +232,7 @@ describe("architecture view", function () {
     ];
     var text = view.createArchitectureDiagram(classes, [], {});
     // First 8 of each section, then the count; the 9th item never appears.
-    assert.ok(text.indexOf('File_lib_big_js["<div style=\'text-align:left\'>lib/big.js<br/>JavaScript<hr/>functions:<br/>fn1()<br/>fn2()<br/>fn3()<br/>fn4()<br/>fn5()<br/>fn6()<br/>fn7()<br/>fn8()<br/>+4 more functions<hr/>properties:<br/>const1 = 1<br/>const2 = 2<br/>const3 = 3<br/>const4 = 4<br/>const5 = 5<br/>const6 = 6<br/>const7 = 7<br/>const8 = 8<br/>+2 more properties</div>"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_big_js["<div style=\'text-align:left\'>lib/big.js<br/>JavaScript<hr style=\'border-top:2px solid #94a3b8\'/>functions:<br/>fn1()<br/>fn2()<br/>fn3()<br/>fn4()<br/>fn5()<br/>fn6()<br/>fn7()<br/>fn8()<br/>+4 more functions<hr style=\'border-top:2px solid #94a3b8\'/>properties:<br/>const1 = 1<br/>const2 = 2<br/>const3 = 3<br/>const4 = 4<br/>const5 = 5<br/>const6 = 6<br/>const7 = 7<br/>const8 = 8<br/>+2 more properties</div>"]') !== -1, text);
     assert.ok(text.indexOf("fn9()") === -1, text);
     assert.ok(text.indexOf("const9") === -1, text);
   });
@@ -376,7 +376,7 @@ describe("architecture view", function () {
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
     // The file's functions are listed on its node, under the label, not hidden.
-    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript<hr/>functions:<br/>helper()</div>"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript<hr style=\'border-top:2px solid #94a3b8\'/>functions:<br/>helper()</div>"]') !== -1, text);
     var aliasPath = path.join(root, "out", "architecture-architecture.mmd");
     assert.ok(fs.existsSync(aliasPath), "deprecated alias file missing");
     assert.strictEqual(fs.readFileSync(aliasPath, "utf8"), text);
