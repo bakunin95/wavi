@@ -4,14 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wavi Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232563eb'/%3E%3Ctext x='8' y='12' font-size='11' text-anchor='middle' fill='white' font-family='sans-serif'%3EW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="app.css">
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://unpkg.com/vis-data@7.1.9/standalone/umd/vis-data.min.js"></script>
-  <script src="https://unpkg.com/vis-network@9.1.2/standalone/umd/vis-network.min.js"></script>
+  <!-- Vendored, no CDN: see vendor/README.md. The dashboard loads nothing from the network. -->
+  <script src="vendor/mermaid.min.js"></script>
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/vis-data.min.js"></script>
+  <script src="vendor/vis-network.min.js"></script>
 </head>
 <body>
   <header class="header">
@@ -40,6 +39,7 @@
   <main class="main">
     <nav class="tabs" role="tablist">
       <button type="button" class="tab active" data-tab="diagram" role="tab" aria-selected="true">Diagram</button>
+      <button type="button" class="tab" data-tab="clusters" role="tab" aria-selected="false">Clusters</button>
       <button type="button" class="tab" data-tab="graph" role="tab" aria-selected="false">Graph</button>
       <button type="button" class="tab" data-tab="data" role="tab" aria-selected="false">Data</button>
       <button type="button" class="tab" data-tab="report" role="tab" aria-selected="false">Report</button>
@@ -54,6 +54,15 @@
         <div id="diagramSvg" class="svg-wrap"></div>
         <iframe id="diagramViewer" class="viewer-frame" title="Diagram viewer (zoom, pan, fit)"></iframe>
       </div>
+    </section>
+
+    <section id="panel-clusters" class="panel" role="tabpanel" hidden>
+      <div class="panel-header">Semantic clusters: files grouped by what imports what</div>
+      <div id="clustersPlaceholder" class="placeholder">Run wavi to see the clusters.</div>
+      <div id="clustersSummary" class="clusters-summary"></div>
+      <div id="clustersTableWrap"></div>
+      <div id="clustersDiagram" class="mermaid-wrap"></div>
+      <div id="clustersContent" class="markdown-body"></div>
     </section>
 
     <section id="panel-graph" class="panel" role="tabpanel" hidden>

@@ -83,12 +83,33 @@ function escapeHtml(text) {
 
 /**
  * Write a standalone page that shows the diagram and its Mermaid source. Embeds the SVG when one was rendered;
- * otherwise loads Mermaid from a CDN and draws the diagram in the browser.
+ * otherwise draws the diagram in the browser. The page loads Mermaid from a vendored copy next to it
+ * (mermaid.min.js, the UMD build copied from the installed mermaid package — one self-contained file) when one
+ * is available, so the viewer works offline; only when no installed copy exists does it fall back to the CDN.
+ * The viewer lets you zoom (wheel, buttons, double-click) and pan (drag).
  */
 function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
   var htmlPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, ".html"));
-  // Mermaid draws the diagram in the browser from the text, so the page needs JavaScript and internet access
-  // (for the Mermaid script on the CDN). The viewer lets you zoom (wheel, buttons, double-click) and pan (drag).
+  // The ESM build is NOT self-contained (it imports 17 MB of chunks), so the viewer uses the UMD build.
+  var mermaidScript = '<script type="module">' +
+    'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";';
+  try {
+    var installedUmd = require.resolve("mermaid/dist/mermaid.min.js");
+    var vendorPath = path.join(outDir, "mermaid.min.js");
+    var copy = true;
+    try {
+      copy = fs.statSync(installedUmd).size !== fs.statSync(vendorPath).size;
+    } catch (e) {
+      copy = true; // vendor copy missing (or unreadable): write it
+    }
+    if (copy) fs.copyFileSync(installedUmd, vendorPath);
+    mermaidScript = '<script src="./mermaid.min.js"></script><script type="module">' +
+      'var mermaid = window.mermaid;';
+  } catch (e) {
+    // No installed mermaid package (e.g. an npm install without devDependencies):
+    // keep the CDN import so the viewer still works when online.
+  }
+  // Mermaid draws the diagram in the browser from the text, so the page needs JavaScript.
   var style = "*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" +
     "color:#1f2933;background:#f5f6f8}" +
     "header{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;background:#fff;" +
@@ -98,13 +119,13 @@ function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
     "#vp{position:absolute;top:48px;left:0;right:0;bottom:0;overflow:hidden;cursor:grab;user-select:none}" +
     "#vp.drag{cursor:grabbing}#stage{position:absolute;left:0;top:0;transform-origin:0 0}" +
     "#stage svg{max-width:none!important;background:#fff}";
-  var script = '<script type="module">' +
-    'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";' +
+  var script = mermaidScript +
     // maxTextSize: Mermaid's default (50,000 characters) rejects large architectures; mermaid-config.json uses the same limit.
     'mermaid.initialize({ startOnLoad: false, maxTextSize: 500000, look: "neo", theme: "base", ' +
     '  themeVariables: { fontFamily: "system-ui, Segoe UI, sans-serif", fontSize: "14px", primaryColor: "#eef3ff",' +
     '    primaryBorderColor: "#5b7bd5", primaryTextColor: "#1f2933", lineColor: "#7b8794", tertiaryColor: "#f5f7fa" } });' +
-    'await mermaid.run({ querySelector: ".mermaid" });' +
+    'await (async function () { try { await mermaid.run({ querySelector: ".mermaid" }); } ' +
+    'catch (e) { console.warn("mermaid render failed", e && (e.message || e)); } })();' +
     'const vp = document.getElementById("vp"), stage = document.getElementById("stage");' +
     'let s = 1, x = 0, y = 0;' +
     'function apply() { stage.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; }' +
@@ -129,6 +150,9 @@ function writeHtmlPage(outDir, mermaidName, mermaidText, svgPath) {
     'fit();' +
     "</script>";
   var page = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>" + escapeHtml(mermaidName) + "</title>" +
+    // Inline favicon so the browser never requests /favicon.ico (a 404 when
+    // the page is served from the dashboard's artifact endpoint).
+    "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232563eb'/%3E%3C/svg%3E\">" +
     "<style>" + style + "</style></head><body>" +
     "<header><h1>" + escapeHtml(mermaidName.replace(/\.mmd$/i, "")) + "</h1>" +
     '<div class="tools"><button id="zout" title="Zoom out">&minus;</button><button id="zin" title="Zoom in">+</button>' +
