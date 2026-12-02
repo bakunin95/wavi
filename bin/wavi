@@ -40,6 +40,7 @@ var parsed = parseArgs({
     rules: { type: "string" },
     baseline: { type: "string" },
     sarif: { type: "string" },
+    graph: { type: "string" },
     stdout: { type: "boolean" }
   },
   allowPositionals: true
@@ -53,6 +54,7 @@ if (argv.help || argv.h) {
   console.log("       wavi mcp [graph.json]                                  MCP server over wavi-graph.json, on stdio (default: wavi-graph.json)");
   console.log("       wavi brief [graph.json] [output] [--stdout]            Generate an AGENTS.md brief from the graph (default output: AGENTS.md)");
   console.log("       wavi map <path/to/app> [output-dir]                 System map: flows, ER, cache table, risks, impact (default output-dir: <app>/wavi-map)");
+  console.log("       wavi diagnose [folder] [--graph wavi-graph.json] [--json]  Architectural diagnostics: god modules, hubs, orphans, unreferenced files, coupling, cohesion, cycles (default folder: .)");
   console.log("       wavi -g   Start the dashboard (no folder required)");
   console.log("");
   console.log("Options:");
@@ -234,6 +236,78 @@ if (argv._[0] === "map") {
       process.exitCode = 1;
     }
   });
+  return;
+}
+
+// wavi diagnose [folder] [--graph file] [--json]: architectural diagnostics
+// (god modules, hubs, orphans, unreferenced files, coupling, cohesion,
+// cycles) computed from the wavi graph — the Diagnostics mode of the
+// code-intelligence explorer. With --graph, diagnoses an existing
+// wavi-graph.json without re-analysing; otherwise analyses the folder into a
+// temp dir first. Exits 1 when any error-severity diagnostic (a cycle) is found.
+if (argv._[0] === "diagnose") {
+  var diagLib = require("../src/lib/diagnostics");
+  var diagGraphDiff = require("../src/lib/graphDiff");
+  function runDiagnose(graph) {
+    var report = diagLib.diagnose(graph, {});
+    if (argv.json) {
+      console.log(JSON.stringify(report, null, 2));
+    } else {
+      console.log(diagLib.formatDiagnostics(report));
+    }
+    if (report.counts.error > 0) process.exitCode = 1;
+  }
+  if (argv.graph) {
+    try {
+      runDiagnose(diagGraphDiff.loadGraph(argv.graph));
+    } catch (err) {
+      console.error(err.message);
+      process.exit(1);
+    }
+  } else {
+    var diagFolder = argv._[1] || ".";
+    var diagTmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-diagnose-"));
+    // --json must print parseable JSON on stdout, but the analysis logs its
+    // progress there ("Processing website…", "Summary: …"). Swallow console.log
+    // while the analysis runs; stderr still carries real errors.
+    var diagOrigLog = console.log;
+    if (argv.json) console.log = function () {};
+    var diagOptions = {
+      EXPERIMENTAL: false,
+      writeJson: false,
+      writeDot: false,
+      writeMermaid: true,
+      writeJsonIndex: true,
+      writeRecommendations: false,
+      useCache: argv["no-cache"] !== true,
+      writeHtml: false,
+      detail: true,
+      byFolder: false,
+      writeArchitecture: false,
+      writeArchitectureMd: false,
+      architectureDetail: "medium",
+      gitRef: undefined,
+      writeReport: false,
+      writeSvg: false,
+      writeText: false,
+      progress: argv.progress === true
+    };
+    require("../src/index").analyze(diagOptions, diagFolder, path.join(diagTmp, "graph.mmd")).then(function (ok) {
+      console.log = diagOrigLog;
+      if (!ok) {
+        fs.rmSync(diagTmp, { recursive: true, force: true });
+        process.exitCode = 1;
+        return;
+      }
+      try {
+        runDiagnose(diagGraphDiff.loadGraph(path.join(diagTmp, "wavi-graph.json")));
+      } catch (err) {
+        console.error("wavi diagnose: " + (err && err.message ? err.message : String(err)));
+        process.exitCode = 1;
+      }
+      fs.rmSync(diagTmp, { recursive: true, force: true });
+    });
+  }
   return;
 }
 

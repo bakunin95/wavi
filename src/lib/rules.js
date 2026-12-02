@@ -125,8 +125,16 @@ function fileEdges(graph) {
 }
 
 function findCycles(edges) {
+  // Link relationships are not dependencies: a page and its stylesheet
+  // reference each other by nature (styles + htmlToCss), and navigation
+  // links (navigatesTo) are not code references either. Following them
+  // turns every page+stylesheet pair into a trivial 2-cycle. Only
+  // dependency-like edges (jsImport, composition, htmlToJs, …) can form a
+  // real circular dependency. Unknown relationships default to dependencies.
+  var LINK_RELATIONSHIPS = { styles: true, htmlToCss: true, navigatesTo: true, renders: true };
+  var depEdges = edges.filter(function (e) { return !LINK_RELATIONSHIPS[e.relationship]; });
   var adj = {};
-  edges.forEach(function (e) {
+  depEdges.forEach(function (e) {
     if (!adj[e.from]) adj[e.from] = [];
     if (adj[e.from].indexOf(e.to) === -1) adj[e.from].push(e.to);
   });

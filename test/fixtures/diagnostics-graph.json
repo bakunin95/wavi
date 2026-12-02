@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "file:src/god.js",
+      "name": "src/god.js",
+      "type": "js",
+      "file": "src/god.js",
+      "path": "src/god.js",
+      "isGlobal": true,
+      "capabilities": [
+        {
+          "kind": "route",
+          "name": "GET /"
+        },
+        {
+          "kind": "db",
+          "name": "prisma.user.findMany"
+        },
+        {
+          "kind": "cache",
+          "name": "x"
+        }
+      ],
+      "methods": [
+        "+fn0()",
+        "+fn1()",
+        "+fn2()",
+        "+fn3()",
+        "+fn4()",
+        "+fn5()",
+        "+fn6()",
+        "+fn7()",
+        "+fn8()",
+        "+fn9()",
+        "+fn10()",
+        "+fn11()",
+        "+fn12()",
+        "+fn13()",
+        "+fn14()",
+        "+fn15()",
+        "+fn16()",
+        "+fn17()",
+        "+fn18()",
+        "+fn19()",
+        "+fn20()",
+        "+fn21()",
+        "+fn22()",
+        "+fn23()",
+        "+fn24()",
+        "+fn25()",
+        "+fn26()",
+        "+fn27()",
+        "+fn28()",
+        "+fn29()",
+        "+fn30()",
+        "+fn31()",
+        "+fn32()",
+        "+fn33()",
+        "+fn34()",
+        "+fn35()",
+        "+fn36()",
+        "+fn37()",
+        "+fn38()",
+        "+fn39()",
+        "+fn40()",
+        "+fn41()",
+        "+fn42()",
+        "+fn43()",
+        "+fn44()"
+      ],
+      "properties": []
+    },
+    {
+      "id": "file:src/f1.js",
+      "name": "src/f1.js",
+      "type": "js",
+      "file": "src/f1.js",
+      "path": "src/f1.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/f2.js",
+      "name": "src/f2.js",
+      "type": "js",
+      "file": "src/f2.js",
+      "path": "src/f2.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/f3.js",
+      "name": "src/f3.js",
+      "type": "js",
+      "file": "src/f3.js",
+      "path": "src/f3.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/f4.js",
+      "name": "src/f4.js",
+      "type": "js",
+      "file": "src/f4.js",
+      "path": "src/f4.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/f5.js",
+      "name": "src/f5.js",
+      "type": "js",
+      "file": "src/f5.js",
+      "path": "src/f5.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/f6.js",
+      "name": "src/f6.js",
+      "type": "js",
+      "file": "src/f6.js",
+      "path": "src/f6.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/a.js",
+      "name": "src/a.js",
+      "type": "js",
+      "file": "src/a.js",
+      "path": "src/a.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/b.js",
+      "name": "src/b.js",
+      "type": "js",
+      "file": "src/b.js",
+      "path": "src/b.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    },
+    {
+      "id": "file:src/lost.js",
+      "name": "src/lost.js",
+      "type": "js",
+      "file": "src/lost.js",
+      "path": "src/lost.js",
+      "isGlobal": true,
+      "capabilities": [],
+      "methods": [],
+      "properties": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "file:src/god.js",
+      "to": "file:src/f1.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    },
+    {
+      "from": "file:src/god.js",
+      "to": "file:src/f2.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    },
+    {
+      "from": "file:src/god.js",
+      "to": "file:src/f3.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    },
+    {
+      "from": "file:src/god.js",
+      "to": "file:src/f4.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    },
+    {
+      "from": "file:src/god.js",
+      "to": "file:src/f5.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    },
+    {
+      "from": "file:src/god.js",
+      "to": "file:src/f6.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    },
+    {
+      "from": "file:src/a.js",
+      "to": "file:src/b.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    },
+    {
+      "from": "file:src/b.js",
+      "to": "file:src/a.js",
+      "relationship": "jsImport",
+      "label": "imports"
+    }
+  ]
+}

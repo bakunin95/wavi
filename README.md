@@ -156,6 +156,17 @@ wavi map ./my-shop
 
 It writes `SYSTEM.md` (what the app does, top flows, caching, boundaries, risks, change impact), `system.mmd` (runtime map), `data.mmd` (ER diagram from the schema), `cache.md`, `impact.md`, and `system-graph.json` — a typed graph (routes, handlers, services, tables, columns, cache keys, external services, env vars, pages, auth boundaries) the dashboard and MCP consume as a substrate. Vertical slice today: Express + Prisma + Redis (+ React pages). See `docs/SYSTEM_MAP.md`.
 
+## Diagnostics
+
+`wavi diagnose` finds the problems the graph itself reveals — god modules, hubs, orphan and unreferenced files, high coupling, low cohesion, cycles — with no rules file needed. It is the static-health half of the code-intelligence vision (the runtime half needs instrumentation, not static analysis):
+
+```bash
+wavi diagnose ./my-app
+# 6 diagnostics in 57 files: 0 errors, 3 warnings, 3 info.
+```
+
+`--graph wavi-graph.json` diagnoses an existing graph without re-analysing; `--json` prints the report as JSON; the exit code is 1 when a cycle is found. See `docs/DIAGNOSTICS.md`.
+
 ## Configuration file
 
 Add a `wavi.config.json` to your project root, or pass one with `--config`:
