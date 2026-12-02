@@ -24,3 +24,6 @@ wavi-graph.json
 # the dashboard's public dir and the vendor subdir explicitly.
 !dashboard/public/
 !dashboard/public/vendor/
+
+# runtime observe output from tests and runs
+test/fixtures/observe-app/wavi-observe/

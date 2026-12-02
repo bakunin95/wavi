@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wavi Dashboard</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232563eb'/%3E%3Ctext x='8' y='12' font-size='11' text-anchor='middle' fill='white' font-family='sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0d0f">
+  <title>WAVI · Architecture Observability</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%237fa6ef'/%3E%3Cpath d='M3 5l2 6 3-5 3 5 2-6' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="app.css">
   <!-- Vendored, no CDN: see vendor/README.md. The dashboard loads nothing from the network. -->
   <script src="vendor/mermaid.min.js"></script>
@@ -13,106 +15,325 @@
   <script src="vendor/vis-network.min.js"></script>
 </head>
 <body>
-  <header class="header">
-    <h1>Wavi Dashboard</h1>
-    <div class="run-form">
-      <div class="folder-selector-card">
-        <div class="folder-selector-row">
-          <div class="folder-icon-wrap" aria-hidden="true">
-            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5h16.5m-16.5-6.75h16.5m-16.5-6.75H3.75m0 0h.375a2.25 2.25 0 0 1 2.25 2.25v.375M3.75 19.5v-9.75h.375a2.25 2.25 0 0 1 2.25 2.25v.375m0 0h15m-9.75 0v.375m0-9.75v.375m0 9.75v.375" />
-            </svg>
-          </div>
-          <div class="folder-input-wrap">
-            <label for="folderPath" class="visually-hidden">Folder to analyze</label>
-            <input type="text" id="folderPath" placeholder="Paste or type folder path (e.g. D:\Git\myapp\src)" />
-          </div>
-          <button type="button" class="browse-btn" id="browseBtn">Select folder</button>
-          <button type="button" class="run-btn" id="runBtn">Run wavi</button>
+  <div class="app" id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M2.5 4.5l2.2 7 3.3-5.5 3.3 5.5 2.2-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">WAVI</span>
+        <span class="brand-sub">Architecture Observability</span>
+      </div>
+
+      <nav class="breadcrumbs" aria-label="Breadcrumb" id="breadcrumbs">
+        <span class="crumb">Workspace</span>
+        <span class="crumb-sep">/</span>
+        <span class="crumb" id="crumbProject">No analysis</span>
+        <span class="crumb-sep">/</span>
+        <span class="crumb current" id="crumbView">Overview</span>
+      </nav>
+
+      <form class="run-form" id="runForm" autocomplete="off">
+        <div class="path-field">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+          <label for="folderPath" class="visually-hidden">Folder to analyze</label>
+          <input type="text" id="folderPath" placeholder="Project folder, e.g. D:\Git\myapp\src" spellcheck="false" />
         </div>
-        <p class="hint" id="folderHint">Enter the full path to the project folder. For a real folder picker, run the desktop app: <code>wavi -g</code></p>
+        <button type="button" class="btn" id="browseBtn">Select folder</button>
+        <button type="submit" class="btn btn-primary" id="runBtn">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+          <span>Run wavi</span>
+        </button>
+      </form>
+
+      <div class="run-state" id="runState" aria-live="polite">
+        <span class="chip chip-neutral" id="runStatus"><span class="dot"></span><span id="runStatusText">Idle</span></span>
       </div>
-      <div id="runStatus" class="status" aria-live="polite"></div>
-    </div>
-  </header>
+    </header>
 
-  <main class="main">
-    <nav class="tabs" role="tablist">
-      <button type="button" class="tab active" data-tab="diagram" role="tab" aria-selected="true">Diagram</button>
-      <button type="button" class="tab" data-tab="clusters" role="tab" aria-selected="false">Clusters</button>
-      <button type="button" class="tab" data-tab="graph" role="tab" aria-selected="false">Graph</button>
-      <button type="button" class="tab" data-tab="data" role="tab" aria-selected="false">Data</button>
-      <button type="button" class="tab" data-tab="report" role="tab" aria-selected="false">Report</button>
-      <button type="button" class="tab" data-tab="recommendations" role="tab" aria-selected="false">Recommendations</button>
-    </nav>
-
-    <section id="panel-diagram" class="panel active" role="tabpanel">
-      <div class="panel-header">Mermaid class diagram</div>
-      <div id="diagramContainer" class="diagram-container">
-        <div id="diagramPlaceholder" class="placeholder">Run wavi to see the diagram.</div>
-        <div id="diagramMermaid" class="mermaid-wrap"></div>
-        <div id="diagramSvg" class="svg-wrap"></div>
-        <iframe id="diagramViewer" class="viewer-frame" title="Diagram viewer (zoom, pan, fit)"></iframe>
+    <!-- Left rail -->
+    <aside class="rail" id="rail">
+      <nav class="tabs" role="tablist" aria-label="Views" aria-orientation="vertical">
+        <div class="rail-label">Analyze</div>
+        <button type="button" class="tab active" data-tab="overview" data-label="Overview" role="tab" aria-selected="true">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="tab" data-tab="diagram" data-label="Diagram" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><path d="M10 6h4M6.5 9v9h7.5"/></svg>
+          <span>Diagram</span>
+        </button>
+        <button type="button" class="tab" data-tab="clusters" data-label="Clusters" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="3.5"/><circle cx="17" cy="8" r="3.5"/><circle cx="12" cy="17" r="3.5"/></svg>
+          <span>Clusters</span>
+          <span class="tab-badge" id="badgeClusters" hidden></span>
+        </button>
+        <button type="button" class="tab" data-tab="runtime" data-label="Runtime" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <span>Runtime</span>
+        </button>
+        <button type="button" class="tab" data-tab="graph" data-label="Graph" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l10 0M6 8l5 8M18 9l-5 7"/></svg>
+          <span>Graph</span>
+        </button>
+        <div class="rail-label">Inspect</div>
+        <button type="button" class="tab" data-tab="data" data-label="Data" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+          <span>Data</span>
+        </button>
+        <button type="button" class="tab" data-tab="report" data-label="Report" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
+          <span>Report</span>
+        </button>
+        <button type="button" class="tab" data-tab="recommendations" data-label="Recommendations" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+          <span>Recommendations</span>
+          <span class="tab-badge badge-warn" id="badgeFindings" hidden></span>
+        </button>
+      </nav>
+      <div class="rail-foot">
+        <p class="hint" id="folderHint">Enter the full path to a project folder. For a native folder picker, run the desktop app: <code>wavi -g</code></p>
       </div>
-    </section>
+    </aside>
 
-    <section id="panel-clusters" class="panel" role="tabpanel" hidden>
-      <div class="panel-header">Semantic clusters: files grouped by what imports what</div>
-      <div id="clustersPlaceholder" class="placeholder">Run wavi to see the clusters.</div>
-      <div id="clustersSummary" class="clusters-summary"></div>
-      <div id="clustersTableWrap"></div>
-      <div id="clustersDiagram" class="mermaid-wrap"></div>
-      <div id="clustersContent" class="markdown-body"></div>
-    </section>
-
-    <section id="panel-graph" class="panel" role="tabpanel" hidden>
-      <div class="panel-header">Interactive graph (nodes &amp; edges)</div>
-      <div class="graph-toolbar">
-        <button type="button" id="graphZoomIn" title="Zoom in">Zoom in</button>
-        <button type="button" id="graphZoomOut" title="Zoom out">Zoom out</button>
-        <button type="button" id="graphFit" title="Fit to view">Fit view</button>
-      </div>
-      <div id="graphContainer" class="graph-container">
-        <div id="graphPlaceholder" class="placeholder">Run wavi to see the graph.</div>
-        <div class="graph-view-wrap">
-          <div id="graphNetwork"></div>
+    <!-- Content -->
+    <main class="content" id="content">
+      <!-- Overview -->
+      <section id="panel-overview" class="panel active" role="tabpanel">
+        <div class="page-head">
+          <div>
+            <h1>Overview</h1>
+            <p class="page-sub" id="overviewSub">Static architecture health of your codebase, computed locally.</p>
+          </div>
+          <div class="page-actions"><span class="chip chip-neutral" id="overviewStamp" hidden></span></div>
         </div>
-      </div>
-    </section>
 
-    <section id="panel-data" class="panel" role="tabpanel" hidden>
-      <div class="panel-header">Classes and relations</div>
-      <div class="data-tabs">
-        <button type="button" class="data-tab active" data-data-tab="classes">Classes</button>
-        <button type="button" class="data-tab" data-data-tab="relations">Relations</button>
-      </div>
-      <div id="dataClasses" class="data-panel">
-        <div id="classesPlaceholder" class="placeholder">Run wavi to see classes.</div>
-        <div id="classesTableWrap"></div>
-      </div>
-      <div id="dataRelations" class="data-panel" hidden>
-        <div id="relationsPlaceholder" class="placeholder">Run wavi to see relations.</div>
-        <div id="relationsTableWrap"></div>
-      </div>
-    </section>
+        <div id="overviewEmpty" class="state state-empty">
+          <div class="state-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><rect x="8" y="12" width="20" height="14" rx="3"/><rect x="36" y="38" width="20" height="14" rx="3"/><rect x="36" y="12" width="20" height="14" rx="3"/><path d="M28 19h8M18 26v19h18"/></svg>
+          </div>
+          <h2>No analysis yet</h2>
+          <p>Enter a project folder in the top bar and run wavi to map its architecture, clusters and findings.</p>
+          <button type="button" class="btn btn-primary" id="emptyFocusBtn">Choose a folder</button>
+        </div>
 
-    <section id="panel-report" class="panel" role="tabpanel" hidden>
-      <div class="panel-header">Architecture report: what pages, scripts and stylesheets do</div>
-      <div id="reportContainer" class="recommendations-container">
-        <div id="reportPlaceholder" class="placeholder">Run wavi to see the report.</div>
-        <div id="reportContent" class="markdown-body"></div>
-      </div>
-    </section>
+        <div id="overviewBody" hidden>
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="grid-2">
+            <article class="card">
+              <header class="card-head"><h3>Clusters by size</h3><span class="card-meta" id="clusterBarMeta"></span></header>
+              <div class="card-body" id="clusterBars"></div>
+            </article>
+            <article class="card">
+              <header class="card-head"><h3>Findings by rule</h3><span class="card-meta" id="findingBarMeta"></span></header>
+              <div class="card-body" id="findingBars"></div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <section id="panel-recommendations" class="panel" role="tabpanel" hidden>
-      <div class="panel-header">Static analysis recommendations</div>
-      <div id="recommendationsContainer" class="recommendations-container">
-        <div id="recommendationsPlaceholder" class="placeholder">Run wavi to see recommendations.</div>
-        <div id="recommendationsContent" class="markdown-body"></div>
-      </div>
-    </section>
-  </main>
+      <!-- Diagram -->
+      <section id="panel-diagram" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Diagram</h1>
+            <p class="page-sub">Mermaid class diagram with built-in zoom, pan and fit.</p>
+          </div>
+        </div>
+        <article class="card viz-card">
+          <div class="toolbar">
+            <span class="toolbar-title">Class diagram</span>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-sm" id="diagramReload" title="Reload viewer">Reload</button>
+            <a class="btn btn-sm" id="diagramOpen" href="#" target="_blank" rel="noopener" hidden>Open in new tab</a>
+            <button type="button" class="btn btn-sm" id="diagramFullscreen" title="Toggle fullscreen">Fullscreen</button>
+          </div>
+          <div id="diagramContainer" class="viz-stage diagram-stage">
+            <div id="diagramPlaceholder" class="state state-empty compact"><h2>No diagram yet</h2><p>Run wavi to render the class diagram.</p></div>
+            <div id="diagramMermaid" class="mermaid-wrap"></div>
+            <div id="diagramSvg" class="svg-wrap"></div>
+            <iframe id="diagramViewer" class="viewer-frame" title="Diagram viewer (zoom, pan, fit)"></iframe>
+          </div>
+        </article>
+      </section>
 
+      <!-- Clusters -->
+      <section id="panel-clusters" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Clusters</h1>
+            <p class="page-sub">Files grouped by what imports what, not by folder.</p>
+          </div>
+        </div>
+        <div id="clustersPlaceholder" class="state state-empty"><h2>No clusters yet</h2><p>Run wavi to see the clusters.</p></div>
+        <div id="clustersBody" hidden>
+          <div class="kpi-grid kpi-grid-sm" id="clustersKpis"></div>
+
+          <article class="card viz-card">
+            <div class="toolbar">
+              <span class="toolbar-title">Cluster dependency map</span>
+              <span class="spacer"></span>
+              <div class="btn-group" role="group" aria-label="Zoom">
+                <button type="button" class="btn btn-sm btn-icon" id="cZoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
+                <span class="zoom-readout" id="cZoomLevel">100%</span>
+                <button type="button" class="btn btn-sm btn-icon" id="cZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="cFit" title="Fit to panel">Fit</button>
+              <button type="button" class="btn btn-sm" id="cActual" title="Actual size">100%</button>
+              <button type="button" class="btn btn-sm" id="cFullscreen" title="Toggle fullscreen">Fullscreen</button>
+            </div>
+            <div class="viz-stage panzoom" id="clustersStage">
+              <div id="clustersDiagram" class="mermaid-wrap panzoom-inner"></div>
+              <div class="stage-hint">Drag to pan · scroll to zoom · double-click to fit</div>
+            </div>
+            <div class="legend legend-bar" id="clustersLegend" hidden></div>
+          </article>
+
+          <article class="card">
+            <div class="toolbar">
+              <span class="toolbar-title">Cluster table</span>
+              <span class="spacer"></span>
+              <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input type="search" id="clusterFilter" placeholder="Filter clusters…" /></label>
+              <select id="clusterRoleFilter" class="select" aria-label="Filter by role"><option value="">All roles</option></select>
+            </div>
+            <div class="table-wrap" id="clustersTableWrap"></div>
+          </article>
+
+          <details class="card details" id="clustersDetails">
+            <summary>Cluster notes <span class="card-meta">generated markdown</span></summary>
+            <div id="clustersContent" class="markdown-body"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Graph -->
+      <section id="panel-graph" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Graph</h1>
+            <p class="page-sub">Interactive node and edge view of module relations.</p>
+          </div>
+        </div>
+        <article class="card viz-card">
+          <div class="toolbar">
+            <span class="toolbar-title">Dependency graph</span>
+            <span class="chip chip-neutral" id="graphCount" hidden></span>
+            <span class="spacer"></span>
+            <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input type="search" id="graphSearch" placeholder="Find node…" /></label>
+            <div class="btn-group" role="group" aria-label="Zoom">
+              <button type="button" class="btn btn-sm btn-icon" id="graphZoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
+              <button type="button" class="btn btn-sm btn-icon" id="graphZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+            <button type="button" class="btn btn-sm" id="graphFit" title="Fit to view">Fit</button>
+            <button type="button" class="btn btn-sm" id="graphPhysics" title="Freeze or release layout" aria-pressed="true">Physics: on</button>
+          </div>
+          <div id="graphContainer" class="viz-stage graph-stage">
+            <div id="graphPlaceholder" class="state state-empty compact"><h2>No graph yet</h2><p>Run wavi to see the graph.</p></div>
+            <div id="graphNetwork"></div>
+            <div class="legend legend-floating" id="graphLegend" hidden></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Data -->
+      <section id="panel-data" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Data</h1>
+            <p class="page-sub">Classes and relations extracted from the source.</p>
+          </div>
+        </div>
+        <div class="seg" role="tablist" aria-label="Data sets">
+          <button type="button" class="data-tab active" data-data-tab="classes">Classes <span class="seg-count" id="classesCount">0</span></button>
+          <button type="button" class="data-tab" data-data-tab="relations">Relations <span class="seg-count" id="relationsCount">0</span></button>
+        </div>
+        <div id="dataClasses" class="data-panel active">
+          <div id="classesPlaceholder" class="state state-empty"><h2>No classes yet</h2><p>Run wavi to see classes.</p></div>
+          <article class="card" id="classesCard" hidden>
+            <div class="toolbar">
+              <span class="toolbar-title">Classes</span>
+              <span class="spacer"></span>
+              <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input type="search" id="classesFilter" placeholder="Filter classes…" /></label>
+              <select id="classesTypeFilter" class="select" aria-label="Filter by type"><option value="">All types</option></select>
+            </div>
+            <div class="table-wrap" id="classesTableWrap"></div>
+          </article>
+        </div>
+        <div id="dataRelations" class="data-panel" hidden>
+          <div id="relationsPlaceholder" class="state state-empty"><h2>No relations yet</h2><p>Run wavi to see relations.</p></div>
+          <article class="card" id="relationsCard" hidden>
+            <div class="toolbar">
+              <span class="toolbar-title">Relations</span>
+              <span class="spacer"></span>
+              <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input type="search" id="relationsFilter" placeholder="Filter relations…" /></label>
+              <select id="relationsTypeFilter" class="select" aria-label="Filter by relationship"><option value="">All relationships</option></select>
+            </div>
+            <div class="table-wrap" id="relationsTableWrap"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Report -->
+      <section id="panel-report" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Report</h1>
+            <p class="page-sub">What pages, scripts and stylesheets do.</p>
+          </div>
+        </div>
+        <div id="reportContainer" class="recommendations-container">
+          <div id="reportPlaceholder" class="state state-empty"><h2>No report yet</h2><p>Run wavi to see the report.</p></div>
+          <article class="card doc-card" id="reportCard" hidden><div id="reportContent" class="markdown-body"></div></article>
+        </div>
+      </section>
+
+      <!-- Recommendations -->
+      <section id="panel-recommendations" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Recommendations</h1>
+            <p class="page-sub">Static analysis findings and suggested refactorings.</p>
+          </div>
+          <div class="page-actions"><span class="chip chip-warn" id="findingsChip" hidden></span></div>
+        </div>
+        <div id="recommendationsContainer" class="recommendations-container">
+          <div id="recommendationsPlaceholder" class="state state-empty"><h2>No recommendations yet</h2><p>Run wavi to see recommendations.</p></div>
+          <article class="card doc-card" id="recommendationsCard" hidden><div id="recommendationsContent" class="markdown-body"></div></article>
+        </div>
+      </section>
+      <!-- Runtime -->
+      <section id="panel-runtime" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Runtime</h1>
+            <p class="page-sub">Live request health from the running app, correlated to the static routes.</p>
+          </div>
+          <div class="page-actions"><span class="chip chip-neutral" id="runtimeState">Idle</span></div>
+        </div>
+        <div id="runtimeNoFolder" class="state state-empty"><h2>No analysis yet</h2><p>Run an analysis first, then start observing the app.</p></div>
+        <div id="runtimeBody" hidden>
+          <div class="runtime-controls">
+            <label class="runtime-field">App port <input type="number" id="runtimePort" min="1" max="65535" step="1" placeholder="auto" /></label>
+            <button type="button" class="btn btn-primary" id="runtimeStart">Start observing</button>
+            <button type="button" class="btn" id="runtimeStop" disabled>Stop</button>
+          </div>
+          <div id="runtimeError" class="state state-error compact" hidden></div>
+          <div class="kpi-grid kpi-grid-sm" id="runtimeKpis"></div>
+          <article class="card">
+            <header class="card-head"><h3>Routes</h3><span class="card-meta" id="runtimeRoutesMeta"></span></header>
+            <div class="table-wrap" id="runtimeRoutes"></div>
+          </article>
+          <article class="card">
+            <header class="card-head"><h3>Log</h3></header>
+            <pre class="runtime-log" id="runtimeLog"></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>
