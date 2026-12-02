@@ -68,13 +68,21 @@ function formatClassBlocks(classes, detail) {
     // Properties and methods are drawn by default; the short view (--no-detail) shows files and classes only.
     if (detail) {
       // Behaviour first: a file box should say what the file does, not only which names it declares.
+      var behaviour = [];
       if (isFileLevel) {
         capabilities.forDiagram(cls.capabilities, 8).forEach(function (line) {
-          body.push(sanitizeMermaidLine("+" + line));
+          behaviour.push(sanitizeMermaidLine("+" + line));
         });
       }
-      _.unique(cls.properties || []).forEach(function (p) { body.push(sanitizeMermaidLine(p)); });
-      _.unique(cls.methods || []).forEach(function (m) { body.push(sanitizeMermaidLine(m)); });
+      var props = _.unique(cls.properties || []).map(function (p) { return sanitizeMermaidLine(p); });
+      var methods = _.unique(cls.methods || []).map(function (m) { return sanitizeMermaidLine(m); });
+      body = body.concat(behaviour);
+      // Mermaid draws its own line between attributes and methods, but behaviour
+      // facts and properties are both attributes — one compartment, no divider.
+      // A row of box-drawing dashes renders as a real rule (verified in mmdc),
+      // so the sections read as separate instead of one blob.
+      if (behaviour.length && props.length) body.push("────────────────────────");
+      body = body.concat(props, methods);
     }
 
     var safeLabel = displayName.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\]/g, "\\]");

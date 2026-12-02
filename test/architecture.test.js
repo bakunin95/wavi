@@ -64,8 +64,8 @@ describe("architecture view", function () {
     var text = view.createArchitectureDiagram(m.classes, m.relations, {});
     assert.ok(text.indexOf("flowchart LR") !== -1, text);
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
-    assert.ok(text.indexOf('File_index_js["index.js') !== -1, text);
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js') !== -1, text);
+    assert.ok(text.indexOf('File_index_js["<div style=\'text-align:left\'>index.js') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js') !== -1, text);
     assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
     assert.ok(text.indexOf("File_lib_util_js -->|imports| File_lib_router_js") !== -1, text);
     // The htmlToCss edge from index.js to style.css is a file edge, so it survives.
@@ -114,13 +114,32 @@ describe("architecture view", function () {
     // Subtitle is the concrete behaviour, and the header states the file/edge counts.
     // A file with no behaviour falls back to its type, so no node has an empty body.
     assert.ok(text.indexOf("GET /api/score") !== -1, text);
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript</div>"]') !== -1, text);
     assert.ok(text.indexOf("Defines objects") === -1, text);
     assert.ok(text.indexOf("%% WAVI architecture — 3 files, 2 file-to-file edges.") !== -1, text);
     assert.ok(text.indexOf('%%{init: {"flowchart"') !== -1, text);
     // Natural size, not scaled-to-fit: a big graph scaled down to its
     // container is unreadable.
     assert.ok(text.indexOf('"useMaxWidth": false') !== -1, text);
+  });
+
+  it("left-aligns node text and draws a rule between the sections", function () {
+    var classes = [
+      fileClass(0, "lib/shop.js", "js",
+        [{ kind: "route", name: "GET /", detail: "handler=list" }],
+        { methods: ["+list(req, res)", "+create(req, res)"], properties: ["+router", '+font = "Helvetica Neue"'] })
+    ];
+    var text = view.createArchitectureDiagram(classes, [], {});
+    // One left-aligned div per node, a real rule between title, functions and properties.
+    assert.ok(text.indexOf("<div style='text-align:left'>lib/shop.js<br/>") !== -1, text);
+    var label = text.slice(text.indexOf("File_lib_shop_js"));
+    assert.ok(label.indexOf("<hr/>functions:<br/>list(req, res)") !== -1, label);
+    assert.ok(label.indexOf("<hr/>properties:<br/>router") !== -1, label);
+    assert.ok(label.indexOf("functions:") < label.indexOf("properties:"), label);
+    // Quotes become the Mermaid entity — the backslash form broke parsing of
+    // overview labels (express/examples failed on CSS font values).
+    assert.ok(label.indexOf('font = #quot;Helvetica Neue#quot;') !== -1, label);
+    assert.ok(label.indexOf('\\"Helvetica') === -1, label);
   });
 
   it("shapes nodes by role and colours them by file type", function () {
@@ -138,15 +157,15 @@ describe("architecture view", function () {
     ];
     var text = view.createArchitectureDiagram(classes, [], {});
     // A database is a cylinder, a cache a stadium, parsers parallelograms.
-    assert.ok(text.indexOf('File_lib_database_js[("lib/database.js<br/>database")]') !== -1, text);
-    assert.ok(text.indexOf('File_lib_cache_js(["lib/cache.js<br/>cache"])') !== -1, text);
-    assert.ok(text.indexOf('File_parsers_javascript_js[/"parsers/javascript.js<br/>parser"/]') !== -1, text);
-    assert.ok(text.indexOf('File_lib_parseJs_js[/"lib/parseJs.js<br/>parser"/]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_database_js[("<div style=\'text-align:left\'>lib/database.js<br/>database</div>")]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_cache_js(["<div style=\'text-align:left\'>lib/cache.js<br/>cache</div>"])') !== -1, text);
+    assert.ok(text.indexOf('File_parsers_javascript_js[/"<div style=\'text-align:left\'>parsers/javascript.js<br/>parser</div>"/]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_parseJs_js[/"<div style=\'text-align:left\'>lib/parseJs.js<br/>parser</div>"/]') !== -1, text);
     // A router is a server by role and a config file is a config, but both keep the plain box shape.
-    assert.ok(text.indexOf('File_lib_router_js["lib/router.js<br/>server"]') !== -1, text);
-    assert.ok(text.indexOf('File_lib_config_js["lib/config.js<br/>config"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_router_js["<div style=\'text-align:left\'>lib/router.js<br/>server</div>"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_config_js["<div style=\'text-align:left\'>lib/config.js<br/>config</div>"]') !== -1, text);
     // Plain code stays a box with its type line.
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript</div>"]') !== -1, text);
     // Colours by type, not by folder.
     assert.ok(text.indexOf("classDef archJs fill:#eff6ff") !== -1, text);
     assert.ok(text.indexOf("classDef archHtml fill:#f0fdf4") !== -1, text);
@@ -194,13 +213,13 @@ describe("architecture view", function () {
     var text = view.createArchitectureDiagram(classes, relations, {});
     // Title, then what the file is, then labelled sections: the file's own
     // functions first, then its composed class's functions, then properties.
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>read(path)<br/>write(path)<br/>run()<br/>stop()<br/>properties:<br/>cacheDir<br/>size"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript<hr/>functions:<br/>read(path)<br/>write(path)<br/>run()<br/>stop()<hr/>properties:<br/>cacheDir<br/>size</div>"]') !== -1, text);
     // A file with no functions still shows its type line, then its properties; the member class itself is never a node.
-    assert.ok(text.indexOf('File_index_js["index.js<br/>JavaScript<br/>properties:<br/>version"]') !== -1, text);
+    assert.ok(text.indexOf('File_index_js["<div style=\'text-align:left\'>index.js<br/>JavaScript<hr/>properties:<br/>version</div>"]') !== -1, text);
     assert.ok(text.indexOf("Store") === -1, text);
     // With neither, the behaviour is the second line, and then the file type.
-    assert.ok(text.indexOf('File_lib_empty_js["lib/empty.js<br/>network GET /api/score"]') !== -1, text);
-    assert.ok(text.indexOf('File_style_css["style.css<br/>CSS"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_empty_js["<div style=\'text-align:left\'>lib/empty.js<br/>network GET /api/score</div>"]') !== -1, text);
+    assert.ok(text.indexOf('File_style_css["<div style=\'text-align:left\'>style.css<br/>CSS</div>"]') !== -1, text);
   });
 
   it("caps each section at 8 items and counts the rest, so a box never explodes", function () {
@@ -213,7 +232,7 @@ describe("architecture view", function () {
     ];
     var text = view.createArchitectureDiagram(classes, [], {});
     // First 8 of each section, then the count; the 9th item never appears.
-    assert.ok(text.indexOf('File_lib_big_js["lib/big.js<br/>JavaScript<br/>functions:<br/>fn1()<br/>fn2()<br/>fn3()<br/>fn4()<br/>fn5()<br/>fn6()<br/>fn7()<br/>fn8()<br/>+4 more functions<br/>properties:<br/>const1 = 1<br/>const2 = 2<br/>const3 = 3<br/>const4 = 4<br/>const5 = 5<br/>const6 = 6<br/>const7 = 7<br/>const8 = 8<br/>+2 more properties"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_big_js["<div style=\'text-align:left\'>lib/big.js<br/>JavaScript<hr/>functions:<br/>fn1()<br/>fn2()<br/>fn3()<br/>fn4()<br/>fn5()<br/>fn6()<br/>fn7()<br/>fn8()<br/>+4 more functions<hr/>properties:<br/>const1 = 1<br/>const2 = 2<br/>const3 = 3<br/>const4 = 4<br/>const5 = 5<br/>const6 = 6<br/>const7 = 7<br/>const8 = 8<br/>+2 more properties</div>"]') !== -1, text);
     assert.ok(text.indexOf("fn9()") === -1, text);
     assert.ok(text.indexOf("const9") === -1, text);
   });
@@ -226,7 +245,7 @@ describe("architecture view", function () {
       fileClass(1, "lib/plain.js", "js")
     ];
     var low = view.createArchitectureDiagram(classes, [], { architectureDetail: "low" });
-    assert.ok(low.indexOf('File_lib_big_js["lib/big.js<br/>JavaScript"]') !== -1, low);
+    assert.ok(low.indexOf('File_lib_big_js["<div style=\'text-align:left\'>lib/big.js<br/>JavaScript</div>"]') !== -1, low);
     assert.ok(low.indexOf("functions:") === -1, low);
     assert.ok(low.indexOf("fn1()") === -1, low);
     assert.ok(low.indexOf("Detail: low") !== -1, low);
@@ -357,7 +376,7 @@ describe("architecture view", function () {
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
     // The file's functions are listed on its node, under the label, not hidden.
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>helper()"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_util_js["<div style=\'text-align:left\'>lib/util.js<br/>JavaScript<hr/>functions:<br/>helper()</div>"]') !== -1, text);
     var aliasPath = path.join(root, "out", "architecture-architecture.mmd");
     assert.ok(fs.existsSync(aliasPath), "deprecated alias file missing");
     assert.strictEqual(fs.readFileSync(aliasPath, "utf8"), text);

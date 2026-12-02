@@ -5,6 +5,7 @@ var cp = require("child_process");
 var fs = require("fs");
 var os = require("os");
 var path = require("path");
+var graph = require("../src/lib/graph");
 
 var BIN = path.resolve(__dirname, "..", "bin", "wavi");
 
@@ -28,6 +29,39 @@ describe("Mermaid view", function () {
     assert.ok(mmd.indexOf('["Foo"]') !== -1, mmd);
     assert.ok(mmd.indexOf("+hello()") !== -1, mmd);
     assert.ok(mmd.indexOf("+counter") !== -1, mmd);
+  });
+
+  it("draws a rule between behaviour facts and properties in a file box", function () {
+    var mmd = graph.createMermaid({}, [{
+      key: 1,
+      name: "lib/redis.js",
+      file: "lib/redis.js",
+      type: "js",
+      is_global: true,
+      capabilities: [{ kind: "cache", name: "orders:all", detail: "op=read" }],
+      properties: ["+client"],
+      methods: ["+get(key)"]
+    }], []);
+    var behaviour = mmd.indexOf("+cache orders:all");
+    var rule = mmd.indexOf("────────────────────────");
+    var prop = mmd.indexOf("+client");
+    var method = mmd.indexOf("+get(key)");
+    assert.ok(behaviour !== -1 && rule !== -1 && prop !== -1 && method !== -1, mmd);
+    assert.ok(behaviour < rule && rule < prop && prop < method, mmd);
+  });
+
+  it("draws no rule when a file has behaviour but no properties", function () {
+    var mmd = graph.createMermaid({}, [{
+      key: 1,
+      name: "lib/redis.js",
+      file: "lib/redis.js",
+      type: "js",
+      is_global: true,
+      capabilities: [{ kind: "cache", name: "orders:all", detail: "op=read" }],
+      properties: [],
+      methods: ["+get(key)"]
+    }], []);
+    assert.ok(mmd.indexOf("────────────────────────") === -1, mmd);
   });
 
   it("--no-detail leaves members out of the boxes but keeps the classes", function () {

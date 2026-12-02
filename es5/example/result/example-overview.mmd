@@ -7,18 +7,18 @@ flowchart LR
     classDef archHtml fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d
     classDef archJs fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
 
-    File_a_html["a.html<br/>navigation b.html — internal page<br/>properties:<br/>link : link = css/a.css"]
-    File_b_html["b.html<br/>navigation c.html — internal page<br/>properties:<br/>link : link = css/main.css"]
-    File_c_html["c.html<br/>HTML<br/>properties:<br/>link : link = css/a.css"]
+    File_a_html["<div style='text-align:left'>a.html<br/>navigation b.html — internal page<hr/>properties:<br/>link : link = css/a.css</div>"]
+    File_b_html["<div style='text-align:left'>b.html<br/>navigation c.html — internal page<hr/>properties:<br/>link : link = css/main.css</div>"]
+    File_c_html["<div style='text-align:left'>c.html<br/>HTML<hr/>properties:<br/>link : link = css/a.css</div>"]
     subgraph group_css["css"]
-        File_css_a_css["css/a.css<br/>CSS<br/>properties:<br/>font-size = 12px"]
-        File_css_main_css["css/main.css<br/>entry point<br/>properties:<br/>background-color = #ccc"]
+        File_css_a_css["<div style='text-align:left'>css/a.css<br/>CSS<hr/>properties:<br/>font-size = 12px</div>"]
+        File_css_main_css["<div style='text-align:left'>css/main.css<br/>entry point<hr/>properties:<br/>background-color = #ccc</div>"]
     end
 
     subgraph group_js["js"]
-        File_js_s_js["js/s.js<br/>dialog alert — This is bar.js<br/>functions:<br/>barFunc()<br/>barFuncB()<br/>properties:<br/>a<br/>b"]
-        File_js_s1_js["js/s1.js<br/>JavaScript"]
-        File_js_sClass_js["js/sClass.js<br/>dialog alert — This is foo.js<br/>functions:<br/>fooFuncA()<br/>fooFuncB()<br/>properties:<br/>c<br/>d<br/>varA = a<br/>varB = b"]
+        File_js_s_js["<div style='text-align:left'>js/s.js<br/>dialog alert — This is bar.js<hr/>functions:<br/>barFunc()<br/>barFuncB()<hr/>properties:<br/>a<br/>b</div>"]
+        File_js_s1_js["<div style='text-align:left'>js/s1.js<br/>JavaScript</div>"]
+        File_js_sClass_js["<div style='text-align:left'>js/sClass.js<br/>dialog alert — This is foo.js<hr/>functions:<br/>fooFuncA()<br/>fooFuncB()<hr/>properties:<br/>c<br/>d<br/>varA = a<br/>varB = b</div>"]
     end
 
     File_a_html -->|links to| File_b_html

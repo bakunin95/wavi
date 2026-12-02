@@ -11,10 +11,10 @@ WAVI emits a Mermaid `classDiagram` from the internal model, and — with `--ove
 %% WAVI architecture — 8 files, 11 file-to-file edges. Detail: medium — file + what it is, labelled functions and properties (capped at 8 per section; the classDiagram lists everything). Every edge is a real reference in the code.
 %% Shapes: [(...)] database · ([...]) cache · [/.../] parser — everything else is code. Colours mark the file type: blue script, green page, violet style, amber data.
 flowchart LR
-    File_a_html["a.html<br/>navigation b.html — internal page"]
+    File_a_html["<div style='text-align:left'>a.html<br/>navigation b.html — internal page</div>"]
 
     subgraph group_js["js"]
-    File_js_s_js["js/s.js<br/>dialog alert — This is bar.js<br/>functions:<br/>showBar()"]
+    File_js_s_js["<div style='text-align:left'>js/s.js<br/>dialog alert — This is bar.js<hr/>functions:<br/>showBar()</div>"]
     end
 
     File_a_html -->|links to| File_b_html

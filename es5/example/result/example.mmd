@@ -3,12 +3,14 @@ classDiagram
       «HTML»
       +navigation b.html — internal page
       +navigation c.html — internal page
+      ────────────────────────
       +link : link = css/a.css
     }
 
     class File_b_html["b.html"] {
       «HTML»
       +navigation c.html — internal page
+      ────────────────────────
       +link : link = css/main.css
     }
 
@@ -53,6 +55,7 @@ classDiagram
       class File_js_sClass_js["js/sClass.js"] {
         «JavaScript»
         +dialog alert — This is foo.js
+        ────────────────────────
         +c
         +d
       }
@@ -60,6 +63,7 @@ classDiagram
       class File_js_s_js["js/s.js"] {
         «JavaScript»
         +dialog alert — This is bar.js
+        ────────────────────────
         +a
         +b
         +barFunc()

@@ -52,7 +52,10 @@ function cleanLabel(text, max) {
 }
 
 function escapeLabel(text) {
-  return String(text).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\]/g, "\\]");
+  // Quotes become the Mermaid entity, not \" — the backslash form broke
+  // mermaid parsing of overview labels (the express/examples overview failed
+  // on escaped quotes in CSS font values). #quot; is decoded by the renderer.
+  return String(text).replace(/\\/g, "\\\\").replace(/"/g, "#quot;").replace(/\]/g, "\\]");
 }
 
 /** Top-level folder of a file path, or "" for files at the analysed root. */
@@ -471,21 +474,25 @@ function createArchitectureDiagram(classes, relations, options) {
     // Body, always in the same shape so a node reads at a glance — see
     // nodeContent for the shape. The brackets are the node's role: a database
     // is a cylinder, a cache a stadium, a parser a parallelogram, plain code
-    // a box. The labels are plain text on purpose: GitHub's Mermaid renderer
-    // ignores the %%{init}%% config, so no HTML in labels is relied on.
-    // Before, the body was the functions alone — no label, no cap, and the
-    // behaviour/type line dropped out whenever functions existed — so a file
-    // with 50 constants became a 52-line box of bare names with nothing
-    // saying what the box was.
+    // a box. The label is HTML (htmlLabels is on in the init line): a div
+    // aligns the text left and <hr/> draws a real rule between the sections —
+    // title, what it is, functions, properties. Before, the label was plain
+    // centred text with no separators, so the sections ran together into one
+    // blob. A renderer that strips the style attribute (GitHub sanitises it)
+    // still keeps the <hr/> rules; only the alignment falls back to centred.
     var content = nodeContent(node, membersByFile, detail);
-    var lines = [content.file];
-    if (content.identity) lines.push(content.identity);
+    var groups = [[content.file]];
+    if (content.identity) groups[0].push(content.identity);
     content.sections.forEach(function (section) {
-      lines.push(section.header);
-      section.items.forEach(function (item) { lines.push(item); });
-      if (section.more > 0) lines.push("+" + section.more + " more " + section.moreWord);
+      var group = [section.header];
+      section.items.forEach(function (item) { group.push(item); });
+      if (section.more > 0) group.push("+" + section.more + " more " + section.moreWord);
+      groups.push(group);
     });
-    var label = lines.map(escapeLabel).join("<br/>");
+    var label = groups.map(function (group) {
+      return group.map(escapeLabel).join("<br/>");
+    }).join("<hr/>");
+    label = "<div style='text-align:left'>" + label + "</div>";
     var shape = ROLE_SHAPES[nodeRole(node)] || { open: '["', close: '"]' };
     return indent + node.id + shape.open + label + shape.close;
   }
