@@ -76,9 +76,10 @@ function renderSystemMd(map) {
   var pages = map.pages.length;
   out.push("## What this app does");
   out.push("");
-  out.push(pages + " page" + (pages === 1 ? "" : "s") + ", " + map.flows.length + " routes, " +
-    map.tables.length + " tables, " + map.cache.keys.length + " cache keys, " +
-    map.externals.length + " external services.");
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  out.push(plural(pages, "page", "pages") + ", " + plural(map.flows.length, "route", "routes") + ", " +
+    plural(map.tables.length, "table", "tables") + ", " + plural(map.cache.keys.length, "cache key", "cache keys") + ", " +
+    plural(map.externals.length, "external service", "external services") + ".");
   out.push("");
   out.push("## Runtime");
   out.push("");
@@ -97,7 +98,8 @@ function renderSystemMd(map) {
       : (t.readers.length || t.writers.length
         ? " — read by " + t.readers.length + " file(s), written by " + t.writers.length + " file(s)"
         : " — read only via join in " + t.flows.join(", "));
-    out.push("- " + t.table + " (" + t.model + "): " + t.fields.length + " fields" + usage);
+    var label = t.model && t.model !== t.table ? t.table + " (" + t.model + ")" : t.table;
+    out.push("- " + label + ": " + t.fields.length + " fields" + usage);
   });
   out.push("");
   out.push("ER diagram: data.mmd");

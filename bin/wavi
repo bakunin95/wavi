@@ -225,8 +225,10 @@ if (argv._[0] === "map") {
       var mapLib = require("../src/lib/systemMap");
       var map = mapLib.buildMap(mapFolder, path.join(mapOut, "wavi-graph.json"));
       mapLib.writeMap(mapOut, map);
-      console.log("System map: " + map.flows.length + " routes, " + map.tables.length + " tables, " +
-        map.cache.keys.length + " cache keys, " + map.risks.length + " risks.");
+      console.log("System map: " + map.flows.length + " route" + (map.flows.length === 1 ? "" : "s") + ", " +
+        map.tables.length + " table" + (map.tables.length === 1 ? "" : "s") + ", " +
+        map.cache.keys.length + " cache key" + (map.cache.keys.length === 1 ? "" : "s") + ", " +
+        map.risks.length + " risk" + (map.risks.length === 1 ? "" : "s") + ".");
     } catch (err) {
       console.error("wavi map: " + (err && err.message ? err.message : String(err)));
       process.exitCode = 1;

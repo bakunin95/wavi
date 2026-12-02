@@ -46,6 +46,19 @@ describe("system map: capabilities", function () {
     assert.strictEqual(mount.detail, "router=./routes/orders");
   });
 
+  it("routes with a backtick path count — a template literal with no ${} is a string", function () {
+    // Real code writes app.post(`/signup`, ...) as often as app.post('/signup', ...).
+    // The route detector used to read only string literals and silently dropped these.
+    var list = collect(
+      "var express = require('express');\n" +
+      "var app = express();\n" +
+      "app.post(`/signup`, async (req, res) => { res.json({}); });\n" +
+      "app.delete(`/post/:id`, async (req, res) => {});\n"
+    );
+    assert.strictEqual(capOf(list, "route", "POST /signup").detail, "handler=inline");
+    assert.strictEqual(capOf(list, "route", "DELETE /post/:id").detail, "handler=inline");
+  });
+
   it("redis calls record key patterns, ops and TTLs", function () {
     var list = collect(
       "var Redis = require('ioredis');\n" +
