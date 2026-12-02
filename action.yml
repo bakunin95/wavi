@@ -30,14 +30,22 @@ inputs:
     description: "If true, upload the diagram as a workflow artifact."
     required: false
     default: "false"
+  overview:
+    description: "If true, also write the overview: a readable flowchart view (<output>-overview.mmd, one node per file). Required when comment is true."
+    required: false
+    default: "false"
+  overview-detail:
+    description: "How much each file shows in the overview (diagram and Markdown): low (file + what it is or does), medium (default: + labelled functions and properties, 8 per section), high (+ all functions and properties, labelled, no cap)."
+    required: false
+    default: ""
   architecture:
-    description: "If true, also write the readable flowchart view (<output>-architecture.mmd, one node per file). Required when comment is true."
+    description: "Deprecated alias for overview: if true, also write the overview. Use overview instead."
     required: false
     default: "false"
   architecture-detail:
-    description: "How much each file shows in the architecture view (diagram and Markdown): low (file + what it is or does), medium (default: + labelled functions and properties, 8 per section), high (+ all functions and properties, labelled, no cap)."
+    description: "Deprecated alias for overview-detail."
     required: false
-    default: "medium"
+    default: ""
   git-ref:
     description: "Branch or ref for the GitHub links in the architecture view (for example master). Empty means the repo's default branch from refs/remotes/origin/HEAD; no links when it cannot be resolved. Never the checked-out branch, so local and CI runs agree."
     required: false
@@ -97,6 +105,8 @@ runs:
         WAVI_PATH: ${{ inputs.path }}
         WAVI_OUTPUT: ${{ inputs.output }}
         WAVI_CHECK: ${{ inputs.check }}
+        WAVI_OVERVIEW: ${{ inputs.overview }}
+        WAVI_OVERVIEW_DETAIL: ${{ inputs.overview-detail }}
         WAVI_ARCHITECTURE: ${{ inputs.architecture }}
         WAVI_ARCHITECTURE_DETAIL: ${{ inputs.architecture-detail }}
         WAVI_GIT_REF: ${{ inputs.git-ref }}
@@ -107,8 +117,9 @@ runs:
       run: |
         args=()
         if [ "$WAVI_CHECK" = "true" ]; then args+=(--check); fi
-        if [ "$WAVI_ARCHITECTURE" = "true" ]; then args+=(--architecture); fi
-        if [ -n "$WAVI_ARCHITECTURE_DETAIL" ]; then args+=(--architecture-detail "$WAVI_ARCHITECTURE_DETAIL"); fi
+        if [ "$WAVI_OVERVIEW" = "true" ] || [ "$WAVI_ARCHITECTURE" = "true" ]; then args+=(--overview); fi
+        if [ -n "$WAVI_OVERVIEW_DETAIL" ]; then args+=(--overview-detail "$WAVI_OVERVIEW_DETAIL");
+        elif [ -n "$WAVI_ARCHITECTURE_DETAIL" ]; then args+=(--architecture-detail "$WAVI_ARCHITECTURE_DETAIL"); fi
         if [ -n "$WAVI_GIT_REF" ]; then args+=(--git-ref "$WAVI_GIT_REF"); fi
         if [ -n "$WAVI_RULES" ]; then args+=(--rules "$WAVI_RULES"); fi
         if [ -n "$WAVI_BASELINE" ]; then args+=(--baseline "$WAVI_BASELINE"); fi
@@ -129,16 +140,17 @@ runs:
         PR_NUMBER: ${{ github.event.pull_request.number }}
         WAVI_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         WAVI_OUTPUT: ${{ inputs.output }}
+        WAVI_OVERVIEW: ${{ inputs.overview }}
         WAVI_ARCHITECTURE: ${{ inputs.architecture }}
         WAVI_ACTION_PATH: ${{ github.action_path }}
       run: |
-        if [ "$WAVI_ARCHITECTURE" != "true" ]; then
-          echo "comment: true needs architecture: true — no architecture diagram was generated." >&2
+        if [ "$WAVI_OVERVIEW" != "true" ] && [ "$WAVI_ARCHITECTURE" != "true" ]; then
+          echo "comment: true needs overview: true — no overview diagram was generated." >&2
           exit 1
         fi
-        arch="${WAVI_OUTPUT%.mmd}-architecture.mmd"
+        arch="${WAVI_OUTPUT%.mmd}-overview.mmd"
         if [ ! -f "$arch" ]; then
-          echo "architecture diagram not found at $arch" >&2
+          echo "overview diagram not found at $arch" >&2
           exit 1
         fi
         node "$WAVI_ACTION_PATH/scripts/wavi-pr-comment.js" "$arch"

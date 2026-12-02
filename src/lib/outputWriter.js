@@ -222,17 +222,26 @@ function write(options, websiteTarget, classes, relations) {
   if (options.writeArchitecture === true) {
     var architectureText = architectureView.createArchitectureDiagram(classes, relations, options);
     if (architectureText) {
+      // Canonical name is -overview.mmd; -architecture.mmd is still written as a
+      // deprecated alias, so old workflows, committed files and the comment sync
+      // keep working until they migrate.
+      var overviewPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-overview.mmd"));
       var architecturePath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-architecture.mmd"));
+      promises.push(utils.writefile(overviewPath)(architectureText));
       promises.push(utils.writefile(architecturePath)(architectureText));
-      console.log("Architecture diagram written to " + architecturePath);
+      console.log("Overview diagram written to " + overviewPath);
+      console.log("Architecture diagram written to " + architecturePath + " (deprecated alias)");
     }
   }
   if (options.writeArchitectureMd === true) {
     var architectureMd = architectureView.createArchitectureMarkdown(classes, relations, options);
     if (architectureMd) {
+      var overviewMdPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-overview.md"));
       var architectureMdPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-architecture.md"));
+      promises.push(utils.writefile(overviewMdPath)(architectureMd));
       promises.push(utils.writefile(architectureMdPath)(architectureMd));
-      console.log("Architecture Markdown written to " + architectureMdPath);
+      console.log("Overview Markdown written to " + overviewMdPath);
+      console.log("Architecture Markdown written to " + architectureMdPath + " (deprecated alias)");
     }
   }
   if (options.writeReport !== false) {

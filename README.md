@@ -51,8 +51,8 @@ wavi <folder> [output] [options]
 - `--json-index`: write `wavi-graph.json`, a compact nodes/edges file (written by default)
 - `--recommendations`: write `recommendation.md` with static suggestions; needs `--json-index` (written by default)
 - `--no-detail`: draw files and classes as boxes without properties and methods. The default draws every recorded member and behavioural fact. A committed `.mmd` made with `--no-detail` must be checked with `--no-detail` too.
-- `--architecture`: also write `<name>-architecture.mmd`, a flowchart with one node per file, files grouped in nested `subgraph`s by folder, edges labelled in plain English (`imports`, `loads script`, `links to`, `styles`). Each node takes the shape of what it is — a database is a cylinder, a cache a stadium, a parser a parallelogram, everything else a plain box — and its colour marks the file type (blue script, green page, violet style, amber data). The node shows the file path, what the file is or does (its most concrete behaviour, else its role or type), then its functions and properties under plain `functions:` / `properties:` labels — and a click link to the file on GitHub when the analysed folder is inside a git repo. GitHub links point at `--git-ref` (default: the repo's default branch), never at the checked-out branch, so a local run and CI produce the same links. `--check` checks this file too.
-- `--architecture-md`: also write `<name>-architecture.md`, the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library, no browser, no SVG. Works without `--architecture`, and `--check` checks it too.
+- `--overview`: also write `<name>-overview.mmd`, a flowchart with one node per file, files grouped in nested `subgraph`s by folder, edges labelled in plain English (`imports`, `loads script`, `links to`, `styles`). Each node takes the shape of what it is — a database is a cylinder, a cache a stadium, a parser a parallelogram, everything else a plain box — and its colour marks the file type (blue script, green page, violet style, amber data). The node shows the file path, what the file is or does (its most concrete behaviour, else its role or type), then its functions and properties under plain `functions:` / `properties:` labels — and a click link to the file on GitHub when the analysed folder is inside a git repo. GitHub links point at `--git-ref` (default: the repo's default branch), never at the checked-out branch, so a local run and CI produce the same links. `--check` checks this file too. The old `<name>-architecture.mmd` is still written as a deprecated alias, and `--architecture` still works as a flag alias.
+- `--overview-md`: also write `<name>-overview.md`, the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library, no browser, no SVG. Works without `--overview`, and `--check` checks it too. The old `<name>-architecture.md` is still written as a deprecated alias.
 - `--architecture-detail <low|medium|high>`: how much each file shows in the architecture view (diagram and Markdown). `low`: file + what it is or does. `medium` (default): + labelled functions and properties, 8 per section, then `+N more`. `high`: + all functions and properties, labelled, no cap.
 - `--git-ref <ref>`: branch or ref for the GitHub links in the architecture view (e.g. `master`). Default: the repo's default branch from `refs/remotes/origin/HEAD`; no links when it cannot be resolved.
 - `--text`: also write a plain-text `.txt` with the folder tree, classes, members and relations
@@ -96,24 +96,24 @@ Paths in the diagram are relative to the analyzed folder, so the same code produ
 
 The report next to the diagram is the place to read *behaviour*: a script with no observable side effects says "declarations only", and each fact points to the line that produced it.
 
-## Architecture view
+## Overview
 
-The class diagram is exhaustive — every file and every unit inside it — which makes it the right file to commit and check, and the wrong thing to read at a glance on a large codebase. `--architecture` writes a second diagram for reading:
-
-```bash
-wavi src docs/architecture.mmd --architecture
-```
-
-It is a `flowchart LR` with one node per file, grouped in nested subgraphs by folder, edges in plain English. Each node takes the shape of what it is — a database is a cylinder, a cache a stadium, a parser a parallelogram, everything else a plain box — and its colour marks the file type (blue script, green page, violet style, amber data), so the diagram reads like a system instead of a textbook: the file path, what the file is or does (its most concrete behaviour — "dialog alert — This is bar.js", "navigation b.html — internal page" — else its role or file type), then its functions and properties under plain `functions:` / `properties:` labels. How much each node shows is the detail level (`--architecture-detail low|medium|high`): `low` is file + what it is; `medium` (default) lists functions and properties, 8 per section, then `+N more`; `high` lists them all, labelled, no cap. The class diagram stays the exhaustive view — everything is listed there. It runs left-to-right so the pages sit in a column on the left and the assets in columns on the right, instead of a tall top-to-bottom diagram that is mostly empty air. When the analysed folder is inside a git repository with a GitHub remote, each node is a click link to that file on GitHub, pointing at `--git-ref` (default: the repo's default branch), never at the checked-out branch. Member-to-member edges are lifted to their owning files and de-duplicated; `composition` edges never appear as edges, because the composed members are listed on the file's own node.
-
-The same view renders as Markdown with `--architecture-md` — one section per file, grouped by folder, then the edges in plain English — so it reads on GitHub with no diagram library, no browser, no SVG, and diffs like any other Markdown file:
+The class diagram is exhaustive — every file and every unit inside it — which makes it the right file to commit and check, and the wrong thing to read at a glance on a large codebase. `--overview` writes a second diagram for reading:
 
 ```bash
-wavi src docs/architecture.mmd --architecture-md
-# writes docs/architecture-architecture.md
+wavi src docs/architecture.mmd --overview
 ```
 
-Use the class diagram to prove the structure, and the architecture view to explain it. Both are generated from the same model, and `--check` verifies both, so neither can drift from the code — or from each other.
+It is a `flowchart LR` with one node per file, grouped in nested subgraphs by folder, edges in plain English. Each node takes the shape of what it is — a database is a cylinder, a cache a stadium, a parser a parallelogram, everything else a plain box — and its colour marks the file type (blue script, green page, violet style, amber data), so the diagram reads like a system instead of a textbook: the file path, what the file is or does (its most concrete behaviour — "dialog alert — This is bar.js", "navigation b.html — internal page" — else its role or file type), then its functions and properties under plain `functions:` / `properties:` labels. How much each node shows is the detail level (`--overview-detail low|medium|high`): `low` is file + what it is; `medium` (default) lists functions and properties, 8 per section, then `+N more`; `high` lists them all, labelled, no cap. The class diagram stays the exhaustive view — everything is listed there. It runs left-to-right so the pages sit in a column on the left and the assets in columns on the right, instead of a tall top-to-bottom diagram that is mostly empty air. When the analysed folder is inside a git repository with a GitHub remote, each node is a click link to that file on GitHub, pointing at `--git-ref` (default: the repo's default branch), never at the checked-out branch. Member-to-member edges are lifted to their owning files and de-duplicated; `composition` edges never appear as edges, because the composed members are listed on the file's own node. The old `--architecture` flag and `<name>-architecture.mmd` filename still work as deprecated aliases.
+
+The same view renders as Markdown with `--overview-md` — one section per file, grouped by folder, then the edges in plain English — so it reads on GitHub with no diagram library, no browser, no SVG, and diffs like any other Markdown file:
+
+```bash
+wavi src docs/architecture.mmd --overview-md
+# writes docs/architecture-overview.md
+```
+
+Use the class diagram to prove the structure, and the overview to explain it. Both are generated from the same model, and `--check` verifies both, so neither can drift from the code — or from each other.
 
 ## Semantic diff and rules
 

@@ -48,7 +48,7 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 
 > Until the release tag exists, `uses: bakunin95/wavi@v3` will not resolve. Use `bakunin95/wavi@<branch>` or a commit SHA in the meantime.
 >
-> `wavi-version: "local"` matters: until 3.0.0 is published to npm, `wavi-version` defaults to `latest`, which is still 2.1.3 (2017) — it has no `--architecture`, no `--rules`, and no MCP server. `local` runs the copy of wavi that ships with the action (3.0.0), so the features on this page work. The repository's own workflows use `local` for the same reason.
+> `wavi-version: "local"` matters: until 3.0.0 is published to npm, `wavi-version` defaults to `latest`, which is still 2.1.3 (2017) — it has no `--overview`, no `--rules`, and no MCP server. `local` runs the copy of wavi that ships with the action (3.0.0), so the features on this page work. The repository's own workflows use `local` for the same reason.
 
 ## Inputs
 
@@ -60,10 +60,12 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 | `wavi-version` | `latest` | npm version of wavi to run. `local` uses the copy in the action's own repository. Until 3.0.0 is published, `latest` is 2.1.3 (2017); use `local` for the features on this page. |
 | `summary` | `true` | Render the diagram in the job summary (GitHub renders Mermaid there). |
 | `upload-artifact` | `false` | Upload the generated diagram as a workflow artifact (not in check mode). |
-| `architecture` | `false` | Also write the readable flowchart view (`<output>-architecture.mmd`, one node per file). Required when `comment` is `true`. |
-| `architecture-detail` | `medium` | How much each file shows in the architecture view: `low` (file + what it is or does), `medium` (+ labelled functions and properties, 8 per section), `high` (+ all functions and properties, labelled, no cap). |
-| `git-ref` | (none) | Branch or ref for the GitHub links in the architecture view. Empty means the repo's default branch from `refs/remotes/origin/HEAD`; no links when it cannot be resolved. |
-| `comment` | `false` | Post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on `pull_request` events. |
+| `overview` | `false` | Also write the overview: a readable flowchart view (`<output>-overview.mmd`, one node per file). Required when `comment` is `true`. The old `<output>-architecture.mmd` is still written as a deprecated alias. |
+| `overview-detail` | `medium` | How much each file shows in the overview: `low` (file + what it is or does), `medium` (+ labelled functions and properties, 8 per section), `high` (+ all functions and properties, labelled, no cap). |
+| `architecture` | `false` | Deprecated alias for `overview`. |
+| `architecture-detail` | (none) | Deprecated alias for `overview-detail`. |
+| `git-ref` | (none) | Branch or ref for the GitHub links in the overview. Empty means the repo's default branch from `refs/remotes/origin/HEAD`; no links when it cannot be resolved. |
+| `comment` | `false` | Post the overview diagram as a comment on the pull request, and update that same comment on every push. Only runs on `pull_request` events. |
 | `token` | (none) | Token used to post the PR comment. Required when `comment` is `true`: pass `${{ secrets.GITHUB_TOKEN }}` from the calling workflow — a composite action cannot read secrets itself. Pass a PAT only for fork PRs, whose default token is read-only. |
 | `rules` | (none) | Path to a rules file (`forbid` / `noCycles` / `maxFanOut`). If set, the job fails when the generated graph violates a rule. See `docs/DIFF_AND_RULES.md`. |
 | `baseline` | (none) | Path to a baseline file waiving known violations by id. Only used when `rules` is set. |
@@ -76,7 +78,7 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 
 ## Comment the diagram on every pull request
 
-A diagram pasted into the PR description goes stale the moment the code changes, and editing the description by hand is a chore nobody does. Let CI own it instead: on every push to a PR, the action regenerates the architecture diagram from the PR's code and posts (or updates) a single comment carrying it. The comment is found by a hidden marker, so one PR gets one comment, updated in place — never a new comment per commit.
+A diagram pasted into the PR description goes stale the moment the code changes, and editing the description by hand is a chore nobody does. Let CI own it instead: on every push to a PR, the action regenerates the overview diagram from the PR's code and posts (or updates) a single comment carrying it. The comment is found by a hidden marker, so one PR gets one comment, updated in place — never a new comment per commit.
 
 ```yaml
 name: Architecture diagram comment
@@ -101,7 +103,7 @@ jobs:
         with:
           path: src
           output: /tmp/wavi-architecture.mmd
-          architecture: "true"
+          overview: "true"
           comment: "true"
           token: ${{ secrets.GITHUB_TOKEN }}
           summary: "false"
