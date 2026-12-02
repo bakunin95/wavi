@@ -145,6 +145,17 @@ wavi mcp docs/wavi-graph.json
 
 And `wavi brief` generates an `AGENTS.md` from the graph (counts, hubs, routes, the checks that must stay green) so a fresh agent starts from ground truth instead of re-reading the tree. The graph's shape is pinned by `docs/wavi-graph.schema.json` (`schemaVersion: 1`). See `docs/MCP.md`.
 
+## System map
+
+The file graph answers "what is in the repo?". `wavi map` answers "how does this thing work?" — routes resolved to handlers, handlers walked into services, Prisma calls into tables, Redis keys into a cache table, with the risks the static graph can prove (a flow that mutates a table without invalidating the key that caches it, an admin route with no auth, an orphan table):
+
+```bash
+wavi map ./my-shop
+# System map: 8 routes, 5 tables, 3 cache keys, 5 risks.
+```
+
+It writes `SYSTEM.md` (what the app does, top flows, caching, boundaries, risks, change impact), `system.mmd` (runtime map), `data.mmd` (ER diagram from the schema), `cache.md`, `impact.md`, and `system-graph.json` — a typed graph (routes, handlers, services, tables, columns, cache keys, external services, env vars, pages, auth boundaries) the dashboard and MCP consume as a substrate. Vertical slice today: Express + Prisma + Redis (+ React pages). See `docs/SYSTEM_MAP.md`.
+
 ## Configuration file
 
 Add a `wavi.config.json` to your project root, or pass one with `--config`:
