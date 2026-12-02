@@ -52,6 +52,15 @@ describe("rules", function () {
     assert.strictEqual(result.violations[0].id, "cycle:a.js|b.js|c.js");
   });
 
+  it("does not treat a page+stylesheet pair as a cycle", function () {
+    // styles + htmlToCss are links, not dependencies: every page and its
+    // stylesheet reference each other, which used to read as a 2-cycle.
+    var g = graph(["index.html", "style.css"],
+      [["style.css", "index.html", "styles"], ["index.html", "style.css", "htmlToCss"]]);
+    var result = rulesLib.evaluateRules(g, { forbid: [], noCycles: true, maxFanOut: null }, new Set());
+    assert.strictEqual(result.violations.length, 0);
+  });
+
   it("flags fan-out above the maximum", function () {
     var g = graph(["hub.js", "a.js", "b.js", "c.js"],
       [["hub.js", "a.js", "jsImport"], ["hub.js", "b.js", "jsImport"], ["hub.js", "c.js", "jsImport"]]);

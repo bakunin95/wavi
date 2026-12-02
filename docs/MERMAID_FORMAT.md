@@ -1,25 +1,26 @@
 # WAVI Mermaid output format
 
-WAVI emits a Mermaid `classDiagram` from the internal model, and — with `--architecture` — a second, summarised `flowchart`. The same model is also written as `data.json`, `relations.json`, `wavi-graph.json` and `<name>-report.md`.
+WAVI emits a Mermaid `classDiagram` from the internal model, and — with `--overview` — a second, summarised `flowchart`. The same model is also written as `data.json`, `relations.json`, `wavi-graph.json` and `<name>-report.md`.
 
-## Architecture view (`--architecture`)
+## Overview (`--overview`)
 
-`<name>-architecture.mmd` is a `flowchart LR`: one node per file, files grouped in nested `subgraph`s by folder (a folder with subfolders nests them, so no single box holds dozens of files; root files stay outside any subgraph). Every node has the same shape: the file path, what the file is or does — its most concrete behaviour ("dialog alert — This is bar.js", "navigation b.html — internal page"), else its type ("JavaScript", "CSS", "HTML") — then its functions and properties under plain `functions:` / `properties:` labels. How much each node shows is the detail level (`--architecture-detail low|medium|high`): `low` is file + what it is; `medium` (default) lists functions and properties, 8 per section, then `+N more`; `high` lists them all, labelled, no cap. The same view renders as Markdown with `--architecture-md` (`<name>-architecture.md`: one section per file, grouped by folder, then the edges in plain English). Nodes are coloured by top-level folder group, with a soft palette (pale fills, darker strokes and text) assigned deterministically by folder name, and — when the analysed folder is inside a git repository with a GitHub remote — a `click` link to the file on the current branch. It runs left-to-right, not top-to-bottom: in TD the source pages sat in ranks above the asset folders, so every cross edge spanned the whole height and the middle of the diagram was empty air. In LR the pages sit in a column on the left and the assets in columns on the right, edges stay short and horizontal, and the subgraphs stay compact. A `%%{init}` directive sets the spacing, and a header comment states the file and edge counts and the detail level.
+`<name>-overview.mmd` is a `flowchart LR`: one node per file, files grouped in nested `subgraph`s by folder (a folder with subfolders nests them, so no single box holds dozens of files; root files stay outside any subgraph). Each node takes the shape of what it is — a database is a cylinder, a cache a stadium, a parser a parallelogram, everything else a plain box — and its colour marks the file type (blue script, green page, violet style, amber data). The node shows the file path, what the file is or does — its most concrete behaviour ("dialog alert — This is bar.js", "navigation b.html — internal page"), else its role ("database", "cache", "parser", "server", "config") or its type ("JavaScript", "CSS", "HTML") — then its functions and properties under plain `functions:` / `properties:` labels. How much each node shows is the detail level (`--overview-detail low|medium|high`): `low` is file + what it is; `medium` (default) lists functions and properties, 8 per section, then `+N more`; `high` lists them all, labelled, no cap. The same view renders as Markdown with `--overview-md` (`<name>-overview.md`: one section per file, grouped by folder, then the edges in plain English). The old `<name>-architecture.mmd` / `<name>-architecture.md` are still written as deprecated aliases, and `--architecture` / `--architecture-md` / `--architecture-detail` still work as flag aliases. When the analysed folder is inside a git repository with a GitHub remote, each node is a `click` link to the file on GitHub, pointing at `--git-ref` (default: the repo's default branch), never at the checked-out branch. It runs left-to-right, not top-to-bottom: in TD the source pages sat in ranks above the asset folders, so every cross edge spanned the whole height and the middle of the diagram was empty air. In LR the pages sit in a column on the left and the assets in columns on the right, edges stay short and horizontal, and the subgraphs stay compact. A `%%{init}` directive sets the spacing and keeps the diagram at its natural size (`useMaxWidth: false` — scaled-to-fit is unreadable on a big graph), and a header comment states the file and edge counts, the detail level, and the shapes and colours.
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "htmlLabels": true}}}%%
-%% WAVI architecture — 8 files, 11 file-to-file edges. One node per file; every edge is a real reference in the code.
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 24, "htmlLabels": true, "useMaxWidth": false}}}%%
+%% WAVI architecture — 8 files, 11 file-to-file edges. Detail: medium — file + what it is, labelled functions and properties (capped at 8 per section; the classDiagram lists everything). Every edge is a real reference in the code.
+%% Shapes: [(...)] database · ([...]) cache · [/.../] parser — everything else is code. Colours mark the file type: blue script, green page, violet style, amber data.
 flowchart LR
     File_a_html["a.html<br/>navigation b.html — internal page"]
 
     subgraph group_js["js"]
-    File_js_s_js["js/s.js<br/>dialog alert — This is bar.js"]
+    File_js_s_js["js/s.js<br/>dialog alert — This is bar.js<br/>functions:<br/>showBar()"]
     end
 
     File_a_html -->|links to| File_b_html
     File_a_html -->|loads script| File_js_s1_js
     click File_a_html "https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/a.html"
-    class File_a_html archRoot
+    class File_a_html archHtml
 ```
 
 Edges are the file-to-file relations, labelled in plain English:
@@ -34,7 +35,7 @@ Edges are the file-to-file relations, labelled in plain English:
 | `submits to` | `submitsTo` | `<form action>` to a scanned page |
 | `styles` | `styles` | stylesheet selector matches tags/classes/ids on the page |
 
-Rules, so the view stays honest: `composition` edges are dropped (a file containing its own members is not architecture); member-to-member edges are lifted to their owning files and de-duplicated; self-edges are dropped; every node id is the same `File_<path>` id used in the class diagram, so the two views can be cross-checked against each other and against `wavi-graph.json`. The git remote and branch are read from `.git/config` and `.git/HEAD` on disk — no git binary, no network — and when there is no GitHub remote the diagram is written without click links.
+Rules, so the view stays honest: `composition` edges are dropped (a file containing its own members is not architecture); member-to-member edges are lifted to their owning files and de-duplicated; self-edges are dropped; every node id is the same `File_<path>` id used in the class diagram, so the two views can be cross-checked against each other and against `wavi-graph.json`. The git remote comes from the `[remote "origin"]` section of `.git/config`, and the ref from `--git-ref` — or the repo's default branch (`refs/remotes/origin/HEAD`) when it is not given. The checked-out branch is never used, so a local run and CI produce the same links (CI checks out a detached HEAD, which used to drop the links entirely). When there is no GitHub remote or no resolvable ref, the diagram is written without click links. All of it is read from disk — no git binary, no network.
 
 `--check` compares the committed architecture file with a fresh generation, exactly like the class diagram.
 
@@ -117,6 +118,7 @@ WAVI renders an `.svg` with mermaid-cli when it is installed:
 
 ```bash
 npm install -g @mermaid-js/mermaid-cli
+npx puppeteer browsers install chrome   # mmdc needs a Chrome binary; without it, it fails with "Could not find Chrome"
 mmdc -i graph.mmd -o graph.svg
 ```
 

@@ -1,6 +1,7 @@
 "use strict";
 // --architecture: one node per file, grouped by folder, plain-English edges, each node
-// shaped the same way — file path, what it is or does, then labelled functions and
+// shaped by what it is (database cylinder, cache stadium, parser parallelogram) and
+// coloured by file type — file path, what it is or does, then labelled functions and
 // properties, capped at 8 per section.
 var assert = require("assert");
 var cp = require("child_process");
@@ -39,6 +40,20 @@ function model() {
     { from: 0, to: 4, relationship: "htmlToCss" }
   ];
   return { classes: classes, relations: relations };
+}
+
+// A fake git repo: config with an origin remote, a recorded default branch,
+// and no HEAD file unless a test writes one (CI checks out a detached HEAD).
+// Returns the repo root; the analysed folder is <root>/site.
+function gitRepoFixture(defaultBranch, config) {
+  var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-gitbase-"));
+  fs.mkdirSync(path.join(root, ".git", "refs", "remotes", "origin"), { recursive: true });
+  fs.writeFileSync(path.join(root, ".git", "config"), config || '[remote "origin"]\n\turl = https://github.com/example/repo.git\n');
+  if (defaultBranch) {
+    fs.writeFileSync(path.join(root, ".git", "refs", "remotes", "origin", "HEAD"), "ref: refs/remotes/origin/" + defaultBranch + "\n");
+  }
+  fs.mkdirSync(path.join(root, "site"));
+  return root;
 }
 
 describe("architecture view", function () {
@@ -93,9 +108,9 @@ describe("architecture view", function () {
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf('subgraph group_lib_recommendationEngine["recommendationEngine"]') !== -1, text);
     assert.ok(text.indexOf('subgraph group_parsers_javascript["javascript"]') !== -1, text);
-    // Soft group colours, one classDef per top-level folder, no saturated type classes.
-    assert.ok(text.indexOf("classDef archGroup0 fill:#e8eefc") !== -1, text);
-    assert.ok(text.indexOf("archJs") === -1, text);
+    // Colours come from the file type now, not the folder: one classDef per type present.
+    assert.ok(text.indexOf("classDef archJs fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a") !== -1, text);
+    assert.ok(text.indexOf("archGroup0") === -1, text);
     // Subtitle is the concrete behaviour, and the header states the file/edge counts.
     // A file with no behaviour falls back to its type, so no node has an empty body.
     assert.ok(text.indexOf("GET /api/score") !== -1, text);
@@ -103,6 +118,64 @@ describe("architecture view", function () {
     assert.ok(text.indexOf("Defines objects") === -1, text);
     assert.ok(text.indexOf("%% WAVI architecture — 3 files, 2 file-to-file edges.") !== -1, text);
     assert.ok(text.indexOf('%%{init: {"flowchart"') !== -1, text);
+    // Natural size, not scaled-to-fit: a big graph scaled down to its
+    // container is unreadable.
+    assert.ok(text.indexOf('"useMaxWidth": false') !== -1, text);
+  });
+
+  it("shapes nodes by role and colours them by file type", function () {
+    var classes = [
+      fileClass(0, "lib/database.js", "js"),
+      fileClass(1, "lib/cache.js", "js"),
+      fileClass(2, "parsers/javascript.js", "js"),
+      fileClass(3, "lib/parseJs.js", "js"),
+      fileClass(4, "lib/config.js", "js"),
+      fileClass(5, "lib/router.js", "js"),
+      fileClass(6, "lib/util.js", "js"),
+      fileClass(7, "site/index.html", "html"),
+      fileClass(8, "site/main.css", "css"),
+      fileClass(9, "data.json", "json")
+    ];
+    var text = view.createArchitectureDiagram(classes, [], {});
+    // A database is a cylinder, a cache a stadium, parsers parallelograms.
+    assert.ok(text.indexOf('File_lib_database_js[("lib/database.js<br/>database")]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_cache_js(["lib/cache.js<br/>cache"])') !== -1, text);
+    assert.ok(text.indexOf('File_parsers_javascript_js[/"parsers/javascript.js<br/>parser"/]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_parseJs_js[/"lib/parseJs.js<br/>parser"/]') !== -1, text);
+    // A router is a server by role and a config file is a config, but both keep the plain box shape.
+    assert.ok(text.indexOf('File_lib_router_js["lib/router.js<br/>server"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_config_js["lib/config.js<br/>config"]') !== -1, text);
+    // Plain code stays a box with its type line.
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript"]') !== -1, text);
+    // Colours by type, not by folder.
+    assert.ok(text.indexOf("classDef archJs fill:#eff6ff") !== -1, text);
+    assert.ok(text.indexOf("classDef archHtml fill:#f0fdf4") !== -1, text);
+    assert.ok(text.indexOf("classDef archCss fill:#f5f3ff") !== -1, text);
+    assert.ok(text.indexOf("classDef archJson fill:#fffbeb") !== -1, text);
+    assert.ok(text.indexOf("class File_lib_database_js archJs") !== -1, text);
+    assert.ok(text.indexOf("archGroup") === -1, text);
+    // The header documents the shapes and colours.
+    assert.ok(text.indexOf("%% Shapes: [(...)] database") !== -1, text);
+  });
+
+  it("nodeRole reads the filename, folder and capabilities — and nothing else", function () {
+    function role(file, caps) { return view.nodeRole({ file: file, cls: { capabilities: caps || [] } }); }
+    assert.strictEqual(role("lib/database.js"), "database");
+    assert.strictEqual(role("lib/userDb.js"), "database");
+    assert.strictEqual(role("lib/cache.js"), "cache");
+    assert.strictEqual(role("parsers/css.js"), "parser");
+    assert.strictEqual(role("lib/parseJs.js"), "parser");
+    assert.strictEqual(role("dashboard/server.js"), "server");
+    assert.strictEqual(role("lib/config.js"), "config");
+    assert.strictEqual(role("bin/wavi"), "entry");
+    assert.strictEqual(role("test/util.test.js"), "test");
+    // Substrings are not words: "latest" is not a test file, "adblock" is not a database.
+    assert.strictEqual(role("lib/latest.js"), "code");
+    assert.strictEqual(role("lib/adblock.js"), "code");
+    // Capabilities are the fallback when the filename says nothing.
+    assert.strictEqual(role("lib/plain.js", [{ kind: "storage" }]), "database");
+    assert.strictEqual(role("lib/plain.js", [{ kind: "route" }]), "server");
+    assert.strictEqual(role("lib/plain.js"), "code");
   });
 
   it("lists the file's functions and properties under labels, after what the file is", function () {
@@ -215,12 +288,8 @@ describe("architecture view", function () {
   });
 
   it("resolves GitHub click links from the enclosing repo, and none without one", function () {
-    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-gitbase-"));
-    fs.mkdirSync(path.join(root, ".git"), { recursive: true });
-    fs.writeFileSync(path.join(root, ".git", "config"), '[remote "origin"]\n\turl = https://github.com/example/repo.git\n');
-    fs.writeFileSync(path.join(root, ".git", "HEAD"), "ref: refs/heads/main\n");
+    var root = gitRepoFixture("main");
     var site = path.join(root, "site");
-    fs.mkdirSync(site);
     var base = view.resolveGitBase(site);
     assert.ok(base, "no git base resolved");
     assert.strictEqual(base.baseUrl, "https://github.com/example/repo/blob/main");
@@ -228,8 +297,74 @@ describe("architecture view", function () {
     assert.strictEqual(view.resolveGitBase(fs.mkdtempSync(path.join(os.tmpdir(), "wavi-nogit-"))), null);
   });
 
-  it("--architecture writes <name>-architecture.mmd next to the diagram", function () {
+  it("--git-ref wins over the default branch, and refs/heads/ is stripped", function () {
+    var root = gitRepoFixture("main");
+    var site = path.join(root, "site");
+    assert.strictEqual(view.resolveGitBase(site, "feature/x").baseUrl, "https://github.com/example/repo/blob/feature/x");
+    assert.strictEqual(view.resolveGitBase(site, "refs/heads/release").baseUrl, "https://github.com/example/repo/blob/release");
+    assert.strictEqual(view.resolveGitBase(site, "refs/remotes/origin/other").baseUrl, "https://github.com/example/repo/blob/other");
+  });
+
+  it("reads the url from [remote \"origin\"], not the first url in the config", function () {
+    var config = '[remote "upstream"]\n\turl = git@gitlab.com:other/repo.git\n[remote "origin"]\n\turl = https://github.com/example/repo.git\n';
+    var root = gitRepoFixture("main", config);
+    assert.strictEqual(view.resolveGitBase(path.join(root, "site")).baseUrl, "https://github.com/example/repo/blob/main");
+    var noOrigin = gitRepoFixture("main", '[remote "upstream"]\n\turl = https://github.com/example/repo.git\n');
+    assert.strictEqual(view.resolveGitBase(path.join(noOrigin, "site")), null);
+  });
+
+  it("resolves links on a detached HEAD, and none when no ref can be found", function () {
+    var root = gitRepoFixture("main");
+    // CI checks out a detached HEAD: a raw SHA, no ref line. Links must survive it.
+    fs.writeFileSync(path.join(root, ".git", "HEAD"), "9a79895d9430b1c2d3e4f5a6b7c8d9e0f1a2b3c4\n");
+    assert.strictEqual(view.resolveGitBase(path.join(root, "site")).baseUrl, "https://github.com/example/repo/blob/main");
+    var noRef = gitRepoFixture(null);
+    assert.strictEqual(view.resolveGitBase(path.join(noRef, "site")), null);
+    assert.strictEqual(view.resolveGitBase(path.join(noRef, "site"), "main").baseUrl, "https://github.com/example/repo/blob/main");
+  });
+
+  it("--git-ref sets the branch in the generated diagram and Markdown links", function () {
+    var root = gitRepoFixture("main");
+    var site = path.join(root, "site");
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
+    fs.mkdirSync(path.join(site, "lib"));
+    fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--overview-md", "--git-ref", "feature/x"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var text = fs.readFileSync(path.join(root, "out", "architecture-overview.mmd"), "utf8");
+    assert.ok(text.indexOf("https://github.com/example/repo/blob/feature/x/site/index.js") !== -1, text);
+    var md = fs.readFileSync(path.join(root, "out", "architecture-overview.md"), "utf8");
+    assert.ok(md.indexOf("https://github.com/example/repo/blob/feature/x/site/index.js") !== -1, md);
+    // The deprecated -architecture.* aliases carry the same content.
+    assert.strictEqual(fs.readFileSync(path.join(root, "out", "architecture-architecture.mmd"), "utf8"), text);
+    assert.strictEqual(fs.readFileSync(path.join(root, "out", "architecture-architecture.md"), "utf8"), md);
+  });
+
+  it("--overview writes <name>-overview.mmd next to the diagram, plus the -architecture alias", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(path.join(site, "lib"), { recursive: true });
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
+    fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var archPath = path.join(root, "out", "architecture-overview.mmd");
+    assert.ok(fs.existsSync(archPath), "overview file missing");
+    var text = fs.readFileSync(archPath, "utf8");
+    assert.ok(text.indexOf("flowchart LR") !== -1, text);
+    assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
+    assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
+    // The file's functions are listed on its node, under the label, not hidden.
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>helper()"]') !== -1, text);
+    var aliasPath = path.join(root, "out", "architecture-architecture.mmd");
+    assert.ok(fs.existsSync(aliasPath), "deprecated alias file missing");
+    assert.strictEqual(fs.readFileSync(aliasPath, "utf8"), text);
+  });
+
+  it("--architecture is a deprecated alias for --overview", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-alias-"));
     var site = path.join(root, "site");
     fs.mkdirSync(path.join(site, "lib"), { recursive: true });
     fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
@@ -237,17 +372,10 @@ describe("architecture view", function () {
     var out = path.join(root, "out", "architecture.mmd");
     var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture"], { encoding: "utf8" });
     assert.strictEqual(result.status, 0, result.stderr);
-    var archPath = path.join(root, "out", "architecture-architecture.mmd");
-    assert.ok(fs.existsSync(archPath), "architecture file missing");
-    var text = fs.readFileSync(archPath, "utf8");
-    assert.ok(text.indexOf("flowchart LR") !== -1, text);
-    assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
-    assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
-    // The file's functions are listed on its node, under the label, not hidden.
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>helper()"]') !== -1, text);
+    assert.ok(fs.existsSync(path.join(root, "out", "architecture-overview.mmd")), "overview file missing via alias flag");
   });
 
-  it("--check --architecture passes when up to date and fails after a code change", function () {
+  it("--check --overview passes when up to date and fails after a code change", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-check-"));
     var site = path.join(root, "site");
     fs.mkdirSync(path.join(site, "lib"), { recursive: true });
@@ -255,17 +383,17 @@ describe("architecture view", function () {
     fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
     fs.writeFileSync(path.join(site, "lib", "other.js"), "function other() {}");
     var out = path.join(root, "out", "architecture.mmd");
-    var gen = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture"], { encoding: "utf8" });
+    var gen = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview"], { encoding: "utf8" });
     assert.strictEqual(gen.status, 0, gen.stderr);
-    var checkOk = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--check"], { encoding: "utf8" });
+    var checkOk = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--check"], { encoding: "utf8" });
     assert.strictEqual(checkOk.status, 0, checkOk.stdout + checkOk.stderr);
     fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');\nrequire('./lib/other.js');\n");
-    var checkStale = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--check"], { encoding: "utf8" });
+    var checkStale = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--check"], { encoding: "utf8" });
     assert.strictEqual(checkStale.status, 1, checkStale.stdout + checkStale.stderr);
-    assert.ok(checkStale.stderr.indexOf("architecture-architecture.mmd") !== -1, checkStale.stderr);
+    assert.ok(checkStale.stderr.indexOf("architecture-overview.mmd") !== -1, checkStale.stderr);
   });
 
-  it("--architecture-md writes <name>-architecture.md, and --architecture-detail high uncaps the diagram", function () {
+  it("--overview-md writes <name>-overview.md, and --overview-detail high uncaps the diagram", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-md-"));
     var site = path.join(root, "site");
     fs.mkdirSync(path.join(site, "lib"), { recursive: true });
@@ -274,31 +402,34 @@ describe("architecture view", function () {
     for (var i = 1; i <= 10; i++) util += "function f" + i + "() {}\n";
     fs.writeFileSync(path.join(site, "lib", "util.js"), util);
     var out = path.join(root, "out", "architecture.mmd");
-    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--architecture-md", "--architecture-detail", "high"], { encoding: "utf8" });
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--overview-md", "--overview-detail", "high"], { encoding: "utf8" });
     assert.strictEqual(result.status, 0, result.stderr);
-    var mdPath = path.join(root, "out", "architecture-architecture.md");
-    assert.ok(fs.existsSync(mdPath), "architecture md missing");
+    var mdPath = path.join(root, "out", "architecture-overview.md");
+    assert.ok(fs.existsSync(mdPath), "overview md missing");
     var md = fs.readFileSync(mdPath, "utf8");
     assert.ok(md.indexOf("# Architecture\n") === 0, md);
     assert.ok(md.indexOf("- f10()\n") !== -1, md);
     assert.ok(md.indexOf("more functions") === -1, md);
-    var arch = fs.readFileSync(path.join(root, "out", "architecture-architecture.mmd"), "utf8");
+    var arch = fs.readFileSync(path.join(root, "out", "architecture-overview.mmd"), "utf8");
     assert.ok(arch.indexOf("f10()") !== -1, arch);
     assert.ok(arch.indexOf("Detail: high") !== -1, arch);
   });
 
-  it("--architecture-md alone writes only the Markdown, and a bad detail level fails", function () {
+  it("--overview-md alone writes only the Markdown, and a bad detail level fails", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-md-only-"));
     var site = path.join(root, "site");
     fs.mkdirSync(site);
     fs.writeFileSync(path.join(site, "index.js"), "function helper() {}");
     var out = path.join(root, "out", "architecture.mmd");
-    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-md"], { encoding: "utf8" });
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview-md"], { encoding: "utf8" });
     assert.strictEqual(result.status, 0, result.stderr);
-    assert.ok(fs.existsSync(path.join(root, "out", "architecture-architecture.md")), "md missing");
-    assert.ok(!fs.existsSync(path.join(root, "out", "architecture-architecture.mmd")), "flowchart should not exist without --architecture");
-    var bad = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-detail", "huge"], { encoding: "utf8" });
+    assert.ok(fs.existsSync(path.join(root, "out", "architecture-overview.md")), "md missing");
+    assert.ok(!fs.existsSync(path.join(root, "out", "architecture-overview.mmd")), "flowchart should not exist without --overview");
+    var bad = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview-detail", "huge"], { encoding: "utf8" });
     assert.notStrictEqual(bad.status, 0, bad.stdout + bad.stderr);
-    assert.ok((bad.stderr + bad.stdout).indexOf("Unknown --architecture-detail") !== -1, bad.stderr + bad.stdout);
+    assert.ok((bad.stderr + bad.stdout).indexOf("Unknown --overview-detail") !== -1, bad.stderr + bad.stdout);
+    var badAlias = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-detail", "huge"], { encoding: "utf8" });
+    assert.notStrictEqual(badAlias.status, 0, badAlias.stdout + badAlias.stderr);
+    assert.ok((badAlias.stderr + badAlias.stdout).indexOf("Unknown --architecture-detail") !== -1, badAlias.stderr + badAlias.stdout);
   });
 });

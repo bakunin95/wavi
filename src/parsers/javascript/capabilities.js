@@ -8,6 +8,10 @@ var astWalk = require("../../lib/astWalk");
 function stringLiteral(node) {
   if (!node) return "";
   if ((node.type === "Literal" || node.type === "StringLiteral") && typeof node.value === "string") return node.value;
+  // A template literal with no ${...} is a plain string: `/signup` === "/signup".
+  if (node.type === "TemplateLiteral" && node.quasis && node.quasis.length === 1 && (!node.expressions || node.expressions.length === 0)) {
+    return node.quasis[0].value.cooked != null ? node.quasis[0].value.cooked : node.quasis[0].value.raw;
+  }
   return "";
 }
 
@@ -86,6 +90,144 @@ function collectImportBindings(ast) {
   return bindings;
 }
 
+/** Module source of a require() expression, incl. require("x")(...) and require("x").prop. */
+function requireSource(node) {
+  if (!node) return null;
+  if (node.type === "CallExpression" && node.callee && node.callee.type === "Identifier" && node.callee.name === "require") {
+    return stringLiteral(node.arguments && node.arguments[0]);
+  }
+  if (node.type === "CallExpression") return requireSource(node.callee);
+  if (node.type === "MemberExpression") return requireSource(node.object);
+  return null;
+}
+
+/** Local name -> module source for `var x = require("mod")` (incl. require("mod")(...)). */
+function collectRequireBindings(ast) {
+  var bindings = {};
+  astWalk.simple(ast, {
+    VariableDeclarator: function (node) {
+      if (!node.id || node.id.type !== "Identifier" || !node.init) return;
+      var source = requireSource(node.init);
+      if (source) bindings[node.id.name] = source;
+    }
+  });
+  return bindings;
+}
+
+/** Local name -> constructor name for `var x = new Ctor(...)`. */
+function collectNewBindings(ast) {
+  var instances = {};
+  astWalk.simple(ast, {
+    VariableDeclarator: function (node) {
+      if (!node.id || node.id.type !== "Identifier" || !node.init) return;
+      if (node.init.type !== "NewExpression") return;
+      instances[node.id.name] = calleeName(node.init.callee);
+    }
+  });
+  return instances;
+}
+
+/**
+ * Normalise a URL/key expression to a pattern: "/api/orders/" + id -> "/api/orders/{id}",
+ * `order:${id}` -> "order:{id}". Literals pass through unchanged.
+ */
+function urlPattern(node) {
+  if (!node) return "";
+  var lit = stringLiteral(node);
+  if (lit) return lit;
+  if (node.type === "TemplateLiteral") {
+    var out = "";
+    (node.quasis || []).forEach(function (q, i) {
+      out += q.value && q.value.cooked != null ? q.value.cooked : "";
+      var expr = (node.expressions || [])[i];
+      if (expr) out += "{" + (expr.type === "Identifier" ? expr.name : "?") + "}";
+    });
+    return out;
+  }
+  if (node.type === "BinaryExpression" && node.operator === "+") {
+    return urlPattern(node.left) + urlPattern(node.right);
+  }
+  if (node.type === "Identifier") return "{" + node.name + "}";
+  if (node.type === "MemberExpression") {
+    var prop = node.property && (node.property.name || node.property.value);
+    return "{" + (prop || "?") + "}";
+  }
+  return "";
+}
+
+/** Readable name of a route argument: an identifier, a dotted member, or "inline" for a function. */
+function argName(node) {
+  if (!node) return "";
+  if (node.type === "Identifier") return node.name;
+  if (node.type === "MemberExpression") return calleeName(node);
+  if (node.type === "FunctionExpression" || node.type === "ArrowFunctionExpression") return "inline";
+  return "";
+}
+
+/** Object a route is registered on: app/router/server/api/route, or a name ending in Router. */
+function isRouteObject(name) {
+  if (!name) return false;
+  if (["app", "router", "server", "api", "route"].indexOf(name) !== -1) return true;
+  return /Router$/.test(name) || /router$/.test(name);
+}
+
+/** What a mount attaches: require("./routes/orders") -> "router=./routes/orders". */
+function mountTargetName(node) {
+  if (!node) return "";
+  var source = requireSource(node);
+  if (source) return "router=" + source;
+  var name = argName(node);
+  return name ? "router=" + name : "";
+}
+
+var REDIS_SOURCES = ["ioredis", "redis"];
+var REDIS_METHODS = ["get", "set", "setex", "del", "expire", "exists", "incr", "decr", "hget", "hset", "hdel", "sadd", "smembers"];
+
+/** True when a local name is a Redis client: the name itself, a redis import, or new Redis(). */
+function isRedisClient(name, requireBindings, newBindings) {
+  if (!name) return false;
+  if (name === "redis") return true;
+  if (REDIS_SOURCES.indexOf(requireBindings[name]) !== -1) return true;
+  var ctor = newBindings[name];
+  if (!ctor) return false;
+  if (ctor === "Redis") return true;
+  return REDIS_SOURCES.indexOf(requireBindings[ctor]) !== -1;
+}
+
+/** True when a local name is a Prisma client: the name itself, or new PrismaClient(). */
+function isPrismaClient(name, requireBindings, newBindings) {
+  if (!name) return false;
+  if (name === "prisma") return true;
+  var ctor = newBindings[name];
+  if (!ctor) return false;
+  if (ctor === "PrismaClient") return true;
+  return requireBindings[ctor] === "@prisma/client";
+}
+
+var EXTERNAL_SOURCES = {
+  "stripe": "stripe",
+  "openai": "openai",
+  "twilio": "twilio",
+  "@sendgrid/mail": "sendgrid"
+};
+
+/** External service behind a module source, or null (aws/gcp SDKs by prefix). */
+function externalServiceOf(source) {
+  if (!source) return null;
+  if (EXTERNAL_SOURCES[source]) return EXTERNAL_SOURCES[source];
+  if (source.indexOf("@aws-sdk/") === 0) return "aws";
+  if (source.indexOf("@google-cloud/") === 0) return "gcp";
+  return null;
+}
+
+/** Merged bindings (ESM + CJS): local name -> module source. Shared with the system-map walker. */
+function collectBindings(ast) {
+  var bindings = collectImportBindings(ast);
+  var req = collectRequireBindings(ast);
+  Object.keys(req).forEach(function (k) { bindings[k] = req[k]; });
+  return bindings;
+}
+
 function collectExports(ast, capabilities) {
   astWalk.simple(ast, {
     ExportNamedDeclaration: function (node) {
@@ -153,6 +295,12 @@ function collect(ast, options) {
   var capabilities = [];
   var renders = [];
   var importBindings = collectImportBindings(ast);
+  var requireBindings = collectRequireBindings(ast);
+  var newBindings = collectNewBindings(ast);
+  // ESM and CJS bindings answer the same question ("where did this name come from?").
+  var allBindings = {};
+  Object.keys(importBindings).forEach(function (k) { allBindings[k] = importBindings[k]; });
+  Object.keys(requireBindings).forEach(function (k) { allBindings[k] = requireBindings[k]; });
 
   astWalk.ancestor(ast, {
     CallExpression: function (node) {
@@ -171,19 +319,19 @@ function collect(ast, options) {
         var method = "GET";
         var methodNode = objectProperty(args[1], "method");
         if (methodNode) method = stringLiteral(methodNode).toUpperCase() || method;
-        capabilities.push({ kind: "network", name: method, detail: stringLiteral(args[0]), line: line });
+        capabilities.push({ kind: "network", name: method, detail: urlPattern(args[0]), line: line });
         return;
       }
 
       if (callee === "axios" || /^axios\./.test(callee)) {
         var axiosMethod = last === "axios" ? "GET" : last.toUpperCase();
-        capabilities.push({ kind: "network", name: axiosMethod, detail: stringLiteral(args[0]), line: line });
+        capabilities.push({ kind: "network", name: axiosMethod, detail: urlPattern(args[0]), line: line });
         return;
       }
 
       if (/^\$\.(ajax|get|post|getJSON|getScript)$/.test(callee)) {
         var jqMethod = last === "ajax" ? "GET" : last.replace(/^get/, "GET ").toUpperCase();
-        capabilities.push({ kind: "network", name: jqMethod.split(" ")[0], detail: stringLiteral(args[0]), line: line });
+        capabilities.push({ kind: "network", name: jqMethod.split(" ")[0], detail: urlPattern(args[0]), line: line });
         return;
       }
 
@@ -221,13 +369,56 @@ function collect(ast, options) {
       }
 
       if (callee === "XMLHttpRequest.open") {
-        capabilities.push({ kind: "network", name: stringLiteral(args[0]).toUpperCase() || "GET", detail: stringLiteral(args[1]), line: line });
+        capabilities.push({ kind: "network", name: stringLiteral(args[0]).toUpperCase() || "GET", detail: urlPattern(args[1]), line: line });
         return;
       }
 
-      // Express/Fastify/Hono-style route registration: app.get("/users", handler)
-      if (/^(app|router|server|api|route)\.(get|post|put|patch|delete|all|use)$/.test(callee) && stringLiteral(args[0]).charAt(0) === "/") {
-        capabilities.push({ kind: "route", name: last.toUpperCase() + " " + stringLiteral(args[0]), detail: callee, line: line });
+      // Express/Fastify/Hono-style route registration: app.get("/users", handler).
+      // Handler + middleware are recorded so the system map can follow the call chain;
+      // mounts (app.use("/api", router)) are a separate kind — the map joins them to
+      // the router's own routes to get the full path.
+      if (/^(get|post|put|patch|delete|all|use)$/.test(last) && stringLiteral(args[0]).charAt(0) === "/") {
+        var routeObject = callee.split(".").slice(0, -1).join(".");
+        if (!isRouteObject(routeObject)) return;
+        var routePath = stringLiteral(args[0]);
+        if (last === "use") {
+          capabilities.push({ kind: "mount", name: routePath, detail: mountTargetName(args[1]), line: line });
+          return;
+        }
+        var handlerName = argName(args[args.length - 1]);
+        var middlewareNames = args.slice(1, -1).map(argName).filter(Boolean).join(",");
+        var routeDetail = "handler=" + handlerName + (middlewareNames ? "; middleware=" + middlewareNames : "");
+        capabilities.push({ kind: "route", name: last.toUpperCase() + " " + routePath, detail: routeDetail, line: line });
+        return;
+      }
+
+      // Redis: redis.get("order:{id}"), redis.set(key, value, "EX", 300), redis.del(key).
+      // The key pattern and TTL are what the cache map is built from.
+      var cacheRoot = callee.split(".")[0];
+      if (isRedisClient(cacheRoot, allBindings, newBindings) && REDIS_METHODS.indexOf(last) !== -1) {
+        var cacheOp = (last === "get" || last === "hget") ? "read"
+          : (last === "del" || last === "hdel") ? "invalidate"
+          : (last === "set" || last === "setex" || last === "hset" || last === "sadd") ? "write" : last;
+        var cacheTtl = null;
+        if (last === "setex") cacheTtl = numberLiteral(args[1]);
+        else if (last === "set" && stringLiteral(args[2]).toUpperCase() === "EX") cacheTtl = numberLiteral(args[3]);
+        var cacheDetail = "op=" + cacheOp + (cacheTtl !== null ? "; ttl=" + cacheTtl : "");
+        capabilities.push({ kind: "cache", name: urlPattern(args[0]) || last, detail: cacheDetail, line: line });
+        return;
+      }
+
+      // Prisma: prisma.order.findUnique / prisma.user.count — model ops on the client.
+      var dbMatch = /^([A-Za-z_$][\w$]*)\.([A-Za-z_][\w$]*)\.(findUnique|findMany|findFirst|create|update|upsert|delete|deleteMany|updateMany|count|aggregate|groupBy)$/.exec(callee);
+      if (dbMatch && isPrismaClient(dbMatch[1], allBindings, newBindings)) {
+        capabilities.push({ kind: "db", name: callee, detail: "model=" + dbMatch[2], line: line });
+        return;
+      }
+
+      // External services: stripe.paymentIntents.retrieve, s3.putObject, openai.chat...
+      var extRoot = callee.split(".")[0];
+      var extService = externalServiceOf(allBindings[extRoot]) || externalServiceOf(allBindings[newBindings[extRoot]]);
+      if (extService) {
+        capabilities.push({ kind: "external", name: callee, detail: extService, line: line });
         return;
       }
 
@@ -282,4 +473,14 @@ function collect(ast, options) {
   return { capabilities: capabilities, renders: renders };
 }
 
-module.exports = { collect: collect };
+module.exports = {
+  collect: collect,
+  collectBindings: collectBindings,
+  collectNewBindings: collectNewBindings,
+  calleeName: calleeName,
+  stringLiteral: stringLiteral,
+  urlPattern: urlPattern,
+  isRedisClient: isRedisClient,
+  isPrismaClient: isPrismaClient,
+  externalServiceOf: externalServiceOf
+};

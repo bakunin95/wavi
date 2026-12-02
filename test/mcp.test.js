@@ -86,7 +86,8 @@ describe("mcp tools", function () {
     assert.deepStrictEqual(routes.routes.map(function (r) { return r.method + " " + r.path; }),
       ["GET /api/users", "POST /api/users"]);
     assert.strictEqual(routes.routes[0].file, "server/app.js");
-    assert.strictEqual(routes.routes[0].handler, "app.get");
+    assert.strictEqual(routes.routes[0].handler, "inline");
+    assert.deepStrictEqual(routes.routes[0].middleware, []);
     var oneFile = call(fx.server, "get_routes", { file: "server/app.js" });
     assert.strictEqual(oneFile.total, 2);
     var none = call(fx.server, "get_routes", { file: "lib/util.js" });

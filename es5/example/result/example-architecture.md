@@ -4,7 +4,7 @@
 
 ## (root)
 
-### [a.html](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/a.html)
+### [a.html](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/a.html)
 
 navigation b.html — internal page
 
@@ -12,7 +12,7 @@ navigation b.html — internal page
 
 - link : link = css/a.css
 
-### [b.html](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/b.html)
+### [b.html](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/b.html)
 
 navigation c.html — internal page
 
@@ -20,7 +20,7 @@ navigation c.html — internal page
 
 - link : link = css/main.css
 
-### [c.html](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/c.html)
+### [c.html](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/c.html)
 
 HTML
 
@@ -30,7 +30,7 @@ HTML
 
 ## css
 
-### [css/a.css](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/css/a.css)
+### [css/a.css](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/css/a.css)
 
 CSS
 
@@ -38,9 +38,9 @@ CSS
 
 - font-size = 12px
 
-### [css/main.css](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/css/main.css)
+### [css/main.css](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/css/main.css)
 
-CSS
+entry point
 
 **properties:**
 
@@ -48,7 +48,7 @@ CSS
 
 ## js
 
-### [js/s.js](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/js/s.js)
+### [js/s.js](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/js/s.js)
 
 dialog alert — This is bar.js
 
@@ -62,11 +62,11 @@ dialog alert — This is bar.js
 - a
 - b
 
-### [js/s1.js](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/js/s1.js)
+### [js/s1.js](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/js/s1.js)
 
 JavaScript
 
-### [js/sClass.js](https://github.com/bakunin95/wavi/blob/feature/architecture-readable-and-md/es5/example/website_example/js/sClass.js)
+### [js/sClass.js](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/js/sClass.js)
 
 dialog alert — This is foo.js
 

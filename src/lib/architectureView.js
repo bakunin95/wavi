@@ -4,14 +4,16 @@
 // The classDiagram is the exhaustive view: every file and every unit inside it, with every
 // member. That is the right thing to commit and check, but it is unreadable at a glance on a
 // real codebase (WAVI's own src/ is 56 classes / 637 lines). This view is the readable trade:
-// one node per file, files grouped by folder, edges labelled in plain English — and every
-// node has the same shape, so it reads at a glance: the file path, what the file is or
-// does, then its functions and properties under plain labels, capped so a box never
-// explodes. How much each node shows is the detail level (low / medium / high), and the
-// same view renders as Markdown (createArchitectureMarkdown) for readers with no diagram
-// library at all. Every node, every function and every edge still comes from the parsed
-// model — nothing is invented, nothing is sampled. A node that is not in wavi-graph.json
-// is not in this diagram, and a function that is not in the code is not in a node.
+// one node per file, files grouped by folder, edges labelled in plain English — and each
+// node takes the shape of what it is, so the diagram reads like a system, not a textbook:
+// a database is a cylinder, a cache is a stadium, a parser is a parallelogram, everything
+// else is a plain box; the colour marks the file type (blue script, green page, violet
+// style, amber data). How much each node shows is the detail level (low / medium / high),
+// and the same view renders as Markdown (createArchitectureMarkdown) for readers with no
+// diagram library at all. Every node, every function and every edge still comes from the
+// parsed model — nothing is invented, nothing is sampled. A node that is not in
+// wavi-graph.json is not in this diagram, and a function that is not in the code is not
+// in a node.
 //
 // Output is a Mermaid flowchart (flowchart LR), not a classDiagram, so it renders the same
 // way in GitHub Markdown, the Mermaid Live Editor and the --html viewer.
@@ -72,24 +74,25 @@ function groupId(group) {
   return "group_" + group.replace(/[^A-Za-z0-9]+/g, "_");
 }
 
-// One muted colour per top-level folder, so a group reads as a group at a glance.
-// The palette is deliberately soft: pale fills, darker strokes and text, no primary colours.
-// Root files get a neutral grey. Colours are assigned by sorted folder name, so the same
-// codebase always gets the same colours.
-var GROUP_COLOURS = [
-  { fill: "#e8eefc", stroke: "#3b5bdb", text: "#1e3a8a" },
-  { fill: "#fdf3d7", stroke: "#b45309", text: "#78350f" },
-  { fill: "#e6f4ea", stroke: "#2f7d32", text: "#14532d" },
-  { fill: "#fde8e8", stroke: "#c81e3a", text: "#7f1d1d" },
-  { fill: "#ece9fb", stroke: "#5b4bc4", text: "#312e81" }
-];
-var ROOT_COLOUR = { fill: "#f1f5f9", stroke: "#64748b", text: "#0f172a" };
+// One colour per file type, so a node reads as what it is at a glance — blue script,
+// green page, violet style, amber data. Folder subgraphs stay as grouping; the colour
+// no longer comes from the folder, so the same file keeps its colour in every codebase.
+// The palette is the blueprint one: a tinted fill, one strong stroke, dark text.
+var TYPE_COLOURS = {
+  js: { fill: "#eff6ff", stroke: "#2563eb", text: "#1e3a8a" },
+  ts: { fill: "#eff6ff", stroke: "#2563eb", text: "#1e3a8a" },
+  html: { fill: "#f0fdf4", stroke: "#16a34a", text: "#14532d" },
+  css: { fill: "#f5f3ff", stroke: "#7c3aed", text: "#4c1d95" },
+  json: { fill: "#fffbeb", stroke: "#d97706", text: "#78350f" }
+};
+var OTHER_COLOUR = { fill: "#f8fafc", stroke: "#64748b", text: "#0f172a" };
 
-function groupColour(topGroup, topGroups) {
-  if (!topGroup) return { name: "archRoot", colour: ROOT_COLOUR };
-  var index = topGroups.indexOf(topGroup);
-  if (index < 0) index = 0;
-  return { name: "archGroup" + (index % GROUP_COLOURS.length), colour: GROUP_COLOURS[index % GROUP_COLOURS.length] };
+function typeColour(type) {
+  var t = String(type || "").toLowerCase();
+  if (t === "jsx") t = "js";
+  if (t === "tsx") t = "ts";
+  if (TYPE_COLOURS[t]) return { name: "arch" + t.charAt(0).toUpperCase() + t.slice(1), colour: TYPE_COLOURS[t] };
+  return { name: "archOther", colour: OTHER_COLOUR };
 }
 
 function typeLabel(type) {
@@ -102,15 +105,84 @@ function typeLabel(type) {
   return t ? t.toUpperCase() : "";
 }
 
+/** Split a file's stem into words (camelCase and separators count as breaks),
+ * so "userDb" is ["user", "db"] and "latest" stays ["latest"] — a substring
+ * test would call "latest" a test file and "adblock" a database. */
+function fileWords(filePath) {
+  var base = String(filePath || "").replace(/\\/g, "/").split("/").pop() || "";
+  var stem = base.replace(/\.[^.]+$/, "");
+  return stem.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+/** The one-line name of a role, used as the node's identity line when the file
+ * has no behaviour to show. Roles with no label here fall back to the file type. */
+var ROLE_LABELS = {
+  database: "database",
+  cache: "cache",
+  parser: "parser",
+  server: "server",
+  config: "config",
+  entry: "entry point",
+  test: "test"
+};
+
+/**
+ * The semantic role of a file: what it *is* in the system, not just its language.
+ * The filename decides first — a file called database.js is a database whatever it
+ * contains, and a parsers/ folder holds parsers. Capabilities decide second: a file
+ * that stores is a store, a file that declares routes is a server. The role decides
+ * the node's shape in the diagram and its identity line when it has no behaviour
+ * to show — a database.js with no recorded behaviour still says "database" instead
+ * of the unhelpful "JavaScript". Returns "code" for a plain file.
+ */
+function nodeRole(node) {
+  var file = String((node && node.file) || "").replace(/\\/g, "/");
+  var words = fileWords(file);
+  function has(word) { return words.indexOf(word) !== -1; }
+  function hasPrefix(prefix) { return words.some(function (w) { return w.indexOf(prefix) === 0; }); }
+  if (has("db") || has("database")) return "database";
+  if (has("cache") || hasPrefix("cache")) return "cache";
+  if (has("parser") || has("parse") || hasPrefix("pars") || /(^|\/)parsers\//.test(file)) return "parser";
+  if (has("server") || has("router") || has("routes")) return "server";
+  if (has("cli") || has("main") || /(^|\/)bin\//.test(file)) return "entry";
+  if (has("config") || hasPrefix("config")) return "config";
+  if (has("test") || has("tests") || has("spec") || /(^|\/)(test|tests|__tests__)\//.test(file)) return "test";
+  var caps = (node && node.cls && node.cls.capabilities) || [];
+  function hasCap(kind) { return caps.some(function (c) { return c.kind === kind; }); }
+  if (hasCap("storage")) return "database";
+  if (hasCap("route")) return "server";
+  return "code";
+}
+
+/** Mermaid shape brackets per role: a database is a cylinder, a cache a stadium,
+ * a parser a parallelogram (source in, model out). Everything else is a plain box.
+ * The label is quoted inside the brackets, like the rectangle form. */
+var ROLE_SHAPES = {
+  database: { open: '[("', close: '")]' },
+  cache: { open: '(["', close: '"])' },
+  parser: { open: '[/"', close: '"/]' }
+};
+
 /**
  * Find the GitHub blob base URL for the analysed folder, by walking up to the enclosing
- * git repository. Reads .git/config (remote origin) and .git/HEAD (current branch) from
- * disk only; no git binary, no network. Returns null when there is no git repo, no
- * GitHub remote, or no branch — the diagram is still written, just without click links.
+ * git repository. Reads .git/config ([remote "origin"] only) and the ref to link to
+ * from disk only; no git binary, no network. Returns null when there is no git repo,
+ * no GitHub remote, or no ref — the diagram is still written, just without click links.
+ *
+ * The ref never comes from the checked-out branch: .git/HEAD points at whatever branch
+ * (or detached commit) the checkout happens to be on, so links built from it go stale
+ * after a merge and differ between a local run and CI — GitHub Actions checks out a
+ * detached HEAD, which used to drop the links entirely (the PR comment had none).
+ * Instead the ref is, in order:
+ *   1. the explicit --git-ref value (e.g. master, or a PR branch);
+ *   2. the repo's recorded default branch, from refs/remotes/origin/HEAD.
+ * When neither resolves there are no links — the same output on every machine.
  * @param {string} rootFolder - Analysed folder (absolute or relative)
+ * @param {string} [gitRef] - Explicit ref to link to (see --git-ref)
  * @returns {{ baseUrl: string, gitRoot: string, analysedRel: string } | null}
  */
-function resolveGitBase(rootFolder) {
+function resolveGitBase(rootFolder, gitRef) {
   if (!rootFolder) return null;
   var dir = path.resolve(String(rootFolder));
   var gitDir = null;
@@ -142,28 +214,46 @@ function resolveGitBase(rootFolder) {
   if (!gitDir || !gitRoot) return null;
 
   var config = null;
-  var head = null;
   try { config = fs.readFileSync(path.join(gitDir, "config"), "utf8"); } catch (e) { return null; }
-  try { head = fs.readFileSync(path.join(gitDir, "HEAD"), "utf8").trim(); } catch (e) { return null; }
 
-  var branchMatch = head.match(/^ref:\s*refs\/heads\/(.+)$/);
-  if (!branchMatch) return null;
-  var branch = branchMatch[1];
+  // The ref: explicit --git-ref wins; else the default branch recorded in
+  // refs/remotes/origin/HEAD. The checked-out branch is never read.
+  var ref = gitRef ? String(gitRef).trim() : "";
+  ref = ref.replace(/^refs\/heads\//, "").replace(/^refs\/remotes\/origin\//, "");
+  if (!ref) {
+    try {
+      var headRef = fs.readFileSync(path.join(gitDir, "refs", "remotes", "origin", "HEAD"), "utf8").trim();
+      var headMatch = headRef.match(/^ref:\s*refs\/remotes\/origin\/(.+)$/);
+      if (headMatch) ref = headMatch[1];
+    } catch (e) { /* no recorded default branch; fall through to no links */ }
+  }
+  if (!ref) return null;
 
-  // Remote origin URL: https://github.com/owner/repo(.git), git@github.com:owner/repo(.git),
-  // or ssh://git@github.com/owner/repo(.git). Only the owner/repo part is kept.
-  var urlMatch = config.match(/url\s*=\s*([^\r\n]+)/);
-  if (!urlMatch) return null;
-  var repoMatch = String(urlMatch[1]).trim().match(/github\.com[/:]([^/\s]+\/[^/\s]+?)(?:\.git)?\s*$/);
+  // Remote origin URL: only the [remote "origin"] section, not the first
+  // url = anywhere in the file (another remote's URL would point elsewhere).
+  var url = remoteOriginUrl(config);
+  if (!url) return null;
+  var repoMatch = url.match(/github\.com[/:]([^/\s]+\/[^/\s]+?)(?:\.git)?\s*$/);
   if (!repoMatch) return null;
 
   var analysedRel = path.relative(gitRoot, path.resolve(String(rootFolder))).replace(/\\/g, "/");
   if (analysedRel === ".") analysedRel = "";
   return {
-    baseUrl: "https://github.com/" + repoMatch[1] + "/blob/" + branch,
+    baseUrl: "https://github.com/" + repoMatch[1] + "/blob/" + ref,
     gitRoot: gitRoot,
     analysedRel: analysedRel
   };
+}
+
+/** The url = line inside the [remote "origin"] section of a git config, or null. */
+function remoteOriginUrl(config) {
+  var start = config.indexOf('[remote "origin"]');
+  if (start === -1) return null;
+  var rest = config.slice(start);
+  var nextSection = rest.indexOf("\n[", 1);
+  var section = nextSection === -1 ? rest : rest.slice(0, nextSection);
+  var urlMatch = section.match(/url\s*=\s*([^\r\n]+)/);
+  return urlMatch ? urlMatch[1].trim() : null;
 }
 
 function fileUrl(gitBase, filePath) {
@@ -205,6 +295,10 @@ function nodeContent(node, membersByFile, detail) {
   var behaviour = capabilities.forDiagram(node.cls.capabilities || [], 1);
   if (behaviour.length) {
     content.identity = cleanLabel(behaviour[0], 60);
+  } else if (ROLE_LABELS[nodeRole(node)]) {
+    // A database with no recorded behaviour still says "database" — the role
+    // is what the file is, and it beats the bare file type ("JavaScript").
+    content.identity = ROLE_LABELS[nodeRole(node)];
   } else {
     content.identity = typeLabel(node.cls.type);
   }
@@ -330,7 +424,7 @@ function collectArchitecture(classes, relations) {
  * Build the architecture flowchart from the canonical model (same input as graph.createMermaid).
  * @param {Array} classes - Canonical classes (see canonical.js)
  * @param {Array} relations - Canonical relations
- * @param {Object} [options] - { rootFolder } for GitHub click links, { architectureDetail }
+ * @param {Object} [options] - { rootFolder } for GitHub click links, { gitRef } for the ref the links point at, { architectureDetail }
  * @returns {string} Mermaid flowchart text, or "" when there are no files to draw
  */
 function createArchitectureDiagram(classes, relations, options) {
@@ -341,15 +435,7 @@ function createArchitectureDiagram(classes, relations, options) {
   var membersByFile = collected.membersByFile;
   var detail = detailLevel(options);
 
-  var gitBase = resolveGitBase(options && options.rootFolder);
-
-  // Top-level folders, sorted, decide the colour of every node inside them.
-  var topGroups = [];
-  nodes.forEach(function (node) {
-    var top = groupOf(node.file);
-    if (top && topGroups.indexOf(top) === -1) topGroups.push(top);
-  });
-  topGroups.sort(compareStrings);
+  var gitBase = resolveGitBase(options && options.rootFolder, options && options.gitRef);
 
   var lines = [];
   // Left-to-right, not top-to-bottom: in TD the source pages sit in ranks above the
@@ -357,33 +443,40 @@ function createArchitectureDiagram(classes, relations, options) {
   // diagram is empty air (the sample site rendered mostly blank). In LR the pages
   // sit in a column on the left and the assets in columns on the right, edges stay
   // short and horizontal, and the subgraphs stay compact.
-  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 16, \"rankSpacing\": 24, \"htmlLabels\": true}}}%%");
+  // useMaxWidth false: render at natural size instead of scaling the whole
+  // diagram down to fit its container — scaled-to-fit is unreadable on a
+  // big graph. Mermaid itself (mermaid.live, the --html viewer) respects
+  // this; whether GitHub's preview does is verified on the PR, not assumed.
+  lines.push("%%{init: {\"flowchart\": {\"nodeSpacing\": 16, \"rankSpacing\": 24, \"htmlLabels\": true, \"useMaxWidth\": false}}}%%");
   var detailNote = detail === "low" ? "file + what it is" :
     detail === "high" ? "file + what it is, all functions and properties labelled" :
     "file + what it is, labelled functions and properties (capped at " + MAX_SECTION_ITEMS + " per section; the classDiagram lists everything)";
   lines.push("%% WAVI architecture — " + nodes.length + " files, " + edges.length + " file-to-file edges. Detail: " + detail + " — " + detailNote + ". Every edge is a real reference in the code.");
+  lines.push("%% Shapes: [(...)] database · ([...]) cache · [/.../] parser — everything else is code. Colours mark the file type: blue script, green page, violet style, amber data.");
   lines.push("flowchart LR");
   lines.push("");
-  var usedColours = {};
-  topGroups.forEach(function (top) {
-    var gc = groupColour(top, topGroups);
-    usedColours[gc.name] = gc.colour;
+  // One classDef per file type present, so a node keeps its colour in any codebase.
+  var usedTypes = {};
+  nodes.forEach(function (node) {
+    var tc = typeColour(node.cls.type);
+    usedTypes[tc.name] = tc.colour;
   });
-  usedColours.archRoot = ROOT_COLOUR;
-  Object.keys(usedColours).sort(compareStrings).forEach(function (name) {
-    var c = usedColours[name];
-    lines.push("    classDef " + name + " fill:" + c.fill + ",stroke:" + c.stroke + ",stroke-width:1.5px,color:" + c.text);
+  Object.keys(usedTypes).sort(compareStrings).forEach(function (name) {
+    var c = usedTypes[name];
+    lines.push("    classDef " + name + " fill:" + c.fill + ",stroke:" + c.stroke + ",stroke-width:2px,color:" + c.text);
   });
   lines.push("");
 
   function nodeLine(node, indent) {
     // Body, always in the same shape so a node reads at a glance — see
-    // nodeContent for the shape. The labels are plain text on purpose:
-    // GitHub's Mermaid renderer ignores the %%{init}%% config, so no HTML
-    // in labels is relied on. Before, the body was the functions alone — no
-    // label, no cap, and the behaviour/type line dropped out whenever
-    // functions existed — so a file with 50 constants became a 52-line box
-    // of bare names with nothing saying what the box was.
+    // nodeContent for the shape. The brackets are the node's role: a database
+    // is a cylinder, a cache a stadium, a parser a parallelogram, plain code
+    // a box. The labels are plain text on purpose: GitHub's Mermaid renderer
+    // ignores the %%{init}%% config, so no HTML in labels is relied on.
+    // Before, the body was the functions alone — no label, no cap, and the
+    // behaviour/type line dropped out whenever functions existed — so a file
+    // with 50 constants became a 52-line box of bare names with nothing
+    // saying what the box was.
     var content = nodeContent(node, membersByFile, detail);
     var lines = [content.file];
     if (content.identity) lines.push(content.identity);
@@ -393,7 +486,8 @@ function createArchitectureDiagram(classes, relations, options) {
       if (section.more > 0) lines.push("+" + section.more + " more " + section.moreWord);
     });
     var label = lines.map(escapeLabel).join("<br/>");
-    return indent + node.id + '["' + label + '"]';
+    var shape = ROLE_SHAPES[nodeRole(node)] || { open: '["', close: '"]' };
+    return indent + node.id + shape.open + label + shape.close;
   }
 
   // Folder tree, nested: lib contains lib/recommendationEngine, parsers contains
@@ -438,8 +532,7 @@ function createArchitectureDiagram(classes, relations, options) {
   });
 
   nodes.forEach(function (node) {
-    var gc = groupColour(groupOf(node.file), topGroups);
-    lines.push("    class " + node.id + " " + gc.name);
+    lines.push("    class " + node.id + " " + typeColour(node.cls.type).name);
   });
 
   return lines.join("\n") + "\n";
@@ -455,7 +548,7 @@ function createArchitectureDiagram(classes, relations, options) {
  * a git repo, like the diagram's click links.
  * @param {Array} classes - Canonical classes (see canonical.js)
  * @param {Array} relations - Canonical relations
- * @param {Object} [options] - { rootFolder } for GitHub links, { architectureDetail }
+ * @param {Object} [options] - { rootFolder } for GitHub links, { gitRef } for the ref the links point at, { architectureDetail }
  * @returns {string} Markdown text, or "" when there are no files to list
  */
 function createArchitectureMarkdown(classes, relations, options) {
@@ -464,7 +557,7 @@ function createArchitectureMarkdown(classes, relations, options) {
   var nodes = collected.nodes;
   var edges = collected.edges;
   var detail = detailLevel(options);
-  var gitBase = resolveGitBase(options && options.rootFolder);
+  var gitBase = resolveGitBase(options && options.rootFolder, options && options.gitRef);
 
   var lines = [];
   lines.push("# Architecture");
@@ -527,5 +620,6 @@ module.exports = {
   edgeLabel: edgeLabel,
   groupOf: groupOf,
   folderOf: folderOf,
+  nodeRole: nodeRole,
   resolveGitBase: resolveGitBase
 };
