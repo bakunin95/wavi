@@ -33,6 +33,13 @@ function loadSpans(filePath) {
   return spans;
 }
 
+/** Request spans only: child step spans have a parentSpanId and are INTERNAL,
+ * and standalone event spans (e.g. unhandledRejection) are INTERNAL too.
+ * traces.json holds one span per request; the step spans live in spans.jsonl. */
+function rootSpans(spans) {
+  return spans.filter(function (span) { return span && !span.parentSpanId && span.kind !== "INTERNAL"; });
+}
+
 /** Match a request to a static flow by method + path pattern. */
 function matchFlow(method, requestPath, flows) {
   for (var i = 0; i < flows.length; i++) {
@@ -69,7 +76,7 @@ function round1(n) {
 function aggregate(spans, flows) {
   // Only request spans count: child step spans (middleware, route, error) have a
   // parentSpanId and are INTERNAL, so they are not requests.
-  spans = spans.filter(function (span) { return !span.parentSpanId && span.kind !== "INTERNAL"; });
+  spans = rootSpans(spans);
   var byKey = {};
   var unmatchedPaths = {};
   var unmatchedCount = 0;
@@ -200,6 +207,7 @@ function writeObserveMd(outDir, report, serviceName) {
 
 module.exports = {
   loadSpans: loadSpans,
+  rootSpans: rootSpans,
   matchFlow: matchFlow,
   aggregate: aggregate,
   formatSummary: formatSummary,
