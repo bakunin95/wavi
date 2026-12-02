@@ -373,6 +373,8 @@ app.post("/api/observe/stop", function (req, res) {
 });
 
 // ---- Observe traces ----
+var problems = require(path.resolve(__dirname, "..", "src", "lib", "observe", "problems.js"));
+
 function currentObserveSpans() {
   if (!observe) return [];
   try {
@@ -519,6 +521,12 @@ app.get("/api/observe/traces/:traceId", function (req, res) {
   sum.spans = spans;
   sum.exception = traceException(root, list);
   res.json(sum);
+});
+
+app.get("/api/observe/problems", function (req, res) {
+  var flows = observe ? loadObserveFlows(observe) : [];
+  try { res.json(problems.detectProblems(currentObserveSpans(), flows)); }
+  catch (e) { res.status(500).json({ error: e.message || String(e) }); }
 });
 
 function isInsideFolder(file, folder) {

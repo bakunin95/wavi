@@ -1114,12 +1114,59 @@
       if (!runtimePollTimer && currentTab === "runtime") runtimePollTimer = setInterval(runtimeRefresh, 2000);
     } else runtimeStopPoll();
   }
+  var PROBLEM_KINDS = { "errors": "Errors", "exception": "Exception", "slow-route": "Slow route", "slow-step": "Slow step" };
+  function runtimeRenderProblems(data) {
+    var card = $("runtimeProblemsCard");
+    var body = $("runtimeProblems");
+    var meta = $("runtimeProblemsMeta");
+    var requests = data ? Number(data.requests) || 0 : 0;
+    if (!data || requests === 0) { card.hidden = true; return; }
+    var list = data.problems || [];
+    card.hidden = false;
+    meta.textContent = list.length + " issue" + (list.length === 1 ? "" : "s");
+    if (!list.length) {
+      body.innerHTML = '<div class="table-empty">No problems in ' + esc(fmt(requests)) + " request" + (requests === 1 ? "" : "s") +
+        ". Error rate and latency are within normal range.</div>";
+      return;
+    }
+    body.innerHTML = list.map(function (p) {
+      var sev = p.severity === "high" ? "chip-danger" : "chip-warn";
+      var loc = "";
+      if (p.file) {
+        loc = '<div class="problem-loc mono">' + esc(p.file + (p.line != null ? ":" + p.line : "") + (p.functionName ? " — " + p.functionName : "")) + "</div>";
+      }
+      var ids = (p.traceIds || []).slice(0, 3);
+      var actions = ids.length ? '<div class="problem-actions">' + ids.map(function (id) {
+        return '<button type="button" class="btn btn-sm" data-trace-id="' + esc(id) + '">Open trace</button>';
+      }).join("") + "</div>" : "";
+      return '<div class="problem-row"><div><span class="chip ' + sev + '">' + esc(p.severity === "high" ? "High" : "Medium") + "</span> " +
+        '<span class="chip chip-neutral">' + esc(PROBLEM_KINDS[p.kind] || p.kind) + "</span> " +
+        '<strong class="problem-title">' + esc(p.title) + "</strong></div>" +
+        '<div class="problem-detail">' + esc(p.detail) + "</div>" + loc + actions + "</div>";
+    }).join("");
+  }
+  $("runtimeProblems").addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-trace-id]") : null;
+    if (!btn) return;
+    var id = btn.getAttribute("data-trace-id");
+    switchTab("traces");
+    tracesSelect(id);
+  });
   function runtimeRefresh() {
-    return fetch("/api/observe/status").then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function (st) {
-      if (currentTab === "runtime") runtimeRender(st);
+    var problemsReq = fetch("/api/observe/problems").then(function (r) {
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; });
+    return Promise.all([
+      fetch("/api/observe/status").then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }),
+      problemsReq
+    ]).then(function (res) {
+      if (currentTab === "runtime") {
+        runtimeRender(res[0]);
+        runtimeRenderProblems(res[1]);
+      }
     }).catch(function () {
       runtimeStopPoll();
       if (currentTab === "runtime") runtimeSetError("Runtime API unavailable");
