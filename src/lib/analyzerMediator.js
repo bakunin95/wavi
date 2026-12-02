@@ -36,6 +36,9 @@ async function analyze(options, websiteFolder, websiteTarget) {
   var showProgress = options.progress === true;
 
   var cfg = configLoader.loadConfig(websiteFolder, options.configPath);
+  // Cluster regrouping overrides ride along to the output writer, which hands them to the
+  // clusters module. Null (the common case) means the automatic split, unchanged.
+  options.clusterOverrides = cfg.clusters || null;
   if (options.extensions && Array.isArray(options.extensions) && options.extensions.length > 0) {
     cfg.extensions = options.extensions;
   } else if (cfg.extensions && cfg.extensions.length === 0) {

@@ -6,7 +6,8 @@ var fs = require("fs");
 var defaultConfig = {
   extensions: ["js", "ts", "tsx", "jsx", "html", "css"],
   excludeDirs: ["node_modules"],
-  includeNodeModules: false
+  includeNodeModules: false,
+  clusters: null
 };
 
 /**
@@ -52,6 +53,9 @@ function loadConfig(websiteFolder, configPath) {
       extensions: Array.isArray(data.extensions) ? data.extensions : defaultConfig.extensions,
       excludeDirs: Array.isArray(data.excludeDirs) ? data.excludeDirs : defaultConfig.excludeDirs,
       includeNodeModules: typeof data.includeNodeModules === "boolean" ? data.includeNodeModules : defaultConfig.includeNodeModules,
+      // Manual cluster regrouping (see docs/CLUSTERS.md). Passed through raw; the clusters
+      // module validates it and warns about bad shapes instead of failing.
+      clusters: data.clusters && typeof data.clusters === "object" && !Array.isArray(data.clusters) ? data.clusters : null,
       // Relative plugin paths ("./my-plugin.js") are relative to the config file; package names are left as they are.
       plugins: Array.isArray(data.plugins)
         ? data.plugins.map(function (p) {
