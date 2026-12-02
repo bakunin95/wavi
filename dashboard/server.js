@@ -22,6 +22,8 @@ var ARTIFACT_NAMES = [
   "wavi.mmd",
   "wavi.svg",
   "wavi.html",
+  "wavi-overview.mmd",
+  "wavi-overview.md",
   "data.json",
   "relations.json",
   "wavi-graph.json",
@@ -106,6 +108,10 @@ app.post("/api/analyze", function (req, res) {
         "--recommendations",
         "--html",
         "--no-svg",
+        "--overview",
+        "--overview-md",
+        "--overview-detail",
+        "medium",
         "--extensions",
         "js,ts,tsx,jsx,html,css"
       ],
@@ -138,7 +144,10 @@ app.post("/api/analyze", function (req, res) {
     progress: false,
     extensions: ["js", "ts", "tsx", "jsx", "html", "css"],
     writeHtml: true,
-    writeSvg: false
+    writeSvg: false,
+    writeArchitecture: true,
+    writeArchitectureMd: true,
+    architectureDetail: "medium"
   };
   wavi
     .analyze(options, validation.resolved, websiteTarget)

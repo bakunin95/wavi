@@ -31,6 +31,9 @@ var parsed = parseArgs({
     architecture: { type: "boolean" },
     "architecture-md": { type: "boolean" },
     "architecture-detail": { type: "string" },
+    overview: { type: "boolean" },
+    "overview-md": { type: "boolean" },
+    "overview-detail": { type: "string" },
     "git-ref": { type: "string" },
     "no-svg": { type: "boolean" },
     text: { type: "boolean" },
@@ -68,10 +71,11 @@ if (argv.help || argv.h) {
   console.log("  --no-detail        Draw files and classes only, without properties and methods (default: members are drawn)");
   console.log("  --by-folder        Also write one .mmd per folder into <name>-folders/ (each with its neighbours)");
   console.log("  --no-report        Do not write <name>-report.md (pages, behaviour, stylesheet reach)");
-  console.log("  --architecture     Also write <name>-architecture.mmd: a flowchart with one node per file, grouped by folder, with plain-English edge labels and GitHub links when the folder is in a git repo");
-  console.log("  --architecture-md  Also write <name>-architecture.md: the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library. Works without --architecture.");
-  console.log("  --architecture-detail <low|medium|high>  How much each file shows in the architecture view (diagram and Markdown). low: file + what it is or does. medium (default): + labelled functions and properties, 8 per section. high: + all functions and properties, labelled, no cap.");
-  console.log("  --git-ref <ref>  Branch or ref for the GitHub links in the architecture view (e.g. master). Default: the repo's default branch from refs/remotes/origin/HEAD; no links when it cannot be resolved. Never the checked-out branch, so local and CI runs agree.");
+  console.log("  --overview         Also write <name>-overview.mmd: a flowchart with one node per file, grouped by folder, with plain-English edge labels and GitHub links when the folder is in a git repo. The old <name>-architecture.mmd is still written as a deprecated alias.");
+  console.log("  --overview-md      Also write <name>-overview.md: the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library. Works without --overview. The old <name>-architecture.md is still written as a deprecated alias.");
+  console.log("  --overview-detail <low|medium|high>  How much each file shows in the overview (diagram and Markdown). low: file + what it is or does. medium (default): + labelled functions and properties, 8 per section. high: + all functions and properties, labelled, no cap.");
+  console.log("  --architecture, --architecture-md, --architecture-detail  Deprecated aliases for --overview, --overview-md, --overview-detail.");
+  console.log("  --git-ref <ref>  Branch or ref for the GitHub links in the overview (e.g. master). Default: the repo's default branch from refs/remotes/origin/HEAD; no links when it cannot be resolved. Never the checked-out branch, so local and CI runs agree.");
   console.log("  --text             Also write a plain-text .txt: folder tree, classes, members and relations");
   console.log("  --no-svg           Do not render the .svg (needs Chrome via mermaid-cli); the .mmd and .html are still written");
   console.log("  --rules <file>     Check the generated graph against architecture rules (forbid/noCycles/maxFanOut); exit 1 on violations");
@@ -231,8 +235,9 @@ if (argv._[0] === "map") {
   return;
 }
 
-if (argv["architecture-detail"] && ["low", "medium", "high"].indexOf(argv["architecture-detail"]) === -1) {
-  console.error("Unknown --architecture-detail: " + argv["architecture-detail"] + " (expected low, medium or high)");
+var overviewDetail = argv["overview-detail"] || argv["architecture-detail"];
+if (overviewDetail && ["low", "medium", "high"].indexOf(overviewDetail) === -1) {
+  console.error("Unknown --" + (argv["overview-detail"] ? "overview-detail" : "architecture-detail") + ": " + overviewDetail + " (expected low, medium or high)");
   process.exit(1);
 }
 
@@ -270,9 +275,9 @@ var options = {
   writeHtml: argv.html === true,
   detail: argv["no-detail"] !== true,
   byFolder: argv["by-folder"] === true,
-  writeArchitecture: argv.architecture === true,
-  writeArchitectureMd: argv["architecture-md"] === true,
-  architectureDetail: argv["architecture-detail"] || "medium",
+  writeArchitecture: argv.overview === true || argv.architecture === true,
+  writeArchitectureMd: argv["overview-md"] === true || argv["architecture-md"] === true,
+  architectureDetail: overviewDetail || "medium",
   gitRef: argv["git-ref"] || undefined,
   writeReport: argv["no-report"] !== true,
   writeSvg: argv["no-svg"] !== true,
@@ -324,14 +329,25 @@ function finishCheck() {
   var generatedMmd = websiteTarget.replace(/\.svg$/i, ".mmd");
   var ok = checkOneFile(committedMmd, generatedMmd);
   if (options.writeArchitecture) {
+    // Canonical name is -overview.*. The -architecture.* alias is checked too,
+    // but only when the repo actually committed it — a repo that migrated to the
+    // overview names should not fail on a file it no longer keeps.
+    var committedOverview = committedMmd.replace(/\.mmd$/i, "-overview.mmd");
+    var generatedOverview = generatedMmd.replace(/\.mmd$/i, "-overview.mmd");
+    ok = checkOneFile(committedOverview, generatedOverview) && ok;
     var committedArch = committedMmd.replace(/\.mmd$/i, "-architecture.mmd");
-    var generatedArch = generatedMmd.replace(/\.mmd$/i, "-architecture.mmd");
-    ok = checkOneFile(committedArch, generatedArch) && ok;
+    if (fs.existsSync(committedArch)) {
+      ok = checkOneFile(committedArch, generatedMmd.replace(/\.mmd$/i, "-architecture.mmd")) && ok;
+    }
   }
   if (options.writeArchitectureMd) {
+    var committedOverviewMd = committedMmd.replace(/\.mmd$/i, "-overview.md");
+    var generatedOverviewMd = generatedMmd.replace(/\.mmd$/i, "-overview.md");
+    ok = checkOneFile(committedOverviewMd, generatedOverviewMd) && ok;
     var committedArchMd = committedMmd.replace(/\.mmd$/i, "-architecture.md");
-    var generatedArchMd = generatedMmd.replace(/\.mmd$/i, "-architecture.md");
-    ok = checkOneFile(committedArchMd, generatedArchMd) && ok;
+    if (fs.existsSync(committedArchMd)) {
+      ok = checkOneFile(committedArchMd, generatedMmd.replace(/\.mmd$/i, "-architecture.md")) && ok;
+    }
   }
   fs.rmSync(tmpDir, { recursive: true, force: true });
   if (!ok) process.exitCode = 1;

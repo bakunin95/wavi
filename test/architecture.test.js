@@ -330,16 +330,41 @@ describe("architecture view", function () {
     fs.mkdirSync(path.join(site, "lib"));
     fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
     var out = path.join(root, "out", "architecture.mmd");
-    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--architecture-md", "--git-ref", "feature/x"], { encoding: "utf8" });
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--overview-md", "--git-ref", "feature/x"], { encoding: "utf8" });
     assert.strictEqual(result.status, 0, result.stderr);
-    var text = fs.readFileSync(path.join(root, "out", "architecture-architecture.mmd"), "utf8");
+    var text = fs.readFileSync(path.join(root, "out", "architecture-overview.mmd"), "utf8");
     assert.ok(text.indexOf("https://github.com/example/repo/blob/feature/x/site/index.js") !== -1, text);
-    var md = fs.readFileSync(path.join(root, "out", "architecture-architecture.md"), "utf8");
+    var md = fs.readFileSync(path.join(root, "out", "architecture-overview.md"), "utf8");
     assert.ok(md.indexOf("https://github.com/example/repo/blob/feature/x/site/index.js") !== -1, md);
+    // The deprecated -architecture.* aliases carry the same content.
+    assert.strictEqual(fs.readFileSync(path.join(root, "out", "architecture-architecture.mmd"), "utf8"), text);
+    assert.strictEqual(fs.readFileSync(path.join(root, "out", "architecture-architecture.md"), "utf8"), md);
   });
 
-  it("--architecture writes <name>-architecture.mmd next to the diagram", function () {
+  it("--overview writes <name>-overview.mmd next to the diagram, plus the -architecture alias", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-"));
+    var site = path.join(root, "site");
+    fs.mkdirSync(path.join(site, "lib"), { recursive: true });
+    fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
+    fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
+    var out = path.join(root, "out", "architecture.mmd");
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview"], { encoding: "utf8" });
+    assert.strictEqual(result.status, 0, result.stderr);
+    var archPath = path.join(root, "out", "architecture-overview.mmd");
+    assert.ok(fs.existsSync(archPath), "overview file missing");
+    var text = fs.readFileSync(archPath, "utf8");
+    assert.ok(text.indexOf("flowchart LR") !== -1, text);
+    assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
+    assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
+    // The file's functions are listed on its node, under the label, not hidden.
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>helper()"]') !== -1, text);
+    var aliasPath = path.join(root, "out", "architecture-architecture.mmd");
+    assert.ok(fs.existsSync(aliasPath), "deprecated alias file missing");
+    assert.strictEqual(fs.readFileSync(aliasPath, "utf8"), text);
+  });
+
+  it("--architecture is a deprecated alias for --overview", function () {
+    var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-alias-"));
     var site = path.join(root, "site");
     fs.mkdirSync(path.join(site, "lib"), { recursive: true });
     fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');");
@@ -347,17 +372,10 @@ describe("architecture view", function () {
     var out = path.join(root, "out", "architecture.mmd");
     var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture"], { encoding: "utf8" });
     assert.strictEqual(result.status, 0, result.stderr);
-    var archPath = path.join(root, "out", "architecture-architecture.mmd");
-    assert.ok(fs.existsSync(archPath), "architecture file missing");
-    var text = fs.readFileSync(archPath, "utf8");
-    assert.ok(text.indexOf("flowchart LR") !== -1, text);
-    assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
-    assert.ok(text.indexOf("File_index_js -->|imports| File_lib_util_js") !== -1, text);
-    // The file's functions are listed on its node, under the label, not hidden.
-    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript<br/>functions:<br/>helper()"]') !== -1, text);
+    assert.ok(fs.existsSync(path.join(root, "out", "architecture-overview.mmd")), "overview file missing via alias flag");
   });
 
-  it("--check --architecture passes when up to date and fails after a code change", function () {
+  it("--check --overview passes when up to date and fails after a code change", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-check-"));
     var site = path.join(root, "site");
     fs.mkdirSync(path.join(site, "lib"), { recursive: true });
@@ -365,17 +383,17 @@ describe("architecture view", function () {
     fs.writeFileSync(path.join(site, "lib", "util.js"), "function helper() {}");
     fs.writeFileSync(path.join(site, "lib", "other.js"), "function other() {}");
     var out = path.join(root, "out", "architecture.mmd");
-    var gen = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture"], { encoding: "utf8" });
+    var gen = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview"], { encoding: "utf8" });
     assert.strictEqual(gen.status, 0, gen.stderr);
-    var checkOk = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--check"], { encoding: "utf8" });
+    var checkOk = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--check"], { encoding: "utf8" });
     assert.strictEqual(checkOk.status, 0, checkOk.stdout + checkOk.stderr);
     fs.writeFileSync(path.join(site, "index.js"), "require('./lib/util.js');\nrequire('./lib/other.js');\n");
-    var checkStale = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--check"], { encoding: "utf8" });
+    var checkStale = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--check"], { encoding: "utf8" });
     assert.strictEqual(checkStale.status, 1, checkStale.stdout + checkStale.stderr);
-    assert.ok(checkStale.stderr.indexOf("architecture-architecture.mmd") !== -1, checkStale.stderr);
+    assert.ok(checkStale.stderr.indexOf("architecture-overview.mmd") !== -1, checkStale.stderr);
   });
 
-  it("--architecture-md writes <name>-architecture.md, and --architecture-detail high uncaps the diagram", function () {
+  it("--overview-md writes <name>-overview.md, and --overview-detail high uncaps the diagram", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-md-"));
     var site = path.join(root, "site");
     fs.mkdirSync(path.join(site, "lib"), { recursive: true });
@@ -384,31 +402,34 @@ describe("architecture view", function () {
     for (var i = 1; i <= 10; i++) util += "function f" + i + "() {}\n";
     fs.writeFileSync(path.join(site, "lib", "util.js"), util);
     var out = path.join(root, "out", "architecture.mmd");
-    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture", "--architecture-md", "--architecture-detail", "high"], { encoding: "utf8" });
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview", "--overview-md", "--overview-detail", "high"], { encoding: "utf8" });
     assert.strictEqual(result.status, 0, result.stderr);
-    var mdPath = path.join(root, "out", "architecture-architecture.md");
-    assert.ok(fs.existsSync(mdPath), "architecture md missing");
+    var mdPath = path.join(root, "out", "architecture-overview.md");
+    assert.ok(fs.existsSync(mdPath), "overview md missing");
     var md = fs.readFileSync(mdPath, "utf8");
     assert.ok(md.indexOf("# Architecture\n") === 0, md);
     assert.ok(md.indexOf("- f10()\n") !== -1, md);
     assert.ok(md.indexOf("more functions") === -1, md);
-    var arch = fs.readFileSync(path.join(root, "out", "architecture-architecture.mmd"), "utf8");
+    var arch = fs.readFileSync(path.join(root, "out", "architecture-overview.mmd"), "utf8");
     assert.ok(arch.indexOf("f10()") !== -1, arch);
     assert.ok(arch.indexOf("Detail: high") !== -1, arch);
   });
 
-  it("--architecture-md alone writes only the Markdown, and a bad detail level fails", function () {
+  it("--overview-md alone writes only the Markdown, and a bad detail level fails", function () {
     var root = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-arch-md-only-"));
     var site = path.join(root, "site");
     fs.mkdirSync(site);
     fs.writeFileSync(path.join(site, "index.js"), "function helper() {}");
     var out = path.join(root, "out", "architecture.mmd");
-    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-md"], { encoding: "utf8" });
+    var result = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview-md"], { encoding: "utf8" });
     assert.strictEqual(result.status, 0, result.stderr);
-    assert.ok(fs.existsSync(path.join(root, "out", "architecture-architecture.md")), "md missing");
-    assert.ok(!fs.existsSync(path.join(root, "out", "architecture-architecture.mmd")), "flowchart should not exist without --architecture");
-    var bad = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-detail", "huge"], { encoding: "utf8" });
+    assert.ok(fs.existsSync(path.join(root, "out", "architecture-overview.md")), "md missing");
+    assert.ok(!fs.existsSync(path.join(root, "out", "architecture-overview.mmd")), "flowchart should not exist without --overview");
+    var bad = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--overview-detail", "huge"], { encoding: "utf8" });
     assert.notStrictEqual(bad.status, 0, bad.stdout + bad.stderr);
-    assert.ok((bad.stderr + bad.stdout).indexOf("Unknown --architecture-detail") !== -1, bad.stderr + bad.stdout);
+    assert.ok((bad.stderr + bad.stdout).indexOf("Unknown --overview-detail") !== -1, bad.stderr + bad.stdout);
+    var badAlias = cp.spawnSync(process.execPath, [BIN, site, out, "--no-cache", "--no-svg", "--architecture-detail", "huge"], { encoding: "utf8" });
+    assert.notStrictEqual(badAlias.status, 0, badAlias.stdout + badAlias.stderr);
+    assert.ok((badAlias.stderr + badAlias.stdout).indexOf("Unknown --architecture-detail") !== -1, badAlias.stderr + badAlias.stdout);
   });
 });
