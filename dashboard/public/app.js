@@ -1126,7 +1126,8 @@
   }
   var PROBLEM_KINDS = {
     "errors": "Errors", "exception": "Exception", "slow-route": "Slow route", "slow-step": "Slow step",
-    "client-errors": "4xx", "swallowed-error": "Hidden error", "slowing-down": "Slowing down"
+    "client-errors": "4xx", "swallowed-error": "Hidden error", "slowing-down": "Slowing down",
+    "unhandled-rejection": "Unhandled"
   };
   function runtimeRenderProblems(data) {
     var card = $("runtimeProblemsCard");

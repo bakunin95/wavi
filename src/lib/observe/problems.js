@@ -116,8 +116,14 @@ function statusOf(r) {
 function detectProblems(spans, flows) {
   flows = flows || [];
   var requests = [];
+  var rejections = [];
+  var requestSpans = [];
+  (spans || []).forEach(function (s) {
+    if (s && s.attributes && s.attributes["wavi.event"] === "unhandledRejection") rejections.push(s);
+    else requestSpans.push(s);
+  });
 
-  groupByTrace(spans).forEach(function (list) {
+  groupByTrace(requestSpans).forEach(function (list) {
     var root = null;
     list.forEach(function (s) {
       if (!root && !s.parentSpanId) root = s;
@@ -296,6 +302,36 @@ function detectProblems(spans, flows) {
       traceIds: ids(reqs),
       file: e.file,
       line: e.line,
+      metrics: { medianMs: medianMs }
+    }));
+  });
+
+  // g) unhandled promise rejections (standalone spans, not requests)
+  var rejGroups = {};
+  rejections.forEach(function (s) {
+    var e = readException(s) || { type: "Error", message: "", file: null, line: null };
+    var key = e.type + "|" + e.message + "|" + e.file + ":" + e.line;
+    if (!rejGroups[key]) rejGroups[key] = { exc: e, n: 0 };
+    rejGroups[key].n++;
+  });
+  Object.keys(rejGroups).forEach(function (key) {
+    var g = rejGroups[key];
+    var e = g.exc;
+    problems.push(makeProblem({
+      id: "unhandled-rejection:" + key,
+      kind: "unhandled-rejection",
+      severity: "high",
+      title: e.type + ": " + truncate(e.message, 120),
+      detail: "Thrown at " + e.file + ":" + e.line + " — " + g.n + " time" + (g.n === 1 ? "" : "s") +
+        ", not caught by any handler. The process may crash.",
+      method: null,
+      path: null,
+      handler: null,
+      count: g.n,
+      traceIds: [],
+      file: e.file,
+      line: e.line,
+      functionName: null,
       metrics: { medianMs: medianMs }
     }));
   });

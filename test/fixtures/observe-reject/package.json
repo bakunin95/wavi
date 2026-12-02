@@ -1,0 +1,1 @@
+{"description":"Tiny http app with an unhandled promise rejection, for the wavi observe rejection test.","main":"server.js","name":"observe-reject","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}

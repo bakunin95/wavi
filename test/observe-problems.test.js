@@ -111,6 +111,34 @@ describe("observe problems", function () {
     assert.strictEqual(exc[0].severity, "high");
   });
 
+  it("flags an unhandled rejection without counting it as a request", function () {
+    var spans = request({ path: "/ok" }).concat([{
+      traceId: "rej1",
+      spanId: "rejspan1",
+      name: "unhandledRejection",
+      kind: "INTERNAL",
+      startTimeUnixNano: 5e12,
+      endTimeUnixNano: 5e12,
+      attributes: {
+        "wavi.event": "unhandledRejection",
+        "exception.type": "Error",
+        "exception.message": "unhandled boom",
+        "code.throw.filepath": "/app/server.js",
+        "code.throw.lineno": 12
+      },
+      status: { code: "ERROR" }
+    }]);
+    var r = detectProblems(spans, []);
+    assert.strictEqual(r.requests, 1);
+    var rej = ofKind(r, "unhandled-rejection");
+    assert.strictEqual(rej.length, 1);
+    assert.strictEqual(rej[0].count, 1);
+    assert.strictEqual(rej[0].traceIds.length, 0);
+    assert.strictEqual(rej[0].file, "/app/server.js");
+    assert.strictEqual(rej[0].line, 12);
+    assert.strictEqual(rej[0].severity, "high");
+  });
+
   it("flags a slow step that dominates its request", function () {
     var spans = request({
       ms: 320,

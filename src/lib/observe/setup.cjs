@@ -305,8 +305,38 @@ function patchExpress() {
   }
 }
 
+// ---- Unhandled promise rejections ---------------------------------------
+// Record one standalone span per rejection. Adding a listener disables Node's
+// default crash, so when the app had no handler of its own we re-throw on the
+// next tick, which surfaces as the same uncaught exception as before.
+
+function installRejectionCapture() {
+  // The app registers its handlers after this preload runs, so the check has
+  // to happen when the event fires, not at install time.
+  process.on("unhandledRejection", function onRejection(reason) {
+    try {
+      var now = Date.now() * 1e6;
+      writeSpan({
+        traceId: randomHex(16),
+        spanId: randomHex(8),
+        name: "unhandledRejection",
+        kind: "INTERNAL",
+        startTimeUnixNano: now,
+        endTimeUnixNano: now,
+        attributes: Object.assign({ "wavi.event": "unhandledRejection", "service.name": serviceName }, exceptionAttributes(reason)),
+        status: { code: "ERROR" }
+      });
+    } catch (e) { /* instrumentation only */ }
+    var others = process.listeners("unhandledRejection").filter(function (l) { return l !== onRejection; });
+    if (others.length === 0) {
+      process.nextTick(function () { throw reason; });
+    }
+  });
+}
+
 if (spansFile) {
   patch(http);
   patch(https);
   patchExpress();
+  installRejectionCapture();
 }
