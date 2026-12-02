@@ -1075,6 +1075,16 @@
     $("runtimeStart").disabled = running;
     $("runtimeStop").disabled = !running;
     runtimeSetError(st.error ? String(st.error) : "");
+    var mismatchEl = $("runtimeMismatch");
+    var norm = function (p) { return String(p || "").replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase(); };
+    if (st.folder && model && model.folder && norm(st.folder) !== norm(model.folder)) {
+      mismatchEl.innerHTML = "<p>This run observes <span class=\"mono\">" + esc(st.folder) +
+        "</span>, not the open project. Stop it before observing this project.</p>";
+      mismatchEl.hidden = false;
+    } else {
+      mismatchEl.hidden = true;
+      mismatchEl.innerHTML = "";
+    }
     var rep = st.report;
     var routes = (rep && rep.routes) || [];
     var total = rep ? Number(rep.total) || 0 : 0;
