@@ -8,6 +8,10 @@ var astWalk = require("../../lib/astWalk");
 function stringLiteral(node) {
   if (!node) return "";
   if ((node.type === "Literal" || node.type === "StringLiteral") && typeof node.value === "string") return node.value;
+  // A template literal with no ${...} is a plain string: `/signup` === "/signup".
+  if (node.type === "TemplateLiteral" && node.quasis && node.quasis.length === 1 && (!node.expressions || node.expressions.length === 0)) {
+    return node.quasis[0].value.cooked != null ? node.quasis[0].value.cooked : node.quasis[0].value.raw;
+  }
   return "";
 }
 

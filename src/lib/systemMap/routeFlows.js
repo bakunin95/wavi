@@ -345,6 +345,17 @@ function buildFlows(input) {
     });
 
     steps.sort(function (a, b) { return (a.line || 0) - (b.line || 0); });
+    // Identical leaf steps (same call, twice — e.g. res.json in both the try and
+    // the catch) read as if the handler did it twice. Keep the first; a step with
+    // children is never a duplicate, it is a call with its own subtree.
+    var seen = {};
+    steps = steps.filter(function (s) {
+      if (s.children) return true;
+      var key = [s.kind, s.name, s.key, s.op, (s.tables || []).join(","), s.detail || ""].join("|");
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
     return steps;
   }
 
