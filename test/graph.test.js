@@ -17,6 +17,12 @@ describe("classDiagram escaping", function () {
     assert.strictEqual(graph.sanitizeMermaidLine("literal #123; stays literal"), "literal #35;123; stays literal");
   });
 
+  it("leaves a CSS hex colour untouched", function () {
+    // #ccc is not an entity (no trailing ;) — escaping it broke the committed
+    // example diagram (diagram-up-to-date check on PR #78).
+    assert.strictEqual(graph.sanitizeMermaidLine("+background-color = #ccc"), "+background-color = #ccc");
+  });
+
   it("createMermaid emits no raw braces in a cache capability line", function () {
     var mmd = graph.createMermaid({}, [{
       key: 1,

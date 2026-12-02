@@ -28,9 +28,10 @@ function sanitizeMermaidLine(s) {
   // reads as structure must be escaped as Mermaid entities: a cache key like
   // session:{sid} otherwise opens a struct and the whole diagram fails to parse
   // (mermaid rejects with a parse error, yet still draws a partial SVG). Escape
-  // "#" first so a literal "#123;" in the source is not decoded as an entity.
+  // "#" only when it starts something that looks like an entity (#xxx;) — a CSS
+  // hex colour like #ccc is harmless and must stay untouched.
   return s.replace(/[\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80)
-    .replace(/#/g, "#35;")
+    .replace(/#([A-Za-z0-9]+;)/g, "#35;$1")
     .replace(/"/g, "#quot;")
     .replace(/{/g, "#123;")
     .replace(/}/g, "#125;");
