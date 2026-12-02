@@ -1201,7 +1201,7 @@
       box.innerHTML = list.map(function (t) {
         var dur = Number(t.durationMs) || 0;
         var left = Math.min(((Number(t.startMs) || 0) - first) / total * 100, 99.4);
-        var width = Math.max(dur / total * 100, 0.6);
+        var width = Math.min(Math.max(dur / total * 100, 0.6), 100 - left);
         var h = t.handler;
         var handler = h ? h.name + " — " + h.file + ":" + h.line : "";
         var sel = t.traceId === tracesSelectedId;
@@ -1277,7 +1277,7 @@
     $("traceSteps").innerHTML = spans.map(function (s, i) {
       var dur = Number(s.durationMs) || 0;
       var left = Math.min((Number(s.startMs) || 0) / total * 100, 99.4);
-      var width = Math.max(dur / total * 100, 0.6);
+      var width = Math.min(Math.max(dur / total * 100, 0.6), 100 - left);
       var isErr = s.status === "ERROR" || !!s.error;
       var kind = s.kind_step || (s.kind === "SERVER" ? "request" : "step");
       var loc = s.file ? s.file + (s.line != null ? ":" + s.line : "") : "";
