@@ -54,6 +54,7 @@ wavi <folder> [output] [options]
 - `--architecture`: also write `<name>-architecture.mmd`, a flowchart with one node per file, files grouped in nested `subgraph`s by folder, edges labelled in plain English (`imports`, `loads script`, `links to`, `styles`). Every node has the same shape — the file path, what the file is or does (its most concrete behaviour, else its type), then its functions and properties under plain `functions:` / `properties:` labels — coloured by folder group with a soft palette, and a click link to the file on GitHub when the analysed folder is inside a git repo. `--check` checks this file too.
 - `--architecture-md`: also write `<name>-architecture.md`, the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library, no browser, no SVG. Works without `--architecture`, and `--check` checks it too.
 - `--architecture-detail <low|medium|high>`: how much each file shows in the architecture view (diagram and Markdown). `low`: file + what it is or does. `medium` (default): + labelled functions and properties, 8 per section, then `+N more`. `high`: + all functions and properties, labelled, no cap.
+- `--clusters`: also write `<name>-clusters.mmd`, `<name>-clusters.md` and `<name>-clusters.json` — files grouped by what imports what instead of by folder, with cluster couplings, shared services, entry points, outliers, cycles and folder spans. Grouping is deterministic; `--check` checks the diagram and the Markdown.
 - `--no-report`: do not write `<name>-report.md`
 - `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
 - `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
@@ -71,6 +72,7 @@ For `wavi src docs/architecture.mmd`:
 - `architecture.mmd`: the Mermaid `classDiagram`. This is the file to commit and to check in CI.
 - `architecture-architecture.mmd`: the Mermaid `flowchart` (only with `--architecture`). One node per file, grouped by folder — the readable-at-a-glance view. Every node and edge comes from the same parsed model as the class diagram, so it cannot invent a file or a link.
 - `architecture-architecture.md`: the same view as Markdown (only with `--architecture-md`). One section per file, grouped by folder, then the edges in plain English — readable on GitHub with no diagram library.
+- `architecture-clusters.mmd`, `architecture-clusters.md`, `architecture-clusters.json`: files grouped by their imports rather than their folders, with named clusters, couplings, shared services, entry points and cycles (only with `--clusters`). See [docs/CLUSTERS.md](docs/CLUSTERS.md).
 - `architecture-report.md`: the behavioural view: pages and navigation, script side effects, stylesheet reach, design tokens, orphan files.
 - `data.json`: the model as a tree: `{ root, relations }`, where `root` holds `folders`, `files` and `members`.
 - `relations.json`: the relations as a flat list of edges.
@@ -108,6 +110,19 @@ wavi src docs/architecture.mmd --architecture-md
 ```
 
 Use the class diagram to prove the structure, and the architecture view to explain it. Both are generated from the same model, and `--check` verifies both, so neither can drift from the code — or from each other.
+
+## Semantic clusters
+
+Folders are a filing convention; imports are the architecture. `--clusters` groups files by what references what, names each group, and counts the edges between groups:
+
+```bash
+wavi src docs/architecture.mmd --clusters
+# writes docs/architecture-clusters.mmd, .md and .json
+```
+
+The report starts with a summary table (files, role, cohesion, couplings), then one section per cluster with its hub, its strongest internal edges, its dependencies and every member file. After that come the parts that are usually more interesting than the groups: **shared services** (files imported by many clusters), **entry points**, **outliers**, **cycles**, and clusters that span a folder boundary.
+
+Communities come from modularity optimisation over the import graph, with edges into the most-imported files down-weighted, split into connected parts, and one-file communities folded into the group they link to. Naming is derived, not invented: a word must be shared by half of the files, otherwise the cluster is named by its role (`Tests`, `Data access`, `Server API`), by its hub file, or — for a large mixed group — `Application core`. The output is deterministic and `--check` verifies it. See [docs/CLUSTERS.md](docs/CLUSTERS.md) for the rules and the honest limits.
 
 ## Semantic diff and rules
 

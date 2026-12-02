@@ -31,6 +31,7 @@ var parsed = parseArgs({
     architecture: { type: "boolean" },
     "architecture-md": { type: "boolean" },
     "architecture-detail": { type: "string" },
+    clusters: { type: "boolean" },
     "no-svg": { type: "boolean" },
     text: { type: "boolean" },
     rules: { type: "string" },
@@ -69,6 +70,7 @@ if (argv.help || argv.h) {
   console.log("  --architecture     Also write <name>-architecture.mmd: a flowchart with one node per file, grouped by folder, with plain-English edge labels and GitHub links when the folder is in a git repo");
   console.log("  --architecture-md  Also write <name>-architecture.md: the same view as Markdown — one section per file, then the edges in plain English. Renders on GitHub with no diagram library. Works without --architecture.");
   console.log("  --architecture-detail <low|medium|high>  How much each file shows in the architecture view (diagram and Markdown). low: file + what it is or does. medium (default): + labelled functions and properties, 8 per section. high: + all functions and properties, labelled, no cap.");
+  console.log("  --clusters         Also write <name>-clusters.mmd, -clusters.md and -clusters.json: files grouped by what imports what (not by folder), with cluster couplings, shared services, entry points, outliers and cycles.");
   console.log("  --text             Also write a plain-text .txt: folder tree, classes, members and relations");
   console.log("  --no-svg           Do not render the .svg (needs Chrome via mermaid-cli); the .mmd and .html are still written");
   console.log("  --rules <file>     Check the generated graph against architecture rules (forbid/noCycles/maxFanOut); exit 1 on violations");
@@ -217,6 +219,7 @@ var options = {
   writeArchitecture: argv.architecture === true,
   writeArchitectureMd: argv["architecture-md"] === true,
   architectureDetail: argv["architecture-detail"] || "medium",
+  writeClusters: argv.clusters === true,
   writeReport: argv["no-report"] !== true,
   writeSvg: argv["no-svg"] !== true,
   writeText: argv.text === true,
@@ -275,6 +278,14 @@ function finishCheck() {
     var committedArchMd = committedMmd.replace(/\.mmd$/i, "-architecture.md");
     var generatedArchMd = generatedMmd.replace(/\.mmd$/i, "-architecture.md");
     ok = checkOneFile(committedArchMd, generatedArchMd) && ok;
+  }
+  if (options.writeClusters) {
+    var committedClusters = committedMmd.replace(/\.mmd$/i, "-clusters.mmd");
+    var generatedClusters = generatedMmd.replace(/\.mmd$/i, "-clusters.mmd");
+    ok = checkOneFile(committedClusters, generatedClusters) && ok;
+    var committedClustersMd = committedMmd.replace(/\.mmd$/i, "-clusters.md");
+    var generatedClustersMd = generatedMmd.replace(/\.mmd$/i, "-clusters.md");
+    ok = checkOneFile(committedClustersMd, generatedClustersMd) && ok;
   }
   fs.rmSync(tmpDir, { recursive: true, force: true });
   if (!ok) process.exitCode = 1;
