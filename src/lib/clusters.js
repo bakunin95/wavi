@@ -911,7 +911,7 @@ function renderDiagram(model) {
       title += ", " + (cluster.files.length - shown.length) + " shared";
     }
     lines.push("    subgraph " + cluster.id + "[\"" + escapeLabel(title) + "\"]");
-    lines.push("        direction TB");
+    lines.push("        direction LR");
     if (!shown.length) {
       lines.push("        empty_" + cluster.id + "[\"(all files shared)\"]");
     }
@@ -927,7 +927,7 @@ function renderDiagram(model) {
   if (model.shared.length) {
     lines.push("    subgraph cluster_shared[\"Shared — " + model.shared.length +
       (model.shared.length === 1 ? " file" : " files") + ", imported across clusters\"]");
-    lines.push("        direction TB");
+    lines.push("        direction LR");
     model.shared.forEach(function (item) {
       lines.push("        " + idFor(item.file) + "[\"" + escapeLabel(item.file) + "\"]:::shared");
     });
