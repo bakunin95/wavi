@@ -34,12 +34,22 @@ function randomHex(bytes) {
   return crypto.randomBytes(bytes).toString("hex");
 }
 
+function writeSpan(span) {
+  try {
+    fs.appendFileSync(spansFile, JSON.stringify(span) + "\n", "utf8");
+  } catch (err) {
+    // A missing span is a gap in the observation, never a crash.
+  }
+}
+
 function emitSpan(req, res, startWallMs, startHr, method, path) {
   var durationNs = Number(process.hrtime.bigint() - startHr);
   var statusCode = res.statusCode || 0;
+  var trace = req.__waviTrace || { traceId: randomHex(16), spanId: randomHex(8) };
+  flushPending(trace);
   var span = {
-    traceId: randomHex(16),
-    spanId: randomHex(8),
+    traceId: trace.traceId,
+    spanId: trace.spanId,
     name: method + " " + path,
     kind: "SERVER",
     startTimeUnixNano: startWallMs * 1e6,
@@ -70,6 +80,10 @@ function wrapListener(listener) {
     var path = (req.url || "/").split("?")[0] || "/";
     var startWallMs = Date.now();
     var startHr = process.hrtime.bigint();
+    try {
+      req.__waviTrace = { traceId: randomHex(16), spanId: randomHex(8), startWallMs: startWallMs,
+        startHr: startHr, order: 0, pending: [] };
+    } catch (err) { /* instrumentation only */ }
     res.on("finish", function () { emitSpan(req, res, startWallMs, startHr, method, path); });
     return listener(req, res);
   };
@@ -94,7 +108,166 @@ function patch(mod) {
   }
 }
 
+// ---- Express layer spans -------------------------------------------------
+// Each Layer records where it was registered (first stack frame outside
+// express/node_modules/this file) when constructed; handle_request/handle_error
+// then emit one INTERNAL child span per invocation, parented to the root.
+
+var ROUTE_FILE = /[\\/](?:express[\\/]lib[\\/]router|router[\\/]lib)[\\/]route\.js$/;
+
+function captureLocation() {
+  var old = Error.stackTraceLimit;
+  var stack;
+  try {
+    Error.stackTraceLimit = 30;
+    stack = new Error().stack || "";
+  } finally {
+    Error.stackTraceLimit = old;
+  }
+  var info = { file: "", line: 0, isRoute: false, skip: false };
+  var lines = stack.split("\n").slice(1);
+  for (var i = 0; i < lines.length; i++) {
+    if (lines[i].indexOf("lazyrouter") !== -1) info.skip = true;
+    var m = /\(?([^()]+?):(\d+):(\d+)\)?\s*$/.exec(lines[i]);
+    if (!m) continue;
+    var file = m[1].replace(/^file:\/\/\/?/, process.platform === "win32" ? "" : "/");
+    if (file.indexOf("node:") === 0 || file === __filename) continue;
+    if (ROUTE_FILE.test(file)) { info.isRoute = true; continue; }
+    if (/[\\/]node_modules[\\/]/.test(file) || /[\\/]express[\\/]lib[\\/]/.test(file)) continue;
+    info.file = file;
+    info.line = Number(m[2]);
+    break;
+  }
+  return info;
+}
+
+function flushPending(trace) {
+  var list = trace.pending;
+  trace.pending = [];
+  for (var i = 0; i < list.length; i++) list[i](null);
+}
+
+function startStep(layer, req, kind, incomingError) {
+  var trace = req.__waviTrace;
+  var info = layer.__waviInfo;
+  if (!trace || !info || info.skip || layer.route) return null;
+  var fn = layer.handle;
+  var fnName = (fn && fn.name) || "anonymous";
+  var stepKind = kind === "error" ? "error" : (info.isRoute ? "route" : "middleware");
+  var stepPath = "*";
+  if (stepKind === "route") stepPath = (req.route && typeof req.route.path === "string") ? req.route.path : "*";
+  else if (typeof layer.__waviPath === "string") stepPath = layer.__waviPath;
+  var startMs = Date.now();
+  var startHr = process.hrtime.bigint();
+  var step = { done: false, order: trace.order++ };
+  step.end = function (err) {
+    if (step.done) return;
+    step.done = true;
+    try {
+      var durationNs = Number(process.hrtime.bigint() - startHr);
+      var failed = err || incomingError;
+      var status = { code: failed ? "ERROR" : "UNSET" };
+      if (failed) status.attributes = { "exception.message": String((failed && failed.message) || failed) };
+      writeSpan({
+        traceId: trace.traceId,
+        spanId: randomHex(8),
+        parentSpanId: trace.spanId,
+        name: stepKind + " " + fnName,
+        kind: "INTERNAL",
+        startTimeUnixNano: startMs * 1e6,
+        endTimeUnixNano: startMs * 1e6 + durationNs,
+        attributes: {
+          "wavi.step.kind": stepKind,
+          "wavi.step.path": stepPath,
+          "wavi.step.order": step.order,
+          "code.function": fnName,
+          "code.filepath": info.file,
+          "code.lineno": info.line,
+          "service.name": serviceName
+        },
+        status: status
+      });
+    } catch (e) { /* instrumentation only */ }
+  };
+  trace.pending.push(step.end);
+  return step;
+}
+
+function wrapInvoker(proto, name, isError) {
+  var orig = proto[name];
+  if (typeof orig !== "function") return false;
+  proto[name] = function () {
+    var step = null;
+    var args = arguments;
+    try {
+      var req = isError ? args[1] : args[0];
+      var fnLen = this.handle && this.handle.length;
+      if (req && req.__waviTrace && (isError ? fnLen === 4 : fnLen <= 3)) {
+        step = startStep(this, req, isError ? "error" : "step", isError ? args[0] : null);
+        if (step) {
+          var nextIdx = args.length - 1;
+          var origNext = args[nextIdx];
+          if (typeof origNext === "function") {
+            args = Array.prototype.slice.call(args);
+            args[nextIdx] = function (err) {
+              step.end(err && err !== "route" && err !== "router" ? err : null);
+              return origNext.apply(this, arguments);
+            };
+          }
+        }
+      }
+    } catch (e) { step = null; args = arguments; }
+    try {
+      return orig.apply(this, args);
+    } catch (err) {
+      if (step) step.end(err);
+      throw err;
+    }
+  };
+  return true;
+}
+
+function patchExpress() {
+  var layerPath = null;
+  var tries = [
+    function () { return require.resolve("express/lib/router/layer.js", { paths: [process.cwd()] }); },
+    function () {
+      var pkg = require.resolve("express/package.json", { paths: [process.cwd()] });
+      return require.resolve("router/lib/layer.js", { paths: [require("path").dirname(pkg)] });
+    }
+  ];
+  for (var i = 0; i < tries.length && !layerPath; i++) {
+    try { layerPath = tries[i](); } catch (err) { /* try next */ }
+  }
+  if (!layerPath) return;
+  try {
+    var Layer = require(layerPath);
+    if (typeof Layer !== "function" || Layer.__waviPatched) return;
+    var proto = Layer.prototype;
+    var ok = wrapInvoker(proto, "handle_request", false) && wrapInvoker(proto, "handle_error", true);
+    if (!ok) {
+      ok = wrapInvoker(proto, "handleRequest", false) && wrapInvoker(proto, "handleError", true);
+    }
+    if (!ok) return;
+    var Wrapped = function (path) {
+      var inst = Reflect.construct(Layer, arguments, new.target || Wrapped);
+      try {
+        inst.__waviInfo = captureLocation();
+        inst.__waviPath = path;
+      } catch (err) { /* instrumentation only */ }
+      return inst;
+    };
+    Wrapped.prototype = proto;
+    Wrapped.__waviPatched = true;
+    Layer.__waviPatched = true;
+    require.cache[layerPath].exports = Wrapped;
+  } catch (err) {
+    process.stderr.write("wavi observe: could not instrument express: " + err.message + "\n");
+  }
+}
+
 if (spansFile) {
   patch(http);
   patch(https);
+  patchExpress();
 }

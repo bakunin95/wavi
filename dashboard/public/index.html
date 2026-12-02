@@ -73,6 +73,10 @@
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
           <span>Runtime</span>
         </button>
+        <button type="button" class="tab" data-tab="traces" data-label="Traces" role="tab" aria-selected="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M8 12h12M6 18h8"/></svg>
+          <span>Traces</span>
+        </button>
         <button type="button" class="tab" data-tab="graph" data-label="Graph" role="tab" aria-selected="false">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l10 0M6 8l5 8M18 9l-5 7"/></svg>
           <span>Graph</span>
@@ -327,6 +331,36 @@
           <article class="card">
             <header class="card-head"><h3>Log</h3></header>
             <pre class="runtime-log" id="runtimeLog"></pre>
+          </article>
+        </div>
+      </section>
+      <!-- Traces -->
+      <section id="panel-traces" class="panel" role="tabpanel" hidden>
+        <div class="page-head">
+          <div>
+            <h1>Traces</h1>
+            <p class="page-sub">Every request, and the code it ran. Click a request to see its steps.</p>
+          </div>
+          <div class="page-actions">
+            <span class="chip chip-neutral" id="tracesState">Idle</span>
+            <button type="button" class="btn btn-sm" id="tracesRefresh">Refresh</button>
+          </div>
+        </div>
+        <div id="tracesError" class="state state-error compact" hidden></div>
+        <div id="tracesEmpty" class="state state-empty" hidden>
+          <h2>No requests yet</h2>
+          <p>No requests yet. Start observing on the Runtime tab and send requests to the app.</p>
+          <button type="button" class="btn btn-primary" id="tracesGoRuntime">Go to Runtime</button>
+        </div>
+        <div id="tracesBody" hidden>
+          <article class="card">
+            <header class="card-head"><h3>Timeline</h3><span class="card-meta" id="tracesMeta"></span></header>
+            <div class="traces-list" id="tracesList"></div>
+          </article>
+          <article class="card" id="traceDetail" hidden>
+            <header class="card-head"><h3 id="traceDetailTitle">Request</h3><span class="traces-head-chips" id="traceDetailChips"></span></header>
+            <div class="traces-scroll" id="traceSteps"></div>
+            <div class="traces-code" id="traceCode"></div>
           </article>
         </div>
       </section>

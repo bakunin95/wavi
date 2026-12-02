@@ -67,6 +67,9 @@ function round1(n) {
  *   avgMs, p50Ms, p95Ms, slowestMs }.
  */
 function aggregate(spans, flows) {
+  // Only request spans count: child step spans (middleware, route, error) have a
+  // parentSpanId and are INTERNAL, so they are not requests.
+  spans = spans.filter(function (span) { return !span.parentSpanId && span.kind !== "INTERNAL"; });
   var byKey = {};
   var unmatchedPaths = {};
   var unmatchedCount = 0;

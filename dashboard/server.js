@@ -369,6 +369,201 @@ app.post("/api/observe/stop", function (req, res) {
   res.status(202).json({ stopping: true });
 });
 
+// ---- Observe traces ----
+function currentObserveSpans() {
+  if (!observe) return [];
+  try {
+    var f = path.join(observe.out, "spans.jsonl");
+    return fs.existsSync(f) ? observeLib.loadSpans(f) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function groupTraces(spans) {
+  var map = {};
+  var order = [];
+  spans.forEach(function (s) {
+    if (!s || !s.traceId) return;
+    if (!map[s.traceId]) { map[s.traceId] = []; order.push(s.traceId); }
+    map[s.traceId].push(s);
+  });
+  return order.map(function (id) { return { traceId: id, spans: map[id] }; });
+}
+
+function findRoot(list) {
+  for (var i = 0; i < list.length; i++) {
+    if (!list[i].parentSpanId && list[i].kind === "SERVER") return list[i];
+  }
+  return null;
+}
+
+function nanoToMs(v) {
+  var n = Number(v);
+  return isFinite(n) ? n / 1e6 : 0;
+}
+
+function spanStatus(s) {
+  var c = s.status && s.status.code;
+  if (c === "ERROR" || c === 2) return "ERROR";
+  if (c === "OK" || c === 1) return "OK";
+  return "UNSET";
+}
+
+function round(n, d) {
+  var m = Math.pow(10, d);
+  return Math.round(n * m) / m;
+}
+
+function rootSummary(root, list) {
+  var a = root.attributes || {};
+  var code = a["http.response.status_code"];
+  var startMs = nanoToMs(root.startTimeUnixNano);
+  var childError = list.some(function (s) { return s !== root && spanStatus(s) === "ERROR"; });
+  return {
+    traceId: root.traceId,
+    method: a["http.request.method"] || null,
+    path: a["url.path"] || null,
+    status: code === undefined || code === null || !isFinite(Number(code)) ? null : Number(code),
+    startMs: Math.round(startMs),
+    durationMs: round(Math.max(0, nanoToMs(root.endTimeUnixNano) - startMs), 1),
+    error: spanStatus(root) === "ERROR" || childError
+  };
+}
+
+app.get("/api/observe/traces", function (req, res) {
+  var limit = parseInt(req.query.limit, 10);
+  if (!isFinite(limit) || limit < 1) limit = 200;
+  if (limit > 500) limit = 500;
+  var out = [];
+  groupTraces(currentObserveSpans()).forEach(function (t) {
+    var root = findRoot(t.spans);
+    if (!root) return;
+    var sum = rootSummary(root, t.spans);
+    var handler = null;
+    t.spans.forEach(function (s) {
+      var a = s.attributes || {};
+      if (s !== root && a["wavi.step.kind"] === "route") {
+        handler = {
+          name: a["code.function"] || s.name || null,
+          file: a["code.filepath"] || null,
+          line: a["code.lineno"] === undefined ? null : a["code.lineno"]
+        };
+      }
+    });
+    sum.spanCount = t.spans.length;
+    sum.handler = handler;
+    out.push(sum);
+  });
+  out.sort(function (x, y) { return y.startMs - x.startMs; });
+  res.json({ traces: out.slice(0, limit) });
+});
+
+app.get("/api/observe/traces/:traceId", function (req, res) {
+  var list = null;
+  groupTraces(currentObserveSpans()).forEach(function (t) {
+    if (t.traceId === req.params.traceId) list = t.spans;
+  });
+  var root = list && findRoot(list);
+  if (!root) {
+    res.status(404).json({ error: "trace not found" });
+    return;
+  }
+  var base = nanoToMs(root.startTimeUnixNano);
+  var byId = {};
+  list.forEach(function (s) { byId[s.spanId] = s; });
+  function depthOf(s) {
+    var d = 0;
+    var seen = {};
+    while (s && s.parentSpanId && byId[s.parentSpanId] && !seen[s.spanId]) {
+      seen[s.spanId] = true;
+      s = byId[s.parentSpanId];
+      d++;
+    }
+    return d;
+  }
+  var spans = list.map(function (s) {
+    var a = s.attributes || {};
+    var start = nanoToMs(s.startTimeUnixNano) - base;
+    var msg = a["exception.message"] || (s.status && s.status.message) || null;
+    var isRoot = s === root;
+    return {
+      spanId: s.spanId,
+      parentSpanId: isRoot ? null : (s.parentSpanId || null),
+      name: s.name || null,
+      kind: s.kind || null,
+      kind_step: isRoot ? "request" : (a["wavi.step.kind"] || null),
+      startMs: Math.max(0, round(start, 1)),
+      durationMs: round(Math.max(0, nanoToMs(s.endTimeUnixNano) - nanoToMs(s.startTimeUnixNano)), 2),
+      status: spanStatus(s),
+      error: msg,
+      file: a["code.filepath"] || null,
+      line: a["code.lineno"] === undefined ? null : a["code.lineno"],
+      functionName: a["code.function"] || null,
+      depth: isRoot ? 0 : depthOf(s),
+      order: a["wavi.step.order"] === undefined ? null : a["wavi.step.order"]
+    };
+  });
+  spans.sort(function (x, y) {
+    if (x.startMs !== y.startMs) return x.startMs - y.startMs;
+    return (x.order === null ? -1 : x.order) - (y.order === null ? -1 : y.order);
+  });
+  var sum = rootSummary(root, list);
+  sum.spans = spans;
+  res.json(sum);
+});
+
+function isInsideFolder(file, folder) {
+  var f = path.resolve(file);
+  var d = path.resolve(folder);
+  if (process.platform === "win32") { f = f.toLowerCase(); d = d.toLowerCase(); }
+  if (f === d) return false;
+  var prefix = d.charAt(d.length - 1) === path.sep ? d : d + path.sep;
+  return f.indexOf(prefix) === 0;
+}
+
+app.get("/api/observe/source", function (req, res) {
+  if (!observe) {
+    res.status(404).json({ error: "no observe run" });
+    return;
+  }
+  var file = req.query.file;
+  if (!file || typeof file !== "string") {
+    res.status(400).json({ error: "file is required" });
+    return;
+  }
+  var lineStr = String(req.query.line === undefined ? "" : req.query.line);
+  var line = /^\d+$/.test(lineStr) ? parseInt(lineStr, 10) : NaN;
+  if (!isFinite(line) || line < 1) {
+    res.status(400).json({ error: "line must be an integer >= 1" });
+    return;
+  }
+  var context = parseInt(req.query.context, 10);
+  if (!isFinite(context) || context < 0) context = 8;
+  if (context > 40) context = 40;
+  var resolved = path.resolve(file);
+  if (!isInsideFolder(resolved, observe.folder)) {
+    res.status(403).json({ error: "file is outside the analysed project" });
+    return;
+  }
+  var text;
+  try {
+    if (!fs.statSync(resolved).isFile()) throw new Error("not a file");
+    text = fs.readFileSync(resolved, "utf8");
+  } catch (e) {
+    res.status(404).json({ error: "file not found" });
+    return;
+  }
+  var all = text.split(/\r?\n/);
+  var startLine = Math.max(1, line - context);
+  var endLine = Math.min(all.length, line + context);
+  var lines = [];
+  for (var n = startLine; n <= endLine; n++) {
+    lines.push({ n: n, text: all[n - 1].slice(0, 300), highlight: n === line });
+  }
+  res.json({ file: resolved, line: line, startLine: startLine, lines: lines });
+});
+
 process.on("exit", function () {
   if (observe && observe.state === "running" && observe.pid) {
     try {

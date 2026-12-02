@@ -86,6 +86,8 @@
     if (tabId === "diagram") loadDiagramViewer();
     if (tabId === "runtime") runtimeShown();
     else runtimeStopPoll();
+    if (tabId === "traces") tracesShown();
+    else tracesStopPoll();
     if (tabId === "graph" && graphNetworkInstance) {
       setTimeout(function () { graphNetworkInstance.redraw(); graphNetworkInstance.fit(); }, 30);
     }
@@ -1149,6 +1151,205 @@
       runtimeSetError(e.message || String(e));
     });
   });
+
+  /* ───────── Traces ───────── */
+  var tracesPollTimer = null;
+  var tracesSelectedId = null;
+  var tracesSelectedStep = null;
+  var tracesDetail = null;
+  var tracesDetailToken = 0;
+  var tracesCodeToken = 0;
+  function tracesStopPoll() { if (tracesPollTimer) { clearInterval(tracesPollTimer); tracesPollTimer = null; } }
+  function tracesSetError(msg) {
+    var el = $("tracesError");
+    if (!msg) { el.hidden = true; el.innerHTML = ""; return; }
+    el.innerHTML = "<p>" + esc(msg) + "</p>";
+    el.hidden = false;
+  }
+  function tracesStatusChip(status) {
+    if (status == null) return '<span class="chip chip-neutral">—</span>';
+    var cls = status >= 500 ? "chip-danger" : status >= 400 ? "chip-warn" : status >= 200 && status < 400 ? "chip-success" : "chip-neutral";
+    return '<span class="chip ' + cls + '">' + esc(status) + "</span>";
+  }
+  function tracesMs(v) {
+    var n = Number(v) || 0;
+    return (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10) + " ms";
+  }
+  function tracesPct(v) { return Math.round(v * 10000) / 100; }
+  function tracesShown() {
+    tracesRefresh();
+  }
+  function tracesRender(st, list) {
+    var state = (st && st.state) || "idle";
+    var chip = $("tracesState");
+    chip.className = "chip " + (state === "running" ? "chip-success" : "chip-neutral");
+    chip.textContent = state === "running" ? "Running" : state === "stopped" ? "Stopped" : "Idle";
+    tracesSetError("");
+    $("tracesEmpty").hidden = list.length > 0;
+    $("tracesBody").hidden = list.length === 0;
+    $("tracesMeta").textContent = list.length ? list.length + " request" + (list.length === 1 ? "" : "s") : "";
+    if (list.length) {
+      var first = Infinity, last = 0;
+      list.forEach(function (t) {
+        var s = Number(t.startMs) || 0, e = s + (Number(t.durationMs) || 0);
+        if (s < first) first = s;
+        if (e > last) last = e;
+      });
+      var total = Math.max(last - first, 1);
+      var box = $("tracesList");
+      var prevTop = box.scrollTop;
+      box.innerHTML = list.map(function (t) {
+        var dur = Number(t.durationMs) || 0;
+        var left = Math.min(((Number(t.startMs) || 0) - first) / total * 100, 99.4);
+        var width = Math.max(dur / total * 100, 0.6);
+        var h = t.handler;
+        var handler = h ? h.name + " — " + h.file + ":" + h.line : "";
+        var sel = t.traceId === tracesSelectedId;
+        return '<div class="trace-row' + (sel ? " selected" : "") + '" role="button" tabindex="0" data-id="' + esc(t.traceId) +
+          '" aria-pressed="' + (sel ? "true" : "false") + '" title="' + esc(t.method + " " + t.path + " — " + tracesMs(dur)) + '">' +
+          '<span class="mono">' + esc(t.method) + '</span><span class="mono t-path">' + esc(t.path) + "</span>" +
+          tracesStatusChip(t.status) + '<span class="mono t-handler">' + esc(handler) + "</span>" +
+          '<span class="trace-track"><span class="trace-bar' + (t.error ? " err" : "") + '" style="left:' + tracesPct(left / 100) +
+          "%;width:" + tracesPct(width / 100) + '%"></span><span class="trace-dur' + (left > 70 ? " flip" : "") + '" style="left:' +
+          (left > 70 ? tracesPct(left / 100) : tracesPct((left + width) / 100)) + '%">' + esc(tracesMs(dur)) + "</span></span></div>";
+      }).join("");
+      box.scrollTop = prevTop;
+    }
+  }
+  function tracesRefresh() {
+    return Promise.all([
+      fetch("/api/observe/status").then(function (r) { return r.ok ? r.json() : { state: "idle" }; }).catch(function () { return { state: "idle" }; }),
+      fetch("/api/observe/traces?limit=200").then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+    ]).then(function (res) {
+      if (currentTab !== "traces") return;
+      var st = res[0], list = (res[1] && res[1].traces) || [];
+      tracesRender(st, list);
+      if (st.state === "running") {
+        if (!tracesPollTimer) tracesPollTimer = setInterval(tracesRefresh, 2000);
+      } else tracesStopPoll();
+    }).catch(function () {
+      tracesStopPoll();
+      if (currentTab === "traces") {
+        $("tracesEmpty").hidden = true;
+        $("tracesBody").hidden = true;
+        tracesSetError("Traces API unavailable");
+      }
+    });
+  }
+  function tracesSelect(id) {
+    tracesSelectedId = id;
+    tracesSelectedStep = null;
+    Array.prototype.forEach.call(document.querySelectorAll("#tracesList .trace-row"), function (row) {
+      var on = row.getAttribute("data-id") === id;
+      row.classList.toggle("selected", on);
+      row.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var token = ++tracesDetailToken;
+    $("traceDetail").hidden = false;
+    $("traceSteps").innerHTML = '<div class="table-empty">Loading…</div>';
+    $("traceCode").innerHTML = "";
+    fetch("/api/observe/traces/" + encodeURIComponent(id)).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      if (token !== tracesDetailToken) return;
+      tracesDetail = d;
+      tracesRenderDetail(d);
+    }).catch(function () {
+      if (token !== tracesDetailToken) return;
+      $("traceSteps").innerHTML = '<div class="state state-error compact"><p>Traces API unavailable</p></div>';
+    });
+  }
+  function tracesRenderDetail(d) {
+    $("traceDetailTitle").textContent = d.method + " " + d.path;
+    $("traceDetailChips").innerHTML = tracesStatusChip(d.status) + '<span class="chip chip-neutral">' + esc(tracesMs(d.durationMs)) + "</span>" +
+      (d.error ? '<span class="chip chip-danger">error</span>' : "");
+    var spans = d.spans || [];
+    var total = Math.max(Number(d.durationMs) || 0, 1);
+    if (!spans.length) {
+      $("traceSteps").innerHTML = '<div class="table-empty">No steps recorded for this request.</div>';
+      $("traceCode").innerHTML = "";
+      return;
+    }
+    $("traceSteps").innerHTML = spans.map(function (s, i) {
+      var dur = Number(s.durationMs) || 0;
+      var left = Math.min((Number(s.startMs) || 0) / total * 100, 99.4);
+      var width = Math.max(dur / total * 100, 0.6);
+      var isErr = s.status === "ERROR" || !!s.error;
+      var kind = s.kind_step || (s.kind === "SERVER" ? "request" : "step");
+      var loc = s.file ? s.file + (s.line != null ? ":" + s.line : "") : "";
+      return '<div class="step-row' + (isErr ? " is-error" : "") + '" role="button" tabindex="0" data-i="' + i + '" title="' + esc(s.name) + '">' +
+        '<span class="step-main" style="padding-left:' + ((Number(s.depth) || 0) * 16) + 'px"><span class="chip ' +
+        (kind === "error" ? "chip-danger" : "chip-neutral") + '">' + esc(kind) + '</span><span class="mono">' + esc(s.functionName || s.name) +
+        '</span><span class="mono s-file">' + esc(loc) + "</span></span>" +
+        '<span class="step-ms">' + esc(tracesMs(dur)) + "</span>" +
+        '<span class="step-track"><span class="step-bar' + (isErr ? " err" : "") + '" style="left:' + tracesPct(left / 100) + "%;width:" +
+        tracesPct(width / 100) + '%"></span></span>' +
+        (s.error ? '<div class="step-err">' + esc(s.error) + "</div>" : "") + "</div>";
+    }).join("");
+    var firstIdx = -1;
+    for (var k = 0; k < spans.length; k++) { if (spans[k].file) { firstIdx = k; break; } }
+    if (firstIdx >= 0) tracesSelectStep(firstIdx);
+    else $("traceCode").innerHTML = "";
+  }
+  function tracesSelectStep(i) {
+    if (!tracesDetail) return;
+    var s = (tracesDetail.spans || [])[i];
+    if (!s) return;
+    tracesSelectedStep = i;
+    Array.prototype.forEach.call(document.querySelectorAll("#traceSteps .step-row"), function (row) {
+      row.classList.toggle("selected", Number(row.getAttribute("data-i")) === i);
+    });
+    var box = $("traceCode");
+    if (!s.file) { box.innerHTML = '<p class="traces-note">No source location recorded for this step.</p>'; return; }
+    var token = ++tracesCodeToken;
+    box.innerHTML = '<p class="traces-note">Loading source…</p>';
+    var url = "/api/observe/source?file=" + encodeURIComponent(s.file) + "&line=" + encodeURIComponent(s.line == null ? 1 : s.line) + "&context=8";
+    fetch(url).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) throw new Error((d && d.error) || "This file is not inside the analysed project.");
+        return d;
+      });
+    }).then(function (d) {
+      if (token !== tracesCodeToken) return;
+      box.innerHTML = '<div class="traces-code-head"><span class="traces-code-path" id="traceCodePath"></span>' +
+        '<button type="button" class="btn btn-sm" id="traceCopyPath">Copy path</button></div>' +
+        '<pre class="code-block">' + (d.lines || []).map(function (l) {
+          return '<div class="code-line' + (l.highlight ? " hl" : "") + '"><span class="code-n">' + esc(l.n) + '</span><span class="code-t">' + esc(l.text) + "</span></div>";
+        }).join("") + "</pre>";
+      $("traceCodePath").textContent = s.file + (s.line != null ? ":" + s.line : "");
+      $("traceCopyPath").addEventListener("click", function () {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) { toast("Copy is not available here", "error"); return; }
+        navigator.clipboard.writeText(s.file).then(function () { toast("Path copied"); }, function () { toast("Could not copy path", "error"); });
+      });
+    }).catch(function (e) {
+      if (token !== tracesCodeToken) return;
+      box.innerHTML = '<div class="state state-error compact"><p></p></div>';
+      box.querySelector("p").textContent = e.message || "This file is not inside the analysed project.";
+    });
+  }
+  function tracesActivate(e, selector, fn) {
+    var row = e.target.closest ? e.target.closest(selector) : null;
+    if (!row) return;
+    if (e.type === "keydown") {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+    }
+    fn(row);
+  }
+  ["click", "keydown"].forEach(function (type) {
+    $("tracesList").addEventListener(type, function (e) {
+      tracesActivate(e, ".trace-row", function (row) { tracesSelect(row.getAttribute("data-id")); });
+    });
+    $("traceSteps").addEventListener(type, function (e) {
+      tracesActivate(e, ".step-row", function (row) { tracesSelectStep(Number(row.getAttribute("data-i"))); });
+    });
+  });
+  $("tracesRefresh").addEventListener("click", tracesRefresh);
+  $("tracesGoRuntime").addEventListener("click", function () { switchTab("runtime"); });
 
   /* ───────── Init ───────── */
   setStatus("idle");
