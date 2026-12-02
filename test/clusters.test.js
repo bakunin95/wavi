@@ -164,6 +164,130 @@ describe("semantic clusters", function () {
       file: "src/handler.js", type: "js", capabilities: [{ kind: "network", name: "fetch" }]
     }), "api");
   });
+
+  it("does not call a folder named api/ a server without evidence", function () {
+    // The Cheerio case: api/forms.js is a DOM helper, not a server.
+    assert.strictEqual(clusters.roleOf({ file: "api/forms.js", type: "js", capabilities: [] }), "core");
+    assert.strictEqual(clusters.roleOf({
+      file: "src/api/users.js", type: "js", capabilities: [{ kind: "route", name: "GET /users" }]
+    }), "api");
+    assert.strictEqual(clusters.roleOf({ file: "server/auth.js", type: "js", capabilities: [] }), "api");
+    var group = chain("api", 3);
+    var model = clusters.analyse(group.files, group.edges);
+    assert.strictEqual(model.clusters.length, 1);
+    assert.strictEqual(model.clusters[0].name, "API");
+    assert.strictEqual(model.clusters[0].role, "core");
+    group.files.forEach(function (f) { f.capabilities = [{ kind: "route", name: "GET /x" }]; });
+    var withRoutes = clusters.analyse(group.files, group.edges);
+    assert.strictEqual(withRoutes.clusters[0].role, "api");
+  });
+});
+
+describe("cluster overrides", function () {
+  function twoChains() {
+    var alpha = chain("alpha", 4);
+    var beta = chain("beta", 4);
+    return {
+      classes: alpha.files.concat(beta.files),
+      edges: alpha.edges.concat(beta.edges),
+      files: alpha.files.concat(beta.files).map(function (f) { return f.file; }).sort()
+    };
+  }
+
+  function allFiles(model) {
+    var out = [];
+    model.clusters.forEach(function (c) { out = out.concat(c.files); });
+    return out.sort();
+  }
+
+  function byName(model, name) {
+    return model.clusters.filter(function (c) { return c.name === name; })[0];
+  }
+
+  it("carves matching files into a new cluster and recomputes the rest", function () {
+    var fixture = twoChains();
+    var model = clusters.analyse(fixture.classes, fixture.edges, {
+      clusters: { overrides: [{ name: "Checkout", include: ["alpha/file0.js", "beta/file0.js"] }] }
+    });
+    assert.strictEqual(model.clusters.length, 3);
+    var checkout = byName(model, "Checkout");
+    assert.ok(checkout, "expected a Checkout cluster");
+    assert.deepStrictEqual(checkout.files, ["alpha/file0.js", "beta/file0.js"]);
+    assert.strictEqual(checkout.source, "override");
+    assert.deepStrictEqual(allFiles(model), fixture.files, "every file exactly once");
+    assert.strictEqual(byName(model, "Alpha").files.length, 3);
+    assert.strictEqual(byName(model, "Alpha").internalEdges, 3, "3 files fully connected = 3 edges");
+    assert.strictEqual(model.overrides.applied, 1);
+    assert.deepStrictEqual(model.overrides.warnings, []);
+    var markdown = clusters.renderMarkdown(model);
+    assert.ok(markdown.indexOf("[override]") >= 0);
+    assert.ok(markdown.indexOf("1 regrouping override") >= 0);
+  });
+
+  it("renames a cluster by its auto name", function () {
+    var fixture = twoChains();
+    var model = clusters.analyse(fixture.classes, fixture.edges, {
+      clusters: { overrides: [{ from: "Alpha", name: "Billing" }] }
+    });
+    assert.ok(byName(model, "Billing"), "expected the renamed cluster");
+    assert.deepStrictEqual(byName(model, "Billing").files.sort(), ["alpha/file0.js", "alpha/file1.js", "alpha/file2.js", "alpha/file3.js"]);
+    assert.strictEqual(byName(model, "Alpha"), undefined);
+    assert.strictEqual(byName(model, "Beta").files.length, 4);
+    assert.strictEqual(model.overrides.applied, 1);
+    assert.deepStrictEqual(allFiles(model), fixture.files);
+  });
+
+  it("moves matching files into a named cluster", function () {
+    var fixture = twoChains();
+    var model = clusters.analyse(fixture.classes, fixture.edges, {
+      clusters: { overrides: [{ from: "Beta", include: ["alpha/file2.js"] }] }
+    });
+    assert.strictEqual(byName(model, "Beta").files.length, 5);
+    assert.ok(byName(model, "Beta").files.indexOf("alpha/file2.js") >= 0);
+    assert.strictEqual(byName(model, "Alpha").files.length, 3);
+    assert.strictEqual(model.overrides.applied, 1);
+    assert.deepStrictEqual(allFiles(model), fixture.files);
+  });
+
+  it("honours exclude, and the first override wins", function () {
+    var fixture = twoChains();
+    var model = clusters.analyse(fixture.classes, fixture.edges, {
+      clusters: { overrides: [
+        { name: "Checkout", include: ["alpha/**"], exclude: ["alpha/file0.js"] },
+        { name: "Other", include: ["alpha/file1.js"] }
+      ] }
+    });
+    assert.deepStrictEqual(byName(model, "Checkout").files, ["alpha/file1.js", "alpha/file2.js", "alpha/file3.js"]);
+    assert.strictEqual(byName(model, "Other"), undefined, "file1 was already claimed by Checkout");
+    // The one file left behind is its own cluster, named after the file.
+    assert.deepStrictEqual(byName(model, "File0").files, ["alpha/file0.js"]);
+    assert.strictEqual(model.overrides.applied, 1);
+    assert.strictEqual(model.overrides.warnings.length, 1);
+    assert.ok(model.overrides.warnings[0].indexOf("Other") >= 0);
+  });
+
+  it("warns instead of failing on bad overrides", function () {
+    assert.deepStrictEqual(clusters.parseOverrides(null), { overrides: [], warnings: [] });
+    assert.deepStrictEqual(clusters.parseOverrides({}), { overrides: [], warnings: [] });
+    var notArray = clusters.parseOverrides({ overrides: "nope" });
+    assert.strictEqual(notArray.overrides.length, 0);
+    assert.strictEqual(notArray.warnings.length, 1);
+    var noName = clusters.parseOverrides({ overrides: [{ include: ["a.js"] }] });
+    assert.strictEqual(noName.overrides.length, 0);
+    assert.strictEqual(noName.warnings.length, 1);
+    var renameNothing = clusters.parseOverrides({ overrides: [{ from: "Alpha" }] });
+    assert.strictEqual(renameNothing.overrides.length, 0);
+    assert.strictEqual(renameNothing.warnings.length, 1);
+
+    var fixture = twoChains();
+    var model = clusters.analyse(fixture.classes, fixture.edges, {
+      clusters: { overrides: [{ from: "Nope", name: "X" }] }
+    });
+    assert.strictEqual(model.clusters.length, 2);
+    assert.strictEqual(model.overrides.applied, 0);
+    assert.strictEqual(model.overrides.warnings.length, 1);
+    assert.deepStrictEqual(allFiles(model), fixture.files);
+  });
 });
 
 describe("communities", function () {

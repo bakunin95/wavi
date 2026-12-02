@@ -68,7 +68,46 @@ Two clusters with the same name are disambiguated by their hub: `Parsers · Java
 
 Roles come from the path first (`*.test.js`, `migrations/`, `*.css`, `*.html`, `db/`,
 `routes/`), then from the file's parsed behaviour (`route` or `network` → server API,
-`component` or `hook` → UI).
+`component` or `hook` → UI). One exception: a folder named `api/`, `routes/`,
+`controllers/` or `middleware/` earns `Server API` only when a file in it handles requests
+— a `route` or `network` capability. A folder name alone is not a server: a browser
+library's `api/forms.js` is not a server, and the cluster is named from the folder (`API`)
+instead of claiming one. `server/` on its own is a server signal.
+
+## Overrides: when the split is wrong
+
+The automatic split is a first guess. Manual regrouping lives in `wavi.config.json` under
+`clusters.overrides` (resolved from the analysed folder, then the working directory, or
+`--config`):
+
+```json
+{
+  "clusters": {
+    "overrides": [
+      { "name": "Checkout", "include": ["src/checkout/**", "src/cart/**"] },
+      { "from": "Server API", "name": "HTTP routes" },
+      { "from": "Application core", "include": ["src/admin/**"] }
+    ]
+  }
+}
+```
+
+- An override with `include` carves the matching files into a NEW cluster with that `name`.
+  Globs use the same matcher as `--rules` (`src/**`, `**/test.js`, `*.js`); `exclude` keeps
+  files out of the move.
+- An override with only `from` + `name` renames the cluster whose auto name is `from` (the
+  name in `<name>-clusters.md`) and moves nothing.
+- An override with `from` + `include` moves the matching files INTO the cluster named `from`.
+- Overrides apply in order and a file claimed by an earlier override stays there.
+- A bad override (not an object, no name or target, a non-array `include`) and an override
+  that matches nothing are warnings on stderr, not failures — a wrong override must not break
+  the run. A `from` that names no cluster warns the same way.
+
+Overrides are applied before any cluster record is built, so cohesion, couplings, shared
+services, entry points and folder spans are all computed from the overridden membership. The
+report marks every touched cluster `[override]` (in the summary table and the section title),
+the Markdown intro states how many overrides applied, and `<name>-clusters.json` records them
+under `overrides` (`applied`, `warnings`) with each cluster's `source` (`auto` or `override`).
 
 ## Reading the Markdown
 
@@ -93,9 +132,9 @@ Known limits today:
   module split in two. Cohesion in the summary table is the tell: a low value means the group
   is mostly held together by its outgoing edges.
 - **Names are heuristic.** They are derived, not curated. A cluster named after its hub is a
-  guess about its purpose; the evidence below the name is not.
-- **No manual regrouping yet.** A `clusters` override in `wavi.config.json` is the intended
-  escape hatch; it is not implemented.
+  guess about its purpose; the evidence below the name is not. When the split is wrong, the
+  escape hatch is `clusters.overrides` in `wavi.config.json` (see above); the report marks
+  touched clusters `[override]`.
 - **One level.** The split is the strongest modularity level, with singletons folded. A
   coarse/fine hierarchy is a natural next step, not a promise.
 

@@ -237,7 +237,7 @@ function write(options, websiteTarget, classes, relations) {
     }
   }
   if (options.writeClusters === true) {
-    var clusterModel = clusters.analyse(classes, relations);
+    var clusterModel = clusters.analyse(classes, relations, { clusters: options.clusterOverrides });
     if (clusterModel.clusters.length) {
       var clusterDiagramPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-clusters.mmd"));
       var clusterMarkdownPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-clusters.md"));
@@ -248,6 +248,7 @@ function write(options, websiteTarget, classes, relations) {
         schemaVersion: 1,
         summary: clusterModel.summary,
         clusters: clusterModel.clusters,
+        overrides: clusterModel.overrides,
         shared: clusterModel.shared,
         entryPoints: clusterModel.entryPoints,
         isolated: clusterModel.isolated,
@@ -255,6 +256,9 @@ function write(options, websiteTarget, classes, relations) {
         spans: clusterModel.spans
       }, null, 2)));
       console.log("Semantic clusters written to " + clusterDiagramPath + " and " + clusterMarkdownPath);
+      (clusterModel.overrides.warnings || []).forEach(function (warning) {
+        console.error("wavi clusters: " + warning);
+      });
     }
   }
   if (options.writeReport !== false) {
