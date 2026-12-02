@@ -193,6 +193,61 @@ describe("system map: flows, cache and env on the fixture", function () {
   });
 });
 
+describe("system map: one file, several graph nodes", function () {
+  // A file with 2+ graph nodes (file record + member class/type) used to lose
+  // capabilities: fileIndex kept only the last node per path, so a file whose
+  // member node sorted after its file node mapped 0 routes though the graph
+  // held them (json-server: 0 of 9; express/examples: 44 of 53, all 5 auth
+  // routes gone). Capabilities from every node for a path must merge.
+  var tmp;
+  var fileNode;
+  var memberNode;
+  before(function () {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-fileindex-test-"));
+    fs.writeFileSync(path.join(tmp, "server.js"),
+      "var express = require('express');\n" +
+      "var app = express();\n" +
+      "app.get('/todos', function (req, res) { res.json([]); });\n" +
+      "app.post('/todos', function (req, res) { res.json({}); });\n" +
+      "module.exports = app;\n");
+    fileNode = { id: "file:server.js", key: 1, name: "server.js", type: "file",
+      file: "server.js", path: "server.js", isGlobal: true,
+      capabilities: [
+        { kind: "route", name: "GET /todos", detail: "handler=inline", line: 3 },
+        { kind: "route", name: "POST /todos", detail: "handler=inline", line: 4 }
+      ] };
+    memberNode = { id: "type:Todo", key: 2, name: "Todo", type: "type",
+      file: "server.js", path: "server.js", isGlobal: false,
+      capabilities: [{ kind: "type", name: "Todo", detail: "", line: 1 }] };
+  });
+  after(function () { fs.rmSync(tmp, { recursive: true, force: true }); });
+
+  function flowsFor(nodes) {
+    return routeFlows.buildFlows({ rootFolder: tmp, graph: { nodes: nodes, edges: [] }, schema: { models: [] } }).flows;
+  }
+
+  it("keeps routes when the member node sorts after the file node", function () {
+    var flows = flowsFor([fileNode, memberNode]);
+    assert.deepStrictEqual(flows.map(function (f) { return f.method + " " + f.fullPath; }),
+      ["GET /todos", "POST /todos"]);
+  });
+
+  it("keeps routes when the member node sorts before the file node", function () {
+    var flows = flowsFor([memberNode, fileNode]);
+    assert.deepStrictEqual(flows.map(function (f) { return f.method + " " + f.fullPath; }),
+      ["GET /todos", "POST /todos"]);
+  });
+
+  it("does not double-count a capability present on both nodes", function () {
+    var dup = { id: "file:server.js#2", key: 3, name: "server.js", type: "file",
+      file: "server.js", path: "server.js", isGlobal: true,
+      capabilities: [{ kind: "route", name: "GET /todos", detail: "handler=inline", line: 3 }] };
+    var flows = flowsFor([fileNode, dup, memberNode]);
+    assert.deepStrictEqual(flows.map(function (f) { return f.method + " " + f.fullPath; }),
+      ["GET /todos", "POST /todos"]);
+  });
+});
+
 describe("system map: wavi map golden run", function () {
   it("writes SYSTEM.md, system.mmd, data.mmd, cache.md, impact.md and system-graph.json", function () {
     var tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-map-golden-"));

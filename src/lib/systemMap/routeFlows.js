@@ -191,13 +191,30 @@ function buildFlows(input) {
   var graph = input.graph || { nodes: [], edges: [] };
   var schema = input.schema || { models: [] };
 
+  // One file can hold several graph nodes — the file record plus member
+  // classes/types — and the last node used to win, silently dropping the
+  // other nodes' capabilities (routes included: a file whose member node
+  // sorted after its file node mapped 0 routes though the graph held them).
+  // Merge every node's capabilities for a path, deduped, so no node shadows
+  // another. Consumers below only read .capabilities off the index.
+  function capKey(cap) {
+    return [cap.kind, cap.name, cap.detail || "", cap.line].join("|");
+  }
   var fileIndex = {};
   var graphPaths = {};
   (graph.nodes || []).forEach(function (node) {
     var rel = node.path || node.file;
     if (!rel) return;
-    fileIndex[rel] = node;
     graphPaths[rel] = true;
+    if (!fileIndex[rel]) fileIndex[rel] = { path: rel, capabilities: [] };
+    var seen = {};
+    fileIndex[rel].capabilities.forEach(function (c) { seen[capKey(c)] = true; });
+    (node.capabilities || []).forEach(function (c) {
+      if (!seen[capKey(c)]) {
+        seen[capKey(c)] = true;
+        fileIndex[rel].capabilities.push(c);
+      }
+    });
   });
 
   var astCache = {};
