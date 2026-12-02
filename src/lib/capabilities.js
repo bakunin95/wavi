@@ -74,6 +74,9 @@ var DIAGRAM_KINDS = {
   route: true,
   component: true,
   hook: true,
+  cache: true,
+  db: true,
+  external: true,
   form: true,
   token: true,
   media: true,
@@ -120,10 +123,14 @@ function summarize(capabilities) {
     route: "declares routes",
     component: "defines components",
     hook: "uses hooks",
+    cache: "caches in Redis",
+    db: "queries the database",
+    external: "calls external services",
+    mount: "mounts routers",
     env: "reads the environment",
     object: "defines objects"
   };
-  var order = ["dialog", "network", "event", "storage", "timer", "navigation", "route", "component", "hook", "env", "object"];
+  var order = ["dialog", "network", "event", "storage", "timer", "navigation", "route", "component", "hook", "cache", "db", "external", "mount", "env", "object"];
   var groups = byKind(caps);
   order.forEach(function (kind) {
     if (!groups[kind]) return;

@@ -249,13 +249,25 @@ function getDependents(server, args) {
   });
 }
 
+/** Route capability -> { method, path, handler, middleware, line }. Detail is "handler=X[; middleware=a,b]"; old graphs stored the callee there instead. */
 function parseRoute(cap) {
   var name = cap.name || "";
   var space = name.indexOf(" ");
+  var detail = cap.detail || "";
+  var handler = null;
+  var middleware = [];
+  detail.split(";").forEach(function (part) {
+    var kv = part.trim().split("=");
+    if (kv.length < 2) return;
+    if (kv[0] === "handler") handler = kv[1] || null;
+    if (kv[0] === "middleware") middleware = kv[1] ? kv[1].split(",") : [];
+  });
+  if (handler === null && detail && detail.indexOf("=") === -1) handler = detail;
   return {
     method: space === -1 ? null : name.slice(0, space),
     path: space === -1 ? name : name.slice(space + 1),
-    handler: cap.detail || null,
+    handler: handler,
+    middleware: middleware,
     line: typeof cap.line === "number" ? cap.line : null
   };
 }

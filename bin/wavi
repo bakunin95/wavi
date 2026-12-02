@@ -49,6 +49,7 @@ if (argv.help || argv.h) {
   console.log("       wavi diff <old-graph.json> <new-graph.json> [--json]   Semantic diff between two wavi-graph.json files");
   console.log("       wavi mcp [graph.json]                                  MCP server over wavi-graph.json, on stdio (default: wavi-graph.json)");
   console.log("       wavi brief [graph.json] [output] [--stdout]            Generate an AGENTS.md brief from the graph (default output: AGENTS.md)");
+  console.log("       wavi map <path/to/app> [output-dir]                 System map: flows, ER, cache table, risks, impact (default output-dir: <app>/wavi-map)");
   console.log("       wavi -g   Start the dashboard (no folder required)");
   console.log("");
   console.log("Options:");
@@ -174,6 +175,59 @@ if (argv._[0] === "brief") {
     fs.writeFileSync(briefOutput, briefText, "utf8");
     console.log("Brief written to " + briefOutput);
   }
+  return;
+}
+
+// wavi map <folder> [output-dir]: run the analysis, then build the system map
+// (routes -> flows, schema -> ER, Redis -> cache table, risks, impact).
+// Outputs land in output-dir (default <folder>/wavi-map): SYSTEM.md, system.mmd,
+// data.mmd, cache.md, impact.md, system-graph.json, plus the standard graph files.
+if (argv._[0] === "map") {
+  var mapFolder = argv._[1];
+  if (!mapFolder) {
+    console.log("Usage: wavi map <path/to/app> [output-dir]");
+    console.log("  Builds SYSTEM.md, system.mmd, data.mmd, cache.md, impact.md and system-graph.json");
+    console.log("  (default output-dir: <app>/wavi-map)");
+    process.exit(1);
+  }
+  var mapOut = argv._[2] || path.join(mapFolder, "wavi-map");
+  var mapAnalyzer = require("../src/index");
+  var mapOptions = {
+    EXPERIMENTAL: false,
+    writeJson: true,
+    writeDot: false,
+    writeMermaid: true,
+    writeJsonIndex: true,
+    writeRecommendations: false,
+    useCache: argv["no-cache"] !== true,
+    writeHtml: false,
+    detail: true,
+    byFolder: false,
+    writeArchitecture: false,
+    writeArchitectureMd: false,
+    architectureDetail: "medium",
+    gitRef: undefined,
+    writeReport: true,
+    writeSvg: false,
+    writeText: false,
+    progress: argv.progress === true
+  };
+  mapAnalyzer.analyze(mapOptions, mapFolder, path.join(mapOut, "graph.mmd")).then(function (ok) {
+    if (!ok) {
+      process.exitCode = 1;
+      return;
+    }
+    try {
+      var mapLib = require("../src/lib/systemMap");
+      var map = mapLib.buildMap(mapFolder, path.join(mapOut, "wavi-graph.json"));
+      mapLib.writeMap(mapOut, map);
+      console.log("System map: " + map.flows.length + " routes, " + map.tables.length + " tables, " +
+        map.cache.keys.length + " cache keys, " + map.risks.length + " risks.");
+    } catch (err) {
+      console.error("wavi map: " + (err && err.message ? err.message : String(err)));
+      process.exitCode = 1;
+    }
+  });
   return;
 }
 
