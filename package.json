@@ -1,6 +1,6 @@
 {
   "name": "wavi",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Document a Node.js web application from its source: a deterministic Mermaid architecture diagram and a report of what pages, scripts and stylesheets actually do.",
   "main": "src/index.js",
   "url": "https://github.com/bakunin95/wavi",
@@ -25,6 +25,7 @@
     "src/",
     "action.yml",
     "docs/ci.md",
+    "docs/CLUSTERS.md",
     "docs/DIFF_AND_RULES.md",
     "docs/MCP.md",
     "docs/MERMAID_FORMAT.md",

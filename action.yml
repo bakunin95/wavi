@@ -50,6 +50,10 @@ inputs:
     description: "Branch or ref for the GitHub links in the architecture view (for example master). Empty means the repo's default branch from refs/remotes/origin/HEAD; no links when it cannot be resolved. Never the checked-out branch, so local and CI runs agree."
     required: false
     default: ""
+  clusters:
+    description: "If true, also write <output>-clusters.mmd, -clusters.md and -clusters.json: files grouped by what imports what, with couplings, shared services, entry points, outliers and cycles. See docs/CLUSTERS.md."
+    required: false
+    default: "false"
   comment:
     description: "If true, post the architecture diagram as a comment on the pull request, and update that same comment on every push. Only runs on pull_request events. Needs pull-requests: write permission."
     required: false
@@ -110,6 +114,7 @@ runs:
         WAVI_ARCHITECTURE: ${{ inputs.architecture }}
         WAVI_ARCHITECTURE_DETAIL: ${{ inputs.architecture-detail }}
         WAVI_GIT_REF: ${{ inputs.git-ref }}
+        WAVI_CLUSTERS: ${{ inputs.clusters }}
         WAVI_RULES: ${{ inputs.rules }}
         WAVI_BASELINE: ${{ inputs.baseline }}
         WAVI_VERSION: ${{ inputs.wavi-version }}
@@ -121,6 +126,7 @@ runs:
         if [ -n "$WAVI_OVERVIEW_DETAIL" ]; then args+=(--overview-detail "$WAVI_OVERVIEW_DETAIL");
         elif [ -n "$WAVI_ARCHITECTURE_DETAIL" ]; then args+=(--architecture-detail "$WAVI_ARCHITECTURE_DETAIL"); fi
         if [ -n "$WAVI_GIT_REF" ]; then args+=(--git-ref "$WAVI_GIT_REF"); fi
+        if [ "$WAVI_CLUSTERS" = "true" ]; then args+=(--clusters); fi
         if [ -n "$WAVI_RULES" ]; then args+=(--rules "$WAVI_RULES"); fi
         if [ -n "$WAVI_BASELINE" ]; then args+=(--baseline "$WAVI_BASELINE"); fi
         if [ "$WAVI_VERSION" = "local" ]; then

@@ -14,6 +14,7 @@ var textDiagram = require("./textDiagram");
 var capabilities = require("./capabilities");
 var architectureReport = require("./architectureReport");
 var architectureView = require("./architectureView");
+var clusters = require("./clusters");
 var recommendationEngine = require("./recommendationEngine");
 
 /**
@@ -242,6 +243,35 @@ function write(options, websiteTarget, classes, relations) {
       promises.push(utils.writefile(architectureMdPath)(architectureMd));
       console.log("Overview Markdown written to " + overviewMdPath);
       console.log("Architecture Markdown written to " + architectureMdPath + " (deprecated alias)");
+    }
+  }
+  if (options.writeArchitectureMd === true) {
+    var architectureMd = architectureView.createArchitectureMarkdown(classes, relations, options);
+    if (architectureMd) {
+      var architectureMdPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-architecture.md"));
+      promises.push(utils.writefile(architectureMdPath)(architectureMd));
+      console.log("Architecture Markdown written to " + architectureMdPath);
+    }
+  }
+  if (options.writeClusters === true) {
+    var clusterModel = clusters.analyse(classes, relations);
+    if (clusterModel.clusters.length) {
+      var clusterDiagramPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-clusters.mmd"));
+      var clusterMarkdownPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-clusters.md"));
+      var clusterJsonPath = path.join(outDir, mermaidName.replace(/\.mmd$/i, "-clusters.json"));
+      promises.push(utils.writefile(clusterDiagramPath)(clusters.renderDiagram(clusterModel)));
+      promises.push(utils.writefile(clusterMarkdownPath)(clusters.renderMarkdown(clusterModel, options)));
+      promises.push(utils.writefile(clusterJsonPath)(JSON.stringify({
+        schemaVersion: 1,
+        summary: clusterModel.summary,
+        clusters: clusterModel.clusters,
+        shared: clusterModel.shared,
+        entryPoints: clusterModel.entryPoints,
+        isolated: clusterModel.isolated,
+        cycles: clusterModel.cycles,
+        spans: clusterModel.spans
+      }, null, 2)));
+      console.log("Semantic clusters written to " + clusterDiagramPath + " and " + clusterMarkdownPath);
     }
   }
   if (options.writeReport !== false) {

@@ -65,6 +65,7 @@ Option 2 is the one to use for documentation that must stay true: a pull request
 | `architecture` | `false` | Deprecated alias for `overview`. |
 | `architecture-detail` | (none) | Deprecated alias for `overview-detail`. |
 | `git-ref` | (none) | Branch or ref for the GitHub links in the overview. Empty means the repo's default branch from `refs/remotes/origin/HEAD`; no links when it cannot be resolved. |
+| `clusters` | `false` | Also write the clusters view (`<output>-clusters.mmd/.md/.json`): files grouped by what imports what, with couplings, shared services, entry points, outliers and cycles. See `docs/CLUSTERS.md`. |
 | `comment` | `false` | Post the overview diagram as a comment on the pull request, and update that same comment on every push. Only runs on `pull_request` events. |
 | `token` | (none) | Token used to post the PR comment. Required when `comment` is `true`: pass `${{ secrets.GITHUB_TOKEN }}` from the calling workflow — a composite action cannot read secrets itself. Pass a PAT only for fork PRs, whose default token is read-only. |
 | `rules` | (none) | Path to a rules file (`forbid` / `noCycles` / `maxFanOut`). If set, the job fails when the generated graph violates a rule. See `docs/DIFF_AND_RULES.md`. |

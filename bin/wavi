@@ -35,6 +35,7 @@ var parsed = parseArgs({
     "overview-md": { type: "boolean" },
     "overview-detail": { type: "string" },
     "git-ref": { type: "string" },
+    clusters: { type: "boolean" },
     "no-svg": { type: "boolean" },
     text: { type: "boolean" },
     rules: { type: "string" },
@@ -80,6 +81,7 @@ if (argv.help || argv.h) {
   console.log("  --overview-detail <low|medium|high>  How much each file shows in the overview (diagram and Markdown). low: file + what it is or does. medium (default): + labelled functions and properties, 8 per section. high: + all functions and properties, labelled, no cap.");
   console.log("  --architecture, --architecture-md, --architecture-detail  Deprecated aliases for --overview, --overview-md, --overview-detail.");
   console.log("  --git-ref <ref>  Branch or ref for the GitHub links in the overview (e.g. master). Default: the repo's default branch from refs/remotes/origin/HEAD; no links when it cannot be resolved. Never the checked-out branch, so local and CI runs agree.");
+  console.log("  --clusters         Also write <name>-clusters.mmd, -clusters.md and -clusters.json: files grouped by what imports what (not by folder), with cluster couplings, shared services, entry points, outliers and cycles.");
   console.log("  --text             Also write a plain-text .txt: folder tree, classes, members and relations");
   console.log("  --no-svg           Do not render the .svg (needs Chrome via mermaid-cli); the .mmd and .html are still written");
   console.log("  --rules <file>     Check the generated graph against architecture rules (forbid/noCycles/maxFanOut); exit 1 on violations");
@@ -490,6 +492,7 @@ var options = {
   writeArchitectureMd: argv["overview-md"] === true || argv["architecture-md"] === true,
   architectureDetail: overviewDetail || "medium",
   gitRef: argv["git-ref"] || undefined,
+  writeClusters: argv.clusters === true,
   writeReport: argv["no-report"] !== true,
   writeSvg: argv["no-svg"] !== true,
   writeText: argv.text === true,
@@ -559,6 +562,19 @@ function finishCheck() {
     if (fs.existsSync(committedArchMd)) {
       ok = checkOneFile(committedArchMd, generatedMmd.replace(/\.mmd$/i, "-architecture.md")) && ok;
     }
+  }
+  if (options.writeArchitectureMd) {
+    var committedArchMd = committedMmd.replace(/\.mmd$/i, "-architecture.md");
+    var generatedArchMd = generatedMmd.replace(/\.mmd$/i, "-architecture.md");
+    ok = checkOneFile(committedArchMd, generatedArchMd) && ok;
+  }
+  if (options.writeClusters) {
+    var committedClusters = committedMmd.replace(/\.mmd$/i, "-clusters.mmd");
+    var generatedClusters = generatedMmd.replace(/\.mmd$/i, "-clusters.mmd");
+    ok = checkOneFile(committedClusters, generatedClusters) && ok;
+    var committedClustersMd = committedMmd.replace(/\.mmd$/i, "-clusters.md");
+    var generatedClustersMd = generatedMmd.replace(/\.mmd$/i, "-clusters.md");
+    ok = checkOneFile(committedClustersMd, generatedClustersMd) && ok;
   }
   fs.rmSync(tmpDir, { recursive: true, force: true });
   if (!ok) process.exitCode = 1;
