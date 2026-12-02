@@ -14,6 +14,7 @@
 var path = require("path");
 var communities = require("./communities");
 var capabilities = require("./capabilities");
+var rulesLib = require("./rules");
 
 /** Edge labels in plain English. Kept in step with architectureView.EDGE_LABELS. */
 var EDGE_LABELS = {
@@ -191,20 +192,26 @@ function buildFileGraph(classes, relations) {
 function roleOf(record) {
   var file = record.file.toLowerCase();
   var base = baseName(file);
+  var kinds = {};
+  (record.capabilities || []).forEach(function (capability) { kinds[capability.kind] = true; });
 
   if (/(^|\/)(__tests__|tests?|__mocks__|specs?)(\/|$)/.test(file) || /\.(test|spec)\.[a-z0-9]+$/.test(base)) return "tests";
   if (/(^|\/)(migrations?|schema|prisma)(\/|$)/.test(file) || /\.(sql|prisma)$/.test(base)) return "schema";
   if (record.type === "css" || /\.(css|scss|sass|less|styl|pcss)$/.test(base)) return "styles";
   if (record.type === "html" || /\.(html?|xhtml|htm)$/.test(base)) return "pages";
   if (/(^|\/)(components?|ui|views?|screens?|layouts?|widgets?|pages?)(\/|$)/.test(file)) return "ui";
-  if (/(^|\/)(api|routes?|controllers?|handlers?|endpoints?|server|middleware)(\/|$)/.test(file)) return "api";
+  // A folder named api/ is not a server. "Server API" needs evidence: the file handles
+  // requests (a route or network capability) or lives under server/. Without either,
+  // the claim falls through — a browser library's api/forms.js is not a server, and
+  // the cluster is named from the folder ("API") instead of claiming one.
+  if (/(^|\/)(server)(\/|$)/.test(file)) return "api";
+  if (/(^|\/)(api|routes?|controllers?|handlers?|endpoints?|middleware)(\/|$)/.test(file) &&
+      (kinds.route || kinds.network)) return "api";
   if (/(^|\/)(db|database|data|models?|repositor(y|ies)|stores?|cache|prisma|persistence)(\/|$)/.test(file)) return "data";
   if (/^(db|database|store|cache|model|repository|persistence)([-_.].*)?\.[a-z]+$/.test(base)) return "data";
   if (/(^|\/)(scripts?|bin|tools?|build|ci)(\/|$)/.test(file)) return "tooling";
   if (record.type === "json" || /(^|\/)(config|configs|env)(\/|$)/.test(file) || /\.(json|ya?ml|toml|ini)$/.test(base)) return "config";
 
-  var kinds = {};
-  (record.capabilities || []).forEach(function (capability) { kinds[capability.kind] = true; });
   if (kinds.route || kinds.network) return "api";
   if (kinds.component || kinds.hook) return "ui";
   return "core";
@@ -437,7 +444,241 @@ function dampenHubs(nodes, edges) {
  * @param {Array} relations - Canonical relations
  * @returns {Object} summary, clusters, shared, entryPoints, isolated, cycles, spans
  */
-function analyse(classes, relations) {
+
+/**
+ * Manual regrouping: the escape hatch for a cluster the automatic split gets wrong.
+ * The shape lives in wavi.config.json under `clusters.overrides`:
+ *
+ *   { "clusters": { "overrides": [
+ *       { "name": "Checkout", "include": ["src/checkout/**", "src/cart/**"] },
+ *       { "from": "Server API", "name": "HTTP routes" },
+ *       { "from": "Application core", "include": ["src/admin/**"] }
+ *   ] } }
+ *
+ * - { name, include, exclude? }: carve the matching files into a NEW cluster with that name.
+ * - { from, name }: rename the cluster whose auto name is `from` (the name in clusters.md).
+ * - { from, include, exclude? }: move the matching files into the cluster named `from`.
+ * Overrides apply in order; a file claimed by an earlier override stays there. Bad shapes
+ * and empty matches are warnings, never failures — a wrong override must not break the run.
+ */
+function parseOverrides(rawClusters) {
+  var warnings = [];
+  var overrides = [];
+  if (rawClusters == null) return { overrides: overrides, warnings: warnings };
+  var list = rawClusters.overrides;
+  if (list === undefined) return { overrides: overrides, warnings: warnings };
+  if (!Array.isArray(list)) {
+    warnings.push("clusters.overrides must be an array; ignoring it");
+    return { overrides: overrides, warnings: warnings };
+  }
+  list.forEach(function (ov, i) {
+    var where = "clusters.overrides[" + i + "]";
+    if (!ov || typeof ov !== "object" || Array.isArray(ov)) {
+      warnings.push(where + " must be an object; skipping it");
+      return;
+    }
+    var hasInclude = ov.include !== undefined;
+    var hasFrom = typeof ov.from === "string" && ov.from.length > 0;
+    var hasName = typeof ov.name === "string" && ov.name.length > 0;
+    if (hasInclude && !hasName && !hasFrom) {
+      warnings.push(where + " moves files but has no name or target cluster; skipping it");
+      return;
+    }
+    if (!hasInclude && !hasFrom) {
+      warnings.push(where + " needs include or from; skipping it");
+      return;
+    }
+    if (hasInclude && (!Array.isArray(ov.include) || ov.include.some(function (g) { return typeof g !== "string"; }))) {
+      warnings.push(where + ".include must be an array of globs; skipping it");
+      return;
+    }
+    if (ov.exclude !== undefined && (!Array.isArray(ov.exclude) || ov.exclude.some(function (g) { return typeof g !== "string"; }))) {
+      warnings.push(where + ".exclude must be an array of globs; skipping it");
+      return;
+    }
+    if (!hasInclude && !hasName) {
+      warnings.push(where + " renames nothing (no name); skipping it");
+      return;
+    }
+    overrides.push({
+      from: hasFrom ? ov.from : null,
+      name: hasName ? ov.name : null,
+      include: hasInclude ? ov.include.slice() : null,
+      exclude: Array.isArray(ov.exclude) ? ov.exclude.slice() : []
+    });
+  });
+  return { overrides: overrides, warnings: warnings };
+}
+
+/** The member with the most edges to other members (ties: first alphabetically). */
+function hubFor(members, edges) {
+  var inSet = {};
+  members.forEach(function (f) { inSet[f] = true; });
+  var degree = {};
+  members.forEach(function (f) { degree[f] = 0; });
+  edges.forEach(function (edge) {
+    if (inSet[edge.from] && inSet[edge.to] && edge.from !== edge.to) {
+      degree[edge.from]++;
+      degree[edge.to]++;
+    }
+  });
+  var best = members.slice().sort(compareStrings)[0] || "";
+  members.forEach(function (f) { if (degree[f] > degree[best]) best = f; });
+  return best;
+}
+
+/**
+ * Two clusters can earn the same name (two "Parsers" in different folders). Disambiguate all
+ * of them with their hub, so the pair reads "Parsers · JavaScript" / "Parsers · CSS" instead of
+ * "Parsers" and "Parsers (2)".
+ */
+function disambiguateNames(list) {
+  var byName = {};
+  list.forEach(function (item) {
+    (byName[item.name] = byName[item.name] || []).push(item);
+  });
+  Object.keys(byName).forEach(function (name) {
+    if (byName[name].length < 2) return;
+    byName[name].forEach(function (item) {
+      var hubName = humanName(baseName(item.hub).replace(/\.[^.]+$/, ""));
+      var suffix = hubName && hubName.replace(/[^A-Za-z0-9]/g, "").length >= 3 ? hubName : "";
+      if (!suffix) {
+        var folder = item.folders.filter(function (f) { return f !== ""; }).pop();
+        suffix = folder ? humanName(folder.split("/").pop()) : "";
+      }
+      if (suffix) item.name = name + " · " + suffix;
+    });
+  });
+  var seenNames = {};
+  list.forEach(function (item) {
+    seenNames[item.name] = (seenNames[item.name] || 0) + 1;
+    if (seenNames[item.name] > 1) item.name += " (" + seenNames[item.name] + ")";
+  });
+}
+
+/**
+ * Apply parsed overrides to the Louvain groups, before any cluster record is built — so
+ * cohesion, couplings, shared services, entry points and folder spans are all computed from
+ * the overridden membership, not patched afterwards. A descriptor is a group with its
+ * provisional name/role/hub already computed:
+ * { members, hub, role, name, folders, records, source, overridden, humanName }.
+ */
+function applyOverrides(groups, overrides, nodeByFile, edges) {
+  var warnings = [];
+  var applied = 0;
+
+  function describe(group) {
+    var records = group.members.map(function (file) { return nodeByFile[file]; }).filter(Boolean);
+    var folders = {};
+    records.forEach(function (record) { folders[folderOf(record.file)] = true; });
+    var d = {
+      members: group.members.slice(),
+      hub: group.hub,
+      role: dominantRole(records, group.hub),
+      name: "",
+      folders: Object.keys(folders).sort(compareStrings),
+      records: records,
+      source: "auto",
+      overridden: false,
+      humanName: false
+    };
+    d.name = clusterName(records, d.role, d.hub);
+    return d;
+  }
+
+  var descriptors = groups.map(describe);
+  disambiguateNames(descriptors);
+
+  var claimed = {};
+  var allFiles = Object.keys(nodeByFile).sort(compareStrings);
+
+  function matchedFiles(ov) {
+    return allFiles.filter(function (f) {
+      if (claimed[f]) return false;
+      var included = ov.include.some(function (pattern) { return rulesLib.globMatch(pattern, f); });
+      if (!included) return false;
+      return !ov.exclude.some(function (pattern) { return rulesLib.globMatch(pattern, f); });
+    });
+  }
+
+  function refresh(d) {
+    var records = d.members.map(function (file) { return nodeByFile[file]; }).filter(Boolean);
+    var folders = {};
+    records.forEach(function (record) { folders[folderOf(record.file)] = true; });
+    d.records = records;
+    d.folders = Object.keys(folders).sort(compareStrings);
+    d.hub = hubFor(d.members, edges);
+    d.role = dominantRole(records, d.hub);
+    if (!d.humanName) d.name = clusterName(records, d.role, d.hub);
+  }
+
+  overrides.forEach(function (ov) {
+    if (ov.include) {
+      var matched = matchedFiles(ov);
+      if (!matched.length) {
+        warnings.push("override \"" + (ov.name || ov.from || "") + "\" matches no unclaimed file; skipping it");
+        return;
+      }
+      var target = null;
+      if (ov.from) {
+        target = descriptors.filter(function (d) { return d.name === ov.from; })[0];
+        if (!target) {
+          warnings.push("override \"" + ov.from + "\" names no cluster; skipping it");
+          return;
+        }
+      }
+      descriptors.forEach(function (d) {
+        var before = d.members.length;
+        d.members = d.members.filter(function (f) { return matched.indexOf(f) === -1; });
+        if (d.members.length !== before) d.overridden = true;
+      });
+      matched.forEach(function (f) { claimed[f] = true; });
+      if (target) {
+        target.members = target.members.concat(matched);
+        target.overridden = true;
+        refresh(target);
+      } else {
+        var created = {
+          members: matched.slice(),
+          hub: "",
+          role: "core",
+          name: ov.name,
+          folders: [],
+          records: [],
+          source: "override",
+          overridden: true,
+          humanName: true
+        };
+        refresh(created);
+        descriptors.push(created);
+      }
+      applied++;
+      return;
+    }
+    var renamed = descriptors.filter(function (d) { return d.name === ov.from; })[0];
+    if (!renamed) {
+      warnings.push("override \"" + ov.from + "\" names no cluster; skipping it");
+      return;
+    }
+    renamed.name = ov.name;
+    renamed.overridden = true;
+    renamed.humanName = true;
+    applied++;
+  });
+
+  // Drop groups emptied by a move, refresh every group whose membership changed, and
+  // re-disambiguate: a rename can collide with an existing name.
+  descriptors = descriptors.filter(function (d) { return d.members.length > 0; });
+  descriptors.forEach(function (d) { if (d.overridden && !d.humanName) refresh(d); });
+  disambiguateNames(descriptors);
+  return { descriptors: descriptors, applied: applied, warnings: warnings };
+}
+
+function overrideMark(cluster) {
+  return (cluster.source === "override" || cluster.overridden) ? " [override]" : "";
+}
+
+function analyse(classes, relations, options) {
   var graph = buildFileGraph(classes, relations);
   var nodes = graph.nodes;
   var edges = graph.edges;
@@ -458,25 +699,31 @@ function analyse(classes, relations) {
   var nodeByFile = {};
   nodes.forEach(function (node) { nodeByFile[node.file] = node; });
 
+  var parsed = parseOverrides(options && options.clusters);
+  var overrideResult = applyOverrides(groups, parsed.overrides, nodeByFile, edges);
+  var descriptors = overrideResult.descriptors;
+  var overrideInfo = {
+    applied: overrideResult.applied,
+    warnings: parsed.warnings.concat(overrideResult.warnings)
+  };
+
   var clusterOf = {};
-  var clusters = groups.map(function (group, i) {
-    var records = group.members.map(function (file) { return nodeByFile[file]; }).filter(Boolean);
-    var role = dominantRole(records, group.hub);
-    var folders = {};
-    records.forEach(function (record) { folders[folderOf(record.file)] = true; });
+  var clusters = descriptors.map(function (descriptor, i) {
     var cluster = {
       id: "cluster_" + i,
       index: i,
-      name: "",
-      role: role,
-      hub: group.hub,
-      files: group.members.slice(),
-      folders: Object.keys(folders).sort(compareStrings),
+      name: descriptor.name,
+      role: descriptor.role,
+      hub: descriptor.hub,
+      files: descriptor.members.slice(),
+      folders: descriptor.folders.slice(),
       internalEdges: 0,
       dependsOn: [],
-      usedBy: []
+      usedBy: [],
+      source: descriptor.source
     };
-    records.forEach(function (record) { clusterOf[record.file] = cluster; });
+    if (descriptor.overridden) cluster.overridden = true;
+    descriptor.members.forEach(function (file) { clusterOf[file] = cluster; });
     return cluster;
   });
 
@@ -515,36 +762,12 @@ function analyse(classes, relations) {
     var all = cluster.internalEdges + outgoing + incoming;
     cluster.cohesion = all ? Number((cluster.internalEdges / all).toFixed(2)) : 0;
     cluster.records = cluster.files.map(function (file) { return nodeByFile[file]; }).filter(Boolean);
-    cluster.name = clusterName(cluster.records, cluster.role, cluster.hub);
     cluster.description = clusterSentence(cluster.records, cluster.role);
     cluster.evidence = internalEvidence(cluster.records, edges);
     delete cluster.records;
   });
 
-  // Two clusters can earn the same name (two "Parsers" in different folders). Disambiguate all
-  // of them with their hub, so the pair reads "Parsers · JavaScript" / "Parsers · CSS" instead of
-  // "Parsers" and "Parsers (2)".
-  var byName = {};
-  clusters.forEach(function (cluster) {
-    (byName[cluster.name] = byName[cluster.name] || []).push(cluster);
-  });
-  Object.keys(byName).forEach(function (name) {
-    if (byName[name].length < 2) return;
-    byName[name].forEach(function (cluster) {
-      var hubName = humanName(baseName(cluster.hub).replace(/\.[^.]+$/, ""));
-      var suffix = hubName && hubName.replace(/[^A-Za-z0-9]/g, "").length >= 3 ? hubName : "";
-      if (!suffix) {
-        var folder = cluster.folders.filter(function (f) { return f !== ""; }).pop();
-        suffix = folder ? humanName(folder.split("/").pop()) : "";
-      }
-      if (suffix) cluster.name = name + " · " + suffix;
-    });
-  });
-  var seenNames = {};
-  clusters.forEach(function (cluster) {
-    seenNames[cluster.name] = (seenNames[cluster.name] || 0) + 1;
-    if (seenNames[cluster.name] > 1) cluster.name += " (" + seenNames[cluster.name] + ")";
-  });
+  disambiguateNames(clusters);
 
   var total = nodes.length;
   var clusterCount = clusters.length;
@@ -625,6 +848,7 @@ function analyse(classes, relations) {
       spanningClusters: spans.length
     },
     clusters: clusters,
+    overrides: overrideInfo,
     shared: shared,
     entryPoints: entryPoints,
     isolated: isolated,
@@ -752,6 +976,9 @@ function renderMarkdown(model, options) {
   if (summary.rawClusters > summary.clusters) {
     intro += " " + (summary.rawClusters - summary.clusters) + " one- or two-file communities were folded into the group they import.";
   }
+  if (model.overrides && model.overrides.applied) {
+    intro += " " + model.overrides.applied + " regrouping override" + (model.overrides.applied === 1 ? "" : "s") + " from wavi.config.json applied.";
+  }
   lines.push(intro);
   lines.push("");
 
@@ -760,7 +987,7 @@ function renderMarkdown(model, options) {
   lines.push("| Cluster | Files | Role | Cohesion | Depends on | Used by |");
   lines.push("|---|---:|---|---:|---:|---:|");
   model.clusters.forEach(function (cluster) {
-    lines.push("| " + cluster.name + " | " + cluster.files.length + " | " + ROLE_TITLES[cluster.role] + " | " +
+    lines.push("| " + cluster.name + overrideMark(cluster) + " | " + cluster.files.length + " | " + ROLE_TITLES[cluster.role] + " | " +
       cluster.cohesion + " | " + cluster.dependsOn.length + " | " + cluster.usedBy.length + " |");
   });
   lines.push("");
@@ -769,7 +996,7 @@ function renderMarkdown(model, options) {
   lines.push("");
 
   model.clusters.forEach(function (cluster) {
-    lines.push("### " + clusterTitle(cluster));
+    lines.push("### " + clusterTitle(cluster) + overrideMark(cluster));
     lines.push("");
     var folderList = cluster.folders.filter(function (folder) { return folder !== ""; });
     lines.push("`" + (folderList.length ? folderList.join("`, `") : "(root)") + "` · hub `" + cluster.hub + "`");
@@ -897,6 +1124,9 @@ function renderMarkdown(model, options) {
   lines.push("- A name is only used when at least half of the files share that word; otherwise the cluster is named by its role or hub.");
   lines.push("- Edges between clusters are counted from real file edges: imports, page loads, stylesheet links.");
   lines.push("- Nothing is inferred from package names, comments or naming conventions alone.");
+  if (model.overrides && model.overrides.applied) {
+    lines.push("- Clusters marked [override] were regrouped or renamed by `clusters.overrides` in wavi.config.json; everything else is the automatic split.");
+  }
   lines.push("");
 
   return lines.join("\n");
@@ -908,5 +1138,9 @@ module.exports = {
   renderDiagram: renderDiagram,
   renderMarkdown: renderMarkdown,
   findCycles: findCycles,
-  roleOf: roleOf
+  roleOf: roleOf,
+  parseOverrides: parseOverrides,
+  applyOverrides: applyOverrides,
+  hubFor: hubFor,
+  disambiguateNames: disambiguateNames
 };
