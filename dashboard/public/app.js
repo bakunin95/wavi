@@ -23,12 +23,33 @@
   var reportContent = document.getElementById("reportContent");
   var recommendationsPlaceholder = document.getElementById("recommendationsPlaceholder");
   var recommendationsContent = document.getElementById("recommendationsContent");
+  var clustersPlaceholder = document.getElementById("clustersPlaceholder");
+  var clustersSummary = document.getElementById("clustersSummary");
+  var clustersTableWrap = document.getElementById("clustersTableWrap");
+  var clustersDiagram = document.getElementById("clustersDiagram");
+  var clustersContent = document.getElementById("clustersContent");
+
+  // Same display labels as ROLE_TITLES in src/lib/clusters.js.
+  var CLUSTER_ROLE_TITLES = {
+    tests: "Tests",
+    schema: "Database schema",
+    styles: "Styles",
+    pages: "Pages",
+    ui: "UI",
+    api: "Server API",
+    data: "Data access",
+    tooling: "Tooling",
+    config: "Configuration",
+    core: "Core"
+  };
 
   var dataTabButtons = document.querySelectorAll(".data-tab[data-data-tab]");
   var dataClasses = document.getElementById("dataClasses");
   var dataRelations = document.getElementById("dataRelations");
 
   var currentArtifacts = null;
+  var currentClustersMmd = null;
+  var clustersDiagramRendered = false;
 
   if (window.electronAPI && window.electronAPI.isElectron) {
     var folderHint = document.getElementById("folderHint");
@@ -56,6 +77,10 @@
       panel.classList.toggle("active", isActive);
       panel.hidden = !isActive;
     });
+    // Mermaid measures element sizes while drawing, so a diagram rendered
+    // into a hidden panel comes out with NaN positions. Render the clusters
+    // diagram only once its panel is visible.
+    if (tabId === "clusters") renderClustersDiagram();
   }
 
   tabButtons.forEach(function (btn) {
@@ -337,6 +362,134 @@
     return div.innerHTML;
   }
 
+  function renderClustersDiagram() {
+    if (!currentClustersMmd || clustersDiagramRendered) return;
+    var panel = document.getElementById("panel-clusters");
+    if (panel && panel.hidden) return; // wait until the tab is shown (see switchTab)
+    clustersDiagramRendered = true;
+    clustersDiagram.innerHTML = "";
+    clustersDiagram.classList.add("active");
+    var div = document.createElement("div");
+    div.className = "mermaid";
+    div.textContent = currentClustersMmd;
+    clustersDiagram.appendChild(div);
+    if (window.mermaid) {
+      try {
+        initMermaidDark();
+        mermaid.run({ nodes: [div], suppressErrors: true }).catch(function () {});
+      } catch (e) {
+        clustersPlaceholder.style.display = "block";
+        clustersPlaceholder.textContent = "Cluster diagram render error: " + (e.message || String(e));
+      }
+    }
+  }
+
+  function renderClusters(artifacts) {
+    if (!clustersPlaceholder || !clustersSummary) return;
+    clustersPlaceholder.style.display = "block";
+    clustersSummary.textContent = "";
+    clustersTableWrap.innerHTML = "";
+    clustersDiagram.innerHTML = "";
+    clustersContent.classList.remove("active");
+    clustersContent.innerHTML = "";
+    currentClustersMmd = null;
+    clustersDiagramRendered = false;
+
+    var jsonUrl = artifacts["wavi-clusters.json"];
+    if (jsonUrl) {
+      fetch(jsonUrl)
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (data) {
+          var clusters = data.clusters || [];
+          var summary = data.summary || {};
+          if (clusters.length === 0) {
+            clustersPlaceholder.textContent = "No clusters.";
+            return;
+          }
+          clustersPlaceholder.style.display = "none";
+          var parts = [];
+          if (summary.files != null) parts.push(summary.files + " files");
+          parts.push(clusters.length + " clusters");
+          if (summary.modularity != null) parts.push("modularity " + summary.modularity);
+          if (summary.cycles) parts.push(summary.cycles + (summary.cycles === 1 ? " cycle" : " cycles"));
+          clustersSummary.textContent = parts.join(", ") + ".";
+          var byId = {};
+          clusters.forEach(function (c) {
+            byId[c.id] = c.name;
+          });
+          function linkNames(links) {
+            return (links || [])
+              .map(function (l) {
+                return byId[l.cluster] || l.cluster;
+              })
+              .join(", ");
+          }
+          var table = document.createElement("table");
+          table.innerHTML =
+            "<thead><tr><th>Cluster</th><th>Files</th><th>Role</th><th>Cohesion</th><th>Depends on</th><th>Used by</th></tr></thead><tbody></tbody>";
+          var tbody = table.querySelector("tbody");
+          clusters.forEach(function (c) {
+            var name = c.name || "";
+            if (c.source === "override") name += " [override]";
+            var row = document.createElement("tr");
+            row.innerHTML =
+              "<td>" +
+              escapeHtml(name) +
+              "</td><td>" +
+              (c.files ? c.files.length : 0) +
+              "</td><td>" +
+              escapeHtml(CLUSTER_ROLE_TITLES[c.role] || c.role || "") +
+              "</td><td>" +
+              (c.cohesion != null ? c.cohesion : "") +
+              "</td><td>" +
+              escapeHtml(linkNames(c.dependsOn)) +
+              "</td><td>" +
+              escapeHtml(linkNames(c.usedBy)) +
+              "</td>";
+            tbody.appendChild(row);
+          });
+          clustersTableWrap.appendChild(table);
+        })
+        .catch(function () {
+          clustersPlaceholder.textContent = "Could not load clusters.";
+        });
+    }
+
+    var mmdUrl = artifacts["wavi-clusters.mmd"];
+    if (mmdUrl) {
+      fetch(mmdUrl)
+        .then(function (r) {
+          return r.text();
+        })
+        .then(function (mmd) {
+          currentClustersMmd = mmd;
+          // The panel may still be hidden (the Diagram tab is active after
+          // a run); renderClustersDiagram waits until it is visible.
+          renderClustersDiagram();
+        })
+        .catch(function () {});
+    }
+
+    var mdUrl = artifacts["wavi-clusters.md"];
+    if (mdUrl) {
+      fetch(mdUrl)
+        .then(function (r) {
+          return r.text();
+        })
+        .then(function (md) {
+          if (window.marked) {
+            clustersContent.innerHTML = marked.parse(md);
+          } else {
+            clustersContent.textContent = md;
+          }
+          clustersContent.classList.add("active");
+        })
+        .catch(function () {});
+    }
+  }
+
   function renderReport(artifacts) {
     if (!reportPlaceholder || !reportContent) return;
     reportPlaceholder.style.display = "block";
@@ -393,6 +546,7 @@
   function renderAll(artifacts) {
     currentArtifacts = artifacts;
     renderDiagram(artifacts);
+    renderClusters(artifacts);
     renderGraph(artifacts);
     renderData(artifacts);
     renderReport(artifacts);

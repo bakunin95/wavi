@@ -62,7 +62,7 @@ wavi <folder> [output] [options]
 - `--sarif <file>`: also write violations as SARIF 2.1.0 for PR annotations
 - `--no-report`: do not write `<name>-report.md`
 - `--by-folder`: also write one `.mmd` per folder into `<name>-folders/` (for `architecture.mmd`, that is `architecture-folders/`). Each diagram holds the classes of one folder plus their direct neighbours in other folders. A folder with more than 40 classes is split into communities of files that import each other (`<folder>__<hub file>.mmd`, with `rest` for small leftovers and `index` for barrel files). Communities are found by modularity, so they show themes, not directories. Use these for large codebases; the single diagram stays the one to check in CI.
-- `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (needs internet access for the Mermaid script) and shows the source below it
+- `--html`: also write a standalone `.html` page that draws the Mermaid text in the browser (Mermaid is vendored next to the page as `mermaid.min.js`, so the viewer works offline) and shows the source below it
 - `--no-svg`: do not render the `.svg` (needs Chrome via mermaid-cli; see [docs/MERMAID_FORMAT.md](docs/MERMAID_FORMAT.md#optional-image-export))
 - `--no-cache`: ignore the file cache and parse every file
 - `--progress`: show parsing progress
@@ -129,6 +129,8 @@ wavi src docs/architecture.mmd --clusters
 The report starts with a summary table (files, role, cohesion, couplings), then one section per cluster with its hub, its strongest internal edges, its dependencies and every member file. After that come the parts that are usually more interesting than the groups: **shared services** (files imported by many clusters), **entry points**, **outliers**, **cycles**, and clusters that span a folder boundary.
 
 Communities come from modularity optimisation over the import graph, with edges into the most-imported files down-weighted, split into connected parts, and one-file communities folded into the group they link to. Naming is derived, not invented: a word must be shared by half of the files, otherwise the cluster is named by its role (`Tests`, `Data access`, `Server API`), by its hub file, or — for a large mixed group — `Application core`. A folder named `api/` alone does not earn `Server API`: the files in it must handle requests (a route or network capability) or live under `server/`. When the split is wrong anyway, `clusters.overrides` in `wavi.config.json` regroups or renames clusters — the report marks those `[override]`. The output is deterministic and `--check` verifies it. See [docs/CLUSTERS.md](docs/CLUSTERS.md) for the rules and the honest limits.
+
+The dashboard shows the same clusters in its **Clusters** tab: a summary table (files, role, cohesion, depends-on, used-by, with `[override]` on regrouped clusters), the cluster diagram, and the full `clusters.md` report. The tab appears whenever the analysed project was run with `--clusters`; the dashboard analysis run passes it automatically. The dashboard page loads nothing from the network — Mermaid, vis-network and marked are vendored under `dashboard/public/vendor/` and the `--html` viewer ships its own copy of Mermaid next to the page, so it works offline too.
 
 ## Semantic diff and rules
 

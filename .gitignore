@@ -18,3 +18,9 @@ examples/typescript_example/result/
 data.json
 relations.json
 wavi-graph.json
+
+# Vendored dashboard assets are committed (the page loads nothing from the
+# network) — the bare `public` rule above would hide them, so un-ignore
+# the dashboard's public dir and the vendor subdir explicitly.
+!dashboard/public/
+!dashboard/public/vendor/
