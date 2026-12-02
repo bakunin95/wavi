@@ -41,6 +41,7 @@ var parsed = parseArgs({
     baseline: { type: "string" },
     sarif: { type: "string" },
     graph: { type: "string" },
+    port: { type: "string" },
     stdout: { type: "boolean" }
   },
   allowPositionals: true
@@ -55,6 +56,7 @@ if (argv.help || argv.h) {
   console.log("       wavi brief [graph.json] [output] [--stdout]            Generate an AGENTS.md brief from the graph (default output: AGENTS.md)");
   console.log("       wavi map <path/to/app> [output-dir]                 System map: flows, ER, cache table, risks, impact (default output-dir: <app>/wavi-map)");
   console.log("       wavi diagnose [folder] [--graph wavi-graph.json] [--json]  Architectural diagnostics: god modules, hubs, orphans, unreferenced files, coupling, cohesion, cycles (default folder: .)");
+  console.log("       wavi observe <path/to/app> [output-dir] [--port <n>]  Run the app with the span emitter preloaded, correlate requests to the static route flows, report per-route health (default output-dir: <app>/wavi-observe)");
   console.log("       wavi -g   Start the dashboard (no folder required)");
   console.log("");
   console.log("Options:");
@@ -308,6 +310,139 @@ if (argv._[0] === "diagnose") {
       fs.rmSync(diagTmp, { recursive: true, force: true });
     });
   }
+  return;
+}
+
+// wavi observe <app-folder> [out-dir] [--port <n>]: the first runtime slice.
+// Runs the app exactly as `npm start` would, with the span emitter preloaded
+// (src/lib/observe/setup.cjs), then correlates every request to the static
+// route flows and reports per-route health. The app's own stdout/stderr are
+// forwarded; Ctrl-C stops observing and prints the summary. Out dir holds the
+// static map (SYSTEM.md, …) plus traces.json (OTel-shaped spans) and
+// OBSERVE.md. Exit code is the app's, or 0 when stopped with Ctrl-C.
+if (argv._[0] === "observe") {
+  var obsFolder = argv._[1];
+  if (!obsFolder) {
+    console.log("Usage: wavi observe <path/to/app> [output-dir] [--port <n>]");
+    console.log("  Runs the app with the span emitter preloaded and reports per-route health");
+    console.log("  (default output-dir: <app>/wavi-observe)");
+    process.exit(1);
+  }
+  var obsOut = argv._[2] || path.join(obsFolder, "wavi-observe");
+  var obsPkg = {};
+  try {
+    obsPkg = JSON.parse(fs.readFileSync(path.join(obsFolder, "package.json"), "utf8"));
+  } catch (err) {
+    obsPkg = {};
+  }
+  var obsService = obsPkg.name || path.basename(path.resolve(obsFolder));
+  // Entry: `node <file>` in scripts.start, then package.json main, then the
+  // conventional names. The app runs as-is; wavi only adds the preload.
+  var obsEntry = null;
+  var obsCandidates = [];
+  if (obsPkg.scripts && obsPkg.scripts.start) {
+    var startMatch = /node\s+([^\s;|&]+)/.exec(obsPkg.scripts.start);
+    if (startMatch) obsCandidates.push(startMatch[1]);
+  }
+  if (obsPkg.main) obsCandidates.push(obsPkg.main);
+  obsCandidates.push("server.js", "app.js", "index.js", "src/server.js", "src/app.js", "src/index.js");
+  obsCandidates.forEach(function (c) {
+    if (obsEntry) return;
+    var full = path.join(obsFolder, c);
+    try {
+      if (fs.statSync(full).isFile()) obsEntry = full;
+    } catch (err) {
+      // Not there; try the next candidate.
+    }
+  });
+  if (!obsEntry) {
+    console.error("wavi observe: no entry point found in " + obsFolder +
+      " (tried scripts.start, package.json main, server.js/app.js/index.js)");
+    process.exit(1);
+  }
+  var obsIsModule = obsPkg.type === "module" || /\.mjs$/.test(obsEntry);
+  var obsTmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-observe-"));
+  var obsOptions = {
+    EXPERIMENTAL: false,
+    writeJson: false,
+    writeDot: false,
+    writeMermaid: true,
+    writeJsonIndex: true,
+    writeRecommendations: false,
+    useCache: argv["no-cache"] !== true,
+    writeHtml: false,
+    detail: true,
+    byFolder: false,
+    writeArchitecture: false,
+    writeArchitectureMd: false,
+    architectureDetail: "medium",
+    gitRef: undefined,
+    writeReport: false,
+    writeSvg: false,
+    writeText: false,
+    progress: argv.progress === true
+  };
+  require("../src/index").analyze(obsOptions, obsFolder, path.join(obsTmp, "graph.mmd")).then(function (ok) {
+    if (!ok) {
+      fs.rmSync(obsTmp, { recursive: true, force: true });
+      process.exitCode = 1;
+      return;
+    }
+    var mapLib = require("../src/lib/systemMap");
+    var map;
+    try {
+      map = mapLib.buildMap(obsFolder, path.join(obsTmp, "wavi-graph.json"));
+      fs.mkdirSync(obsOut, { recursive: true });
+      mapLib.writeMap(obsOut, map);
+    } catch (err) {
+      console.error("wavi observe: could not build the static map: " + (err && err.message ? err.message : String(err)));
+      fs.rmSync(obsTmp, { recursive: true, force: true });
+      process.exitCode = 1;
+      return;
+    }
+    var spansFile = path.join(obsOut, "spans.jsonl");
+    var childEnv = Object.assign({}, process.env, {
+      WAVI_SPANS_FILE: spansFile,
+      WAVI_SERVICE_NAME: obsService
+    });
+    if (argv.port) childEnv.PORT = argv.port;
+    var preloadFlag = obsIsModule ? "--import" : "--require";
+    var setupPath = path.join(__dirname, "..", "src", "lib", "observe", "setup.cjs");
+    var child = require("child_process").spawn(process.execPath,
+      [preloadFlag, setupPath, obsEntry],
+      { cwd: obsFolder, env: childEnv, stdio: ["ignore", "pipe", "pipe"] });
+    child.stdout.on("data", function (d) { process.stdout.write(d); });
+    child.stderr.on("data", function (d) { process.stderr.write(d); });
+    var finalized = false;
+    function finalize(code) {
+      if (finalized) return;
+      finalized = true;
+      try {
+        var aggLib = require("../src/lib/observe/aggregate");
+        var spans = aggLib.loadSpans(spansFile);
+        var report = aggLib.aggregate(spans, map.flows || []);
+        console.log(aggLib.formatSummary(report, obsService));
+        fs.writeFileSync(path.join(obsOut, "traces.json"), JSON.stringify(spans, null, 2) + "\n", "utf8");
+        aggLib.writeObserveMd(obsOut, report, obsService);
+        console.log("Traces written to " + path.join(obsOut, "traces.json") +
+          " and " + path.join(obsOut, "OBSERVE.md"));
+      } catch (err) {
+        console.error("wavi observe: " + (err && err.message ? err.message : String(err)));
+      }
+      fs.rmSync(obsTmp, { recursive: true, force: true });
+      process.exitCode = code || 0;
+    }
+    child.on("exit", function (code, signal) {
+      // Stopped by a signal (e.g. Ctrl-C forwarded) is a clean stop, not a failure.
+      finalize(signal ? 0 : code);
+    });
+    child.on("error", function (err) {
+      console.error("wavi observe: could not start the app: " + err.message);
+      finalize(1);
+    });
+    process.on("SIGINT", function () { try { child.kill("SIGINT"); } catch (err) { /* already gone */ } });
+    process.on("SIGTERM", function () { try { child.kill("SIGTERM"); } catch (err) { /* already gone */ } });
+  });
   return;
 }
 
