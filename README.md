@@ -167,6 +167,18 @@ wavi diagnose ./my-app
 
 `--graph wavi-graph.json` diagnoses an existing graph without re-analysing; `--json` prints the report as JSON; the exit code is 1 when a cycle is found. See `docs/DIAGNOSTICS.md`.
 
+## Observability
+
+`wavi observe` is the runtime half: it runs your Express app with a span emitter preloaded, correlates every request to the static route flows, and reports per-route health — the first step toward Dynatrace-style observability that is joined to the code, not just the infrastructure:
+
+```bash
+wavi observe ./my-shop --port 3000
+# 6 requests observed for my-shop:
+# GET /api/todos — 2 requests, 0% errors, avg 8.7ms, p50 4ms, p95 13.4ms [inline — server/routes/todos.js:27, static]
+```
+
+Ctrl-C stops observing and prints the summary; the output dir holds the static map plus `traces.json` (OTel-shaped spans) and `OBSERVE.md`. See `docs/OBSERVABILITY.md` for the phased plan and the honest parity picture.
+
 ## Configuration file
 
 Add a `wavi.config.json` to your project root, or pass one with `--config`:
