@@ -15,7 +15,11 @@ var THRESHOLDS = {
   slowHighMinMs: 1000,
   stepMinMs: 100,
   stepShareOfRequest: 0.5,
-  maxTraceIds: 5
+  maxTraceIds: 5,
+  clientErrorRatePct: 30,
+  trendMinRequests: 10,
+  trendRatio: 2,
+  trendMinIncreaseMs: 20
 };
 
 var SEVERITY_ORDER = { high: 0, medium: 1 };
@@ -105,6 +109,10 @@ function makeProblem(fields) {
   return p;
 }
 
+function statusOf(r) {
+  return Number((r.root.attributes || {})["http.response.status_code"]) || 0;
+}
+
 function detectProblems(spans, flows) {
   flows = flows || [];
   var requests = [];
@@ -177,6 +185,55 @@ function detectProblems(spans, flows) {
       }));
     }
 
+    // a2) client errors (4xx)
+    var clientErrs = reqs.filter(function (r) {
+      var st = statusOf(r);
+      return st >= 400 && st < 500;
+    });
+    var clientRate = round1((clientErrs.length / count) * 100);
+    if (clientErrs.length && clientRate >= THRESHOLDS.clientErrorRatePct) {
+      problems.push(makeProblem({
+        id: "client-errors:" + key,
+        kind: "client-errors",
+        severity: "medium",
+        title: route.method + " " + route.path + " has many client errors",
+        detail: clientErrs.length + " of " + count + " requests returned 4xx (" + clientRate + "%)",
+        method: route.method,
+        path: route.path,
+        handler: route.handler,
+        count: clientErrs.length,
+        traceIds: ids(clientErrs.slice().sort(newestFirst)),
+        metrics: { errorRate: clientRate, errors: clientErrs.length, medianMs: medianMs }
+      }));
+    }
+
+    // e) slowing down over the run
+    if (count >= THRESHOLDS.trendMinRequests) {
+      var byStart = reqs.slice().sort(function (x, y) { return x.start - y.start; });
+      var half = Math.floor(count / 2);
+      var firstHalf = byStart.slice(0, half);
+      var secondHalf = byStart.slice(count - half);
+      var firstMedian = round1(median(firstHalf.map(function (r) { return r.durationMs; })));
+      var secondMedian = round1(median(secondHalf.map(function (r) { return r.durationMs; })));
+      if (secondMedian >= THRESHOLDS.trendRatio * firstMedian &&
+          secondMedian - firstMedian >= THRESHOLDS.trendMinIncreaseMs) {
+        problems.push(makeProblem({
+          id: "slowing-down:" + key,
+          kind: "slowing-down",
+          severity: "medium",
+          title: route.method + " " + route.path + " is getting slower",
+          detail: "median rose from " + firstMedian + "ms to " + secondMedian + "ms over this run (" + count + " requests)",
+          method: route.method,
+          path: route.path,
+          handler: route.handler,
+          count: count,
+          traceIds: secondHalf.slice().sort(function (x, y) { return y.durationMs - x.durationMs; })
+            .slice(0, max).map(function (r) { return r.traceId; }),
+          metrics: { medianMs: medianMs }
+        }));
+      }
+    }
+
     // c) slow route
     var sorted = reqs.map(function (r) { return r.durationMs; }).sort(function (x, y) { return x - y; });
     var p95 = round1(percentile(sorted, 95));
@@ -240,6 +297,49 @@ function detectProblems(spans, flows) {
       file: e.file,
       line: e.line,
       metrics: { medianMs: medianMs }
+    }));
+  });
+
+  // f) swallowed errors: exception recorded but the request did not fail
+  var swallowed = {};
+  requests.forEach(function (r) {
+    // Only successful-looking responses: a 4xx with an exception is usually bad client input.
+    if (r.failed || statusOf(r) >= 400) return;
+    var found = null;
+    r.spans.forEach(function (s) {
+      var e = readException(s);
+      if (!e) return;
+      var explicit = (s.attributes || {})["code.throw.filepath"] !== undefined;
+      if (!found || (explicit && !found.explicit)) found = { exc: e, explicit: explicit };
+    });
+    if (!found) return;
+    if (!swallowed[r.key]) swallowed[r.key] = { first: r, exc: found.exc, reqs: [] };
+    swallowed[r.key].reqs.push(r);
+  });
+  Object.keys(swallowed).forEach(function (key) {
+    var g = swallowed[key];
+    var reqs = g.reqs.slice().sort(newestFirst);
+    var statuses = [];
+    reqs.forEach(function (r) {
+      var st = statusOf(r);
+      if (statuses.indexOf(st) === -1) statuses.push(st);
+    });
+    var n = reqs.length;
+    problems.push(makeProblem({
+      id: "swallowed-error:" + key,
+      kind: "swallowed-error",
+      severity: "medium",
+      title: g.first.method + " " + g.first.path + " hides errors",
+      detail: n + " request" + (n === 1 ? "" : "s") + " recorded an exception but returned " +
+        statuses.slice(0, 3).join(", ") + ". The handler caught it, so the client never saw a 5xx.",
+      method: g.first.method,
+      path: g.first.path,
+      handler: g.first.handler,
+      count: n,
+      traceIds: ids(reqs),
+      file: g.exc.file,
+      line: g.exc.line,
+      metrics: { errors: n, medianMs: medianMs }
     }));
   });
 

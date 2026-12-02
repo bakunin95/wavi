@@ -127,6 +127,37 @@ describe("observe problems", function () {
     assert.strictEqual(steps[0].metrics.worstMs, 300);
   });
 
+  it("flags a route with many client errors", function () {
+    var spans = many(2, { path: "/x", status: 200 }).concat(many(2, { path: "/x", status: 404 }));
+    var found = ofKind(detectProblems(spans, []), "client-errors");
+    assert.strictEqual(found.length, 1);
+    assert.strictEqual(found[0].severity, "medium");
+    assert.strictEqual(found[0].count, 2);
+    var few = many(3, { path: "/x", status: 200 }).concat(request({ path: "/x", status: 404 }));
+    assert.strictEqual(ofKind(detectProblems(few, []), "client-errors").length, 0);
+  });
+
+  it("flags a swallowed error but not a failed request", function () {
+    var exc = { "exception.type": "Error", "exception.message": "handled" };
+    var ok = detectProblems(request({ attrs: exc, status: 200 }), []);
+    var sw = ofKind(ok, "swallowed-error");
+    assert.strictEqual(sw.length, 1);
+    assert.strictEqual(sw[0].severity, "medium");
+    assert.strictEqual(sw[0].count, 1);
+    assert.strictEqual(sw[0].traceIds.length, 1);
+    var bad = detectProblems(request({ attrs: exc, status: 500 }), []);
+    assert.strictEqual(ofKind(bad, "swallowed-error").length, 0);
+  });
+
+  it("flags a route that is slowing down over the run", function () {
+    var spans = many(5, { path: "/t", ms: 10 }).concat(many(5, { path: "/t", ms: 50 }));
+    var found = ofKind(detectProblems(spans, []), "slowing-down");
+    assert.strictEqual(found.length, 1);
+    assert.strictEqual(found[0].severity, "medium");
+    assert.strictEqual(found[0].count, 10);
+    assert.strictEqual(ofKind(detectProblems(many(10, { path: "/t", ms: 10 }), []), "slowing-down").length, 0);
+  });
+
   it("uses matched flows for the route key and handler", function () {
     var handler = { name: "createOrder", file: "routes/orders.js", line: 7 };
     var flows = [{ method: "POST", fullPath: "/orders/:id", handler: handler }];

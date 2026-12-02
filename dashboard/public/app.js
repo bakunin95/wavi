@@ -1124,7 +1124,10 @@
       if (!runtimePollTimer && currentTab === "runtime") runtimePollTimer = setInterval(runtimeRefresh, 2000);
     } else runtimeStopPoll();
   }
-  var PROBLEM_KINDS = { "errors": "Errors", "exception": "Exception", "slow-route": "Slow route", "slow-step": "Slow step" };
+  var PROBLEM_KINDS = {
+    "errors": "Errors", "exception": "Exception", "slow-route": "Slow route", "slow-step": "Slow step",
+    "client-errors": "4xx", "swallowed-error": "Hidden error", "slowing-down": "Slowing down"
+  };
   function runtimeRenderProblems(data) {
     var card = $("runtimeProblemsCard");
     var body = $("runtimeProblems");
