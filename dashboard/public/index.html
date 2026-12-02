@@ -40,7 +40,7 @@
           <label for="folderPath" class="visually-hidden">Folder to analyze</label>
           <input type="text" id="folderPath" placeholder="Project folder, e.g. D:\Git\myapp\src" spellcheck="false" />
         </div>
-        <button type="button" class="btn" id="browseBtn">Select folder</button>
+        <button type="button" class="btn" id="browseBtn">Select project</button>
         <button type="submit" class="btn btn-primary" id="runBtn">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
           <span>Run wavi</span>
@@ -331,6 +331,16 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div class="overlay" id="projectsOverlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="projectsTitle">
+      <div class="dialog-head">
+        <h2 id="projectsTitle">Projects</h2>
+        <button type="button" class="btn btn-sm btn-icon" id="projectsClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="dialog-body" id="projectsBody"></div>
+    </div>
   </div>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>

@@ -44,9 +44,10 @@
   var currentClustersMmd = null;
   var clustersDiagramRendered = false;
   var runToken = 0;
+  var currentProject = null; // { id, name, path, port } of the last opened/remembered project
 
   if (window.electronAPI && window.electronAPI.isElectron) {
-    $("folderHint").textContent = "Click Select folder to choose a folder from your computer. Analysis runs locally.";
+    $("folderHint").textContent = "Click Select project to choose a project from your computer. Analysis runs locally.";
   }
 
   /* ───────── Status ───────── */
@@ -849,7 +850,7 @@
       var cl = r[0] || {};
       var findings = parseFindings(r[2]);
       model = { folder: folder, at: Date.now(), summary: cl.summary || {}, clusters: cl.clusters || [], classes: r[1].classes, relations: r[1].relations, findings: findings };
-      $("crumbProject").textContent = baseName(folder) || folder;
+      $("crumbProject").textContent = (currentProject && currentProject.path === folder ? currentProject.name : baseName(folder)) || folder;
       $("crumbProject").title = folder;
       var badge = $("badgeFindings"), chip = $("findingsChip");
       if (findings && findings.total) {
@@ -917,28 +918,133 @@
   $("runForm").addEventListener("submit", function (e) { e.preventDefault(); runAnalysis(); });
   $("emptyFocusBtn").addEventListener("click", function () { folderInput.focus(); });
 
-  if (browseBtn) {
-    browseBtn.addEventListener("click", function () {
-      if (window.electronAPI && window.electronAPI.selectFolder) {
-        window.electronAPI.selectFolder().then(function (selectedPath) {
-          if (selectedPath) { folderInput.value = selectedPath; runAnalysis(); }
-        }).catch(function (err) { toast("Could not open folder picker: " + (err.message || String(err)), "error"); });
-        return;
-      }
-      if (typeof showDirectoryPicker !== "undefined") {
-        showDirectoryPicker().then(function (handle) {
-          toast("Folder “" + handle.name + "” selected. Paste its full path and click Run wavi.");
-          folderInput.placeholder = "Paste path for: " + handle.name;
-          folderInput.focus();
-        }).catch(function (err) {
-          if (err.name !== "AbortError") toast("Could not open folder picker: " + (err.message || String(err)), "error");
-        });
-      } else {
-        folderInput.focus();
-        toast("Folder picker not supported in this browser. Paste a path, or run the desktop app: wavi -g");
-      }
+  /* ───────── Projects ───────── */
+  var PROJECT_KEY = "wavi.projectId";
+  var projectsOverlay = $("projectsOverlay");
+  var projectsBody = $("projectsBody");
+  var projectsCache = [];
+
+  function storeProjectId(id) {
+    try { if (id) localStorage.setItem(PROJECT_KEY, id); else localStorage.removeItem(PROJECT_KEY); } catch (e) { /* ignore */ }
+  }
+  function storedProjectId() {
+    try { return localStorage.getItem(PROJECT_KEY); } catch (e) { return null; }
+  }
+  function closeProjects() { projectsOverlay.hidden = true; browseBtn.focus(); }
+  function projectsApi(method, url, body) {
+    var opts = { method: method };
+    if (body) { opts.headers = { "Content-Type": "application/json" }; opts.body = JSON.stringify(body); }
+    return fetch(url, opts).then(function (r) {
+      if (r.ok) return r.status === 204 ? null : r.json().catch(function () { return null; });
+      return r.json().catch(function () { return {}; }).then(function (d) { throw new Error(d.error || ("Request failed (" + r.status + ")")); });
     });
   }
+  function openProject(p) {
+    currentProject = p;
+    storeProjectId(p.id);
+    folderInput.value = p.path;
+    $("crumbProject").textContent = p.name || baseName(p.path);
+    $("crumbProject").title = p.path;
+    closeProjects();
+    runAnalysis();
+  }
+  function renderProjectList() {
+    var html = "";
+    if (!projectsCache.length) {
+      html += '<div class="state state-empty"><p>No projects yet. Add your first project below.</p></div>';
+    } else {
+      projectsCache.forEach(function (p, i) {
+        html += '<div class="project-row"><div class="project-info"><span class="project-name">' + esc(p.name) +
+          '</span><span class="project-path" title="' + esc(p.path) + '">' + esc(p.path) + '</span></div>' +
+          '<span class="chip chip-neutral">' + (p.port ? "port " + esc(p.port) : "no port") + '</span>' +
+          '<div class="project-actions"><button type="button" class="btn btn-sm btn-primary" data-act="open" data-i="' + i + '">Open</button>' +
+          '<button type="button" class="btn btn-sm" data-act="edit" data-i="' + i + '">Edit</button>' +
+          '<button type="button" class="btn btn-sm" data-act="remove" data-i="' + i + '">Remove</button></div></div>';
+      });
+    }
+    html += '<div class="dialog-actions"><button type="button" class="btn" data-act="add">Add project</button></div>';
+    projectsBody.innerHTML = html;
+  }
+  function loadProjects() {
+    return fetch("/api/projects").then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      projectsCache = (d && d.projects) || [];
+      renderProjectList();
+    }).catch(function () {
+      projectsCache = [];
+      projectsBody.innerHTML = '<div class="state state-empty state-error"><p>Projects API unavailable</p></div>';
+    });
+  }
+  function showProjectForm(p) {
+    var editing = !!p;
+    projectsBody.innerHTML = '<form class="project-form" id="projectForm" autocomplete="off" novalidate>' +
+      '<label>Name<input type="text" id="pfName" placeholder="Defaults to the folder name" value="' + esc(editing ? p.name : "") + '" /></label>' +
+      '<label>Folder path<span class="field-row"><input type="text" id="pfPath" required spellcheck="false" value="' + esc(editing ? p.path : "") + '" />' +
+      '<button type="button" class="btn" id="pfBrowse">Browse...</button></span></label>' +
+      '<label>App port<input type="number" id="pfPort" min="1" max="65535" step="1" placeholder="auto" value="' + esc(editing && p.port ? p.port : "") + '" /></label>' +
+      '<div class="state-error" id="pfError" role="alert" hidden></div>' +
+      '<div class="dialog-actions"><button type="submit" class="btn btn-primary">Save</button>' +
+      '<button type="button" class="btn" id="pfCancel">Cancel</button></div></form>';
+    var errEl = $("pfError");
+    $("pfPath").focus();
+    $("pfCancel").addEventListener("click", loadProjects);
+    $("pfBrowse").addEventListener("click", function () {
+      if (window.electronAPI && window.electronAPI.selectFolder) {
+        window.electronAPI.selectFolder().then(function (sel) {
+          if (sel) $("pfPath").value = sel;
+        }).catch(function (err) { toast("Could not open folder picker: " + (err.message || String(err)), "error"); });
+      } else {
+        $("pfPath").focus();
+      }
+    });
+    $("projectForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var portRaw = $("pfPort").value.trim();
+      var body = { name: $("pfName").value.trim(), path: $("pfPath").value.trim(), port: portRaw === "" ? null : Number(portRaw) };
+      errEl.hidden = true;
+      if (!body.path) { errEl.textContent = "Folder path is required."; errEl.hidden = false; return; }
+      projectsApi(editing ? "PUT" : "POST", editing ? "/api/projects/" + encodeURIComponent(p.id) : "/api/projects", body).then(function (saved) {
+        toast(editing ? "Project updated" : "Project added", "success");
+        if (editing && currentProject && currentProject.id === p.id) {
+          currentProject = saved && saved.id ? saved : Object.assign({}, currentProject, body);
+        }
+        return loadProjects();
+      }).catch(function (err) {
+        errEl.textContent = err.message || String(err);
+        errEl.hidden = false;
+      });
+    });
+  }
+  function openProjects() {
+    projectsOverlay.hidden = false;
+    projectsBody.innerHTML = '<div class="state state-empty"><p>Loading…</p></div>';
+    loadProjects();
+  }
+  projectsBody.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    var p = projectsCache[Number(btn.getAttribute("data-i"))];
+    if (act === "add") showProjectForm(null);
+    else if (act === "open" && p) openProject(p);
+    else if (act === "edit" && p) showProjectForm(p);
+    else if (act === "remove" && p) {
+      if (!window.confirm("Remove project “" + p.name + "”? The folder itself is not touched.")) return;
+      projectsApi("DELETE", "/api/projects/" + encodeURIComponent(p.id)).then(function () {
+        if (currentProject && currentProject.id === p.id) { currentProject = null; storeProjectId(null); }
+        toast("Project removed", "success");
+        return loadProjects();
+      }).catch(function (err) { toast(err.message || String(err), "error"); });
+    }
+  });
+  projectsOverlay.addEventListener("click", function (e) { if (e.target === projectsOverlay) closeProjects(); });
+  $("projectsClose").addEventListener("click", closeProjects);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !projectsOverlay.hidden) closeProjects();
+  });
+  if (browseBtn) browseBtn.addEventListener("click", openProjects);
 
   /* ───────── Runtime ───────── */
   var runtimePollTimer = null;
@@ -953,6 +1059,8 @@
     var has = !!(model && model.folder);
     $("runtimeNoFolder").hidden = has;
     $("runtimeBody").hidden = !has;
+    var portEl = $("runtimePort");
+    if (has && !portEl.value && currentProject && currentProject.port && currentProject.path === model.folder) portEl.value = currentProject.port;
     runtimeRefresh();
   }
   function runtimeNum(v) { return v == null ? "—" : esc(typeof v === "number" ? Math.round(v * 10) / 10 : v); }
@@ -1049,4 +1157,11 @@
   // Folder from ?folder= lets a link or script pre-fill the path.
   var qs = new URLSearchParams(location.search);
   if (qs.get("folder")) folderInput.value = qs.get("folder");
+  else if (storedProjectId()) {
+    fetch("/api/projects").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var id = storedProjectId();
+      var p = d && d.projects && d.projects.filter(function (x) { return x.id === id; })[0];
+      if (p && !folderInput.value) { currentProject = p; folderInput.value = p.path; }
+    }).catch(function () { /* API unavailable: nothing to restore */ });
+  }
 })();

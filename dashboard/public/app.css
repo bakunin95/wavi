@@ -544,3 +544,36 @@ div.vis-tooltip {
 /* Runtime tiles: four KPIs, so a 4-column grid (2-column when narrow). */
 #runtimeKpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 960px) { #runtimeKpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Projects dialog */
+.overlay { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: var(--s4); background: rgba(0, 0, 0, .6); }
+.overlay[hidden] { display: none; }
+.dialog {
+  width: 100%; max-width: 640px; max-height: 85vh; display: flex; flex-direction: column;
+  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--r-lg); box-shadow: var(--shadow-2);
+}
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--border); }
+.dialog-head h2 { margin: 0; font-size: var(--fs-lg); }
+.dialog-body { padding: var(--s4); overflow: auto; display: flex; flex-direction: column; gap: var(--s3); }
+.project-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding: var(--s3); background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-md); }
+.project-info { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.project-name { font-weight: 600; color: var(--text); }
+.project-path { font-family: var(--mono); font-size: var(--fs-sm); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.project-form { display: flex; flex-direction: column; gap: var(--s3); }
+.project-form label { display: flex; flex-direction: column; gap: var(--s1); color: var(--text-2); font-size: var(--fs-sm); }
+.project-form input {
+  height: 34px; padding: 0 var(--s3); min-width: 0; width: 100%; box-sizing: border-box;
+  background: #0f1012; border: 1px solid var(--border); border-radius: var(--r-md);
+  font-family: var(--mono); font-size: var(--fs-sm); color: var(--text);
+}
+.project-form input:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+.project-form .field-row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: stretch; }
+.project-form .field-row input { flex: 1 1 200px; width: auto; }
+.project-form .state-error { padding: var(--s3); border-radius: var(--r-md); border: 1px solid rgba(217, 128, 122, .24); color: var(--danger); }
+@media (max-width: 480px) {
+  .overlay { padding: 0; align-items: stretch; }
+  .dialog { max-width: none; max-height: none; border-radius: 0; }
+  .project-actions, .dialog-actions { width: 100%; }
+}

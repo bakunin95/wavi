@@ -381,6 +381,145 @@ process.on("exit", function () {
   }
 });
 
+// ---- Saved project registry ----
+var crypto = require("crypto");
+var projectsFile = path.join(outDir, "projects.json");
+
+function readProjects() {
+  try {
+    var data = JSON.parse(fs.readFileSync(projectsFile, "utf8"));
+    if (data && Array.isArray(data.projects)) return data.projects;
+  } catch (e) { /* missing or unparseable: empty list */ }
+  return [];
+}
+
+function writeProjects(list) {
+  fs.mkdirSync(outDir, { recursive: true });
+  var tmp = projectsFile + "." + process.pid + "." + Date.now() + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify({ projects: list }, null, 2), "utf8");
+  fs.renameSync(tmp, projectsFile);
+}
+
+function pathKey(p) {
+  var r = path.resolve(p);
+  return process.platform === "win32" ? r.toLowerCase() : r;
+}
+
+/** Returns { value } or { error } for a path field. */
+function checkProjectPath(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return { error: "path is required" };
+  var p = raw.trim();
+  try {
+    if (!fs.statSync(p).isDirectory()) return { error: "path is not a directory" };
+  } catch (e) {
+    return { error: "path does not exist" };
+  }
+  return { value: path.resolve(p) };
+}
+
+function checkProjectPort(raw) {
+  if (raw === null || raw === undefined || raw === "") return { value: null };
+  var n = typeof raw === "number" ? raw : (typeof raw === "string" && /^\d+$/.test(raw.trim()) ? Number(raw.trim()) : NaN);
+  if (!Number.isInteger(n) || n < 1 || n > 65535) return { error: "port must be an integer between 1 and 65535" };
+  return { value: n };
+}
+
+function checkProjectName(raw, resolvedPath) {
+  var n = typeof raw === "string" ? raw.trim() : "";
+  if (!n) return { value: path.basename(resolvedPath) };
+  if (n.length > 80) return { error: "name must be at most 80 characters" };
+  return { value: n };
+}
+
+function pathTaken(list, resolvedPath, exceptId) {
+  var key = pathKey(resolvedPath);
+  return list.some(function (p) { return p.id !== exceptId && pathKey(p.path) === key; });
+}
+
+app.get("/api/projects", function (req, res) {
+  var list = readProjects().slice().sort(function (a, b) {
+    return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());
+  });
+  res.json({ projects: list });
+});
+
+app.post("/api/projects", function (req, res) {
+  var body = req.body || {};
+  var pr = checkProjectPath(body.path);
+  if (pr.error) return res.status(400).json({ error: pr.error });
+  var nr = checkProjectName(body.name, pr.value);
+  if (nr.error) return res.status(400).json({ error: nr.error });
+  var portR = checkProjectPort(body.port);
+  if (portR.error) return res.status(400).json({ error: portR.error });
+  var list = readProjects();
+  if (pathTaken(list, pr.value, null)) return res.status(409).json({ error: "a project with this path already exists" });
+  var now = new Date().toISOString();
+  var project = {
+    id: crypto.randomUUID(),
+    name: nr.value,
+    path: pr.value,
+    port: portR.value,
+    createdAt: now,
+    updatedAt: now
+  };
+  list.push(project);
+  try {
+    writeProjects(list);
+  } catch (e) {
+    return res.status(500).json({ error: "could not save projects: " + e.message });
+  }
+  res.status(201).json(project);
+});
+
+app.put("/api/projects/:id", function (req, res) {
+  var body = req.body || {};
+  var list = readProjects();
+  var project = null;
+  list.forEach(function (p) { if (p.id === req.params.id) project = p; });
+  if (!project) return res.status(404).json({ error: "project not found" });
+  var newPath = project.path;
+  if (body.path !== undefined) {
+    var pr = checkProjectPath(body.path);
+    if (pr.error) return res.status(400).json({ error: pr.error });
+    newPath = pr.value;
+    if (pathTaken(list, newPath, project.id)) return res.status(409).json({ error: "a project with this path already exists" });
+  }
+  var newName = project.name;
+  if (body.name !== undefined) {
+    var nr = checkProjectName(body.name, newPath);
+    if (nr.error) return res.status(400).json({ error: nr.error });
+    newName = nr.value;
+  }
+  var newPort = project.port;
+  if (body.port !== undefined) {
+    var portR = checkProjectPort(body.port);
+    if (portR.error) return res.status(400).json({ error: portR.error });
+    newPort = portR.value;
+  }
+  project.name = newName;
+  project.path = newPath;
+  project.port = newPort;
+  project.updatedAt = new Date().toISOString();
+  try {
+    writeProjects(list);
+  } catch (e) {
+    return res.status(500).json({ error: "could not save projects: " + e.message });
+  }
+  res.json(project);
+});
+
+app.delete("/api/projects/:id", function (req, res) {
+  var list = readProjects();
+  var next = list.filter(function (p) { return p.id !== req.params.id; });
+  if (next.length === list.length) return res.status(404).json({ error: "project not found" });
+  try {
+    writeProjects(next);
+  } catch (e) {
+    return res.status(500).json({ error: "could not save projects: " + e.message });
+  }
+  res.status(204).end();
+});
+
 app.use(express.static(publicDir));
 
 var port = process.env.PORT || 3456;
