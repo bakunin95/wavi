@@ -1,6 +1,7 @@
 "use strict";
 // --architecture: one node per file, grouped by folder, plain-English edges, each node
-// shaped the same way — file path, what it is or does, then labelled functions and
+// shaped by what it is (database cylinder, cache stadium, parser parallelogram) and
+// coloured by file type — file path, what it is or does, then labelled functions and
 // properties, capped at 8 per section.
 var assert = require("assert");
 var cp = require("child_process");
@@ -107,9 +108,9 @@ describe("architecture view", function () {
     assert.ok(text.indexOf('subgraph group_lib["lib"]') !== -1, text);
     assert.ok(text.indexOf('subgraph group_lib_recommendationEngine["recommendationEngine"]') !== -1, text);
     assert.ok(text.indexOf('subgraph group_parsers_javascript["javascript"]') !== -1, text);
-    // Soft group colours, one classDef per top-level folder, no saturated type classes.
-    assert.ok(text.indexOf("classDef archGroup0 fill:#e8eefc") !== -1, text);
-    assert.ok(text.indexOf("archJs") === -1, text);
+    // Colours come from the file type now, not the folder: one classDef per type present.
+    assert.ok(text.indexOf("classDef archJs fill:#eff6ff,stroke:#2563eb,stroke-width:2px,color:#1e3a8a") !== -1, text);
+    assert.ok(text.indexOf("archGroup0") === -1, text);
     // Subtitle is the concrete behaviour, and the header states the file/edge counts.
     // A file with no behaviour falls back to its type, so no node has an empty body.
     assert.ok(text.indexOf("GET /api/score") !== -1, text);
@@ -120,6 +121,61 @@ describe("architecture view", function () {
     // Natural size, not scaled-to-fit: a big graph scaled down to its
     // container is unreadable.
     assert.ok(text.indexOf('"useMaxWidth": false') !== -1, text);
+  });
+
+  it("shapes nodes by role and colours them by file type", function () {
+    var classes = [
+      fileClass(0, "lib/database.js", "js"),
+      fileClass(1, "lib/cache.js", "js"),
+      fileClass(2, "parsers/javascript.js", "js"),
+      fileClass(3, "lib/parseJs.js", "js"),
+      fileClass(4, "lib/config.js", "js"),
+      fileClass(5, "lib/router.js", "js"),
+      fileClass(6, "lib/util.js", "js"),
+      fileClass(7, "site/index.html", "html"),
+      fileClass(8, "site/main.css", "css"),
+      fileClass(9, "data.json", "json")
+    ];
+    var text = view.createArchitectureDiagram(classes, [], {});
+    // A database is a cylinder, a cache a stadium, parsers parallelograms.
+    assert.ok(text.indexOf('File_lib_database_js[("lib/database.js<br/>database")]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_cache_js(["lib/cache.js<br/>cache"])') !== -1, text);
+    assert.ok(text.indexOf('File_parsers_javascript_js[/"parsers/javascript.js<br/>parser"/]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_parseJs_js[/"lib/parseJs.js<br/>parser"/]') !== -1, text);
+    // A router is a server by role and a config file is a config, but both keep the plain box shape.
+    assert.ok(text.indexOf('File_lib_router_js["lib/router.js<br/>server"]') !== -1, text);
+    assert.ok(text.indexOf('File_lib_config_js["lib/config.js<br/>config"]') !== -1, text);
+    // Plain code stays a box with its type line.
+    assert.ok(text.indexOf('File_lib_util_js["lib/util.js<br/>JavaScript"]') !== -1, text);
+    // Colours by type, not by folder.
+    assert.ok(text.indexOf("classDef archJs fill:#eff6ff") !== -1, text);
+    assert.ok(text.indexOf("classDef archHtml fill:#f0fdf4") !== -1, text);
+    assert.ok(text.indexOf("classDef archCss fill:#f5f3ff") !== -1, text);
+    assert.ok(text.indexOf("classDef archJson fill:#fffbeb") !== -1, text);
+    assert.ok(text.indexOf("class File_lib_database_js archJs") !== -1, text);
+    assert.ok(text.indexOf("archGroup") === -1, text);
+    // The header documents the shapes and colours.
+    assert.ok(text.indexOf("%% Shapes: [(...)] database") !== -1, text);
+  });
+
+  it("nodeRole reads the filename, folder and capabilities — and nothing else", function () {
+    function role(file, caps) { return view.nodeRole({ file: file, cls: { capabilities: caps || [] } }); }
+    assert.strictEqual(role("lib/database.js"), "database");
+    assert.strictEqual(role("lib/userDb.js"), "database");
+    assert.strictEqual(role("lib/cache.js"), "cache");
+    assert.strictEqual(role("parsers/css.js"), "parser");
+    assert.strictEqual(role("lib/parseJs.js"), "parser");
+    assert.strictEqual(role("dashboard/server.js"), "server");
+    assert.strictEqual(role("lib/config.js"), "config");
+    assert.strictEqual(role("bin/wavi"), "entry");
+    assert.strictEqual(role("test/util.test.js"), "test");
+    // Substrings are not words: "latest" is not a test file, "adblock" is not a database.
+    assert.strictEqual(role("lib/latest.js"), "code");
+    assert.strictEqual(role("lib/adblock.js"), "code");
+    // Capabilities are the fallback when the filename says nothing.
+    assert.strictEqual(role("lib/plain.js", [{ kind: "storage" }]), "database");
+    assert.strictEqual(role("lib/plain.js", [{ kind: "route" }]), "server");
+    assert.strictEqual(role("lib/plain.js"), "code");
   });
 
   it("lists the file's functions and properties under labels, after what the file is", function () {

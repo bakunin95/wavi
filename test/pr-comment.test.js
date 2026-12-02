@@ -7,6 +7,7 @@ var cp = require("child_process");
 var fs = require("fs");
 var os = require("os");
 var path = require("path");
+var zlib = require("zlib");
 
 var comment = require("../scripts/wavi-pr-comment");
 
@@ -29,6 +30,28 @@ describe("pr comment", function () {
   it("still builds a body when the diagram has no counts header", function () {
     var body = comment.buildCommentBody("flowchart LR\n  A-->B\n");
     assert.ok(body.indexOf("One node per file") !== -1);
+  });
+
+  it("links to a full-size view of the diagram in Mermaid Live", function () {
+    var url = comment.mermaidLiveUrl(DIAGRAM);
+    assert.ok(url.indexOf("https://mermaid.live/view#pako:") === 0, url.slice(0, 60));
+    // Round-trip: the link must decode to the same diagram — this is the
+    // format Mermaid Live's own "Copy link" produces, so it opens there.
+    var payload = url.slice("https://mermaid.live/view#pako:".length)
+      .replace(/-/g, "+").replace(/_/g, "/");
+    var state = JSON.parse(zlib.inflateSync(Buffer.from(payload, "base64")).toString("utf8"));
+    assert.strictEqual(state.code, DIAGRAM.trim());
+    // The mermaid config must be a JSON string, not an object: Mermaid Live
+    // JSON.parses it on load, and an object makes the link fail to load.
+    assert.strictEqual(typeof state.mermaid, "string");
+    assert.deepStrictEqual(JSON.parse(state.mermaid), { theme: "default" });
+  });
+
+  it("puts the full-size link above the diagram in the comment body", function () {
+    var body = comment.buildCommentBody(DIAGRAM, { headSha: "abc1234def" });
+    var link = body.indexOf("[View full size](https://mermaid.live/view#pako:");
+    assert.ok(link !== -1, "no full-size link in body");
+    assert.ok(link < body.indexOf("```mermaid"), "link must come before the diagram, not after it");
   });
 
   it("refuses a diagram that would exceed GitHub's comment limit", function () {
