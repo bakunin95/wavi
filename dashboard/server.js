@@ -22,8 +22,12 @@ var ARTIFACT_NAMES = [
   "wavi.mmd",
   "wavi.svg",
   "wavi.html",
+  "mermaid.min.js",
   "wavi-overview.mmd",
   "wavi-overview.md",
+  "wavi-clusters.mmd",
+  "wavi-clusters.md",
+  "wavi-clusters.json",
   "data.json",
   "relations.json",
   "wavi-graph.json",
@@ -112,6 +116,7 @@ app.post("/api/analyze", function (req, res) {
         "--overview-md",
         "--overview-detail",
         "medium",
+        "--clusters",
         "--extensions",
         "js,ts,tsx,jsx,html,css"
       ],
@@ -147,7 +152,8 @@ app.post("/api/analyze", function (req, res) {
     writeSvg: false,
     writeArchitecture: true,
     writeArchitectureMd: true,
-    architectureDetail: "medium"
+    architectureDetail: "medium",
+    writeClusters: true
   };
   wavi
     .analyze(options, validation.resolved, websiteTarget)

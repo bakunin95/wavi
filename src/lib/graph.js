@@ -24,7 +24,16 @@ function getStereotype(type) {
 
 function sanitizeMermaidLine(s) {
   if (typeof s !== "string") return String(s);
-  return s.replace(/[\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+  // A class body is unquoted text, so characters that the classDiagram grammar
+  // reads as structure must be escaped as Mermaid entities: a cache key like
+  // session:{sid} otherwise opens a struct and the whole diagram fails to parse
+  // (mermaid rejects with a parse error, yet still draws a partial SVG). Escape
+  // "#" first so a literal "#123;" in the source is not decoded as an entity.
+  return s.replace(/[\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80)
+    .replace(/#/g, "#35;")
+    .replace(/"/g, "#quot;")
+    .replace(/{/g, "#123;")
+    .replace(/}/g, "#125;");
 }
 
 function compareStrings(a, b) {
