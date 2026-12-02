@@ -1211,7 +1211,8 @@
           tracesStatusChip(t.status) + '<span class="mono t-handler">' + esc(handler) + "</span>" +
           '<span class="trace-track"><span class="trace-bar' + (t.error ? " err" : "") + '" style="left:' + tracesPct(left / 100) +
           "%;width:" + tracesPct(width / 100) + '%"></span><span class="trace-dur' + (left > 70 ? " flip" : "") + '" style="left:' +
-          (left > 70 ? tracesPct(left / 100) : tracesPct((left + width) / 100)) + '%">' + esc(tracesMs(dur)) + "</span></span></div>";
+          (left > 70 ? tracesPct(left / 100) : tracesPct((left + width) / 100)) + '%">' + esc(tracesMs(dur)) + "</span></span>" +
+          (t.errorMessage ? '<span class="t-err" title="' + esc(t.errorMessage) + '">' + esc(t.errorMessage) + "</span>" : "") + "</div>";
       }).join("");
       box.scrollTop = prevTop;
     }
@@ -1250,6 +1251,7 @@
     var token = ++tracesDetailToken;
     $("traceDetail").hidden = false;
     $("traceSteps").innerHTML = '<div class="table-empty">Loading…</div>';
+    $("traceException").hidden = true;
     $("traceCode").innerHTML = "";
     fetch("/api/observe/traces/" + encodeURIComponent(id)).then(function (r) {
       if (!r.ok) throw new Error(r.status);
@@ -1267,6 +1269,7 @@
     $("traceDetailTitle").textContent = d.method + " " + d.path;
     $("traceDetailChips").innerHTML = tracesStatusChip(d.status) + '<span class="chip chip-neutral">' + esc(tracesMs(d.durationMs)) + "</span>" +
       (d.error ? '<span class="chip chip-danger">error</span>' : "");
+    tracesRenderException(d.exception);
     var spans = d.spans || [];
     var total = Math.max(Number(d.durationMs) || 0, 1);
     if (!spans.length) {
@@ -1295,6 +1298,23 @@
     if (firstIdx >= 0) tracesSelectStep(firstIdx);
     else $("traceCode").innerHTML = "";
   }
+  function tracesRenderException(ex) {
+    var box = $("traceException");
+    if (!ex || !ex.message) { box.hidden = true; box.innerHTML = ""; return; }
+    var at = ex.file ? ex.file + (ex.line != null ? ":" + ex.line : "") : "";
+    box.innerHTML = '<div class="ex-head">' + (ex.type ? '<span class="chip chip-danger">' + esc(ex.type) + "</span>" : "") +
+      '<span class="ex-msg">' + esc(ex.message) + "</span></div>" +
+      (at ? '<div class="ex-at"><span>Thrown at</span><span class="ex-loc">' + esc(at) + '</span>' +
+        '<button type="button" class="btn btn-sm" id="traceViewThrow">View code</button></div>' : "") +
+      (ex.stacktrace ? '<details><summary>Stack trace</summary><pre class="ex-stack">' + esc(ex.stacktrace) + "</pre></details>" : "");
+    box.hidden = false;
+    var btn = $("traceViewThrow");
+    if (btn) btn.addEventListener("click", function () {
+      tracesSelectedStep = null;
+      Array.prototype.forEach.call(document.querySelectorAll("#traceSteps .step-row"), function (row) { row.classList.remove("selected"); });
+      tracesLoadCode(ex.file, ex.line);
+    });
+  }
   function tracesSelectStep(i) {
     if (!tracesDetail) return;
     var s = (tracesDetail.spans || [])[i];
@@ -1303,6 +1323,10 @@
     Array.prototype.forEach.call(document.querySelectorAll("#traceSteps .step-row"), function (row) {
       row.classList.toggle("selected", Number(row.getAttribute("data-i")) === i);
     });
+    tracesLoadCode(s.file, s.line);
+  }
+  function tracesLoadCode(file, line) {
+    var s = { file: file, line: line };
     var box = $("traceCode");
     if (!s.file) { box.innerHTML = '<p class="traces-note">No source location recorded for this step.</p>'; return; }
     var token = ++tracesCodeToken;

@@ -194,6 +194,9 @@ app.get("/api/artifacts/:name", function (req, res) {
 });
 
 // ---- Live runtime observe ----
+var traceExceptions = require("./trace-exceptions.js");
+var exceptionOf = traceExceptions.exceptionOf;
+var traceException = traceExceptions.traceException;
 var observeLib = require(path.resolve(__dirname, "..", "src", "lib", "observe", "aggregate.js"));
 var IS_WIN = process.platform === "win32";
 var observe = null; // last run (kept after exit)
@@ -415,6 +418,7 @@ function round(n, d) {
   return Math.round(n * m) / m;
 }
 
+
 function rootSummary(root, list) {
   var a = root.attributes || {};
   var code = a["http.response.status_code"];
@@ -453,6 +457,8 @@ app.get("/api/observe/traces", function (req, res) {
     });
     sum.spanCount = t.spans.length;
     sum.handler = handler;
+    var tex = traceException(root, t.spans);
+    sum.errorMessage = tex ? tex.message : null;
     out.push(sum);
   });
   out.sort(function (x, y) { return y.startMs - x.startMs; });
@@ -501,7 +507,8 @@ app.get("/api/observe/traces/:traceId", function (req, res) {
       line: a["code.lineno"] === undefined ? null : a["code.lineno"],
       functionName: a["code.function"] || null,
       depth: isRoot ? 0 : depthOf(s),
-      order: a["wavi.step.order"] === undefined ? null : a["wavi.step.order"]
+      order: a["wavi.step.order"] === undefined ? null : a["wavi.step.order"],
+      exception: exceptionOf(s)
     };
   });
   spans.sort(function (x, y) {
@@ -510,6 +517,7 @@ app.get("/api/observe/traces/:traceId", function (req, res) {
   });
   var sum = rootSummary(root, list);
   sum.spans = spans;
+  sum.exception = traceException(root, list);
   res.json(sum);
 });
 
@@ -718,6 +726,9 @@ app.delete("/api/projects/:id", function (req, res) {
 app.use(express.static(publicDir));
 
 var port = process.env.PORT || 3456;
-app.listen(port, "127.0.0.1", function () {
-  console.log("Wavi dashboard at http://127.0.0.1:" + port);
-});
+{
+  app.listen(port, "127.0.0.1", function () {
+    console.log("Wavi dashboard at http://127.0.0.1:" + port);
+  });
+}
+

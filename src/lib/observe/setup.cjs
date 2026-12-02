@@ -47,6 +47,18 @@ function emitSpan(req, res, startWallMs, startHr, method, path) {
   var statusCode = res.statusCode || 0;
   var trace = req.__waviTrace || { traceId: randomHex(16), spanId: randomHex(8) };
   flushPending(trace);
+  var rootAttrs = {
+    "http.request.method": method,
+    "url.path": path,
+    "http.response.status_code": statusCode,
+    "service.name": serviceName
+  };
+  if (trace.error) {
+    try {
+      var exAttrs = exceptionAttributes(trace.error);
+      for (var k in exAttrs) rootAttrs[k] = exAttrs[k];
+    } catch (e) { /* instrumentation only */ }
+  }
   var span = {
     traceId: trace.traceId,
     spanId: trace.spanId,
@@ -54,12 +66,7 @@ function emitSpan(req, res, startWallMs, startHr, method, path) {
     kind: "SERVER",
     startTimeUnixNano: startWallMs * 1e6,
     endTimeUnixNano: startWallMs * 1e6 + durationNs,
-    attributes: {
-      "http.request.method": method,
-      "url.path": path,
-      "http.response.status_code": statusCode,
-      "service.name": serviceName
-    },
+    attributes: rootAttrs,
     // OTel default is UNSET; ERROR only when the server itself failed.
     status: { code: statusCode >= 500 ? "ERROR" : "UNSET" }
   };
@@ -141,6 +148,32 @@ function captureLocation() {
   return info;
 }
 
+function exceptionAttributes(err) {
+  var attrs = {};
+  try {
+    var type = "Error";
+    if (err && typeof err === "object" && err.constructor && typeof err.constructor.name === "string" && err.constructor.name) {
+      type = err.constructor.name;
+    }
+    attrs["exception.type"] = type;
+    attrs["exception.message"] = String((err && err.message) || err);
+    var stack = err && typeof err.stack === "string" ? err.stack : "";
+    if (stack) attrs["exception.stacktrace"] = stack.length > 4000 ? stack.slice(0, 3997) + "..." : stack;
+    var lines = stack.split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      var m = /^\s*at\s+(?:.*?\s+\()?(.+?):(\d+):(\d+)\)?\s*$/.exec(lines[i]);
+      if (!m) continue;
+      var file = m[1].replace(/^file:\/\/\/?/, process.platform === "win32" ? "" : "/");
+      if (file.indexOf("node:") === 0 || file === __filename || /[\\/]setup\.cjs$/.test(file)) continue;
+      if (/[\\/]node_modules[\\/]/.test(file) || /[\\/]express[\\/]lib[\\/]/.test(file) || /[\\/]router[\\/]lib[\\/]/.test(file)) continue;
+      attrs["code.throw.filepath"] = file;
+      attrs["code.throw.lineno"] = Number(m[2]);
+      break;
+    }
+  } catch (e) { /* instrumentation only */ }
+  return attrs;
+}
+
 function flushPending(trace) {
   var list = trace.pending;
   trace.pending = [];
@@ -167,7 +200,21 @@ function startStep(layer, req, kind, incomingError) {
       var durationNs = Number(process.hrtime.bigint() - startHr);
       var failed = err || incomingError;
       var status = { code: failed ? "ERROR" : "UNSET" };
-      if (failed) status.attributes = { "exception.message": String((failed && failed.message) || failed) };
+      var attributes = {
+        "wavi.step.kind": stepKind,
+        "wavi.step.path": stepPath,
+        "wavi.step.order": step.order,
+        "code.function": fnName,
+        "code.filepath": info.file,
+        "code.lineno": info.line,
+        "service.name": serviceName
+      };
+      if (failed) {
+        status.attributes = { "exception.message": String((failed && failed.message) || failed) };
+        trace.error = failed;
+        var exAttrs = exceptionAttributes(failed);
+        for (var k in exAttrs) attributes[k] = exAttrs[k];
+      }
       writeSpan({
         traceId: trace.traceId,
         spanId: randomHex(8),
@@ -176,15 +223,7 @@ function startStep(layer, req, kind, incomingError) {
         kind: "INTERNAL",
         startTimeUnixNano: startMs * 1e6,
         endTimeUnixNano: startMs * 1e6 + durationNs,
-        attributes: {
-          "wavi.step.kind": stepKind,
-          "wavi.step.path": stepPath,
-          "wavi.step.order": step.order,
-          "code.function": fnName,
-          "code.filepath": info.file,
-          "code.lineno": info.line,
-          "service.name": serviceName
-        },
+        attributes: attributes,
         status: status
       });
     } catch (e) { /* instrumentation only */ }

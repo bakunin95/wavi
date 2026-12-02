@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^5.1.0"},"description":"Tiny Express app that throws, for the wavi observe exception test. No node_modules here on purpose: express resolves up the tree to the repo root.","main":"server.js","name":"observe-throw-fixture","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
