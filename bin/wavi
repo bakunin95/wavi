@@ -407,7 +407,7 @@ if (argv._[0] === "observe") {
       WAVI_SPANS_FILE: spansFile,
       WAVI_SERVICE_NAME: obsService
     });
-    if (argv.port) childEnv.PORT = argv.port;
+    if (argv.port !== undefined && argv.port !== null) childEnv.PORT = String(argv.port);
     var preloadFlag = obsIsModule ? "--import" : "--require";
     var setupPath = path.join(__dirname, "..", "src", "lib", "observe", "setup.cjs");
     var child = require("child_process").spawn(process.execPath,
@@ -424,7 +424,7 @@ if (argv._[0] === "observe") {
         var spans = aggLib.loadSpans(spansFile);
         var report = aggLib.aggregate(spans, map.flows || []);
         console.log(aggLib.formatSummary(report, obsService));
-        fs.writeFileSync(path.join(obsOut, "traces.json"), JSON.stringify(spans, null, 2) + "\n", "utf8");
+        fs.writeFileSync(path.join(obsOut, "traces.json"), JSON.stringify(aggLib.rootSpans(spans), null, 2) + "\n", "utf8");
         aggLib.writeObserveMd(obsOut, report, obsService);
         console.log("Traces written to " + path.join(obsOut, "traces.json") +
           " and " + path.join(obsOut, "OBSERVE.md"));

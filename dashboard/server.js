@@ -229,7 +229,7 @@ function finishObserve(run) {
     var flows = loadObserveFlows(run);
     var report = observeLib.aggregate(spans, flows);
     fs.mkdirSync(run.out, { recursive: true });
-    fs.writeFileSync(path.join(run.out, "traces.json"), JSON.stringify(spans, null, 2) + "\n", "utf8");
+    fs.writeFileSync(path.join(run.out, "traces.json"), JSON.stringify(observeLib.rootSpans(spans), null, 2) + "\n", "utf8");
     var service = path.basename(path.resolve(run.folder));
     try {
       var pkg = JSON.parse(fs.readFileSync(path.join(run.folder, "package.json"), "utf8"));

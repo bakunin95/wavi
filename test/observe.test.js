@@ -73,6 +73,19 @@ describe("observe", function () {
     assert.strictEqual(unmatched.handler, null);
   });
 
+  it("rootSpans keeps one span per request, dropping steps and events", function () {
+    var spans = [
+      { kind: "SERVER", traceId: "a", spanId: "1" },
+      { kind: "INTERNAL", parentSpanId: "1", traceId: "a", spanId: "2" },
+      { kind: "INTERNAL", traceId: "b", spanId: "3", attributes: { "wavi.event": "unhandledRejection" } },
+      { kind: "SERVER", traceId: "c", spanId: "4" }
+    ];
+    var roots = agg.rootSpans(spans);
+    assert.strictEqual(roots.length, 2);
+    assert.strictEqual(roots[0].spanId, "1");
+    assert.strictEqual(roots[1].spanId, "4");
+  });
+
   it("loads spans.jsonl and skips torn lines", function () {
     var tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-spans-"));
     var file = path.join(tmp, "spans.jsonl");

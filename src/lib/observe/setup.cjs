@@ -12,12 +12,13 @@
 // consume traces.json later, and the SDK can replace this file in a later
 // phase without changing the span format or the aggregator.
 //
-// What it does NOT do (yet): per-framework spans. This is one span per HTTP
-// request at the server level — the route, handler and store steps come from
-// the static system map, which is the whole point of the join: runtime says
-// the request happened and how long it took, static says what code it runs.
-// Framework-level spans (Express middleware, DB/Redis clients) and exception
-// events are phase 2, with the real SDK or targeted patches.
+// What it does NOT do (yet): DB/Redis client spans. The route, handler and
+// store steps come from the static system map, which is the whole point of
+// the join: runtime says the request happened and how long it took, static
+// says what code it runs. Framework-level spans (Express middleware, route
+// and error layers) and exception events are emitted here; unhandled
+// rejections get a standalone span, and in-flight spans are flushed on
+// SIGINT/SIGTERM so a fast shutdown loses nothing.
 //
 // Safety: the file is a no-op unless WAVI_SPANS_FILE is set, and a patch or
 // write failure never crashes the app — telemetry must not take the app down.
@@ -29,6 +30,10 @@ var https = require("https");
 
 var spansFile = process.env.WAVI_SPANS_FILE || "";
 var serviceName = process.env.WAVI_SERVICE_NAME || "app";
+
+// Requests currently being served. A fast shutdown can kill the app before
+// res "finish" runs, so SIGINT/SIGTERM flush these before the app dies.
+var inflight = [];
 
 function randomHex(bytes) {
   return crypto.randomBytes(bytes).toString("hex");
@@ -43,9 +48,13 @@ function writeSpan(span) {
 }
 
 function emitSpan(req, res, startWallMs, startHr, method, path) {
+  var trace = req.__waviTrace || { traceId: randomHex(16), spanId: randomHex(8) };
+  if (trace.emitted) return;
+  trace.emitted = true;
+  var at = inflight.indexOf(trace);
+  if (at !== -1) inflight.splice(at, 1);
   var durationNs = Number(process.hrtime.bigint() - startHr);
   var statusCode = res.statusCode || 0;
-  var trace = req.__waviTrace || { traceId: randomHex(16), spanId: randomHex(8) };
   flushPending(trace);
   var rootAttrs = {
     "http.request.method": method,
@@ -53,6 +62,10 @@ function emitSpan(req, res, startWallMs, startHr, method, path) {
     "http.response.status_code": statusCode,
     "service.name": serviceName
   };
+  // The response never completed (emitted from "close" with end() unfinished,
+  // or flushed on shutdown while still in flight) — the request happened and
+  // the span counts, but it must read as incomplete, not clean.
+  if (res && res.finished === false) rootAttrs["wavi.response.incomplete"] = true;
   if (trace.error) {
     try {
       var exAttrs = exceptionAttributes(trace.error);
@@ -79,7 +92,8 @@ function emitSpan(req, res, startWallMs, startHr, method, path) {
 }
 
 function wrapListener(listener) {
-  return function (req, res) {
+  if (!listener || listener.__waviWrapped) return listener;
+  var wrapped = function (req, res) {
     // Snapshot method + path on arrival: Express rewrites req.url as the
     // request traverses mounted routers, so by the time the response
     // finishes req.url is the stripped remainder ("/api/todos" reads as "/").
@@ -89,11 +103,50 @@ function wrapListener(listener) {
     var startHr = process.hrtime.bigint();
     try {
       req.__waviTrace = { traceId: randomHex(16), spanId: randomHex(8), startWallMs: startWallMs,
-        startHr: startHr, order: 0, pending: [] };
+        startHr: startHr, order: 0, pending: [], req: req, res: res, method: method, path: path };
+      inflight.push(req.__waviTrace);
     } catch (err) { /* instrumentation only */ }
     res.on("finish", function () { emitSpan(req, res, startWallMs, startHr, method, path); });
+    // "finish" never fires when the response stream never completes — e.g.
+    // express-session wraps res.end to save the session first, and a dead
+    // session store (MongoStore with no MongoDB) hangs it forever, so the
+    // request is served but its root span is never written and its handler
+    // steps stay stuck in pending. "close" always fires (on abort, on socket
+    // close, on process death), so emit there too; emitSpan's emitted guard
+    // means the first of the two wins and a clean response is unchanged.
+    res.on("close", function () { emitSpan(req, res, startWallMs, startHr, method, path); });
     return listener(req, res);
   };
+  wrapped.__waviWrapped = true;
+  return wrapped;
+}
+
+// Some frameworks create the server with no listener and attach the handler
+// later: createServer().on("request", handler) (tinyhttp does this). The
+// createServer patch never sees that handler, so no spans are emitted at
+// all. Wrap "request" listeners attached via on/addListener/prependListener
+// too — a handler attached after createServer is the same request.
+function patchServerOn(mod) {
+  try {
+    var Server = mod.Server;
+    if (!Server || !Server.prototype || Server.prototype.__waviOnPatched) return;
+    var proto = Server.prototype;
+    ["on", "addListener", "prependListener"].forEach(function (name) {
+      var orig = proto[name];
+      if (typeof orig !== "function") return;
+      var patched = function (event, listener) {
+        if (event === "request" && typeof listener === "function") {
+          listener = wrapListener(listener);
+        }
+        return orig.call(this, event, listener);
+      };
+      patched.__waviPatched = true;
+      proto[name] = patched;
+    });
+    Server.prototype.__waviOnPatched = true;
+  } catch (err) {
+    process.stderr.write("wavi observe: could not instrument server.on: " + err.message + "\n");
+  }
 }
 
 function patch(mod) {
@@ -135,7 +188,11 @@ function captureLocation() {
   var lines = stack.split("\n").slice(1);
   for (var i = 0; i < lines.length; i++) {
     if (lines[i].indexOf("lazyrouter") !== -1) info.skip = true;
-    var m = /\(?([^()]+?):(\d+):(\d+)\)?\s*$/.exec(lines[i]);
+    // Same anchored form as exceptionAttributes: a bare ESM top-level frame
+    // reads "at file:///path/f.js:27:5" (no function name, no parens), and the
+    // old unanchored pattern captured the "at " prefix and the file:// scheme
+    // into the filepath, which broke the trace→code drill-down.
+    var m = /^\s*at\s+(?:.*?\s+\()?(.+?):(\d+):(\d+)\)?\s*$/.exec(lines[i]);
     if (!m) continue;
     var file = m[1].replace(/^file:\/\/\/?/, process.platform === "win32" ? "" : "/");
     if (file.indexOf("node:") === 0 || file === __filename) continue;
@@ -305,6 +362,48 @@ function patchExpress() {
   }
 }
 
+// ---- Shutdown flush ------------------------------------------------------
+// A fast shutdown (Ctrl-C / dashboard Stop right after a response) can kill
+// the app before res "finish" runs, losing the in-flight root spans — the
+// error step was already written at throw time, the root span was not. Flush
+// them on SIGINT/SIGTERM, then re-deliver the signal so the app dies exactly
+// as it would have (its own handlers still run for the re-delivered signal).
+function flushInflight() {
+  var list = inflight.slice();
+  inflight = [];
+  for (var i = 0; i < list.length; i++) {
+    var t = list[i];
+    if (!t || t.emitted) continue;
+    try { emitSpan(t.req, t.res, t.startWallMs, t.startHr, t.method, t.path); } catch (e) { /* instrumentation only */ }
+  }
+}
+
+function installSignalFlush() {
+  ["SIGINT", "SIGTERM"].forEach(function (sig) {
+    process.on(sig, function onSignal() {
+      try { flushInflight(); } catch (e) { /* instrumentation only */ }
+      process.removeListener(sig, onSignal);
+      try { process.kill(process.pid, sig); } catch (e) { /* already gone */ }
+    });
+  });
+}
+
+// process.exit() skips signal handlers and "beforeExit", so an app that
+// dies by process.exit (mongoose kills hackathon-starter this way, mid-flight)
+// would still lose in-flight spans. Flush first, then exit as the app asked.
+function installExitFlush() {
+  try {
+    var origExit = process.exit;
+    if (typeof origExit !== "function" || origExit.__waviPatched) return;
+    var patched = function (code) {
+      try { flushInflight(); } catch (e) { /* instrumentation only */ }
+      return origExit.call(process, code);
+    };
+    patched.__waviPatched = true;
+    process.exit = patched;
+  } catch (err) { /* instrumentation only */ }
+}
+
 // ---- Unhandled promise rejections ---------------------------------------
 // Record one standalone span per rejection. Adding a listener disables Node's
 // default crash, so when the app had no handler of its own we re-throw on the
@@ -337,6 +436,10 @@ function installRejectionCapture() {
 if (spansFile) {
   patch(http);
   patch(https);
+  patchServerOn(http);
+  patchServerOn(https);
   patchExpress();
+  installSignalFlush();
+  installExitFlush();
   installRejectionCapture();
 }
