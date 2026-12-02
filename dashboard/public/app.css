@@ -588,6 +588,11 @@ div.vis-tooltip {
 .code-line.hl { background: var(--accent-soft); border-left-color: var(--accent); }
 .code-n { flex: 0 0 auto; width: 52px; padding: 0 var(--s2); text-align: right; color: var(--text-3); user-select: none; }
 .code-t { padding-right: var(--s4); color: var(--text); }
+.code-t .tok-kw { color: var(--accent); }
+.code-t .tok-str { color: #a9cfa0; }
+.code-t .tok-com { color: var(--text-3); font-style: italic; }
+.code-t .tok-num { color: #d9a58a; }
+.code-t .tok-fn { color: #e4e9f2; }
 .trace-row .t-err { grid-column: 1 / -1; color: var(--danger); opacity: .8; font-family: var(--mono); font-size: var(--fs-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .trace-exception { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
 .trace-exception[hidden] { display: none; }

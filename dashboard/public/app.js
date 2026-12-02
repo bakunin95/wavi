@@ -1382,6 +1382,32 @@
     });
     tracesLoadCode(s.file, s.line);
   }
+  /* Single-line JavaScript colouring for the code panel. Escapes every piece of
+     text, so the output is safe to put in innerHTML. Block comments and strings
+     that span lines are only coloured within their own line. */
+  var JS_KEYWORDS = {};
+  ("async await break case catch class const continue default delete do else export extends " +
+    "finally for from function if import in instanceof let new of return static super switch " +
+    "this throw try typeof var void while with yield null undefined true false").split(" ").forEach(function (k) { JS_KEYWORDS[k] = true; });
+  function highlightJs(text) {
+    var re = /(\/\/.*$)|(\/\*[\s\S]*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d[\d_.]*\b)|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)/g;
+    var out = "";
+    var last = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      out += esc(text.slice(last, m.index));
+      var t = m[0];
+      var cls = null;
+      if (m[1] || m[2]) cls = "com";
+      else if (m[3]) cls = "str";
+      else if (m[4]) cls = "num";
+      else if (m[5]) cls = "fn";
+      else if (JS_KEYWORDS[t]) cls = "kw";
+      out += cls ? '<span class="tok-' + cls + '">' + esc(t) + "</span>" : esc(t);
+      last = re.lastIndex;
+    }
+    return out + esc(text.slice(last));
+  }
   function tracesLoadCode(file, line) {
     var s = { file: file, line: line };
     var box = $("traceCode");
@@ -1396,10 +1422,12 @@
       });
     }).then(function (d) {
       if (token !== tracesCodeToken) return;
+      var isJs = /\.(c|m)?[jt]sx?$/i.test(s.file);
       box.innerHTML = '<div class="traces-code-head"><span class="traces-code-path" id="traceCodePath"></span>' +
         '<button type="button" class="btn btn-sm" id="traceCopyPath">Copy path</button></div>' +
         '<pre class="code-block">' + (d.lines || []).map(function (l) {
-          return '<div class="code-line' + (l.highlight ? " hl" : "") + '"><span class="code-n">' + esc(l.n) + '</span><span class="code-t">' + esc(l.text) + "</span></div>";
+          var body = isJs ? highlightJs(l.text) : esc(l.text);
+          return '<div class="code-line' + (l.highlight ? " hl" : "") + '"><span class="code-n">' + esc(l.n) + '</span><span class="code-t">' + body + "</span></div>";
         }).join("") + "</pre>";
       $("traceCodePath").textContent = s.file + (s.line != null ? ":" + s.line : "");
       $("traceCopyPath").addEventListener("click", function () {
