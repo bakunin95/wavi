@@ -40,7 +40,7 @@ CSS
 
 ### [css/main.css](https://github.com/bakunin95/wavi/blob/master/es5/example/website_example/css/main.css)
 
-CSS
+entry point
 
 **properties:**
 
