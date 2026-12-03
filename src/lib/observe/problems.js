@@ -113,6 +113,35 @@ function statusOf(r) {
   return Number((r.root.attributes || {})["http.response.status_code"]) || 0;
 }
 
+// Step spans are siblings (not nested), so containment is by time. Self time is the step's duration
+// minus the union of the intervals of the other steps that lie entirely inside it.
+function selfMs(s, steps) {
+  var s0 = Number(s.startTimeUnixNano);
+  var s1 = Number(s.endTimeUnixNano);
+  var inner = [];
+  steps.forEach(function (o) {
+    if (o === s) return;
+    var o0 = Number(o.startTimeUnixNano);
+    var o1 = Number(o.endTimeUnixNano);
+    if (o0 >= s0 && o1 <= s1) inner.push([o0, o1]);
+  });
+  inner.sort(function (x, y) { return x[0] - y[0]; });
+  var covered = 0;
+  var curStart = null;
+  var curEnd = null;
+  inner.forEach(function (iv) {
+    if (curEnd === null || iv[0] > curEnd) {
+      if (curEnd !== null) covered += curEnd - curStart;
+      curStart = iv[0];
+      curEnd = iv[1];
+    } else if (iv[1] > curEnd) {
+      curEnd = iv[1];
+    }
+  });
+  if (curEnd !== null) covered += curEnd - curStart;
+  return Math.max(0, durationMs(s) - covered / 1e6);
+}
+
 function detectProblems(spans, flows) {
   flows = flows || [];
   var requests = [];
@@ -382,9 +411,11 @@ function detectProblems(spans, flows) {
   // d) slow steps
   var stepGroups = {};
   requests.forEach(function (r) {
-    r.spans.forEach(function (s) {
-      if (!s.parentSpanId) return;
-      var d = durationMs(s);
+    var steps = r.spans.filter(function (s) {
+      return s.parentSpanId && (s.attributes || {})["wavi.event"] === undefined;
+    });
+    steps.forEach(function (s) {
+      var d = selfMs(s, steps);
       if (d < THRESHOLDS.stepMinMs || d < THRESHOLDS.stepShareOfRequest * r.durationMs) return;
       var a = s.attributes || {};
       var key = a["code.filepath"] + ":" + a["code.lineno"] + " " + a["code.function"];
@@ -417,7 +448,7 @@ function detectProblems(spans, flows) {
       severity: "medium",
       title: (g.fn || "step") + " is slow",
       detail: g.occ.length + " slow call" + (g.occ.length === 1 ? "" : "s") + ", worst " + round1(worst.ms) +
-        "ms in " + worst.req.method + " " + worst.req.path,
+        "ms self time in " + worst.req.method + " " + worst.req.path,
       method: worst.req.method,
       path: worst.req.path,
       handler: worst.req.handler,

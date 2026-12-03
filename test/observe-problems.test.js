@@ -32,8 +32,8 @@ function request(opts) {
       spanId: "c" + seq + "_" + i,
       parentSpanId: "r" + seq,
       kind: "INTERNAL",
-      startTimeUnixNano: start,
-      endTimeUnixNano: start + c.ms * 1e6,
+      startTimeUnixNano: start + (c.at || 0) * 1e6,
+      endTimeUnixNano: start + ((c.at || 0) + c.ms) * 1e6,
       attributes: c.attrs || {},
       status: { code: "UNSET" }
     });
@@ -153,6 +153,36 @@ describe("observe problems", function () {
     assert.strictEqual(steps[0].file, "/app/routes/orders.js");
     assert.strictEqual(steps[0].line, 7);
     assert.strictEqual(steps[0].metrics.worstMs, 300);
+  });
+
+  it("does not blame a middleware for time spent in the route it calls", function () {
+    var spans = request({
+      ms: 320,
+      children: [
+        { ms: 300, attrs: { "wavi.step.kind": "middleware", "code.function": "wrapper", "code.filepath": "/app/mw.js", "code.lineno": 1 } },
+        { at: 10, ms: 280, attrs: { "wavi.step.kind": "route", "code.function": "handler", "code.filepath": "/app/routes.js", "code.lineno": 2 } }
+      ]
+    });
+    var steps = ofKind(detectProblems(spans, []), "slow-step");
+    assert.strictEqual(steps.length, 1);
+    assert.strictEqual(steps[0].functionName, "handler");
+    assert.strictEqual(steps[0].metrics.worstMs, 280);
+  });
+
+  it("merges overlapping inner steps when computing self time", function () {
+    var spans = request({
+      ms: 200,
+      children: [
+        { ms: 400, attrs: { "code.function": "outer", "code.filepath": "/app/mw.js", "code.lineno": 1 } },
+        { at: 0, ms: 200, attrs: { "code.function": "innerA", "code.filepath": "/app/a.js", "code.lineno": 1 } },
+        { at: 100, ms: 200, attrs: { "code.function": "innerB", "code.filepath": "/app/b.js", "code.lineno": 1 } }
+      ]
+    });
+    var steps = ofKind(detectProblems(spans, []), "slow-step");
+    var outer = steps.filter(function (p) { return p.functionName === "outer"; });
+    assert.strictEqual(outer.length, 1);
+    assert.strictEqual(outer[0].metrics.worstMs, 100);
+    assert.ok(outer[0].detail.indexOf("100ms self time") !== -1);
   });
 
   it("flags a route with many client errors", function () {
