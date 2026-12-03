@@ -325,11 +325,15 @@ if (argv._[0] === "diagnose") {
 if (argv._[0] === "observe") {
   var obsFolder = argv._[1];
   if (!obsFolder) {
-    console.log("Usage: wavi observe <path/to/app> [output-dir] [--port <n>]");
+    console.log("Usage: wavi observe <path/to/app> [output-dir] [--port <n>] [-- <app args>]");
     console.log("  Runs the app with the span emitter preloaded and reports per-route health");
     console.log("  (default output-dir: <app>/wavi-observe)");
     process.exit(1);
   }
+  // Absolute from here on: the child spawns with cwd=obsFolder, so a
+  // relative entry path would resolve against the app folder itself and
+  // double up (…/app/test/fixtures/…/server.js).
+  obsFolder = path.resolve(obsFolder);
   var obsOut = argv._[2] || path.join(obsFolder, "wavi-observe");
   var obsPkg = {};
   try {
@@ -338,31 +342,26 @@ if (argv._[0] === "observe") {
     obsPkg = {};
   }
   var obsService = obsPkg.name || path.basename(path.resolve(obsFolder));
-  // Entry: `node <file>` in scripts.start, then package.json main, then the
-  // conventional names. The app runs as-is; wavi only adds the preload.
-  var obsEntry = null;
-  var obsCandidates = [];
-  if (obsPkg.scripts && obsPkg.scripts.start) {
-    var startMatch = /node\s+([^\s;|&]+)/.exec(obsPkg.scripts.start);
-    if (startMatch) obsCandidates.push(startMatch[1]);
-  }
-  if (obsPkg.main) obsCandidates.push(obsPkg.main);
-  obsCandidates.push("server.js", "app.js", "index.js", "src/server.js", "src/app.js", "src/index.js");
-  obsCandidates.forEach(function (c) {
-    if (obsEntry) return;
-    var full = path.join(obsFolder, c);
-    try {
-      if (fs.statSync(full).isFile()) obsEntry = full;
-    } catch (err) {
-      // Not there; try the next candidate.
-    }
-  });
+  // Entry: scripts.start, scripts.dev, package.json main, bin, then the
+  // conventional names (.js and .ts). Arguments after `--` on the wavi
+  // command line are passed to the app, after any args from the script.
+  var obsResolved = require("../src/lib/observe/entry").resolveObserveEntry(
+    obsFolder, obsPkg, argv["--"]);
+  var obsEntry = obsResolved && obsResolved.entry;
+  var obsArgs = (obsResolved && obsResolved.args) || [];
   if (!obsEntry) {
     console.error("wavi observe: no entry point found in " + obsFolder +
-      " (tried scripts.start, package.json main, server.js/app.js/index.js)");
+      " (tried scripts.start/dev, package.json main/bin, server.js/app.js/index.js and .ts variants)");
     process.exit(1);
   }
-  var obsIsModule = obsPkg.type === "module" || /\.mjs$/.test(obsEntry);
+  var obsIsTs = /\.(?:ts|mts|cts)$/.test(obsEntry);
+  var obsStripTypes = obsIsTs && process.features && !!process.features.typescript;
+  if (obsIsTs && !obsStripTypes) {
+    console.error("wavi observe: entry point is TypeScript (" + obsEntry + ") but this Node (" +
+      process.version + ") cannot run it — use Node 22.6+ with type stripping, or build it first.");
+    process.exit(1);
+  }
+  var obsIsModule = obsPkg.type === "module" || /\.mjs$/.test(obsEntry) || /\.mts$/.test(obsEntry);
   var obsTmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-observe-"));
   var obsOptions = {
     EXPERIMENTAL: false,
@@ -410,8 +409,11 @@ if (argv._[0] === "observe") {
     if (argv.port !== undefined && argv.port !== null) childEnv.PORT = String(argv.port);
     var preloadFlag = obsIsModule ? "--import" : "--require";
     var setupPath = path.join(__dirname, "..", "src", "lib", "observe", "setup.cjs");
-    var child = require("child_process").spawn(process.execPath,
-      [preloadFlag, setupPath, obsEntry],
+    var spawnArgs = [];
+    if (obsStripTypes) spawnArgs.push("--experimental-strip-types");
+    spawnArgs.push(preloadFlag, setupPath, obsEntry);
+    spawnArgs = spawnArgs.concat(obsArgs);
+    var child = require("child_process").spawn(process.execPath, spawnArgs,
       { cwd: obsFolder, env: childEnv, stdio: ["ignore", "pipe", "pipe"] });
     child.stdout.on("data", function (d) { process.stdout.write(d); });
     child.stderr.on("data", function (d) { process.stderr.write(d); });

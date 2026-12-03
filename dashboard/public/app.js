@@ -1069,10 +1069,18 @@
   function runtimeRender(st) {
     var state = st.state || "idle";
     var running = state === "running";
+    // The body is about the run, not the session: a run started outside this
+    // session (API, or a previous session) still has live health to show,
+    // even when no analysis was run here. Only when there is neither an open
+    // project nor any run does the "No analysis yet" state apply.
+    var hasProject = !!(model && model.folder);
+    var hasRun = !!(st && st.folder);
+    $("runtimeNoFolder").hidden = hasProject || hasRun;
+    $("runtimeBody").hidden = !(hasProject || hasRun);
     var chip = $("runtimeState");
     chip.className = "chip " + (running ? "chip-success" : "chip-neutral");
     chip.textContent = running ? "Running" : state === "stopped" ? "Stopped" : "Idle";
-    $("runtimeStart").disabled = running;
+    $("runtimeStart").disabled = running || !hasProject;
     $("runtimeStop").disabled = !running;
     runtimeSetError(st.error ? String(st.error) : "");
     var mismatchEl = $("runtimeMismatch");
