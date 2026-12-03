@@ -20,6 +20,7 @@ var db = module.exports = {
                 db.count = 0;
                 db.warnings = [];
                 db.identifiedFiles = undefined;
+                db.aliasResolver = null;
         },
         setRootFolder: function (rootFolder) {
                 db.store = tree.createStore(rootFolder);
@@ -113,6 +114,13 @@ var db = module.exports = {
         },
         getIdentifiedFiles: function () {
                 return db.identifiedFiles;
+        },
+        /** tsconfig `paths` alias resolver for the JS parser (a function, or null). Not part of the snapshot. */
+        setAliasResolver: function (aliasResolver) {
+                db.aliasResolver = aliasResolver || null;
+        },
+        getAliasResolver: function () {
+                return db.aliasResolver || null;
         },
         setDirectoryTree: function (dirTree) {
                 db.directoryTree = dirTree;

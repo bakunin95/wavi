@@ -194,8 +194,9 @@ function analyze(pathStr, ast) {
   const fileInfo = _.findWhere(identifiedFiles, { name: normalizedPath });
   if (!fileInfo) return;
   const fileClassId = fileInfo.id;
-  const addImportRelation = importExtractor.createImportAdder(identifiedFiles, pathStr, fileClassId, db, utils);
-  const resolveImport = importExtractor.createImportResolver(identifiedFiles, pathStr, utils);
+  const aliasResolver = typeof db.getAliasResolver === "function" ? db.getAliasResolver() : null;
+  const addImportRelation = importExtractor.createImportAdder(identifiedFiles, pathStr, fileClassId, db, utils, aliasResolver);
+  const resolveImport = importExtractor.createImportResolver(identifiedFiles, pathStr, utils, aliasResolver);
 
   astWalk.simple(ast, {
     ImportDeclaration(node) {
