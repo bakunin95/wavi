@@ -169,4 +169,52 @@ describe("observe", function () {
       fs.rmSync(tmp, { recursive: true, force: true });
     });
   });
+
+  it("CLI: accepts a relative app folder path", function () {
+    // Regression: the child spawns with cwd=app folder, so a relative entry
+    // path used to resolve against the app folder itself and double up
+    // (…/app/test/fixtures/…/server.js), and the app never started.
+    this.timeout(60000);
+    var tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-observe-rel-"));
+    var outDir = path.join(tmp, "out");
+    var relFixture = path.relative(process.cwd(), FIXTURE);
+    var proc = cp.spawn(process.execPath, [BIN, "observe", relFixture, outDir, "--port", "0", "--no-cache"],
+      { encoding: "utf8", cwd: process.cwd() });
+    var stdout = "";
+    var stderr = "";
+    proc.stdout.on("data", function (d) { stdout += d; });
+    proc.stderr.on("data", function (d) { stderr += d; });
+    function waitForPort(deadline) {
+      return new Promise(function (resolve, reject) {
+        (function poll() {
+          var m = /OBSERVE_FIXTURE_PORT=(\d+)/.exec(stdout);
+          if (m) return resolve(Number(m[1]));
+          if (Date.now() > deadline) return reject(new Error("fixture never printed a port. stdout: " + stdout + " stderr: " + stderr));
+          setTimeout(poll, 200);
+        })();
+      });
+    }
+    return waitForPort(Date.now() + 30000).then(function (port) {
+      return new Promise(function (resolve, reject) {
+        http.get({ host: "127.0.0.1", port: port, path: "/todos" }, function (res) {
+          res.resume();
+          res.on("end", resolve);
+        }).on("error", reject);
+      });
+    }).then(function () {
+      proc.kill("SIGINT");
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        proc.on("exit", function (code) { done = true; resolve(code); });
+        setTimeout(function () {
+          if (!done) { proc.kill("SIGKILL"); reject(new Error("wavi observe did not exit after SIGINT")); }
+        }, 10000);
+      });
+    }).then(function (code) {
+      assert.strictEqual(code, 0, "exit code was " + code + ". stdout: " + stdout + " stderr: " + stderr);
+      var traces = JSON.parse(fs.readFileSync(path.join(outDir, "traces.json"), "utf8"));
+      assert.strictEqual(traces.length, 1);
+      fs.rmSync(tmp, { recursive: true, force: true });
+    });
+  });
 });
