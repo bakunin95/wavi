@@ -129,6 +129,15 @@ function renderSystemMd(map) {
   out.push("");
   out.push("Admin: " + (map.adminRoutes.join(", ") || "none"));
   out.push("");
+  var fwPages = map.pages.filter(function (p) { return p.route; });
+  if (fwPages.length) {
+    out.push("Framework routes (Next.js App Router) — server pages run on the server, client pages in the browser:");
+    out.push("");
+    fwPages.forEach(function (p) {
+      out.push("- GET " + p.route + " — " + (p.boundary || "server") + " — " + p.file);
+    });
+    out.push("");
+  }
   var exposed = map.env.vars.filter(function (v) { return v.clientExposed; });
   out.push("Client-exposed env: " + (exposed.map(function (v) { return v.name; }).join(", ") || "none"));
   out.push("");
@@ -277,6 +286,7 @@ function writeMap(outDir, map) {
     nodes: map.nodes,
     edges: map.edges,
     flows: map.flows,
+    pages: map.pages,
     cacheKeys: map.cache.keys,
     tables: map.tables.map(function (t) {
       return { model: t.model, table: t.table, readers: t.readers, writers: t.writers, flows: t.flows, orphan: t.orphan };

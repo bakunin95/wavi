@@ -119,17 +119,27 @@ function buildSystemMap(input) {
   var er = prismaSchema.erEdges(schema.models);
 
   // Boundaries: public vs protected vs admin routes; pages; client-exposed env.
+  // A Next.js App Router page is a page too — its `framework-route` capability
+  // carries the URL and the server/client boundary, so it lands here with
+  // route + boundary instead of only a component name.
   var pages = [];
   fileList(graph).forEach(function (node) {
     var rel = node.path || node.file;
     var component = (node.capabilities || []).filter(function (c) { return c.kind === "component"; })[0];
     var fetches = (node.capabilities || []).filter(function (c) { return c.kind === "network" && c.detail; });
-    if (component || fetches.length) {
-      pages.push({
+    var fwRoute = (node.capabilities || []).filter(function (c) { return c.kind === "framework-route"; })[0];
+    if (component || fetches.length || fwRoute) {
+      var page = {
         file: rel,
         component: component ? component.name : null,
-        fetches: fetches.map(function (c) { return { url: c.detail, line: c.line }; })
-      });
+        fetches: fetches.map(function (c) { return { method: c.name, url: c.detail, line: c.line }; })
+      };
+      if (fwRoute) {
+        page.route = fwRoute.name.replace(/^GET /, "");
+        var boundary = /boundary=([a-z]+)/.exec(fwRoute.detail || "");
+        page.boundary = boundary ? boundary[1] : "server";
+      }
+      pages.push(page);
     }
   });
   var publicRoutes = flows.filter(function (f) { return f.middleware.length === 0; });
@@ -262,10 +272,31 @@ function buildGraph(map) {
     edges.push({ id: id, from: from, to: to, relationship: relationship, label: label || relationship });
   }
 
+  // Framework pages (Next.js App Router): a page node even when it fetches
+  // nothing, with its route and boundary on it. A client page lives in the
+  // browser layer, a server page on the server — that is the boundary, drawn.
+  // This runs before the flows loop so the boundary layer wins over the
+  // renderedBy default (every fetching page would otherwise land in "browser").
+  // Its fetches edge to the matching route, same match as renderedBy below.
+  map.pages.forEach(function (page) {
+    if (!page.route) return;
+    var pageId = "page:" + page.file;
+    var layer = page.boundary === "client" ? "browser" : "server";
+    addNode(pageId, "page", (page.component || page.file) + " (" + page.route + ")", layer,
+      { file: page.file, route: page.route, boundary: page.boundary || "server" });
+    page.fetches.forEach(function (fetch) {
+      map.flows.forEach(function (flow) {
+        if ((fetch.method || "GET") !== flow.method) return;
+        if (routeFlows.pathPatternToRegExp(flow.fullPath).test(fetch.url)) {
+          addEdge(pageId, "route:" + flow.method + " " + flow.fullPath, "fetches", fetch.url);
+        }
+      });
+    });
+  });
+
   map.flows.forEach(function (flow) {
     var routeId = "route:" + flow.method + " " + flow.fullPath;
-    addNode(routeId, "route", flow.method + " " + flow.fullPath, "server", { file: flow.file, line: flow.line });
-    flow.middleware.forEach(function (mw) {
+    addNode(routeId, "route", flow.method + " " + flow.fullPath, "server", { file: flow.file, line: flow.line });    flow.middleware.forEach(function (mw) {
       var authId = "auth:" + mw.name;
       addNode(authId, "authBoundary", mw.name, "server", { file: mw.file, line: mw.line });
       addEdge(routeId, authId, "protected by", mw.name);

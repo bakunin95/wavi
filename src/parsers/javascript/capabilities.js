@@ -4,6 +4,7 @@
 // Everything here is static: no execution, no guessing at intent.
 
 var astWalk = require("../../lib/astWalk");
+var frameworkRoutes = require("../../lib/systemMap/frameworkRoutes");
 
 function stringLiteral(node) {
   if (!node) return "";
@@ -286,7 +287,9 @@ function collectComponents(ast, capabilities) {
 /**
  * Extract behaviour facts from a parsed JS/TS program.
  * @param {Object} ast - ESTree Program produced by parseJs
- * @param {{ resolveImport?: function(string): (number|null) }} options
+ * @param {{ resolveImport?: function(string): (number|null), filePath?: string }} options
+ *  - filePath is the repo-relative path; it is what lets framework route
+ *  detection (Next.js App Router page/route files) fire.
  * @returns {{ capabilities: Array, renders: Array<{ name: string, targetId: number, line: number }> }}
  */
 function collect(ast, options) {
@@ -469,8 +472,45 @@ function collect(ast, options) {
 
   collectExports(ast, capabilities);
   collectComponents(ast, capabilities);
+  collectFrameworkRoutes(ast, options.filePath, capabilities);
 
   return { capabilities: capabilities, renders: renders };
+}
+
+/**
+ * Next.js App Router file conventions, from the file path + AST.
+ * - `app/.../route.ts` with an exported GET/POST/... becomes a `route`
+ *   capability, so the system map builds a flow for it exactly like an
+ *   Express `app.get(...)` — the exported function is the handler.
+ * - `app/.../page.tsx` becomes a `framework-route` capability: pages are
+ *   server components by default, `"use client"` makes them client ones.
+ * - Any file whose directive prologue says `"use client"` / `"use server"`
+ *   gets a `boundary` capability: that is the server/client boundary.
+ */
+function collectFrameworkRoutes(ast, filePath, capabilities) {
+  var boundary = frameworkRoutes.boundaryOf(ast);
+  if (boundary) {
+    capabilities.push({ kind: "boundary", name: boundary, detail: "framework=next", line: 1 });
+  }
+  var fw = frameworkRoutes.appRouteFromFile(filePath || "");
+  if (!fw) return;
+  if (fw.kind === "route") {
+    frameworkRoutes.exportedRouteHandlers(ast).forEach(function (handler) {
+      capabilities.push({
+        kind: "route",
+        name: handler.name + " " + fw.routePath,
+        detail: "handler=" + handler.name,
+        line: handler.line || 1
+      });
+    });
+    return;
+  }
+  capabilities.push({
+    kind: "framework-route",
+    name: "GET " + fw.routePath,
+    detail: "framework=next; boundary=" + (boundary || "server"),
+    line: 1
+  });
 }
 
 module.exports = {
