@@ -3,6 +3,7 @@ var path = require("path");
 var utils = require("../utils/utils");
 var configLoader = require("./config");
 var cache = require("./cache");
+var tsconfigPaths = require("./tsconfigPaths");
 var parsersFacade = require("../parsers/facade");
 var db = require("./database");
 var fileIdentifier = require("./fileIdentifier");
@@ -36,6 +37,10 @@ async function analyze(options, websiteFolder, websiteTarget) {
   var showProgress = options.progress === true;
 
   var cfg = configLoader.loadConfig(websiteFolder, options.configPath);
+  // tsconfig `paths` aliases (`@/components/x`): loaded once per run so the JS parser
+  // can resolve aliased imports to real files instead of dropping the edge.
+  var tsconfig = tsconfigPaths.loadTsconfigPaths(websiteFolder);
+  db.setAliasResolver(tsconfig ? tsconfigPaths.createAliasResolver(tsconfig) : null);
   // Cluster regrouping overrides ride along to the output writer, which hands them to the
   // clusters module. Null (the common case) means the automatic split, unchanged.
   options.clusterOverrides = cfg.clusters || null;
@@ -62,7 +67,7 @@ async function analyze(options, websiteFolder, websiteTarget) {
     var key = null;
     if (useCache) {
       hashCache = cache.filesToParse(allFiles, cache.loadCache(websiteFolder)).cache;
-      key = cache.snapshotKey(allFiles, hashCache, cfg, { plugins: cache.pluginHashes(cfg.plugins), engine: cache.engineHash() });
+      key = cache.snapshotKey(allFiles, hashCache, cfg, { plugins: cache.pluginHashes(cfg.plugins), engine: cache.engineHash(), tsconfig: tsconfig ? tsconfig.hash : null });
       var snap = cache.loadSnapshot(websiteFolder);
       if (snap && snap.key === key && snap.model) {
         db.restore(snap.model);

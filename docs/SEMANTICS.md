@@ -74,6 +74,8 @@ Empty rules are not drawn. A stylesheet that no scanned page links gets an `orph
 
 A file with no observable behaviour is reported as "declarations only". That is a useful fact: the diagram used to make such a file look identical to one that calls `fetch`.
 
+**Import resolution.** Relative imports resolve against the importing file, trying `.ts` / `.tsx` / `.js` / `.jsx` and an `index` file in the directory. Non-relative imports resolve through the project's `tsconfig.json` (or `jsconfig.json` when there is no tsconfig): `compilerOptions.paths` patterns — `@/*` to `./src/*`, exact mappings, multi-target lists in order, longest matching prefix first — and a bare specifier against an explicitly declared `baseUrl`. `extends` chains are followed, with a child's `paths` replacing the base's, as TypeScript does. Package imports (`react`, `lodash`) never resolve to project files. Editing the tsconfig invalidates the `.wavi` cache snapshot, so a changed alias re-resolves on the next run.
+
 ## Edge legend
 
 | Edge | From → to | Meaning |
