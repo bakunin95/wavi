@@ -48,34 +48,57 @@ function addLocations(program, code) {
  */
 var CJS_HEAD = "function __wavi_cjs__() {";
 
+// A `.js` file that fails as plain JS is retried as JSX before giving up:
+// Pages Router pages and most React components are `.js` files with JSX in
+// them, and the extension alone cannot tell them apart from plain scripts.
+// The retry only fires when the plain parse already failed, so files that
+// parse as JS are never re-interpreted.
+function tryParse(name, code, lang, sourceType, locations) {
+  var result = oxc.parseSync(name, code, { lang: lang, sourceType: sourceType });
+  if (result.errors && result.errors.length) return { error: result.errors[0] };
+  var program = result.program;
+  if (locations) addLocations(program, code);
+  return { program: program };
+}
+
 function parseProgram(code, filePath, options) {
   var name = filePath || "input.js";
   var lang = languageFor(filePath);
-  var result = oxc.parseSync(name, code, { lang: lang, sourceType: "module" });
-  if (!result.errors || !result.errors.length) {
-    var program = result.program;
-    if (options && options.locations) addLocations(program, code);
-    return program;
-  }
+  var locations = !!(options && options.locations);
+  var first = tryParse(name, code, lang, "module", locations);
+  if (first.program) return first.program;
   // CommonJS files may use a top-level return (wavi's own bin/wavi does), which is not valid in a module.
   // Parse them as the body of a function. The head has no line break, so line numbers stay the same.
   // A #! line is only valid at the very start of a file, so turn it into a comment of the same length.
   var text = code.indexOf("#!") === 0 ? "//" + code.slice(2) : code;
   var wrapped = CJS_HEAD + text + "\n}";
-  var retry = oxc.parseSync(name, wrapped, { lang: lang, sourceType: "module" });
-  if (retry.errors && retry.errors.length) {
-    throw new Error(result.errors[0].message || "parse error");
+  var cjs = tryParse(name, wrapped, lang, "module", locations);
+  if (cjs.program) {
+    var fn = cjs.program.body[0];
+    return {
+      type: "Program",
+      sourceType: "script",
+      start: 0,
+      end: code.length,
+      body: fn.body.body
+    };
   }
-  var fn = retry.program.body[0];
-  var body = {
-    type: "Program",
-    sourceType: "script",
-    start: 0,
-    end: code.length,
-    body: fn.body.body
-  };
-  if (options && options.locations) addLocations(body, wrapped);
-  return body;
+  if (lang === "js") {
+    var jsx = tryParse(name, code, "jsx", "module", locations);
+    if (jsx.program) return jsx.program;
+    var jsxCjs = tryParse(name, wrapped, "jsx", "module", locations);
+    if (jsxCjs.program) {
+      var jsxFn = jsxCjs.program.body[0];
+      return {
+        type: "Program",
+        sourceType: "script",
+        start: 0,
+        end: code.length,
+        body: jsxFn.body.body
+      };
+    }
+  }
+  throw new Error((first.error && first.error.message) || "parse error");
 }
 
 module.exports = { parseProgram: parseProgram, languageFor: languageFor };

@@ -2,6 +2,7 @@ var path = require("path");
 var utils = require("../utils/utils");
 var _ = require("underscore")._;
 var db = require("../lib/database");
+var canonical = require("../lib/canonical");
 var parsersHelper = require("../utils/parsersHelper");
 var importExtractor = require("./javascript/importExtractor");
 var capabilitiesReader = require("./javascript/capabilities");
@@ -410,7 +411,16 @@ function analyze(pathStr, ast) {
   });
 
   // Behavioural facts: dialogs, network calls, events, storage, routes, components, hooks, exports.
-  var facts = capabilitiesReader.collect(ast, { resolveImport: resolveImport, filePath: pathStr });
+  // collect() documents filePath as the repo-relative path — framework route
+  // detection reads the pages//app dir off it — but the pipeline hands the
+  // parser absolute paths. Relativize against the analysed folder the
+  // mediator set on the store; with no root set (a bare parse) the path
+  // passes through unchanged. The import resolver above keeps the absolute
+  // path, so this changes only what collect() sees.
+  var facts = capabilitiesReader.collect(ast, {
+    resolveImport: resolveImport,
+    filePath: canonical.relativize(pathStr, db.store && db.store.rootFolder)
+  });
   facts.capabilities.forEach(function (capability) {
     db.addCapability(fileClassId, capability);
   });

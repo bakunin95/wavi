@@ -126,7 +126,8 @@ describe("framework routes: system map on the fixture", function () {
 
   it("builds flows for the route handlers, with the handler resolved", function () {
     assert.deepStrictEqual(map.flows.map(function (f) { return f.method + " " + f.fullPath; }),
-      ["GET /api/orders", "POST /api/orders", "GET /api/posts/{id}"]);
+      ["ALL /api/health", "GET /api/orders", "POST /api/orders", "GET /api/posts/{id}",
+       "GET /api/users", "POST /api/users"]);
     map.flows.forEach(function (flow) {
       assert.ok(flow.handler.found, flow.method + " " + flow.fullPath);
       assert.strictEqual(flow.confidence, "static");
@@ -134,6 +135,19 @@ describe("framework routes: system map on the fixture", function () {
     var get = map.flows.filter(function (f) { return f.method === "GET" && f.fullPath === "/api/orders"; })[0];
     assert.strictEqual(get.handler.name, "GET");
     assert.strictEqual(get.file, "app/api/orders/route.ts");
+    // Pages Router API routes: the default export is the handler. A named
+    // export keeps its name; an anonymous arrow stays "default".
+    var users = map.flows.filter(function (f) { return f.method === "GET" && f.fullPath === "/api/users"; })[0];
+    assert.strictEqual(users.handler.name, "handler");
+    assert.strictEqual(users.handler.file, "pages/api/users.js");
+    assert.strictEqual(users.handler.found, true);
+    var health = map.flows.filter(function (f) { return f.fullPath === "/api/health"; })[0];
+    assert.strictEqual(health.method, "ALL");
+    assert.strictEqual(health.handler.name, "default");
+    assert.strictEqual(health.handler.found, true);
+    // The Pages home fetches the users API, so it renders that route.
+    assert.ok(users.renderedBy.some(function (r) { return r.file === "pages/index.js"; }),
+      JSON.stringify(users.renderedBy));
   });
 
   it("lists the pages with their route and boundary", function () {
@@ -141,9 +155,21 @@ describe("framework routes: system map on the fixture", function () {
       .map(function (p) { return p.route + "|" + p.boundary + "|" + p.file; }).sort();
     assert.deepStrictEqual(fw, [
       "/about|server|app/(marketing)/about/page.tsx",
+      "/about|server|pages/about.js",
       "/blog/{slug}|client|app/blog/[slug]/page.tsx",
-      "/|server|app/page.tsx"
+      "/blog/{slug}|server|pages/blog/[slug].js",
+      "/|server|app/page.tsx",
+      "/|server|pages/index.js"
     ]);
+  });
+
+  it("records the Pages Router data fetchers on the page", function () {
+    var home = map.pages.filter(function (p) { return p.file === "pages/index.js"; })[0];
+    assert.deepStrictEqual(home.data, ["getServerSideProps"]);
+    var blog = map.pages.filter(function (p) { return p.file === "pages/blog/[slug].js"; })[0];
+    assert.deepStrictEqual(blog.data, ["getStaticProps", "getStaticPaths"]);
+    var about = map.pages.filter(function (p) { return p.file === "pages/about.js"; })[0];
+    assert.strictEqual(about.data, undefined);
   });
 
   it("draws page nodes on the right side of the boundary, and the fetch edge", function () {
@@ -162,8 +188,171 @@ describe("framework routes: system map on the fixture", function () {
 
   it("SYSTEM.md names the framework routes with their boundary", function () {
     var md = fs.readFileSync(path.join(outDir, "SYSTEM.md"), "utf8");
-    assert.ok(md.indexOf("Framework routes (Next.js App Router)") !== -1, md);
+    assert.ok(md.indexOf("Framework routes (Next.js)") !== -1, md);
     assert.ok(md.indexOf("GET /blog/{slug} — client — app/blog/[slug]/page.tsx") !== -1, md);
     assert.ok(md.indexOf("GET / — server — app/page.tsx") !== -1, md);
+    assert.ok(md.indexOf("GET /blog/{slug} — server (getStaticProps, getStaticPaths) — pages/blog/[slug].js") !== -1, md);
+    assert.ok(md.indexOf("GET / — server (getServerSideProps) — pages/index.js") !== -1, md);
+  });
+
+  it("draws the Pages home fetching the users API route", function () {
+    assert.ok(map.edges.some(function (e) {
+      return e.from === "page:pages/index.js" && e.to === "route:GET /api/users" && e.relationship === "fetches";
+    }));
+  });
+});
+
+describe("framework routes: Pages Router paths", function () {
+  it("maps pages and API routes from the file path", function () {
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("pages/index.js"),
+      { kind: "page", routePath: "/", framework: "next" });
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("pages/about.tsx"),
+      { kind: "page", routePath: "/about", framework: "next" });
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("src/pages/blog/[slug].js"),
+      { kind: "page", routePath: "/blog/{slug}", framework: "next" });
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("pages/blog/[slug]/index.js"),
+      { kind: "page", routePath: "/blog/{slug}", framework: "next" });
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("pages/docs/[...slug].js"),
+      { kind: "page", routePath: "/docs/{...slug}", framework: "next" });
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("pages/api/users.js"),
+      { kind: "route", routePath: "/api/users", framework: "next" });
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("pages/api/auth/[...nextauth].ts"),
+      { kind: "route", routePath: "/api/auth/{...nextauth}", framework: "next" });
+    assert.deepStrictEqual(frameworkRoutes.pagesRouteFromFile("pages/api/index.js"),
+      { kind: "route", routePath: "/api", framework: "next" });
+  });
+
+  it("ignores app shell, error pages, and non-pages files", function () {
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("pages/_app.js"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("pages/_document.js"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("pages/_error.js"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("pages/404.js"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("pages/500.js"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("pages/index.css"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("components/Nav.tsx"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("app/page.tsx"), null);
+  });
+
+  it("ignores a pages/ folder nested deeper than root or src/", function () {
+    // A React SPA's client/src/pages/ holds plain components, not routes.
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("client/src/pages/OrdersPage.jsx"), null);
+    assert.strictEqual(frameworkRoutes.pagesRouteFromFile("packages/web/pages/index.js"), null);
+  });
+});
+
+describe("framework routes: Pages Router AST helpers", function () {
+  function astOf(code) {
+    return parseJs.parseProgram(code, "test.js", { locations: true });
+  }
+
+  it("finds exported data fetchers, both declaration forms", function () {
+    assert.deepStrictEqual(
+      frameworkRoutes.exportedDataFetchers(astOf(
+        "export async function getServerSideProps() { return { props: {} }; }\n" +
+        "export default function Home() { return null; }\n")),
+      ["getServerSideProps"]);
+    assert.deepStrictEqual(
+      frameworkRoutes.exportedDataFetchers(astOf(
+        "export const getStaticProps = async () => ({ props: {} });\n" +
+        "export async function getStaticPaths() { return { paths: [] }; }\n")),
+      ["getStaticProps", "getStaticPaths"]);
+    assert.deepStrictEqual(
+      frameworkRoutes.exportedDataFetchers(astOf(
+        "export { getServerSideProps };\n" +
+        "export default function Home() { return null; }\n")),
+      []);
+    assert.deepStrictEqual(
+      frameworkRoutes.exportedDataFetchers(astOf("export function helper() {}\n")), []);
+  });
+
+  it("finds the default export function, named or anonymous", function () {
+    var named = frameworkRoutes.defaultExportFunction(astOf(
+      "export default function handler(req, res) { return res.json({}); }\n"));
+    assert.ok(named && named.id && named.id.name === "handler");
+    var arrow = frameworkRoutes.defaultExportFunction(astOf(
+      "export default async (req, res) => { return res.json({}); };\n"));
+    assert.ok(arrow && arrow.type === "ArrowFunctionExpression");
+    var reExport = frameworkRoutes.defaultExportFunction(astOf(
+      "function handler(req, res) { return res.json({}); }\n" +
+      "export default handler;\n"));
+    assert.ok(reExport && reExport.id && reExport.id.name === "handler");
+    assert.strictEqual(frameworkRoutes.defaultExportFunction(astOf(
+      "export function handler(req, res) {}\n")), null);
+  });
+
+  it("reads the methods a handler dispatches on, from === and switch", function () {
+    assert.deepStrictEqual(
+      frameworkRoutes.pagesApiMethods(astOf(
+        "export default function handler(req, res) {\n" +
+        "  if (req.method === \"GET\") { return res.json([]); }\n" +
+        "  if (\"POST\" === req.method) { return res.json({}); }\n" +
+        "}\n")),
+      ["GET", "POST"]);
+    assert.deepStrictEqual(
+      frameworkRoutes.pagesApiMethods(astOf(
+        "export default function handler(req, res) {\n" +
+        "  switch (req.method) {\n" +
+        "    case \"DELETE\": return res.json({});\n" +
+        "    default: return res.json({});\n" +
+        "  }\n" +
+        "}\n")),
+      ["DELETE"]);
+    assert.deepStrictEqual(
+      frameworkRoutes.pagesApiMethods(astOf(
+        "export default function handler(req, res) { return res.json({}); }\n")), []);
+    // A bare string comparison is not a method dispatch.
+    assert.deepStrictEqual(
+      frameworkRoutes.pagesApiMethods(astOf(
+        "export default function handler(req, res) {\n" +
+        "  if (req.query.kind === \"GET\") { return res.json({}); }\n" +
+        "  return res.json({});\n" +
+        "}\n")), []);
+  });
+});
+
+describe("framework routes: Pages Router capabilities", function () {
+  it("API routes become one route per dispatched method, or one ALL route", function () {
+    var users = collect(
+      "export default function handler(req, res) {\n" +
+      "  if (req.method === \"GET\") { return res.status(200).json([]); }\n" +
+      "  if (req.method === \"POST\") { return res.status(201).json({}); }\n" +
+      "}\n",
+      "pages/api/users.js");
+    assert.deepStrictEqual(users.filter(function (c) { return c.kind === "route"; })
+      .map(function (c) { return c.name; }), ["GET /api/users", "POST /api/users"]);
+    users.filter(function (c) { return c.kind === "route"; }).forEach(function (c) {
+      assert.strictEqual(c.detail, "handler=default");
+    });
+    var health = collect(
+      "export default async (req, res) => { return res.status(200).json({ ok: true }); };\n",
+      "pages/api/health.js");
+    assert.deepStrictEqual(health.filter(function (c) { return c.kind === "route"; })
+      .map(function (c) { return c.name; }), ["ALL /api/health"]);
+  });
+
+  it("pages become framework-routes with their data fetchers in the detail", function () {
+    var home = collect(
+      "export async function getServerSideProps() { return { props: {} }; }\n" +
+      "export default function Home() { return <main/>; }\n",
+      "pages/index.js");
+    assert.strictEqual(capOf(home, "framework-route", "GET /").detail,
+      "framework=next; boundary=server; data=getServerSideProps");
+    var blog = collect(
+      "export async function getStaticProps() { return { props: {} }; }\n" +
+      "export async function getStaticPaths() { return { paths: [] }; }\n" +
+      "export default function Post() { return <article/>; }\n",
+      "pages/blog/[slug].js");
+    assert.strictEqual(capOf(blog, "framework-route", "GET /blog/{slug}").detail,
+      "framework=next; boundary=server; data=getStaticProps,getStaticPaths");
+    var plain = collect("export default function About() { return <main/>; }\n", "pages/about.js");
+    assert.strictEqual(capOf(plain, "framework-route", "GET /about").detail,
+      "framework=next; boundary=server");
+  });
+
+  it("app shell files get no framework capability", function () {
+    var app = collect(
+      "export default function MyApp({ Component, pageProps }) { return <Component {...pageProps} />; }\n",
+      "pages/_app.js");
+    assert.strictEqual(app.filter(function (c) { return c.kind === "framework-route" || c.kind === "route"; }).length, 0);
   });
 });

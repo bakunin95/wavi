@@ -11,6 +11,7 @@ var path = require("path");
 var parseJs = require("../parseJs");
 var astWalk = require("../astWalk");
 var caps = require("../../parsers/javascript/capabilities");
+var frameworkRoutes = require("./frameworkRoutes");
 var prismaSchema = require("./prismaSchema");
 
 var MAX_DEPTH = 3;
@@ -426,7 +427,20 @@ function buildFlows(input) {
         flow.middleware.push(mw);
       });
 
-      if (parsed.handler && parsed.handler !== "inline") {
+      if (parsed.handler === "default") {
+        // Pages Router API route: the handler is the file's default export.
+        // A named default export keeps its name in the flow; an anonymous
+        // one (an arrow function) stays "default".
+        var routeAst = astFor(rel);
+        var defaultFn = routeAst ? frameworkRoutes.defaultExportFunction(routeAst) : null;
+        if (defaultFn) {
+          var defaultName = (defaultFn.id && defaultFn.id.name) || "default";
+          flow.handler = { name: defaultName, file: rel, line: lineOf(defaultFn), found: true };
+          flow.steps = walkFunction(rel, defaultFn, defaultName, 1, visited, state);
+        } else {
+          state.likely = true;
+        }
+      } else if (parsed.handler && parsed.handler !== "inline") {
         var handlerRoot = parsed.handler.split(".")[0];
         var handlerFnName = parsed.handler.split(".").pop();
         var handlerFile = resolveLocal(rel, handlerRoot);
@@ -495,7 +509,9 @@ function buildFlows(input) {
     Object.keys(fileIndex).forEach(function (rel) {
       (fileIndex[rel].capabilities || []).forEach(function (cap) {
         if (cap.kind !== "network" || !cap.detail) return;
-        if (cap.name !== flow.method) return; // a GET fetch renders the GET route, not the POST one
+        // A Pages Router API route that does not dispatch on the method
+        // serves every method (flow.method "ALL"), so any fetch renders it.
+        if (cap.name !== flow.method && flow.method !== "ALL") return; // a GET fetch renders the GET route, not the POST one
         if (re.test(cap.detail)) {
           var component = (fileIndex[rel].capabilities || []).filter(function (c) { return c.kind === "component"; })[0];
           flow.renderedBy.push({ file: rel, component: component ? component.name : null, url: cap.detail, line: cap.line });

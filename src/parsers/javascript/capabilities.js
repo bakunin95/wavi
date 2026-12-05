@@ -289,7 +289,7 @@ function collectComponents(ast, capabilities) {
  * @param {Object} ast - ESTree Program produced by parseJs
  * @param {{ resolveImport?: function(string): (number|null), filePath?: string }} options
  *  - filePath is the repo-relative path; it is what lets framework route
- *  detection (Next.js App Router page/route files) fire.
+ *  detection (Next.js page/route files) fire.
  * @returns {{ capabilities: Array, renders: Array<{ name: string, targetId: number, line: number }> }}
  */
 function collect(ast, options) {
@@ -478,37 +478,67 @@ function collect(ast, options) {
 }
 
 /**
- * Next.js App Router file conventions, from the file path + AST.
+ * Next.js file-based routing, from the file path + AST.
+ * App Router:
  * - `app/.../route.ts` with an exported GET/POST/... becomes a `route`
  *   capability, so the system map builds a flow for it exactly like an
  *   Express `app.get(...)` — the exported function is the handler.
  * - `app/.../page.tsx` becomes a `framework-route` capability: pages are
  *   server components by default, `"use client"` makes them client ones.
- * - Any file whose directive prologue says `"use client"` / `"use server"`
- *   gets a `boundary` capability: that is the server/client boundary.
+ * Pages Router:
+ * - `pages/api/*.js` becomes a `route` capability per method the handler
+ *   dispatches on (`req.method === "GET"`), or one `ALL` route when it
+ *   serves every method the same way. The handler is the default export.
+ * - `pages/*.js` becomes a `framework-route` capability, server by default,
+ *   with the data fetchers (`getServerSideProps` / `getStaticProps` /
+ *   `getStaticPaths`) recorded in the detail.
+ * Any file whose directive prologue says `"use client"` / `"use server"`
+ * gets a `boundary` capability: that is the server/client boundary.
  */
 function collectFrameworkRoutes(ast, filePath, capabilities) {
   var boundary = frameworkRoutes.boundaryOf(ast);
   if (boundary) {
     capabilities.push({ kind: "boundary", name: boundary, detail: "framework=next", line: 1 });
   }
-  var fw = frameworkRoutes.appRouteFromFile(filePath || "");
+  var appFw = frameworkRoutes.appRouteFromFile(filePath || "");
+  var fw = appFw || frameworkRoutes.pagesRouteFromFile(filePath || "");
   if (!fw) return;
   if (fw.kind === "route") {
-    frameworkRoutes.exportedRouteHandlers(ast).forEach(function (handler) {
+    if (appFw) {
+      frameworkRoutes.exportedRouteHandlers(ast).forEach(function (handler) {
+        capabilities.push({
+          kind: "route",
+          name: handler.name + " " + fw.routePath,
+          detail: "handler=" + handler.name,
+          line: handler.line || 1
+        });
+      });
+      return;
+    }
+    // Pages Router API route: the default export is the handler. One route
+    // per method it dispatches on; a single ALL route when it does not
+    // dispatch at all. The flow walker resolves "default" to that export.
+    var methods = frameworkRoutes.pagesApiMethods(ast);
+    if (!methods.length) methods = ["ALL"];
+    var defaultFn = frameworkRoutes.defaultExportFunction(ast);
+    var line = (defaultFn && defaultFn.loc && defaultFn.loc.start) ? defaultFn.loc.start.line : 1;
+    methods.forEach(function (method) {
       capabilities.push({
         kind: "route",
-        name: handler.name + " " + fw.routePath,
-        detail: "handler=" + handler.name,
-        line: handler.line || 1
+        name: method + " " + fw.routePath,
+        detail: "handler=default",
+        line: line
       });
     });
     return;
   }
+  var detail = "framework=next; boundary=" + (boundary || "server");
+  var fetchers = frameworkRoutes.exportedDataFetchers(ast);
+  if (fetchers.length) detail += "; data=" + fetchers.join(",");
   capabilities.push({
     kind: "framework-route",
     name: "GET " + fw.routePath,
-    detail: "framework=next; boundary=" + (boundary || "server"),
+    detail: detail,
     line: 1
   });
 }

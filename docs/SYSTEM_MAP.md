@@ -41,6 +41,12 @@ A request flow is built by walking the handler's calls:
    in `app/.../route.ts` is a route whose handler is that export, and
    `app/.../page.tsx` is a `framework-route` capability (`GET /blog/{slug}`),
    so pages show up with their URL and boundary instead of only as components.
+   Pages Router files do the same: `pages/api/users.js` is a route whose
+   handler is the default export — one route per method it dispatches on
+   (`req.method === "GET"`), or a single `ALL` route when it serves every
+   method the same way — and `pages/blog/[slug].js` is a `framework-route`
+   capability carrying its data fetchers (`getServerSideProps` /
+   `getStaticProps` / `getStaticPaths`) in the detail.
 2. **Handlers** resolve to a real function — a controller method, a bare function
    in the route file, or an inline handler. Service calls (`orderService.find...`)
    recurse up to 3 levels deep.
@@ -72,25 +78,37 @@ listed with what resolved. Heuristic steps are labelled, never silently invented
 - **Env vars**: read but not declared in `.env.example` (schema `env("X")` counts
   as referenced); declared but never read.
 
-## Server/client boundary (Next.js App Router)
+## Server/client boundary (Next.js)
 
 A file whose directive prologue says `"use client"` or `"use server"` gets a
 `boundary` capability (`framework=next`). App Router pages are server
 components by default, so a `page.tsx` with no directive is `boundary=server`;
-one with `"use client"` is `boundary=client`. In the system graph the page node
-carries `route` + `boundary`, and it lands in the `browser` layer when client,
-`server` when server — the boundary is drawn, not just listed. SYSTEM.md names
-each framework route with its boundary under Boundaries.
+one with `"use client"` is `boundary=client`. Pages Router pages are server
+by default too, and their data fetchers are recorded (`data=getServerSideProps`
+or `data=getStaticProps,getStaticPaths`). In the system graph the page node
+carries `route` + `boundary` (+ `data` when it fetches server-side), and it
+lands in the `browser` layer when client, `server` when server — the boundary
+is drawn, not just listed. SYSTEM.md names each framework route with its
+boundary under Boundaries.
 
 Route mapping rules (`src/lib/systemMap/frameworkRoutes.js`): the `app/` dir
 may sit at the root or under `src/`; route groups `(marketing)` never appear in
 the URL; `[slug]` becomes `{slug}`, `[...slug]` and `[[...slug]]` become
 `{...slug}`. Only `page.*` / `route.*` files under an `app/` dir count.
+Pages Router: the `pages/` dir may sit at the root or under `src/` — that is
+where Next looks for it, and a `pages/` folder nested deeper (a React SPA's
+`client/src/pages/`) is not a Pages Router; a trailing
+`/index` is the same route as its parent; `pages/api/*` is an API route, and
+`_app` / `_document` / `_error` / `404` / `500` are app shell, not routes.
+The framework for the Runtime line is Next.js whenever any of this evidence
+exists — a framework-route or boundary capability, or a route file under
+`app/` or `pages/` (so a `route.ts`-only app still reads as Next.js, not
+Express).
 
 ## What it knows today (vertical slice)
 
 - **Stack**: Express + Prisma + Redis (+ React pages), plus Next.js App Router
-  routes and the server/client boundary. Routes, mounts, Prisma
+  and Pages Router routes and the server/client boundary. Routes, mounts, Prisma
   model ops, Redis get/set/setex/del, Stripe-style SDK calls, `process.env` and
   `.env.example`.
 - **Schema**: `schema.prisma` (models, `@@map` tables, relations, indexes,
@@ -98,7 +116,7 @@ the URL; `[slug]` becomes `{slug}`, `[...slug]` and `[[...slug]]` become
 
 ## Limits (honest ones)
 
-- **One stack at a time.** Fastify / Hono routes, the Next.js Pages Router,
+- **One stack at a time.** Fastify / Hono routes,
   React Router / SvelteKit / Astro / Nuxt file routing, server actions
   (`"use server"` inside a function, not a file), Drizzle / TypeORM /
   Mongoose schemas, and other cache layers (Next revalidate, React Query, SWR)
