@@ -410,7 +410,7 @@ function analyze(pathStr, ast) {
   });
 
   // Behavioural facts: dialogs, network calls, events, storage, routes, components, hooks, exports.
-  var facts = capabilitiesReader.collect(ast, { resolveImport: resolveImport });
+  var facts = capabilitiesReader.collect(ast, { resolveImport: resolveImport, filePath: pathStr });
   facts.capabilities.forEach(function (capability) {
     db.addCapability(fileClassId, capability);
   });

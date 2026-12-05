@@ -22,7 +22,7 @@ wavi map ./my-shop
 | `data.mmd` | ER diagram (Mermaid `erDiagram`) from the schema |
 | `cache.md` | One row per cache key: TTL, written by, read by, invalidated by, risk |
 | `impact.md` | Per table and per route: what breaks when it changes |
-| `system-graph.json` | The typed graph (`schemaVersion: 1`): nodes, edges, flows, cache keys, tables, env vars, risks |
+| `system-graph.json` | The typed graph (`schemaVersion: 1`): nodes, edges, flows, pages, cache keys, tables, env vars, risks |
 
 ## The model
 
@@ -37,6 +37,10 @@ A request flow is built by walking the handler's calls:
 1. **Routes** come from the `route` capabilities (`app.get("/users", handler)`),
    with handler + middleware recorded, and `mount` capabilities
    (`app.use("/api", router)`) joined to the router's routes to get the full path.
+   Next.js App Router files contribute the same kind: an exported `GET`/`POST`/...
+   in `app/.../route.ts` is a route whose handler is that export, and
+   `app/.../page.tsx` is a `framework-route` capability (`GET /blog/{slug}`),
+   so pages show up with their URL and boundary instead of only as components.
 2. **Handlers** resolve to a real function — a controller method, a bare function
    in the route file, or an inline handler. Service calls (`orderService.find...`)
    recurse up to 3 levels deep.
@@ -68,9 +72,25 @@ listed with what resolved. Heuristic steps are labelled, never silently invented
 - **Env vars**: read but not declared in `.env.example` (schema `env("X")` counts
   as referenced); declared but never read.
 
+## Server/client boundary (Next.js App Router)
+
+A file whose directive prologue says `"use client"` or `"use server"` gets a
+`boundary` capability (`framework=next`). App Router pages are server
+components by default, so a `page.tsx` with no directive is `boundary=server`;
+one with `"use client"` is `boundary=client`. In the system graph the page node
+carries `route` + `boundary`, and it lands in the `browser` layer when client,
+`server` when server — the boundary is drawn, not just listed. SYSTEM.md names
+each framework route with its boundary under Boundaries.
+
+Route mapping rules (`src/lib/systemMap/frameworkRoutes.js`): the `app/` dir
+may sit at the root or under `src/`; route groups `(marketing)` never appear in
+the URL; `[slug]` becomes `{slug}`, `[...slug]` and `[[...slug]]` become
+`{...slug}`. Only `page.*` / `route.*` files under an `app/` dir count.
+
 ## What it knows today (vertical slice)
 
-- **Stack**: Express + Prisma + Redis (+ React pages). Routes, mounts, Prisma
+- **Stack**: Express + Prisma + Redis (+ React pages), plus Next.js App Router
+  routes and the server/client boundary. Routes, mounts, Prisma
   model ops, Redis get/set/setex/del, Stripe-style SDK calls, `process.env` and
   `.env.example`.
 - **Schema**: `schema.prisma` (models, `@@map` tables, relations, indexes,
@@ -78,7 +98,9 @@ listed with what resolved. Heuristic steps are labelled, never silently invented
 
 ## Limits (honest ones)
 
-- **One stack at a time.** Next.js / Fastify / Hono routes, Drizzle / TypeORM /
+- **One stack at a time.** Fastify / Hono routes, the Next.js Pages Router,
+  React Router / SvelteKit / Astro / Nuxt file routing, server actions
+  (`"use server"` inside a function, not a file), Drizzle / TypeORM /
   Mongoose schemas, and other cache layers (Next revalidate, React Query, SWR)
   are not detected yet — the extractors are per-domain modules under
   `src/lib/systemMap/` precisely so each can be added without touching the core.
