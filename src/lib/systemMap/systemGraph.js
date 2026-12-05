@@ -7,6 +7,7 @@ var fs = require("fs");
 var path = require("path");
 var prismaSchema = require("./prismaSchema");
 var routeFlows = require("./routeFlows");
+var frameworkRoutes = require("./frameworkRoutes");
 var cacheMap = require("./cacheMap");
 var envMatrix = require("./envMatrix");
 var stableId = require("../stableId");
@@ -119,7 +120,7 @@ function buildSystemMap(input) {
   var er = prismaSchema.erEdges(schema.models);
 
   // Boundaries: public vs protected vs admin routes; pages; client-exposed env.
-  // A Next.js App Router page is a page too — its `framework-route` capability
+  // A Next.js page is a page too — its `framework-route` capability
   // carries the URL and the server/client boundary, so it lands here with
   // route + boundary instead of only a component name.
   var pages = [];
@@ -138,6 +139,8 @@ function buildSystemMap(input) {
         page.route = fwRoute.name.replace(/^GET /, "");
         var boundary = /boundary=([a-z]+)/.exec(fwRoute.detail || "");
         page.boundary = boundary ? boundary[1] : "server";
+        var data = /data=([a-zA-Z,]+)/.exec(fwRoute.detail || "");
+        if (data) page.data = data[1].split(",");
       }
       pages.push(page);
     }
@@ -149,19 +152,20 @@ function buildSystemMap(input) {
   });
 
   // The framework the routes belong to, for the Runtime line in SYSTEM.md:
-  // Next.js when any App Router evidence exists (a framework-route or
-  // boundary capability); Express when route capabilities exist and nothing
-  // says Next.js; null when no routes were found at all. Known gap: a
-  // route.ts-only Next.js app has no framework-route/boundary capability, so
-  // its routes read as Express until the App Router file check lands (open
-  // PR #87 carries the frameworkRoutes helper for that).
+  // Next.js when any Next.js evidence exists — a framework-route or boundary
+  // capability, or a route file under app/ or pages/ (a route.ts-only app has
+  // no framework-route capability, so the file path is what names it Next.js,
+  // not the capabilities). Express when route capabilities exist and nothing
+  // says Next.js; null when no routes were found at all.
   var framework = null;
   fileList(graph).forEach(function (node) {
     var caps = node.capabilities || [];
     var hasFwRoute = caps.some(function (c) { return c.kind === "framework-route"; });
     var hasBoundary = caps.some(function (c) { return c.kind === "boundary"; });
     var hasRoute = caps.some(function (c) { return c.kind === "route"; });
-    if (hasFwRoute || hasBoundary) { framework = "next"; return; }
+    var rel = node.path || node.file;
+    var isNextFile = !!frameworkRoutes.appRouteFromFile(rel) || !!frameworkRoutes.pagesRouteFromFile(rel);
+    if (hasFwRoute || hasBoundary || isNextFile) { framework = "next"; return; }
     if (hasRoute && !framework) framework = "express";
   });
 
@@ -292,7 +296,7 @@ function buildGraph(map) {
     edges.push({ id: id, from: from, to: to, relationship: relationship, label: label || relationship });
   }
 
-  // Framework pages (Next.js App Router): a page node even when it fetches
+  // Framework pages (Next.js, App Router or Pages Router): a page node even when it fetches
   // nothing, with its route and boundary on it. A client page lives in the
   // browser layer, a server page on the server — that is the boundary, drawn.
   // This runs before the flows loop so the boundary layer wins over the

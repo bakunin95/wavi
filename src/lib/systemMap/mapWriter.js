@@ -150,10 +150,11 @@ function renderSystemMd(map) {
   out.push("");
   var fwPages = map.pages.filter(function (p) { return p.route; });
   if (fwPages.length) {
-    out.push("Framework routes (Next.js App Router) — server pages run on the server, client pages in the browser:");
+    out.push("Framework routes (Next.js) — server pages run on the server, client pages in the browser:");
     out.push("");
     fwPages.forEach(function (p) {
-      out.push("- GET " + p.route + " — " + (p.boundary || "server") + " — " + p.file);
+      out.push("- GET " + p.route + " — " + (p.boundary || "server") +
+        (p.data ? " (" + p.data.join(", ") + ")" : "") + " — " + p.file);
     });
     out.push("");
   }
