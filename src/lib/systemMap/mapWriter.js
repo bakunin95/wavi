@@ -83,10 +83,29 @@ function renderSystemMd(map) {
   out.push("");
   out.push("## Runtime");
   out.push("");
-  out.push("Browser → Express server → API routes → Prisma → " + (map.provider === "postgresql" ? "Postgres" : map.provider || "?"));
-  if (map.cache.keys.length) out.push("                              ↘ Redis");
+  // The chain is derived from what the map actually found — the old line
+  // hardcoded "Express server → Prisma" and printed it on apps with neither
+  // (4 of the 5 repos in the Dec 1 real test). Prisma appears only when a
+  // schema was parsed (tables exist); the framework only when its routes
+  // were detected. An external service is listed on its own line only when
+  // the chain above does not already name it.
+  var dbNames = { postgresql: "Postgres", mysql: "MySQL", mongodb: "MongoDB", sqlite: "SQLite", sqlserver: "SQL Server", cockroachdb: "CockroachDB" };
+  var shown = {};
+  var chain = [map.pages.length ? "Browser" : "Client"];
+  if (map.framework === "next") { chain.push("Next.js server"); shown["Next.js server"] = true; }
+  else if (map.framework === "express") { chain.push("Express server"); shown["Express server"] = true; }
+  chain.push(map.flows.length ? "API routes" : "no API routes");
+  if (map.tables.length) {
+    chain.push("Prisma");
+    var db = dbNames[map.provider] || map.provider || "?";
+    chain.push(db);
+    shown.Prisma = true;
+    shown[db] = true;
+  }
+  out.push(chain.join(" → "));
+  if (map.cache.keys.length) { out.push("                              ↘ Redis"); shown.Redis = true; }
   map.externals.forEach(function (ext) {
-    if (ext.name !== "Postgres" && ext.name !== "Redis" && ext.name !== "Prisma") out.push("                              ↘ " + ext.name);
+    if (!shown[ext.name]) out.push("                              ↘ " + ext.name);
   });
   out.push("");
   out.push("Full diagram: system.mmd");
