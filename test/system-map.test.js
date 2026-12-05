@@ -248,6 +248,57 @@ describe("system map: one file, several graph nodes", function () {
   });
 });
 
+describe("system map: Runtime line", function () {
+  function runtimeLine(fixture) {
+    var tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-runtime-line-"));
+    var out = path.join(tmp, "map");
+    cp.execFileSync(process.execPath, [BIN, "map", fixture, out, "--no-cache"], { stdio: "pipe" });
+    var md = fs.readFileSync(path.join(out, "SYSTEM.md"), "utf8");
+    var section = md.split("## Runtime")[1].split("##")[0];
+    fs.rmSync(tmp, { recursive: true, force: true });
+    return section;
+  }
+
+  it("keeps the full chain for the Express + Prisma shop", function () {
+    var section = runtimeLine(FIXTURE);
+    assert.ok(section.indexOf("Browser → Express server → API routes → Prisma → Postgres") !== -1, section);
+    assert.ok(section.indexOf("↘ Redis") !== -1, section);
+    assert.ok(section.indexOf("↘ Stripe") !== -1, section);
+  });
+
+  it("names no database when no schema was parsed", function () {
+    // The old line hardcoded "→ Prisma → Postgres" on every app, including
+    // the 4 of 5 real-test repos that have neither.
+    var section = runtimeLine(path.join(__dirname, "fixtures", "observe-app"));
+    assert.ok(section.indexOf("Client → Express server → API routes") !== -1, section);
+    assert.strictEqual(section.indexOf("Prisma"), -1, section);
+    assert.strictEqual(section.indexOf("Postgres"), -1, section);
+  });
+
+  it("names the Next.js server when the framework is next", function () {
+    // Synthetic map: the App Router fixture lives on open PR #87, so the
+    // rendering path is covered here until that lands.
+    var mapWriter = require("../src/lib/systemMap/mapWriter");
+    function emptyMap(over) {
+      var base = {
+        pages: [], flows: [], tables: [], cache: { keys: [] }, externals: [],
+        provider: null, framework: null,
+        publicRoutes: [], protectedRoutes: [], adminRoutes: [],
+        env: { vars: [] }, risks: [], impact: { tables: [] }
+      };
+      Object.keys(over || {}).forEach(function (k) { base[k] = over[k]; });
+      return base;
+    }
+    var next = mapWriter.renderSystemMd(emptyMap({ framework: "next", pages: [{ file: "app/page.tsx" }] }));
+    var nextSection = next.split("## Runtime")[1].split("##")[0];
+    assert.ok(nextSection.indexOf("Browser → Next.js server → no API routes") !== -1, nextSection);
+    var empty = mapWriter.renderSystemMd(emptyMap({}));
+    var emptySection = empty.split("## Runtime")[1].split("##")[0];
+    assert.ok(emptySection.indexOf("Client → no API routes") !== -1, emptySection);
+    assert.strictEqual(emptySection.indexOf("Prisma"), -1, emptySection);
+  });
+});
+
 describe("system map: wavi map golden run", function () {
   it("writes SYSTEM.md, system.mmd, data.mmd, cache.md, impact.md and system-graph.json", function () {
     var tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-map-golden-"));

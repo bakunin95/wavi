@@ -138,6 +138,23 @@ function buildSystemMap(input) {
     return /admin/i.test(f.fullPath) || /admin/i.test(f.handler.file || "");
   });
 
+  // The framework the routes belong to, for the Runtime line in SYSTEM.md:
+  // Next.js when any App Router evidence exists (a framework-route or
+  // boundary capability); Express when route capabilities exist and nothing
+  // says Next.js; null when no routes were found at all. Known gap: a
+  // route.ts-only Next.js app has no framework-route/boundary capability, so
+  // its routes read as Express until the App Router file check lands (open
+  // PR #87 carries the frameworkRoutes helper for that).
+  var framework = null;
+  fileList(graph).forEach(function (node) {
+    var caps = node.capabilities || [];
+    var hasFwRoute = caps.some(function (c) { return c.kind === "framework-route"; });
+    var hasBoundary = caps.some(function (c) { return c.kind === "boundary"; });
+    var hasRoute = caps.some(function (c) { return c.kind === "route"; });
+    if (hasFwRoute || hasBoundary) { framework = "next"; return; }
+    if (hasRoute && !framework) framework = "express";
+  });
+
   // Risks.
   var risks = [];
   cache.keys.forEach(function (key) {
@@ -204,7 +221,9 @@ function buildSystemMap(input) {
   // capabilities, and known package deps.
   var externals = [];
   function addExternal(name, via) {
-    if (!externals.some(function (e) { return e.name === name; })) externals.push({ name: name, via: via });
+    // Case-insensitive: flow externals arrive lowercase ("twilio") while
+    // KNOWN_DEPS spells them ("Twilio") — the same service listed twice.
+    if (!externals.some(function (e) { return e.name.toLowerCase() === name.toLowerCase(); })) externals.push({ name: name, via: via });
   }
   if (schema.provider === "postgresql") addExternal("Postgres", "prisma datasource");
   if (schema.provider === "mysql") addExternal("MySQL", "prisma datasource");
@@ -219,6 +238,7 @@ function buildSystemMap(input) {
     rootFolder: rootFolder,
     schemaFiles: schemas.map(function (s) { return s.file; }),
     provider: schema.provider,
+    framework: framework,
     models: schema.models,
     enums: schema.enums,
     er: er,
