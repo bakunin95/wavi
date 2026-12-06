@@ -32,7 +32,12 @@ function stepLine(step, indent) {
     return pad + "- " + step.name + " — external (" + (step.service || "?") + ")";
   }
   if (step.kind === "response") {
-    return pad + "- response: " + step.name;
+    if (step.view) {
+      var target = step.viewFile ? step.viewFile : "view not found";
+      var locals = step.locals ? " (locals: " + step.locals.join(", ") + ")" : "";
+      return pad + "- response: " + step.name + "('" + step.view + "') → " + target + locals;
+    }
+    return pad + "- response: " + step.name + " (dynamic view)";
   }
   return pad + "- " + step.name;
 }
@@ -79,7 +84,8 @@ function renderSystemMd(map) {
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
   out.push(plural(pages, "page", "pages") + ", " + plural(map.flows.length, "route", "routes") + ", " +
     plural(map.tables.length, "table", "tables") + ", " + plural(map.cache.keys.length, "cache key", "cache keys") + ", " +
-    plural(map.externals.length, "external service", "external services") + ".");
+    plural(map.externals.length, "external service", "external services") +
+    ((map.views && map.views.length) ? ", " + plural(map.views.length, "view", "views") : "") + ".");
   out.push("");
   out.push("## Runtime");
   out.push("");
@@ -129,6 +135,35 @@ function renderSystemMd(map) {
     out.push(renderFlow(flow));
     out.push("");
   });
+  if (map.views && map.views.length) {
+    out.push("## Views");
+    out.push("");
+    var viewNote = "Server-rendered templates (.ejs / .pug) — which route renders each one, and which locals each template actually uses:";
+    if (map.middlewareLocals && map.middlewareLocals.length) {
+      viewNote += " Locals set in middleware (`res.locals` / `app.locals`: " + map.middlewareLocals.join(", ") + ") count as passed to every view.";
+    }
+    out.push(viewNote);
+    out.push("");
+    map.views.forEach(function (v) {
+      var rendered = v.renderedBy.map(function (r) {
+        return r.route + (r.locals ? " (locals: " + r.locals.join(", ") + ")" : "");
+      }).join(", ");
+      if (v.looseRenders.length) {
+        if (rendered) rendered += ", ";
+        rendered += v.looseRenders.map(function (r) { return "also rendered from " + r.file + ":" + r.line; }).join(", ");
+      }
+      rendered = rendered || "never rendered";
+      var line = "- " + v.file + " (" + v.engine + ") — rendered by " + rendered +
+        "; uses " + (v.variables.join(", ") || "nothing");
+      if (v.includes.length) {
+        line += "; includes " + v.includes.map(function (i) { return i.file || i.view; }).join(", ");
+      }
+      if (v.extends) line += "; extends " + (v.extends.file || v.extends.view);
+      if (v.missingLocals.length) line += " — MISSING LOCALS: " + v.missingLocals.join(", ");
+      out.push(line);
+    });
+    out.push("");
+  }
   out.push("## Caching");
   out.push("");
   map.cache.keys.forEach(function (k) {
@@ -306,6 +341,8 @@ function writeMap(outDir, map) {
     edges: map.edges,
     flows: map.flows,
     pages: map.pages,
+    views: map.views || [],
+    middlewareLocals: map.middlewareLocals || [],
     cacheKeys: map.cache.keys,
     tables: map.tables.map(function (t) {
       return { model: t.model, table: t.table, readers: t.readers, writers: t.writers, flows: t.flows, orphan: t.orphan };

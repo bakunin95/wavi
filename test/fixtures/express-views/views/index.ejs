@@ -1,0 +1,5 @@
+<%- include('partials/head', { title: title }) %>
+<h1><%= title %></h1>
+<p><%= todos.length %> todos — <%= summary %></p>
+<%- include('partials/todo-list', { todos: todos, summary: summary }) %>
+<p><%= missingVar %></p>

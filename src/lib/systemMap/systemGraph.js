@@ -9,6 +9,7 @@ var prismaSchema = require("./prismaSchema");
 var routeFlows = require("./routeFlows");
 var cacheMap = require("./cacheMap");
 var envMatrix = require("./envMatrix");
+var viewsMod = require("./views");
 var stableId = require("../stableId");
 
 var SKIP_DIRS = ["node_modules", ".git", ".wavi", "dist", "build", ".next"];
@@ -86,6 +87,8 @@ function buildSystemMap(input) {
   var flows = routeFlows.buildFlows({ rootFolder: rootFolder, graph: graph, schema: schema }).flows;
   var cache = cacheMap.buildCacheMap({ graph: graph, flows: flows, rootFolder: rootFolder });
   var env = envMatrix.buildEnvMatrix({ rootFolder: rootFolder, graph: graph });
+  var middlewareLocals = viewsMod.findMiddlewareLocals(rootFolder);
+  var views = viewsMod.buildViews({ rootFolder: rootFolder, flows: flows, middlewareLocals: middlewareLocals });
 
   // Tables: readers/writers from db capabilities, flows that touch them, orphans.
   var tables = schema.models.map(function (model) {
@@ -200,6 +203,24 @@ function buildSystemMap(input) {
   env.unused.forEach(function (name) {
     risks.push({ severity: "info", text: "Env var " + name + " is declared in .env.example but never read in code", env: name });
   });
+  // Views: a route that renders a template that does not exist 500s at
+  // runtime; a template that uses a local no route passes renders it
+  // undefined; a template nothing renders or includes is dead code.
+  flows.forEach(function (f) {
+    flattenSteps(f.steps).forEach(function (s) {
+      if (s.kind === "response" && s.view && !s.viewFile) {
+        risks.push({ severity: "medium", text: f.method + " " + f.fullPath + " renders view '" + s.view + "' but no such template exists", route: f.method + " " + f.fullPath, file: s.file, line: s.line });
+      }
+    });
+  });
+  views.forEach(function (v) {
+    v.missingLocals.forEach(function (name) {
+      risks.push({ severity: "medium", text: "View " + v.file + " uses '" + name + "' but no route passes it", file: v.file });
+    });
+    if (!v.used) {
+      risks.push({ severity: "medium", text: "View " + v.file + " (" + v.engine + ") is never rendered by any route or included by another view", file: v.file });
+    }
+  });
 
   // Hotspots: most-imported files (fan-in over jsImport edges).
   var fanIn = {};
@@ -219,7 +240,10 @@ function buildSystemMap(input) {
     }),
     routes: flows.map(function (f) {
       var files = {};
-      flattenSteps(f.steps).forEach(function (s) { if (s.file) files[s.file] = true; });
+      flattenSteps(f.steps).forEach(function (s) {
+        if (s.file) files[s.file] = true;
+        if (s.viewFile) files[s.viewFile] = true; // the template the route renders is part of what it touches
+      });
       f.middleware.forEach(function (m) { if (m.file) files[m.file] = true; });
       if (f.handler.file) files[f.handler.file] = true;
       if (f.file) files[f.file] = true;
@@ -254,6 +278,8 @@ function buildSystemMap(input) {
     er: er,
     tables: tables,
     flows: flows,
+    views: views,
+    middlewareLocals: middlewareLocals,
     cache: cache,
     env: env,
     pages: pages,
@@ -359,6 +385,31 @@ function buildGraph(map) {
       var pageId = "page:" + r.file;
       addNode(pageId, "page", r.component || r.file, "browser", { file: r.file, line: r.line });
       addEdge(pageId, routeId, "fetches", r.url);
+    });
+  });
+
+  // Server-rendered views: a view node per template (server layer — the
+  // HTML is built on the server), a renders edge from each route that
+  // res.render()s it, and includes/extends edges between templates.
+  map.views.forEach(function (v) {
+    var viewId = "view:" + v.file;
+    addNode(viewId, "view", v.file, "server", { file: v.file, engine: v.engine });
+    v.includes.forEach(function (inc) {
+      if (!inc.file) return;
+      addNode("view:" + inc.file, "view", inc.file, "server", { file: inc.file });
+      addEdge(viewId, "view:" + inc.file, "includes", inc.view);
+    });
+    if (v.extends && v.extends.file) {
+      addNode("view:" + v.extends.file, "view", v.extends.file, "server", { file: v.extends.file });
+      addEdge(viewId, "view:" + v.extends.file, "extends", v.extends.view);
+    }
+  });
+  map.flows.forEach(function (flow) {
+    var routeId = "route:" + flow.method + " " + flow.fullPath;
+    flattenSteps(flow.steps).forEach(function (s) {
+      if (s.kind === "response" && s.viewFile) {
+        addEdge(routeId, "view:" + s.viewFile, "renders", s.view);
+      }
     });
   });
 

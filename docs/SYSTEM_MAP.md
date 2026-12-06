@@ -22,14 +22,14 @@ wavi map ./my-shop
 | `data.mmd` | ER diagram (Mermaid `erDiagram`) from the schema |
 | `cache.md` | One row per cache key: TTL, written by, read by, invalidated by, risk |
 | `impact.md` | Per table and per route: what breaks when it changes |
-| `system-graph.json` | The typed graph (`schemaVersion: 1`): nodes, edges, flows, pages, cache keys, tables, env vars, risks |
+| `system-graph.json` | The typed graph (`schemaVersion: 1`): nodes, edges, flows, pages, views, cache keys, tables, env vars, risks |
 
 ## The model
 
 Node kinds: `route`, `handler`, `service`, `table`, `column`, `cacheKey`,
-`externalService`, `envVar`, `page`, `authBoundary`. Layers: browser, server,
+`externalService`, `envVar`, `page`, `view`, `authBoundary`. Layers: browser, server,
 data, external. Node ids are stable strings (`route:GET /api/orders/:id`,
-`table:orders`, `cache:order:{id}`); edge ids reuse the stable-edge format from
+`table:orders`, `cache:order:{id}`, `view:views/home.pug`); edge ids reuse the stable-edge format from
 `src/lib/stableId.js`.
 
 A request flow is built by walking the handler's calls:
@@ -51,6 +51,16 @@ A request flow is built by walking the handler's calls:
 4. **Rendered by** links a page to a route when its `fetch` URL (method + path
    pattern) matches the route's full path.
 5. **Invalidated by** links a cache key to every function that deletes it.
+6. **Views** come from `res.render('home', { title })` in a handler — the
+   response step records the template file (resolved under a `views/` dir)
+   and the locals passed. The template itself is parsed (`.ejs` output tags
+   and `include()`, `.pug` interpolations, code output, `extends`/`include`,
+   `each` loop vars) for the locals it actually uses, so the map can say
+   which route renders each template and flag a render of a missing template,
+   a local no route passes, or a template nothing renders. `res.locals` /
+   `app.locals` assignments (and `_csrf` from a lusca/csurf middleware) count
+   as passed to every view; a render with spread locals (`{ title, ...data }`)
+   or from catch-all middleware leaves the locals unknown instead of guessing.
 
 ## Confidence
 
@@ -69,6 +79,9 @@ listed with what resolved. Heuristic steps are labelled, never silently invented
   `include` join is not an orphan).
 - **Unprotected admin routes**: a route under `/admin` with no auth middleware.
 - **Unused auth middleware**: defined but never attached to a route.
+- **Views**: a route renders a template that does not exist; a template uses
+  a local no route (and no middleware) passes; a template nothing renders,
+  includes or extends.
 - **Env vars**: read but not declared in `.env.example` (schema `env("X")` counts
   as referenced); declared but never read.
 
@@ -90,7 +103,8 @@ the URL; `[slug]` becomes `{slug}`, `[...slug]` and `[[...slug]]` become
 ## What it knows today (vertical slice)
 
 - **Stack**: Express + Prisma + Redis (+ React pages), plus Next.js App Router
-  routes and the server/client boundary. Routes, mounts, Prisma
+  routes and the server/client boundary, plus server-rendered views (EJS/Pug
+  templates behind `res.render()`). Routes, mounts, Prisma
   model ops, Redis get/set/setex/del, Stripe-style SDK calls, `process.env` and
   `.env.example`.
 - **Schema**: `schema.prisma` (models, `@@map` tables, relations, indexes,

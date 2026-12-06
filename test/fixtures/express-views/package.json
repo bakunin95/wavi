@@ -1,0 +1,1 @@
+{"dependencies":{"ejs":"^3.1.0","express":"^4.19.0"},"description":"Demo app for `wavi map` server views: Express + EJS, one orphaned Pug template. Deps are never installed — this folder exists so the view extractors have real code to read.","main":"app.js","name":"express-views","private":true,"scripts":{"start":"node app.js"},"version":"1.0.0"}
