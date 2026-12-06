@@ -234,6 +234,7 @@ if (argv._[0] === "map") {
       console.log("System map: " + map.flows.length + " route" + (map.flows.length === 1 ? "" : "s") + ", " +
         map.tables.length + " table" + (map.tables.length === 1 ? "" : "s") + ", " +
         map.cache.keys.length + " cache key" + (map.cache.keys.length === 1 ? "" : "s") + ", " +
+        (map.views ? map.views.length + " view" + (map.views.length === 1 ? "" : "s") + ", " : "") +
         map.risks.length + " risk" + (map.risks.length === 1 ? "" : "s") + ".");
     } catch (err) {
       console.error("wavi map: " + (err && err.message ? err.message : String(err)));

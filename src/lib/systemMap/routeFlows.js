@@ -12,6 +12,7 @@ var parseJs = require("../parseJs");
 var astWalk = require("../astWalk");
 var caps = require("../../parsers/javascript/capabilities");
 var prismaSchema = require("./prismaSchema");
+var viewsMod = require("./views");
 
 var MAX_DEPTH = 3;
 var STEP_KINDS = ["cache", "db", "external", "network"];
@@ -181,6 +182,16 @@ function detailValue(detail, key) {
   return m ? m[1] : null;
 }
 
+/** A string literal, or a template literal with no ${} — the same rule the route detector uses. */
+function stringValue(node) {
+  if (!node) return null;
+  if (node.type === "Literal" && typeof node.value === "string") return node.value;
+  if (node.type === "TemplateLiteral" && (!node.expressions || node.expressions.length === 0)) {
+    return (node.quasis || []).map(function (q) { return q.value.cooked; }).join("");
+  }
+  return null;
+}
+
 /**
  * Build request flows for a repo.
  * @param {{ rootFolder: string, graph: { nodes: Array, edges: Array }, schema: { models: Array } }} input
@@ -334,6 +345,37 @@ function buildFlows(input) {
         steps.push({ kind: "response", name: dotted, file: rel, line: line });
         return;
       }
+      // res.render('home', { title }) / response.status(404).render('404', ...):
+      // the server-rendered view is the response. The response object is
+      // rarely named `res` — `response`, `reply` — so any `.render(string)`
+      // call inside a handler counts; the view name resolves to a template
+      // file under a views/ dir, or stays null when no template exists.
+      // Checked before the promise-chain skip: status(404).render is a chain.
+      if (parts[parts.length - 1] === "render") {
+        var viewName = stringValue(call.arguments && call.arguments[0]);
+        var locals = null;
+        var localsArg = call.arguments && call.arguments[1];
+        if (localsArg && localsArg.type === "ObjectExpression") {
+          locals = [];
+          var hasSpread = false;
+          (localsArg.properties || []).forEach(function (prop) {
+            if (!prop || prop.type !== "Property") { hasSpread = true; return; }
+            var key = keyNameOf(prop.key);
+            if (key) locals.push(key);
+          });
+          // { title, ...data } — the spread may carry any local, so the
+          // locals are unknown, not just the listed keys.
+          if (hasSpread) locals = null;
+        }
+        var renderStep = { kind: "response", name: dotted, file: rel, line: line, view: viewName, locals: locals };
+        if (viewName) {
+          renderStep.viewFile = viewsMod.resolveViewName(viewName, rootFolder);
+        } else {
+          state.likely = true; // dynamic view name — the template is unknown
+        }
+        steps.push(renderStep);
+        return;
+      }
       // Promise-chain wrapper (x().then(...)): the inner call is visited on its own.
       if (call.callee && call.callee.type === "MemberExpression" &&
           call.callee.object && call.callee.object.type === "CallExpression") return;
@@ -368,7 +410,7 @@ function buildFlows(input) {
     var seen = {};
     steps = steps.filter(function (s) {
       if (s.children) return true;
-      var key = [s.kind, s.name, s.key, s.op, (s.tables || []).join(","), s.detail || ""].join("|");
+      var key = [s.kind, s.name, s.key, s.op, (s.tables || []).join(","), s.detail || "", s.view || ""].join("|");
       if (seen[key]) return false;
       seen[key] = true;
       return true;
@@ -473,10 +515,12 @@ function buildFlows(input) {
       flow.tables = [];
       flow.cacheKeys = [];
       flow.externals = [];
+      flow.views = [];
       flat.forEach(function (s) {
         if (s.kind === "db" && s.tables) s.tables.forEach(function (t) { if (flow.tables.indexOf(t) === -1) flow.tables.push(t); });
         if (s.kind === "cache" && s.key && flow.cacheKeys.indexOf(s.key) === -1) flow.cacheKeys.push(s.key);
         if (s.kind === "external" && s.service && flow.externals.indexOf(s.service) === -1) flow.externals.push(s.service);
+        if (s.kind === "response" && s.view && flow.views.indexOf(s.view) === -1) flow.views.push(s.view);
       });
       flow.confidence = state.likely ? "likely" : "static";
       flows.push(flow);
