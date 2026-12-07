@@ -95,10 +95,91 @@ function exportedRouteHandlers(ast) {
   return handlers;
 }
 
+/** A dot-segment of a React Router flat-routes filename -> URL segment, or null when pathless. */
+function reactRouterSegment(segment) {
+  if (segment === "_index") return null; // index route: the parent path
+  if (/^_/.test(segment)) return null; // pathless layout segment (_auth, _layout, _)
+  if (/[^_]_$/.test(segment)) segment = segment.slice(0, -1); // trailing _: opts out of the parent layout, stays in the URL
+  if (segment === "$") return "{...}"; // splat
+  var dynamic = /^\$([A-Za-z_][A-Za-z0-9_]*)$/.exec(segment);
+  if (dynamic) return "{" + dynamic[1] + "}";
+  return segment;
+}
+
+/**
+ * A repo-relative file path -> its React Router (v7 flat routes) route, or
+ * null when the file is not a route file. `app/routes/_index.tsx` is `/`;
+ * `app/routes/users.$id.tsx` is `/users/{id}`; `app/routes/_auth.login.tsx`
+ * is `/login` (the `_auth` layout contributes no URL segment);
+ * `app/routes/dashboard_.settings.tsx` is `/dashboard/settings` (a trailing
+ * `_` opts out of the parent layout but stays in the URL);
+ * `app/routes/blog.$.tsx` is `/blog/{...}`. A file that is only pathless
+ * segments (`app/routes/_auth.tsx`) is a layout with no URL, so it is null.
+ * The routes dir lives under `app/` (root or `src/`); a `routes/` dir
+ * elsewhere (a plain folder of helpers) is not a router dir.
+ */
+function reactRouterRouteFromFile(relPath) {
+  var parts = String(relPath || "").replace(/\\/g, "/").split("/").filter(Boolean);
+  if (parts.length < 3) return null;
+  var file = parts[parts.length - 1];
+  var match = /^(.+)\.([A-Za-z0-9]+)$/.exec(file);
+  if (!match || ROUTE_EXTS.indexOf(match[2]) === -1) return null;
+  // The routes dir is the `routes` segment directly under an `app` segment.
+  var routesIndex = -1;
+  for (var i = 1; i < parts.length - 1; i++) {
+    if (parts[i] === "routes" && parts[i - 1] === "app") { routesIndex = i; break; }
+  }
+  if (routesIndex === -1) return null;
+  var dotSegments = match[1].split(".");
+  var segments = parts.slice(routesIndex + 1, parts.length - 1)
+    .concat(dotSegments)
+    .map(reactRouterSegment)
+    .filter(function (seg) { return seg !== null; });
+  // `_index` on its own is the parent path (`app/routes/_index.tsx` is `/`),
+  // while a file of only pathless segments (`_auth.tsx`) is a layout with no
+  // URL at all.
+  if (!segments.length && dotSegments.indexOf("_index") === -1) return null;
+  return {
+    kind: "page",
+    routePath: "/" + segments.join("/"),
+    framework: "react-router"
+  };
+}
+
+var ROUTE_DATA_FUNCTIONS = ["loader", "action"];
+
+/**
+ * Exported data functions in a React Router route file: `export async
+ * function loader(...)` / `export const action = async (...) => ...`.
+ * Returns [{ name, line }]. `export { loader }` re-exports are skipped,
+ * same as the Next.js handlers above.
+ */
+function exportedRouteDataFunctions(ast) {
+  var fns = [];
+  if (!ast || !ast.body) return fns;
+  ast.body.forEach(function (stmt) {
+    if (stmt.type !== "ExportNamedDeclaration" || !stmt.declaration) return;
+    var decl = stmt.declaration;
+    if (decl.type === "FunctionDeclaration" && decl.id && ROUTE_DATA_FUNCTIONS.indexOf(decl.id.name) !== -1) {
+      fns.push({ name: decl.id.name, line: decl.loc && decl.loc.start ? decl.loc.start.line : null });
+    } else if (decl.type === "VariableDeclaration") {
+      (decl.declarations || []).forEach(function (d) {
+        if (!d.id || d.id.type !== "Identifier" || ROUTE_DATA_FUNCTIONS.indexOf(d.id.name) === -1) return;
+        if (d.init && (d.init.type === "FunctionExpression" || d.init.type === "ArrowFunctionExpression")) {
+          fns.push({ name: d.id.name, line: d.loc && d.loc.start ? d.loc.start.line : null });
+        }
+      });
+    }
+  });
+  return fns;
+}
+
 module.exports = {
   HTTP_METHODS: HTTP_METHODS,
   appRouteFromFile: appRouteFromFile,
   segmentToPattern: segmentToPattern,
   boundaryOf: boundaryOf,
-  exportedRouteHandlers: exportedRouteHandlers
+  exportedRouteHandlers: exportedRouteHandlers,
+  reactRouterRouteFromFile: reactRouterRouteFromFile,
+  exportedRouteDataFunctions: exportedRouteDataFunctions
 };

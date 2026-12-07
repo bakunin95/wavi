@@ -486,6 +486,11 @@ function collect(ast, options) {
  *   server components by default, `"use client"` makes them client ones.
  * - Any file whose directive prologue says `"use client"` / `"use server"`
  *   gets a `boundary` capability: that is the server/client boundary.
+ * React Router (v7 flat routes) follows the same shape:
+ * - `app/routes/users.$id.tsx` becomes a `framework-route` capability with
+ *   `framework=react-router; boundary=client`; exported `loader` / `action`
+ *   functions are recorded in the detail (`data=loader,action`) so the map
+ *   shows which routes fetch or mutate on the server.
  */
 function collectFrameworkRoutes(ast, filePath, capabilities) {
   var boundary = frameworkRoutes.boundaryOf(ast);
@@ -493,22 +498,33 @@ function collectFrameworkRoutes(ast, filePath, capabilities) {
     capabilities.push({ kind: "boundary", name: boundary, detail: "framework=next", line: 1 });
   }
   var fw = frameworkRoutes.appRouteFromFile(filePath || "");
-  if (!fw) return;
-  if (fw.kind === "route") {
-    frameworkRoutes.exportedRouteHandlers(ast).forEach(function (handler) {
-      capabilities.push({
-        kind: "route",
-        name: handler.name + " " + fw.routePath,
-        detail: "handler=" + handler.name,
-        line: handler.line || 1
+  if (fw) {
+    if (fw.kind === "route") {
+      frameworkRoutes.exportedRouteHandlers(ast).forEach(function (handler) {
+        capabilities.push({
+          kind: "route",
+          name: handler.name + " " + fw.routePath,
+          detail: "handler=" + handler.name,
+          line: handler.line || 1
+        });
       });
+      return;
+    }
+    capabilities.push({
+      kind: "framework-route",
+      name: "GET " + fw.routePath,
+      detail: "framework=next; boundary=" + (boundary || "server"),
+      line: 1
     });
     return;
   }
+  var rr = frameworkRoutes.reactRouterRouteFromFile(filePath || "");
+  if (!rr) return;
+  var data = frameworkRoutes.exportedRouteDataFunctions(ast).map(function (fn) { return fn.name; });
   capabilities.push({
     kind: "framework-route",
-    name: "GET " + fw.routePath,
-    detail: "framework=next; boundary=" + (boundary || "server"),
+    name: "GET " + rr.routePath,
+    detail: "framework=react-router; boundary=client" + (data.length ? "; data=" + data.join(",") : ""),
     line: 1
   });
 }

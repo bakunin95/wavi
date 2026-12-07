@@ -93,6 +93,7 @@ function renderSystemMd(map) {
   var shown = {};
   var chain = [map.pages.length ? "Browser" : "Client"];
   if (map.framework === "next") { chain.push("Next.js server"); shown["Next.js server"] = true; }
+  else if (map.framework === "react-router") { chain.push("React Router"); shown["React Router"] = true; }
   else if (map.framework === "express") { chain.push("Express server"); shown["Express server"] = true; }
   chain.push(map.flows.length ? "API routes" : "no API routes");
   if (map.tables.length) {
@@ -149,11 +150,22 @@ function renderSystemMd(map) {
   out.push("Admin: " + (map.adminRoutes.join(", ") || "none"));
   out.push("");
   var fwPages = map.pages.filter(function (p) { return p.route; });
-  if (fwPages.length) {
+  var nextPages = fwPages.filter(function (p) { return p.framework !== "react-router"; });
+  if (nextPages.length) {
     out.push("Framework routes (Next.js App Router) — server pages run on the server, client pages in the browser:");
     out.push("");
-    fwPages.forEach(function (p) {
+    nextPages.forEach(function (p) {
       out.push("- GET " + p.route + " — " + (p.boundary || "server") + " — " + p.file);
+    });
+    out.push("");
+  }
+  var rrPages = fwPages.filter(function (p) { return p.framework === "react-router"; });
+  if (rrPages.length) {
+    out.push("Framework routes (React Router) — routes run in the browser, loaders/actions on the server:");
+    out.push("");
+    rrPages.forEach(function (p) {
+      out.push("- GET " + p.route + " — " + (p.boundary || "client") + " — " + p.file +
+        (p.data && p.data.length ? " (" + p.data.join(", ") + ")" : ""));
     });
     out.push("");
   }
