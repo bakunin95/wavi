@@ -138,6 +138,10 @@ function buildSystemMap(input) {
         page.route = fwRoute.name.replace(/^GET /, "");
         var boundary = /boundary=([a-z]+)/.exec(fwRoute.detail || "");
         page.boundary = boundary ? boundary[1] : "server";
+        var fwName = /framework=([a-z-]+)/.exec(fwRoute.detail || "");
+        if (fwName) page.framework = fwName[1];
+        var data = /data=([a-z,]+)/.exec(fwRoute.detail || "");
+        if (data) page.data = data[1].split(",");
       }
       pages.push(page);
     }
@@ -150,18 +154,24 @@ function buildSystemMap(input) {
 
   // The framework the routes belong to, for the Runtime line in SYSTEM.md:
   // Next.js when any App Router evidence exists (a framework-route or
-  // boundary capability); Express when route capabilities exist and nothing
-  // says Next.js; null when no routes were found at all. Known gap: a
-  // route.ts-only Next.js app has no framework-route/boundary capability, so
-  // its routes read as Express until the App Router file check lands (open
-  // PR #87 carries the frameworkRoutes helper for that).
+  // boundary capability); React Router when a framework-route says so;
+  // Express when route capabilities exist and nothing says otherwise; null
+  // when no routes were found at all. Known gap: a route.ts-only Next.js
+  // app has no framework-route/boundary capability, so its routes read as
+  // Express until the App Router file check lands (open PR #87 carries the
+  // frameworkRoutes helper for that).
   var framework = null;
   fileList(graph).forEach(function (node) {
     var caps = node.capabilities || [];
-    var hasFwRoute = caps.some(function (c) { return c.kind === "framework-route"; });
+    var fwRoute = caps.filter(function (c) { return c.kind === "framework-route"; })[0];
     var hasBoundary = caps.some(function (c) { return c.kind === "boundary"; });
     var hasRoute = caps.some(function (c) { return c.kind === "route"; });
-    if (hasFwRoute || hasBoundary) { framework = "next"; return; }
+    if (fwRoute) {
+      var fwName = /framework=([a-z-]+)/.exec(fwRoute.detail || "");
+      framework = fwName ? fwName[1] : "next";
+      return;
+    }
+    if (hasBoundary) { framework = "next"; return; }
     if (hasRoute && !framework) framework = "express";
   });
 
@@ -302,8 +312,9 @@ function buildGraph(map) {
     if (!page.route) return;
     var pageId = "page:" + page.file;
     var layer = page.boundary === "client" ? "browser" : "server";
-    addNode(pageId, "page", (page.component || page.file) + " (" + page.route + ")", layer,
-      { file: page.file, route: page.route, boundary: page.boundary || "server" });
+    var pageExtra = { file: page.file, route: page.route, boundary: page.boundary || "server" };
+    if (page.data) pageExtra.data = page.data;
+    addNode(pageId, "page", (page.component || page.file) + " (" + page.route + ")", layer, pageExtra);
     page.fetches.forEach(function (fetch) {
       map.flows.forEach(function (flow) {
         if ((fetch.method || "GET") !== flow.method) return;

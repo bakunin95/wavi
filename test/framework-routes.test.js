@@ -16,6 +16,7 @@ var mapWriter = require("../src/lib/systemMap/mapWriter");
 
 var BIN = path.resolve(__dirname, "..", "bin", "wavi");
 var FIXTURE = path.join(__dirname, "fixtures", "next-app");
+var RR_FIXTURE = path.join(__dirname, "fixtures", "react-router-app");
 
 function collect(code, file) {
   var ast = parseJs.parseProgram(code, file || "test.js", { locations: true });
@@ -165,5 +166,124 @@ describe("framework routes: system map on the fixture", function () {
     assert.ok(md.indexOf("Framework routes (Next.js App Router)") !== -1, md);
     assert.ok(md.indexOf("GET /blog/{slug} — client — app/blog/[slug]/page.tsx") !== -1, md);
     assert.ok(md.indexOf("GET / — server — app/page.tsx") !== -1, md);
+  });
+});
+
+describe("framework routes: React Router flat routes", function () {
+  it("maps index, plain, param and splat routes from the file path", function () {
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/_index.tsx"),
+      { kind: "page", routePath: "/", framework: "react-router" });
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("src/app/routes/about.tsx"),
+      { kind: "page", routePath: "/about", framework: "react-router" });
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/users.$id.tsx"),
+      { kind: "page", routePath: "/users/{id}", framework: "react-router" });
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/blog.$.tsx"),
+      { kind: "page", routePath: "/blog/{...}", framework: "react-router" });
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/users.$id.edit.tsx"),
+      { kind: "page", routePath: "/users/{id}/edit", framework: "react-router" });
+  });
+
+  it("drops pathless layout segments, keeps trailing-underscore segments in the URL", function () {
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/_auth.login.tsx"),
+      { kind: "page", routePath: "/login", framework: "react-router" });
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/dashboard_.settings.tsx"),
+      { kind: "page", routePath: "/dashboard/settings", framework: "react-router" });
+    assert.deepStrictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/_.dashboard.tsx"),
+      { kind: "page", routePath: "/dashboard", framework: "react-router" });
+  });
+
+  it("ignores layout-only files, the root file and non-router routes dirs", function () {
+    assert.strictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/_auth.tsx"), null);
+    assert.strictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/_layout.tsx"), null);
+    assert.strictEqual(frameworkRoutes.reactRouterRouteFromFile("app/root.tsx"), null);
+    assert.strictEqual(frameworkRoutes.reactRouterRouteFromFile("app/routes/about.css"), null);
+    // A routes/ dir that is not under app/ is a plain folder of helpers.
+    assert.strictEqual(frameworkRoutes.reactRouterRouteFromFile("routes/about.tsx"), null);
+    assert.strictEqual(frameworkRoutes.reactRouterRouteFromFile("client/src/routes/about.tsx"), null);
+  });
+
+  it("finds exported loader/action functions, both declaration forms", function () {
+    var ast = parseJs.parseProgram(
+      "export async function loader({ params }) { return {}; }\n" +
+      "export const action = async ({ request }) => { return {}; };\n" +
+      "export function helper() {}\n" +
+      "export { loader as aliased };\n",
+      "users.$id.tsx", { locations: true });
+    assert.deepStrictEqual(
+      frameworkRoutes.exportedRouteDataFunctions(ast).map(function (f) { return f.name; }),
+      ["loader", "action"]);
+  });
+});
+
+describe("framework routes: React Router capabilities", function () {
+  it("a route file becomes a client framework-route with its data functions", function () {
+    var list = collect(
+      "export async function loader() { return {}; }\n" +
+      "export const action = async () => { return {}; };\n" +
+      "export default function User() { return <main/>; }\n",
+      "app/routes/users.$id.tsx");
+    assert.strictEqual(capOf(list, "framework-route", "GET /users/{id}").detail,
+      "framework=react-router; boundary=client; data=loader,action");
+    var plain = collect("export default function About() { return <main/>; }\n", "app/routes/about.tsx");
+    assert.strictEqual(capOf(plain, "framework-route", "GET /about").detail,
+      "framework=react-router; boundary=client");
+  });
+
+  it("a layout-only file and the root file get no framework capability", function () {
+    var layout = collect('import { Outlet } from "react-router";\nexport default function Auth() { return <Outlet/>; }\n',
+      "app/routes/_auth.tsx");
+    assert.strictEqual(layout.filter(function (c) { return c.kind === "framework-route"; }).length, 0);
+    var root = collect('import { Outlet } from "react-router";\nexport default function Root() { return <Outlet/>; }\n',
+      "app/root.tsx");
+    assert.strictEqual(root.filter(function (c) { return c.kind === "framework-route"; }).length, 0);
+  });
+});
+
+describe("framework routes: system map on the React Router fixture", function () {
+  var graph;
+  var map;
+  var tmp;
+  var outDir;
+  before(function () {
+    tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wavi-rr-test-"));
+    outDir = path.join(tmp, "map");
+    cp.execFileSync(process.execPath, [BIN, RR_FIXTURE, path.join(tmp, "g.mmd"), "--no-svg", "--no-cache"], { stdio: "pipe" });
+    graph = JSON.parse(fs.readFileSync(path.join(tmp, "wavi-graph.json"), "utf8"));
+    map = systemGraph.buildSystemMap({ rootFolder: RR_FIXTURE, graph: graph });
+    mapWriter.writeMap(outDir, map);
+  });
+  after(function () { fs.rmSync(tmp, { recursive: true, force: true }); });
+
+  it("lists the routes with their boundary and data functions", function () {
+    var fw = map.pages.filter(function (p) { return p.route; })
+      .map(function (p) { return p.route + "|" + p.boundary + "|" + (p.data || []).join(",") + "|" + p.file; }).sort();
+    assert.deepStrictEqual(fw, [
+      "/about|client||app/routes/about.tsx",
+      "/blog/{...}|client||app/routes/blog.$.tsx",
+      "/dashboard/settings|client||app/routes/dashboard_.settings.tsx",
+      "/login|client||app/routes/_auth.login.tsx",
+      "/users/{id}|client|loader,action|app/routes/users.$id.tsx",
+      "/users|client||app/routes/users.tsx",
+      "/|client|loader|app/routes/_index.tsx"
+    ]);
+    assert.strictEqual(map.framework, "react-router");
+  });
+
+  it("draws the pages as browser-layer nodes with their data functions", function () {
+    var user = map.nodes.filter(function (n) { return n.id === "page:app/routes/users.$id.tsx"; })[0];
+    assert.ok(user, JSON.stringify(map.nodes.map(function (n) { return n.id; })));
+    assert.strictEqual(user.layer, "browser");
+    assert.strictEqual(user.route, "/users/{id}");
+    assert.deepStrictEqual(user.data, ["loader", "action"]);
+    // The layout-only file is no page: it has no URL.
+    assert.strictEqual(map.nodes.filter(function (n) { return n.id === "page:app/routes/_auth.tsx"; }).length, 0);
+  });
+
+  it("SYSTEM.md names the React Router routes and derives the Runtime line", function () {
+    var md = fs.readFileSync(path.join(outDir, "SYSTEM.md"), "utf8");
+    assert.ok(md.indexOf("Framework routes (React Router)") !== -1, md);
+    assert.ok(md.indexOf("GET /users/{id} — client — app/routes/users.$id.tsx (loader, action)") !== -1, md);
+    assert.ok(md.indexOf("GET / — client — app/routes/_index.tsx (loader)") !== -1, md);
+    assert.ok(md.indexOf("Browser → React Router → no API routes") !== -1, md);
   });
 });
